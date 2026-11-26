@@ -36,7 +36,7 @@ from ide_bridge.daily_coder import register as register_dc
 from ide_bridge.mark2 import execute as execute_mark2
 
 import sys
-MARK2_SRC = str(Path(__file__).resolve().parent.parent / "mark 2" / "src")
+MARK2_SRC = str(Path(__file__).resolve().parent.parent / "mark2test" / "src")
 if MARK2_SRC not in sys.path:
     sys.path.insert(0, MARK2_SRC)
 
@@ -324,7 +324,15 @@ def test_provider_resilience_reviewer_quota_limited(tmp_path):
     assert "conduct independent IDE-assisted review" in result["required_action"]
 
 
-def test_bridge_graceful_fallback_exit_code_zero(tmp_path, capsys):
+def _isolate_mark2_launcher(monkeypatch, tmp_path, argv):
+    """Pin the bridge to a test launcher; never select the developer's real mark2test/dist install."""
+    import ide_bridge.mark2 as bridge_mark2
+    monkeypatch.setattr(bridge_mark2, "_resolve_selected_installation", lambda repo_root=None: tmp_path)
+    monkeypatch.setattr(bridge_mark2, "_resolve_launcher", lambda install_dir: list(argv))
+    monkeypatch.setattr(bridge_mark2, "_validate_launcher", lambda prefix, selected_dir: {"status": "VALID"})
+
+
+def test_bridge_graceful_fallback_exit_code_zero(tmp_path, capsys, monkeypatch):
     """ide-bridge daily-coder mark2 intercepts QUOTA_LIMITED and returns exit code 0."""
     project_dir = tmp_path / "bridge_test_project"
     project_dir.mkdir(parents=True)
@@ -338,7 +346,8 @@ def test_bridge_graceful_fallback_exit_code_zero(tmp_path, capsys):
     mock_proc.stdout = json.dumps({"status": "BLOCKED", "error": {"code": "QUOTA_LIMITED", "quota_window": "codex:primary"}})
     mock_proc.stderr = ""
 
-    with patch("ide_bridge.mark2.shutil.which", return_value="/installed/mark2"), patch("ide_bridge.mark2.subprocess.run", return_value=mock_proc):
+    _isolate_mark2_launcher(monkeypatch, tmp_path, ["/installed/mark2"])
+    with patch("ide_bridge.mark2.subprocess.run", return_value=mock_proc):
         args = parser.parse_args(["daily-coder", "mark2", "--cwd", str(project_dir), "--", "orchestrate", "--task", "task-123"])
         ret = args.handler(args)
 
@@ -759,18 +768,12 @@ def test_deep_symlink_structures_caller_location(tmp_path):
     assert resolved == repo.resolve()
 
 
-def test_real_subprocess_execution_bridge_intercepts_quota_limited(tmp_path, capsys):
+def test_real_subprocess_execution_bridge_intercepts_quota_limited(tmp_path, capsys, monkeypatch):
     """ide-bridge daily-coder mark2 captures real subprocess stdout/stderr and detects QUOTA_LIMITED."""
     project_dir = tmp_path / "real_subproc_project"
     project_dir.mkdir(parents=True)
     (project_dir / ".git").mkdir()
     (project_dir / ".mark2").mkdir()
-
-    # Initialize the project database with quota fallback metadata
-    db_path = project_dir / ".mark2" / "state.sqlite3"
-    with sqlite3.connect(db_path) as db:
-        db.execute("CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT)")
-        db.execute("INSERT INTO metadata VALUES('serial-run:t-1:op', ?)", (json.dumps({"provider_fallback": {"status": "IDE_ASSISTED", "reason": "QUOTA_LIMITED", "quota_window": "codex:secondary"}}),))
 
     # Create a real executable mock script that outputs QUOTA_LIMITED and exits with code 3
     fake_mark2 = tmp_path / "fake_mark2.py"
@@ -785,10 +788,9 @@ def test_real_subprocess_execution_bridge_intercepts_quota_limited(tmp_path, cap
     parser = argparse.ArgumentParser()
     register_dc(parser.add_subparsers(required=True))
 
-    with patch("ide_bridge.mark2.shutil.which", return_value=str(fake_mark2)), \
-         patch("ide_bridge.mark2.sys.executable", sys.executable):
-        args = parser.parse_args(["daily-coder", "mark2", "--cwd", str(project_dir), "--", "--project", ".", "orchestrate", "--task", "t-1"])
-        ret = args.handler(args)
+    _isolate_mark2_launcher(monkeypatch, tmp_path, [str(fake_mark2)])
+    args = parser.parse_args(["daily-coder", "mark2", "--cwd", str(project_dir), "--", "--project", ".", "orchestrate", "--task", "t-1"])
+    ret = args.handler(args)
 
     assert ret == 0
     captured = capsys.readouterr()
@@ -796,6 +798,34 @@ def test_real_subprocess_execution_bridge_intercepts_quota_limited(tmp_path, cap
     assert report["status"] == "FALLBACK_IDE_ASSISTED"
     assert report["reason"] == "QUOTA_LIMITED"
     assert report["quota_window"] == "codex:secondary"
+
+
+def test_stale_quota_state_does_not_mask_a_different_failure(tmp_path, capsys, monkeypatch):
+    """A QUOTA_LIMITED row left by an earlier run must not turn this run's other failure into exit 0."""
+    project_dir = tmp_path / "stale_quota_project"
+    (project_dir / ".git").mkdir(parents=True)
+    (project_dir / ".mark2").mkdir()
+    with sqlite3.connect(project_dir / ".mark2" / "state.sqlite3") as db:
+        db.execute("CREATE TABLE metadata(key TEXT PRIMARY KEY, value TEXT)")
+        db.execute("INSERT INTO metadata VALUES('serial-run:t-1:op', ?)", (json.dumps({"provider_fallback": {"status": "IDE_ASSISTED", "reason": "QUOTA_LIMITED", "quota_window": "codex:secondary"}}),))
+    fake_mark2 = tmp_path / "fake_mark2_state_error.py"
+    fake_mark2.write_text(
+        f"#!{sys.executable}\n"
+        "import sys, json\n"
+        "print(json.dumps({'status': 'BLOCKED', 'error': {'code': 'INPUT_OR_STATE_ERROR', 'message': 'KeyError'}}))\n"
+        "sys.exit(3)\n"
+    )
+    fake_mark2.chmod(0o755)
+    parser = argparse.ArgumentParser()
+    register_dc(parser.add_subparsers(required=True))
+    _isolate_mark2_launcher(monkeypatch, tmp_path, [str(fake_mark2)])
+    args = parser.parse_args(["daily-coder", "mark2", "--cwd", str(project_dir), "--", "--project", ".", "orchestrate", "--task", "t-1"])
+    ret = args.handler(args)
+
+    assert ret == 3
+    out = capsys.readouterr().out
+    assert "FALLBACK_IDE_ASSISTED" not in out
+    assert json.loads(out)["error"]["code"] == "INPUT_OR_STATE_ERROR"
 
 
 def test_tool_receipts_bounding_with_extreme_argument_payloads():

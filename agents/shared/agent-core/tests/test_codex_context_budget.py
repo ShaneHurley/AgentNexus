@@ -51,7 +51,7 @@ def test_planning_receives_pipeline_boundary_without_write_authority():
     from daily_coder.orchestrator import Orchestrator
     class Authority:
         def effective(self,role):return type("Grant",(),{"capabilities":lambda self,kind:frozenset({"filesystem.write"}) if role=="implementer" else frozenset()})()
-    engine=object.__new__(Orchestrator);engine._dispatch_boundary=lambda key:None
+    engine=object.__new__(Orchestrator);engine._dispatch_boundary=lambda key:None;engine.live=False
     engine.skills=type("Skills",(),{"load":lambda *a,**k:[]})();engine.config={}
     extra=engine._role_extra("run","planner",{},type("Broker",(),{"authority":Authority()})())
     pipeline=extra["EXECUTION_CONTRACT"]

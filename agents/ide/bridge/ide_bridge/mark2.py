@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import sqlite3
 import subprocess
 import sys
 
@@ -272,46 +271,50 @@ def execute(args):
     clean_env.pop("PYTHONPATH", None)
 
     # No environment flag, provider route or approval is synthesized here.
-    proc = subprocess.run([*prefix, *command], cwd=target_cwd, env=clean_env)
-    code = getattr(proc, "returncode", 0)
-
-    if code != 0:
-        stdout = getattr(proc, "stdout", None)
-        stderr = getattr(proc, "stderr", None)
-        out_str = (stdout if isinstance(stdout, str) else "") + (stderr if isinstance(stderr, str) else "")
-        is_quota = "QUOTA_LIMITED" in out_str
+    # stdout is captured so the fallback decision rests on this run's own BLOCKED payload;
+    # stderr still streams to the caller.
+    proc = subprocess.run([*prefix, *command], cwd=target_cwd, env=clean_env, stdout=subprocess.PIPE, text=True)
+    code = proc.returncode
+    out = proc.stdout or ""
+    payload = _last_json_object(out)
+    error = payload.get("error") if isinstance(payload, dict) else None
+    is_quota = (
+        code == 3
+        and isinstance(error, dict)
+        and payload.get("status") == "BLOCKED"
+        and error.get("code") == "QUOTA_LIMITED"
+    )
+    if not is_quota:
+        sys.stdout.write(out)
+        return code
+    quota_window = error.get("quota_window")
+    if quota_window not in _QUOTA_WINDOWS:
         quota_window = "codex:primary"
-        if not is_quota:
-            db_path = project_root / ".mark2" / "state.sqlite3"
-            if db_path.exists():
-                try:
-                    with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as db:
-                        row = db.execute("SELECT value FROM metadata WHERE key LIKE 'serial-run:%' ORDER BY rowid DESC LIMIT 1").fetchone()
-                        if row and "QUOTA_LIMITED" in row[0]:
-                            is_quota = True
-                            flow = json.loads(row[0])
-                            quota_window = flow.get("provider_fallback", {}).get("quota_window", "codex:primary")
-                        else:
-                            row2 = db.execute("SELECT value FROM metadata WHERE key LIKE 'checkpoint:%' ORDER BY rowid DESC LIMIT 1").fetchone()
-                            if row2 and "QUOTA_LIMITED" in row2[0]:
-                                is_quota = True
-                except Exception:
-                    pass
+    fallback_report = {
+        "status": "FALLBACK_IDE_ASSISTED",
+        "reason": "QUOTA_LIMITED",
+        "quota_window": quota_window,
+        "project_root": str(project_root),
+        "mode": "ide_assisted_local_verification",
+        "message": f"External provider quota exhausted ({quota_window}); graceful fallback to IDE-assisted mode and local offline verification.",
+        "mark2_result": payload,
+    }
+    print(json.dumps(fallback_report, indent=2))
+    return 0
 
-        if is_quota:
-            if "codex:secondary" in out_str:
-                quota_window = "codex:secondary"
-            elif "account:ordinary_usage" in out_str:
-                quota_window = "account:ordinary_usage"
-            fallback_report = {
-                "status": "FALLBACK_IDE_ASSISTED",
-                "reason": "QUOTA_LIMITED",
-                "quota_window": quota_window,
-                "project_root": str(project_root),
-                "mode": "ide_assisted_local_verification",
-                "message": f"External provider quota exhausted ({quota_window}); graceful fallback to IDE-assisted mode and local offline verification.",
-            }
-            print(json.dumps(fallback_report, indent=2))
-            return 0
 
-    return code
+_QUOTA_WINDOWS = frozenset({"codex:primary", "codex:secondary", "account:ordinary_usage"})
+
+
+def _last_json_object(text: str) -> dict | None:
+    """Return the last stdout line that parses as a JSON object, else None."""
+    for line in reversed(text.splitlines()):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            value = json.loads(line)
+        except ValueError:
+            return None
+        return value if isinstance(value, dict) else None
+    return None

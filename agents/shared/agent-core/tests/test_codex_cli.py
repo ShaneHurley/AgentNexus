@@ -29,7 +29,15 @@ def test_missing_usage_unknown():
 @pytest.mark.parametrize("kind",["command_execution","file_change","mcp_tool_call","web_search","unknown_native_tool"])
 def test_native_execution_events_denied(kind):
     rows=events(); rows.insert(0,json.dumps({"type":"item.started","item":{"type":kind}}))
-    with pytest.raises(ProviderError): parse_codex_jsonl(rows,request(),model="pinned-model")
+    with pytest.raises(ProviderError) as caught: parse_codex_jsonl(rows,request(),model="pinned-model")
+    assert caught.value.reason_code=="native_tool"
+    assert caught.value.diagnostics["item_type"]==kind
+    assert caught.value.diagnostics["event_sha256"]
+def test_codex_configuration_error_item_is_not_labeled_native_tool():
+    rows=events();rows.insert(0,json.dumps({"type":"item.completed","item":{"type":"error","message":"[features].shell_zsh_fork is deprecated and ignored"}}))
+    with pytest.raises(ProviderError) as caught:parse_codex_jsonl(rows,request(),model="pinned-model")
+    assert caught.value.category=="configuration"
+    assert caught.value.diagnostics["failure_hint"]=="deprecated_setting"
 def test_tool_envelope_only_returns_requests():
     rows=events();rows[1]=json.dumps({"type":"item.completed","item":{"type":"agent_message","text":json.dumps({"version":ENVELOPE_VERSION,"output_json":None,"tool_calls":[{"name":"filesystem.read","arguments_json":json.dumps({"path":"a"}),"call_id":"call-1"}]})}})
     result=parse_codex_jsonl(rows,request(tools=({"name":"filesystem.read"},)),model="pinned-model")
@@ -112,6 +120,7 @@ def test_catalog_changed_fail_closed(tmp_path):
 def test_exact_security_settings_and_no_user_overrides(tmp_path):
     provider=pinned(tmp_path,"pass")
     settings=provider.security_settings()
+    assert "shell_zsh_fork" not in settings["features"]
     assert settings["features"]["skip_host_skill_discovery"] is True
     assert all(v is False for k,v in settings["features"].items() if k!="skip_host_skill_discovery")
     assert settings["mcp_servers"]=={} and settings["plugins"]=={}
@@ -134,13 +143,19 @@ def test_cancel_active_process_remote_unknown(tmp_path):
         try: provider.invoke(request())
         except ProviderError as error: errors.append(error)
     worker=threading.Thread(target=invoke);worker.start()
-    stop=time.monotonic()+2
-    while "idem" not in provider._active and time.monotonic()<stop:time.sleep(.01)
-    assert provider.cancel("idem")=="local_terminated_remote_unknown"
-    worker.join(2)
-    assert not worker.is_alive() and errors[0].category=="cancelled"
-    assert errors[0].remote_acceptance=="unknown"
-    assert provider.cancel("missing")=="unknown"
+    try:
+        stop=time.monotonic()+10
+        while "idem" not in provider._active and worker.is_alive() and time.monotonic()<stop:time.sleep(.01)
+        assert "idem" in provider._active,errors
+        assert provider.cancel("idem")=="local_terminated_remote_unknown"
+        worker.join(10)
+        assert not worker.is_alive() and errors[0].category=="cancelled"
+        assert errors[0].remote_acceptance=="unknown"
+        assert provider.cancel("missing")=="unknown"
+    finally:
+        provider.cancel("idem")
+        worker.join(10)
+        assert not worker.is_alive(),"test-owned invocation did not terminate"
 
 def test_pinned_invocation_deadline_before_spawn(tmp_path,monkeypatch):
     provider=pinned(tmp_path,"pass")

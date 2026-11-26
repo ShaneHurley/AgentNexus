@@ -6,16 +6,16 @@ import uuid
 from .contracts import ContractDenied
 from .lifecycle import RunLock, RunBusy, ReconciliationRequired
 from .runtime_authority import repository_root, runtime_snapshot
-from .sessions import SessionStore, TERMINAL
+from .sessions import SessionStore, TERMINAL, digest
 from .engine_adapters import DailyCoderAdapter, ResearchForgeAdapter
 from .providers.http import ProviderError
 
 
 class Supervisor:
-    def __init__(self, directory=None, repository=None, *, adapters=None):
+    def __init__(self, directory=None, repository=None, *, adapters=None, readonly=False):
         self.repository=Path(repository).resolve() if repository else repository_root()
         self.directory=Path(directory or self.repository/".agentnexus").resolve()
-        self.store=SessionStore(self.directory/"sessions.sqlite")
+        self.store=SessionStore(self.directory/"sessions.sqlite", readonly=readonly)
         self.adapters=adapters if adapters is not None else {
             "daily-coder":DailyCoderAdapter(self.repository/"agents/coding/daily-coder-ecosystem"),
             "research-forge":ResearchForgeAdapter(self.repository/"agents/research/research-forge")}
@@ -26,19 +26,45 @@ class Supervisor:
     def runs(self,engine=None,session_id=None,limit=50):
         return [self.status(r["run_id"]) for r in self.store.runs(engine,session_id,limit)]
 
-    def create_run(self,session_id,engine,request,workspace,live=False, *, parent_id=None,idempotency_key=None,provider="mock",limit_usd=5.0,limit_tokens=80000,deadline=None,_imported=False,memory_binding=None,context_variant="baseline",context_evaluation=False,reference_documents=()):
+    def create_run(self,session_id,engine,request,workspace,live=False, *, parent_id=None,idempotency_key=None,provider=None,limit_usd=5.0,limit_tokens=80000,unlimited_budget=False,deadline=None,_imported=False,memory_binding=None,context_variant="baseline",context_evaluation=False,reference_documents=(),recoverable=False,exact_create=False):
         if engine not in self.adapters: raise ContractDenied("unknown or unavailable execution engine")
         workspace=Path(workspace).resolve()
-        if not workspace.is_dir(): raise ValueError("workspace must exist")
         session=next((s for s in self.sessions() if s["session_id"]==session_id),None)
         if not session: raise KeyError(session_id)
         if session["project"] and not workspace.is_relative_to(Path(session["project"])): raise ContractDenied("workspace outside session project")
         if engine == "research-forge" and isinstance(request,str): request={"topic":request,"objective":request}
         if engine == "daily-coder" and not isinstance(request,str): raise ValueError("coding request must be text")
         if engine == "research-forge" and not isinstance(request,dict): raise ValueError("research request must be an object")
-        if live and provider == "mock" and engine == "daily-coder": raise ContractDenied("live coding requires an explicit provider")
+        provider=provider or ("codex_cli" if live and engine=="daily-coder" else "mock")
+        if live and provider == "mock" and engine == "daily-coder": raise ContractDenied("live coding cannot use the simulation provider")
+        if exact_create and (not live or engine != "daily-coder"):
+            raise ValueError("exact create requires a live Daily Coder run")
+        request_digest = None
+        if recoverable:
+            if not idempotency_key or parent_id or _imported or memory_binding is not None or reference_documents:
+                raise ValueError("recoverable creation requires a root request and an operation key")
+            request_digest = digest({
+                "engine": engine, "request": request, "workspace": str(workspace), "live": live,
+                "provider": provider, "limit_usd": limit_usd, "limit_tokens": limit_tokens,
+                "deadline": deadline, "unlimited_budget": unlimited_budget,
+                "context_variant": context_variant, "context_evaluation": context_evaluation,
+                **({"exact_create": True} if exact_create else {}),
+            })
+            saved = self.store.recover_run(session_id, idempotency_key, request_digest)
+            if saved:
+                return self.status(saved["run_id"])
+        if not workspace.is_dir():
+            raise ValueError("workspace must exist")
+        if unlimited_budget:
+            if engine!="daily-coder" or not live or provider!="codex_cli" or parent_id is not None or limit_tokens!=80000:
+                raise ContractDenied("unlimited budget requires a new root live Codex subscription run without a separate token ceiling")
+            # SQLite and reservation records require an integer. This is an
+            # accounting representation, not an operational task budget.
+            limit_tokens=10**12
         snapshot=self.adapters[engine].snapshot(workspace,live,provider)
         snapshot["provider"]=provider if engine == "daily-coder" else ("live" if live else "mock")
+        if exact_create: snapshot["exact_create"] = True
+        if unlimited_budget:snapshot["budget_policy"]="unlimited_subscription_v1"
         if memory_binding is not None:
             from .memory_runtime import pin_binding
             snapshot.update(pin_binding(memory_binding,session,workspace,engine))
@@ -54,7 +80,7 @@ class Supervisor:
             snapshot["reference_documents"]=pin_references(reference_documents,workspace,self.repository)
             snapshot["document_strategy"]={"version":1,"strategy":"supplied-plan-v1","production_activated":False}
         registry=runtime_snapshot().snapshot_id
-        row=self.store.create_run(session_id,engine,request,workspace,snapshot,registry,parent_id=parent_id,task_key=idempotency_key,limit_usd=limit_usd,limit_tokens=limit_tokens,deadline=deadline,live=live,imported=_imported)
+        row=self.store.create_run(session_id,engine,request,workspace,snapshot,registry,parent_id=parent_id,task_key=idempotency_key,limit_usd=limit_usd,limit_tokens=limit_tokens,deadline=deadline,live=live,imported=_imported,request_digest=request_digest)
         return self.status(row["run_id"])
 
     def _current(self,row):
@@ -62,6 +88,11 @@ class Supervisor:
         options={"pinned":row["snapshot"]} if PIN_FIELDS <= set(row["snapshot"]) else {}
         snapshot=self.adapters[row["engine"]].snapshot(row["workspace"],row["live"],row["snapshot"]["provider"],**options)
         snapshot["provider"]=row["snapshot"]["provider"]
+        if row["snapshot"].get("exact_create"): snapshot["exact_create"] = True
+        if row["snapshot"].get("budget_policy"):
+            if row["snapshot"]["budget_policy"]!="unlimited_subscription_v1" or row["snapshot"]["provider"]!="codex_cli" or not row["live"]:
+                raise ContractDenied("invalid unlimited budget policy pin")
+            snapshot["budget_policy"]="unlimited_subscription_v1"
         from .routing_runtime import PIN_FIELDS,load_model_settings
         if PIN_FIELDS <= set(row["snapshot"]):
             snapshot.update(load_model_settings(self.repository,pinned=row["snapshot"]))
@@ -108,7 +139,112 @@ class Supervisor:
             row["pending_approvals"]=checkpoint.get("pending_approvals",[])
             row["result"]=checkpoint.get("result")
             row["memory"]=checkpoint.get("memory")
+            if row["engine"] == "research-forge" and row["status"] == "WAITING_HUMAN":
+                state = checkpoint.get("state") or {}
+                result = checkpoint.get("result") or {}
+                clarification = state.get("clarification") or result.get("clarification")
+                if clarification:
+                    row["pending_clarification"] = clarification
         return row
+
+    def inspect_provider_call_recovery(self,key):
+        """Inspect unknown inference exposure without asserting rejection or zero usage."""
+        import json
+        row=self.store.get_run(key)
+        if row['engine']!='daily-coder': raise ContractDenied('provider recovery requires Daily Coder')
+        native_db=self.repository/'agents/coding/daily-coder-ecosystem/.daily-coder/state.sqlite'
+        with sqlite3.connect(native_db.resolve().as_uri()+'?mode=ro',uri=True) as connection:
+            connection.row_factory=sqlite3.Row
+            native=connection.execute('SELECT status FROM runs WHERE run_id=?',(row['run_id'],)).fetchone()
+            invocations=[dict(item) for item in connection.execute(
+                'SELECT idem_key,status,input_tokens,output_tokens FROM invocations WHERE run_id=?',(row['run_id'],))]
+            artifacts=[dict(item) for item in connection.execute(
+                "SELECT hash,path FROM artifacts WHERE run_id=? AND kind='provider_failure'",(row['run_id'],))]
+        failures=[]
+        for artifact in artifacts:
+            path=Path(artifact['path']).resolve()
+            if not path.is_relative_to(native_db.parent/'artifacts'): continue
+            try:
+                body=json.loads(path.read_text())
+                # Preserve the receipt reference; never accept model prose as remote-outcome proof.
+                failures.append({'artifact_hash':artifact['hash'],'evidence':body.get('payload',{})})
+            except (OSError,ValueError):
+                failures.append({'artifact_hash':artifact['hash'],'error':'unreadable_provider_failure'})
+        calls=self.store.pending_calls(row['run_id'])
+        completed=[item for item in invocations if item['status']=='ok']
+        return {'run_id':row['run_id'],'kind':'provider-call','supervisor_status':row['status'],
+                'native_status':native['status'] if native else 'missing','eligible':False,'already_closed':False,
+                'pending_calls':[{'call_id':call['call_id'],'state':call['state'],
+                                  'estimated_tokens':call['estimated_tokens'],'reported_tokens':call['tokens']} for call in calls],
+                'reported_tokens':sum((item['input_tokens'] or 0)+(item['output_tokens'] or 0) for item in completed) if completed else None,
+                'provider_failures':failures,'disposition':'retain_unknown_exposure',
+                'reason':'No verified remote-outcome settlement is available; reservation remains held.',
+                'recovery_requirements':['Prove no active provider process or turn remains.',
+                    'Obtain definite rejection evidence or provider completion and usage evidence tied to the exact invocation.',
+                    'Settle through a reviewed idempotent recovery operation; never edit accounting rows manually.']}
+
+    def inspect_historical_read_recovery(self,key):
+        """Inspect legacy read recovery without loading current engine source or migrating its DB."""
+        row=self.store.get_run(key)
+        if row["engine"]!="daily-coder" or row["legacy_id"]!=row["run_id"]:
+            raise ContractDenied("recovery requires a native Daily Coder run with matching identity")
+        native_db=self.repository/"agents/coding/daily-coder-ecosystem/.daily-coder/state.sqlite"
+        if not native_db.is_file(): raise ContractDenied("native run database missing")
+        with sqlite3.connect(native_db.resolve().as_uri()+"?mode=ro",uri=True) as c:
+            c.row_factory=sqlite3.Row
+            native=c.execute("SELECT run_id,status,phase,plan_hash FROM runs WHERE run_id=?",(row["run_id"],)).fetchone()
+            operations=[dict(r) for r in c.execute("SELECT operation_id,tool,state,result FROM tool_operations WHERE run_id=?",(row["run_id"],))]
+            invocations=[dict(r) for r in c.execute("SELECT status,input_tokens,output_tokens FROM invocations WHERE run_id=?",(row["run_id"],))]
+            reservations=[dict(r) for r in c.execute("SELECT state,actual_tokens FROM budget_reservations WHERE run_id=?",(row["run_id"],))]
+            active_jobs=c.execute("SELECT COUNT(*) FROM jobs WHERE run_id=? AND state IN ('pending','running','cancel_requested')",(row["run_id"],)).fetchone()[0]
+            pending_approvals=c.execute("SELECT COUNT(*) FROM approvals WHERE run_id=? AND state='pending'",(row["run_id"],)).fetchone()[0]
+        calls=self.store.pending_calls(row["run_id"])
+        with self.store.connect() as c:
+            all_calls=[dict(r) for r in c.execute("SELECT * FROM calls WHERE run_id=?",(row["run_id"],))]
+            descendants=c.execute("SELECT COUNT(*) FROM runs WHERE parent_id=?",(row["run_id"],)).fetchone()[0]
+        pending=[o for o in operations if o["state"]=="pending"]
+        abandoned=[o for o in operations if o["state"]=="abandoned"]
+        candidate=pending[0] if len(pending)==1 else abandoned[0] if len(abandoned)==1 else None
+        tokens=sum(i["input_tokens"]+i["output_tokens"] for i in invocations if i["status"]=="ok")
+        settled=sum(r["actual_tokens"] or 0 for r in reservations if r["state"]=="settled")
+        native_ready=bool(native and native["plan_hash"] is None and
+                          ((native["status"]=="RECONCILIATION_REQUIRED" and len(pending)==1 and not abandoned) or
+                           (native["status"]=="CANCELLED" and not pending and len(abandoned)==1)) and
+                          candidate and candidate["tool"]=="filesystem.read" and candidate["result"] is None and
+                          all(o["state"] in {"completed","failed","pending","abandoned"} for o in operations) and
+                          len(invocations)==1 and invocations[0]["status"]=="ok" and
+                          len(reservations)==1 and reservations[0]["state"]=="settled" and
+                          settled==tokens and tokens>0 and not active_jobs and not pending_approvals)
+        supervisor_ready=(row["status"]=="RECONCILIATION_REQUIRED" and len(all_calls)==1 and
+                          len(calls)==1 and calls[0]["state"]=="unknown" and not descendants)
+        already_closed=(row["status"]=="CANCELLED" and len(all_calls)==1 and
+                        all_calls[0]["state"]=="settled" and all_calls[0]["tokens"]==tokens and
+                        native and native["status"]=="CANCELLED" and len(abandoned)==1)
+        return {"run_id":row["run_id"],"eligible":bool(native_ready and supervisor_ready),
+                "already_closed":bool(already_closed),"native_status":native["status"] if native else "missing",
+                "supervisor_status":row["status"],"operation_id":candidate["operation_id"] if candidate else None,
+                "pending_operations":[o["operation_id"] for o in pending],"abandoned_operations":[o["operation_id"] for o in abandoned],
+                "reported_tokens":tokens,"settled_native_tokens":settled,
+                "supervisor_calls":[{"call_id":x["call_id"],"state":x["state"],"estimated_tokens":x["estimated_tokens"],"tokens":x["tokens"]} for x in all_calls],
+                "active_jobs":active_jobs,"pending_approvals":pending_approvals,
+                "reason":None if native_ready and supervisor_ready or already_closed else "historical recovery predicates did not all hold"}
+
+    def recover_historical_read(self,key,*,commit=False):
+        """Append an audited abandonment and cancellation after a locked reinspection."""
+        if not commit: return self.inspect_historical_read_recovery(key)
+        row=self.store.get_run(key)
+        native_db=self.repository/"agents/coding/daily-coder-ecosystem/.daily-coder/state.sqlite"
+        with RunLock(self.directory/"locks",row["root_id"]):
+            with RunLock(native_db.parent/"run-locks",str(native_db.resolve())+":"+row["run_id"]):
+                report=self.inspect_historical_read_recovery(key)
+                if report["already_closed"]: return report
+                if not report["eligible"]: raise ReconciliationRequired(report["reason"])
+                from daily_coder.state_store import StateStore
+                native=StateStore(native_db)
+                native.abandon_historical_read_and_cancel(row["run_id"],report["operation_id"],report["reported_tokens"])
+                self.store.close_recovered_read(row["run_id"],report["supervisor_calls"][0]["call_id"],
+                                                report["operation_id"],report["reported_tokens"])
+                return self.inspect_historical_read_recovery(key)
 
     def _record_memory(self,row,result):
         if not row["snapshot"].get("memory_binding"):return result
@@ -125,7 +261,13 @@ class Supervisor:
                       and usage.get("billing_kind")=="chatgpt_subscription" and usage.get("known_api_cash_usd")==0)
         usd_value=usage.get("known_api_cash_usd") if subscription else usage.get("usd")
         if usage.get("unknown") or usd_value is None or usage.get("tokens") is None or result.get("status") == "RECONCILIATION_REQUIRED":
-            self.store.finish_call(call_id,"unknown")
+            # A tool may need reconciliation after a completed provider call.
+            # Keep its reported tokens visible while retaining the unproven
+            # remainder of this supervisor reservation as unknown exposure.
+            accounted=self.store.accounting(row["run_id"],descendants=False)
+            known_delta=max(0,int(usage["tokens"])-accounted["tokens"]) if usage.get("tokens") is not None else 0
+            self.store.finish_call(call_id,"unknown",tokens=known_delta,
+                                   usd=0.0,usage_status="reported" if known_delta else "unknown")
             self.store.checkpoint(row["run_id"],result,result.get("artifacts",()))
             return self.status(row["run_id"])
         # Engine reports are cumulative; reserve/settle each supervisor segment

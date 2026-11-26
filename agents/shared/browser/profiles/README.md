@@ -11,4 +11,4 @@ On conflict for **browser paste operations**, this folder wins. Sync style facts
 
 ## Files
 
-One stub profile per consolidated family (Phase 1 skeleton). Expand during family-authoring phases.
+One profile per consolidated family. Profiles provide operator-facing RCC guidance; the level of family-specific detail varies. The Document Reviewer profile is aligned with its current task packet, family instructions, and response contract.

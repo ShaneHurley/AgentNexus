@@ -7,6 +7,42 @@ from daily_coder.state_store import StateStore
 from daily_coder.policy import PolicyGateway
 from agent_core.lifecycle import ReconciliationRequired
 
+
+def test_intermediate_provider_turn_replays_without_duplicate_inference(tmp_path,monkeypatch):
+    import shutil
+    from agent_core.providers.base import InvocationResult,ToolCall
+    from daily_coder.tool_broker import ToolBroker
+    package=tmp_path/"package"
+    for folder in ("agents","schemas","skills","config"):
+        shutil.copytree(DC/folder,package/folder)
+    class ReadOnce(MockProvider):
+        def __init__(self): self.turns=[]
+        def invoke(self,request):
+            self.turns.append(request.turn)
+            if request.turn==0:
+                return InvocationResult(model="mock",input_tokens=10,output_tokens=10,
+                    tool_calls=[ToolCall("filesystem.read",{"path":"note.txt"},"read")])
+            return super().invoke(request)
+    provider=ReadOnce();state=StateStore(tmp_path/"state.sqlite")
+    engine=Orchestrator(package,state,provider,live=True)
+    engine.config["role_tool_turns"]["researcher"]=1
+    run=engine.create("Inspect note",tmp_path)
+    (tmp_path/"note.txt").write_text("evidence")
+    gateway=PolicyGateway(ToolBroker(tmp_path,engine.tools_config,engine.policies),state,engine.policies,True)
+    original=gateway.safe_execute
+    def interrupted(*args,**kwargs): raise KeyboardInterrupt("after provider receipt, before tool")
+    monkeypatch.setattr(gateway,"safe_execute",interrupted)
+    with pytest.raises(KeyboardInterrupt):
+        engine._invoke(run,"researcher","RESEARCH",{"ORIGINAL_REQUEST":"Inspect note"},0,"S",gateway)
+    assert provider.turns==[0]
+    key=f"{run}:researcher:RESEARCH:0:0:c0"
+    assert state.provider_turn(key)["tool_calls"][0]["name"]=="filesystem.read"
+    monkeypatch.setattr(gateway,"safe_execute",original)
+    result=engine._invoke(run,"researcher","RESEARCH",{"ORIGINAL_REQUEST":"Inspect note"},0,"S",gateway)
+    assert result["unknowns"] and provider.turns==[0,1]
+    assert state.total_usage(run)["calls"]==2
+    assert not state.pending_tool_operations(run)
+
 DC = Path(__file__).resolve().parents[1]
 
 def make(tmp_path, provider=None):

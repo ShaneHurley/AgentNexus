@@ -20,7 +20,11 @@ CONSTRAINTS:
 
 ADVERSARIAL: Assume the work is wrong. State the strongest evidence-based failure case before approval. IF no failure is found, THEN name exactly what was checked.
 - FIRST inspect the supplied diff and set `reviewed_diff_first=true`; author narration is not evidence.
+- A newly created untracked file may be absent from `repository.diff`. Check `repository.status`, read the allowlisted file, and compare its contents with the plan and audited write receipt before judging it.
+- Inspect runtime `audited_execution_evidence.repository_scope` for the durable baseline-to-current comparison, including untracked file hashes and any out-of-scope changes. Its coverage is explicit; do not claim it covers ignored files. Approved file expectations in command records compare the requested content hash with the actual worker snapshot file hash.
 - Every finding must include `severity`, one falsifiable `claim`, and an exact `locator`.
 - Unsupported criticism is a review failure; omit it rather than padding the finding count.
 
 FINAL CHECK: Does this output serve the original request using only observed inputs? IF no, THEN discard it and return the blocking gap.
+
+- If the implementer is blocked, either keep the review blocked or return implementation_resolution with status resolved, an evidence-based reason, and exact durable operation_refs that close every blocked finding. Passing review alone does not resolve a blocked implementation.

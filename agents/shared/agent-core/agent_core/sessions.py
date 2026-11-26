@@ -34,8 +34,11 @@ def resources(tokens, usd):
 
 
 class SessionStore:
-    def __init__(self, path):
+    def __init__(self, path, *, readonly=False):
         self.path = Path(path).resolve()
+        self.readonly = readonly
+        if readonly:
+            return
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         with RunLock(self.path.parent / "locks", str(self.path) + ":migration"):
             with self.connect() as c:
@@ -72,7 +75,10 @@ class SessionStore:
 
     @contextmanager
     def connect(self, write=False):
-        c = sqlite3.connect(self.path, timeout=5, isolation_level=None)
+        if write and self.readonly:
+            raise ValueError("session store is read-only")
+        target = self.path.as_uri() + "?mode=ro" if self.readonly else str(self.path)
+        c = sqlite3.connect(target, uri=self.readonly, timeout=5, isolation_level=None)
         c.row_factory = sqlite3.Row
         c.execute("PRAGMA foreign_keys=ON")
         try:
@@ -99,7 +105,23 @@ class SessionStore:
     def sessions(self):
         with self.connect() as c: return [dict(r) for r in c.execute("SELECT * FROM sessions ORDER BY created DESC")]
 
-    def create_run(self, session_id, engine, request, workspace, snapshot, registry_hash, *, parent_id=None, task_key=None, limit_usd=5.0, limit_tokens=80000, deadline=None, live=False, imported=False):
+    def recover_run(self, session_id, task_key, request_digest, *, connection=None):
+        if connection is None:
+            with self.connect() as c:
+                return self.recover_run(session_id, task_key, request_digest, connection=c)
+        row = connection.execute("SELECT * FROM runs WHERE session_id=? AND task_key=?",
+                                 (session_id, task_key)).fetchone()
+        if row is None:
+            return None
+        saved = self._row(row)
+        creation = connection.execute(
+            "SELECT payload FROM events WHERE run_id=? AND kind='created' ORDER BY seq LIMIT 1",
+            (saved["run_id"],)).fetchone()
+        if not creation or not request_digest or json.loads(creation[0]).get("request_digest") != request_digest:
+            raise ValueError("conflicting task/idempotency key")
+        return saved
+
+    def create_run(self, session_id, engine, request, workspace, snapshot, registry_hash, *, parent_id=None, task_key=None, limit_usd=5.0, limit_tokens=80000, deadline=None, live=False, imported=False, request_digest=None):
         resources(limit_tokens, limit_usd)
         if deadline is not None and (isinstance(deadline,bool) or not isinstance(deadline,(int,float)) or not math.isfinite(deadline)):
             raise ValueError("deadline must be a finite timestamp")
@@ -108,7 +130,13 @@ class SessionStore:
         with self.connect(True) as c:
             if not c.execute("SELECT 1 FROM sessions WHERE session_id=?", (session_id,)).fetchone(): raise KeyError(session_id)
             root, depth = key, 0
-            if task_key and c.execute("SELECT 1 FROM runs WHERE session_id=? AND task_key=?", (session_id,task_key)).fetchone(): raise ValueError("duplicate task/idempotency key")
+            if task_key:
+                if request_digest:
+                    saved = self.recover_run(session_id, task_key, request_digest, connection=c)
+                    if saved:
+                        return saved
+                elif c.execute("SELECT 1 FROM runs WHERE session_id=? AND task_key=?", (session_id, task_key)).fetchone():
+                    raise ValueError("duplicate task/idempotency key")
             if parent_id:
                 p = c.execute("SELECT * FROM runs WHERE run_id=?",(parent_id,)).fetchone()
                 if not p or p["session_id"] != session_id: raise ValueError("parent must belong to this session")
@@ -128,10 +156,14 @@ class SessionStore:
                 root, depth = p["root_id"], p["depth"] + 1
                 if depth > 2: raise ValueError("delegation depth exceeded")
                 if c.execute("SELECT COUNT(*) FROM runs WHERE parent_id=? AND status NOT IN ('COMPLETE','SIMULATED','FAILED','CANCELLED')",(parent_id,)).fetchone()[0] >= 2: raise ValueError("child concurrency exceeded")
-            c.execute("INSERT INTO runs(run_id,session_id,engine,parent_id,root_id,depth,task_key,workspace,request,snapshot,config_hash,registry_hash,limit_usd,limit_tokens,deadline,live,created,updated,status,completeness,provenance) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (key, session_id,engine,parent_id,root,depth,task_key,workspace,canonical(request),canonical(snapshot),digest(snapshot),registry_hash,limit_usd,limit_tokens,deadline,live,time.time(),time.time(),"RECONCILIATION_REQUIRED" if imported else "QUEUED","partial" if imported else "complete",canonical({"imported":True,"engine":engine}) if imported else "{}"))
+            provenance = {"imported": True, "engine": engine} if imported else {}
+            c.execute("INSERT INTO runs(run_id,session_id,engine,parent_id,root_id,depth,task_key,workspace,request,snapshot,config_hash,registry_hash,limit_usd,limit_tokens,deadline,live,created,updated,status,completeness,provenance) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (key, session_id,engine,parent_id,root,depth,task_key,workspace,canonical(request),canonical(snapshot),digest(snapshot),registry_hash,limit_usd,limit_tokens,deadline,live,time.time(),time.time(),"RECONCILIATION_REQUIRED" if imported else "QUEUED","partial" if imported else "complete",canonical(provenance)))
             if imported:
                 c.execute("INSERT INTO calls(call_id,run_id,estimated_tokens,estimated_usd,state,outcome,usage_status,created,updated) VALUES(?,?,?,?,'unknown','unknown','unknown',?,?)",("import:"+key,key,limit_tokens,limit_usd,time.time(),time.time()))
-            self._event(c,key,"created",{"config_hash":digest(snapshot),"registry_hash":registry_hash,"parent_id":parent_id})
+            creation = {"config_hash": digest(snapshot), "registry_hash": registry_hash, "parent_id": parent_id}
+            if request_digest:
+                creation["request_digest"] = request_digest
+            self._event(c, key, "created", creation)
         return self.get_run(key)
 
     @staticmethod
@@ -226,12 +258,58 @@ class SessionStore:
                 if row["outcome"] != outcome or row["tokens"] != tokens or row["usd"] != usd: raise ValueError("conflicting settlement")
                 return
             if outcome == "unknown":
-                c.execute("UPDATE calls SET state='unknown',outcome=?,usage_status='unknown',updated=? WHERE call_id=?",(outcome,time.time(),call_id))
+                if row["state"]=="unknown" and row["tokens"] is not None and (tokens==0 or tokens==row["tokens"]):
+                    return
+                if row["state"]=="unknown" and row["tokens"] is not None and tokens!=row["tokens"]:
+                    raise ValueError("conflicting known usage during reconciliation")
+                if tokens and usage_status=="unknown":
+                    raise ValueError("known tokens require a known usage category")
+                c.execute("UPDATE calls SET state='unknown',outcome=?,tokens=?,usd=?,usage_status=?,updated=? WHERE call_id=?",
+                          (outcome,tokens if tokens else None,usd if tokens else None,usage_status if tokens else "unknown",time.time(),call_id))
                 c.execute("UPDATE runs SET status='RECONCILIATION_REQUIRED',updated=? WHERE run_id=?",(time.time(),row["run_id"]))
             else:
                 if outcome == "not_dispatched" and (tokens or usd): raise ValueError("undispatched call cannot incur reported usage")
                 c.execute("UPDATE calls SET state='settled',outcome=?,tokens=?,usd=?,usage_status=?,updated=? WHERE call_id=?",(outcome,tokens,usd,usage_status,time.time(),call_id))
             self._event(c,row["run_id"],"call_outcome",{"call_id":call_id,"outcome":outcome,"usage_status":usage_status})
+
+    def close_recovered_read(self,run_id,call_id,operation_id,reported_tokens):
+        """Settle one proven historical call and cancel, atomically and idempotently."""
+        resources(reported_tokens,0.0)
+        with self.connect(True) as c:
+            run=c.execute("SELECT status,legacy_id FROM runs WHERE run_id=?",(run_id,)).fetchone()
+            call=c.execute("SELECT * FROM calls WHERE call_id=? AND run_id=?",(call_id,run_id)).fetchone()
+            if not run or not call or run["legacy_id"]!=run_id:
+                raise ValueError("historical supervisor run or call identity changed")
+            if run["status"]=="CANCELLED" and call["state"]=="settled":
+                if call["tokens"]!=reported_tokens or call["outcome"]!="confirmed" or call["usage_status"]!="reported":
+                    raise ValueError("conflicting historical recovery settlement")
+                return
+            if run["status"]!="RECONCILIATION_REQUIRED" or call["state"]!="unknown":
+                raise ValueError("historical supervisor call is no longer unresolved")
+            if c.execute("SELECT COUNT(*) FROM calls WHERE run_id=? AND state IN ('pending','unknown')",(run_id,)).fetchone()[0]!=1:
+                raise ValueError("another supervisor call remains unresolved")
+            if c.execute("SELECT COUNT(*) FROM runs WHERE parent_id=?",(run_id,)).fetchone()[0]:
+                raise ValueError("historical run has descendants")
+            now=time.time()
+            c.execute("UPDATE calls SET state='settled',outcome='confirmed',tokens=?,usd=0,usage_status='reported',updated=? WHERE call_id=?",
+                      (reported_tokens,now,call_id))
+            c.execute("UPDATE runs SET cancel_requested=1,status='CANCELLED',updated=? WHERE run_id=?",(now,run_id))
+            self._event(c,run_id,"historical_read_recovery",{"call_id":call_id,"operation_id":operation_id,
+                         "disposition":"abandoned_without_result","reported_tokens":reported_tokens})
+
+    def link_replacement(self,old_run_id,new_run_id):
+        """Append a stable audit link; never rewrite either run's execution snapshot."""
+        with self.connect(True) as c:
+            old=c.execute("SELECT engine,live,status FROM runs WHERE run_id=?",(old_run_id,)).fetchone()
+            new=c.execute("SELECT engine,live FROM runs WHERE run_id=?",(new_run_id,)).fetchone()
+            if not old or not new or old_run_id==new_run_id or old["status"]!="CANCELLED" or (old["engine"],old["live"])!=(new["engine"],new["live"]):
+                raise ValueError("replacement link requires a cancelled run and a matching new run")
+            prior=c.execute("SELECT payload FROM events WHERE run_id=? AND kind='replacement_link'",(old_run_id,)).fetchall()
+            if prior:
+                if any(json.loads(item[0]).get("new_run_id")==new_run_id for item in prior): return
+                raise ValueError("historical run already has a different replacement")
+            self._event(c,old_run_id,"replacement_link",{"new_run_id":new_run_id})
+            self._event(c,new_run_id,"replaces_run",{"old_run_id":old_run_id})
 
     def pending_calls(self, key):
         with self.connect() as c: return [dict(r) for r in c.execute("SELECT * FROM calls WHERE run_id=? AND state IN ('pending','unknown')",(key,))]
@@ -246,7 +324,13 @@ class SessionStore:
         result={"reserved_usd":0.0,"reserved_tokens":0,"estimated_usd":0.0,"reported_usd":0.0,"reconciled_usd":0.0,"tokens":0,"usage_status":"recorded"}
         for r in rows:
             if r["state"] in ("pending","unknown"):
-                result["reserved_usd"]+=r["estimated_usd"]; result["reserved_tokens"]+=r["estimated_tokens"]; result["usage_status"]="unknown"
+                known=int(r["tokens"] or 0)
+                result["tokens"]+=known
+                if known and r["usage_status"] in ("estimated","reported","reconciled"):
+                    result[r["usage_status"]+"_usd"]+=float(r["usd"] or 0)
+                result["reserved_usd"]+=max(0,r["estimated_usd"]-float(r["usd"] or 0))
+                result["reserved_tokens"]+=max(0,r["estimated_tokens"]-known)
+                result["usage_status"]="unknown"
             else:
                 result[r["usage_status"]+"_usd"]+=r["usd"]
                 result["tokens"]+=r["tokens"]

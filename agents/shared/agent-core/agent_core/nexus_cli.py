@@ -53,7 +53,7 @@ def main(argv=None):
     run.add_argument("--context-evaluation",action="store_true",help="Explicit candidate measurement; does not activate production context")
     run.add_argument("--memory-binding",type=Path,help="Explicit session-scoped memory binding; automatic drafts only")
     run.add_argument("--live",action="store_true")
-    run.add_argument("--provider",default="mock")
+    run.add_argument("--provider")
     run.add_argument("--idempotency-key")
     run.add_argument("--budget-usd",type=float,default=5.0)
     run.add_argument("--token-limit",type=int,default=80000)
@@ -79,10 +79,10 @@ def main(argv=None):
     try:
         if args.command=="codex":
             from .runtime_authority import repository_root
-            from .codex_settings import configure,load_settings
+            from .codex_settings import configure,inspect_readiness
             repository=args.repository or repository_root()
-            result=configure(repository,json.loads(args.pins.read_text()),confirmed=args.confirm) if args.codex_command=="configure" else load_settings(repository)
-            print(json.dumps(result,indent=2,allow_nan=False));return 0
+            result=configure(repository,json.loads(args.pins.read_text()),confirmed=args.confirm) if args.codex_command=="configure" else inspect_readiness(repository)
+            print(json.dumps(result,indent=2,allow_nan=False));return 0 if args.codex_command=="configure" or result.get("ready") else 3
         if args.command == "agents":
             from .agent_inventory import build_inventory
             from .runtime_authority import repository_root
@@ -127,7 +127,14 @@ def main(argv=None):
         print(json.dumps({"ok":False,"error":"ProviderError","category":exc.category,"remote_acceptance":exc.remote_acceptance,
                           "detail":"pinned provider preflight or invocation failed; no automatic retry"}))
         return 3
-    except (ContractDenied,RunBusy,ValueError,KeyError,OSError,ImportError,sqlite3.Error) as exc:
+    except KeyError as exc:
+        if args.command in {"status","cancel","resume"} and exc.args and exc.args[0]==args.run_id:
+            print(json.dumps({"ok":False,"error":"run_not_found","run_id":args.run_id,
+                              "detail":"Use agent-nexus runs to list actual run IDs."}))
+        else:
+            print(json.dumps({"ok":False,"error":"KeyError","detail":str(exc)}))
+        return 3
+    except (ContractDenied,RunBusy,ValueError,OSError,ImportError,sqlite3.Error) as exc:
         print(json.dumps({"ok":False,"error":type(exc).__name__,"detail":str(exc)}))
         return 3
 

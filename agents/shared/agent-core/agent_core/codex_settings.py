@@ -2,9 +2,11 @@
 from __future__ import annotations
 import json
 import os
+import hashlib
 from pathlib import Path
 import tempfile
 from .contracts import ContractDenied
+from .providers.http import ProviderError
 from .model_catalog import canonical,digest
 from .providers.codex_cli import CodexCLIProvider,SUPPORTED_VERSIONS
 FIELDS={"version","model","reasoning_effort","executable","executable_sha256","catalog_path","catalog_sha256","security_config_sha256"}
@@ -59,6 +61,49 @@ def load_settings(repository,*,pinned=None,provider_factory=CodexCLIProvider):
     if pinned is not None and any(result[key]!=pinned.get(key) for key in result):raise ContractDenied("Codex configuration changed; start a new run")
     provider=build_provider(value,provider_factory=provider_factory)
     if not provider.diagnostics().supervised_ready:raise ContractDenied("pinned Codex ChatGPT login unavailable")
+    return result
+
+def inspect_readiness(repository):
+    """Metadata-only, stage-specific inspection of the configured subscription route."""
+    result={"provider":"codex_cli","billing_kind":"chatgpt_subscription",
+            "configuration":"blocked","executable_pin":"unknown","catalog_pin":"unknown",
+            "security_pin":"unknown","authentication":"unknown","adapter":"unknown",
+            "ready":False}
+    try:
+        path=_path(repository)
+        if path.stat().st_size>16384: raise ValueError("configuration too large")
+        value=_validate(json.loads(path.read_text()))
+    except (OSError,ValueError,ContractDenied) as exc:
+        result["reason"]="reviewed Codex configuration unavailable: "+type(exc).__name__
+        return result
+    result.update(configuration="ok",model=value["model"],reasoning_effort=value["reasoning_effort"],
+                  executable=value["executable"],configuration_hash=digest(value))
+    for field,path_field,pin_field in (("executable_pin","executable","executable_sha256"),
+                                        ("catalog_pin","catalog_path","catalog_sha256")):
+        try:
+            target=Path(value[path_field])
+            if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest()!=value[pin_field]:
+                raise ValueError("content pin changed")
+            result[field]="ok"
+        except (OSError,ValueError):
+            result[field]="blocked"
+    try:
+        provider=build_provider(value)
+        result["security_pin"]="ok"
+    except (OSError,ValueError,ContractDenied) as exc:
+        result["security_pin"]="blocked"
+        result["reason"]="Codex adapter or security pin invalid: "+type(exc).__name__
+        return result
+    try:
+        diagnostics=provider.diagnostics()
+        result["authentication"]="signed_in" if diagnostics.chatgpt_login else "signed_out_or_unknown"
+        result["adapter"]="ready" if diagnostics.supervised_ready else "blocked"
+        result["version_matches"]=diagnostics.version_matches
+        result["ready"]=bool(diagnostics.supervised_ready and all(result[k]=="ok" for k in
+                           ("configuration","executable_pin","catalog_pin","security_pin")))
+    except (OSError,ValueError,ContractDenied,ProviderError) as exc:
+        result["adapter"]="blocked"
+        result["reason"]="Codex diagnostic failed: "+type(exc).__name__
     return result
 
 def routing_pins(repository,settings):

@@ -7,8 +7,20 @@ TRIVIAL={
     "typo","rename","comment","docstring","bump version","changelog",
     "spelling","whitespace","formatting","lint fix","fix lint","cosmetic",
     "punctuation","missing period","add period","readme typo","update comment",
-    "one-line","single line","single-line",
+    "one-line","single line","single-line","hello world","hello, world",
 }
+
+def _risk_hits(text):
+    """Do not turn a stated public-API exclusion into a scope expansion."""
+    hits=[]
+    for risk in sorted(HIGH_RISK):
+        matches=list(re.finditer(re.escape(risk),text))
+        if risk=="public api":
+            matches=[match for match in matches if not re.search(
+                r"\b(?:no|without|avoid|never|do not|don't|must not|prohibit)\b[^.;\n]{0,100}$",
+                text[max(0,match.start()-120):match.start()])]
+        if matches:hits.append(risk)
+    return hits
 
 def _trivial_phrase(t):
     return any(x in t for x in TRIVIAL)
@@ -21,7 +33,7 @@ def trivial_signal_for(text, score):
     files=re.search(r'\b(\d+)\s+files?\b',t)
     if files and int(files.group(1)) > 1:
         return False
-    if any(x in t for x in HIGH_RISK):
+    if _risk_hits(t):
         return False
     return True
 
@@ -29,7 +41,7 @@ def size_request(text):
     t=text.lower(); score=0; reasons=[]
     files=re.search(r'\b(\d+)\s+files?\b',t)
     if files and int(files.group(1))>3: score+=2; reasons.append("multi-file")
-    hits=sorted(x for x in HIGH_RISK if x in t)
+    hits=_risk_hits(t)
     if hits: score+=3; reasons.append("risk:"+",".join(hits))
     if any(x in t for x in ["refactor","architecture","cross-cutting","new system"]): score+=2; reasons.append("broad-design")
     ambiguity=sorted(x for x in AMBIGUOUS if x in t)

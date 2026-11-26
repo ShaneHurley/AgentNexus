@@ -6,6 +6,13 @@ from agent_core.isolation import DockerRunner, IsolationUnavailable
 def test_digest_required(tmp_path):
     with pytest.raises(ValueError): DockerRunner('python:latest',tmp_path)
 
+
+def test_immutable_local_image_id(tmp_path):
+    runner=DockerRunner('sha256:'+'a'*64,tmp_path)
+    assert runner.image == 'sha256:'+'a'*64
+    for invalid in ('sha256:short','SHA256:'+'a'*64,'sha256:'+'g'*64):
+        with pytest.raises(ValueError): DockerRunner(invalid,tmp_path)
+
 def test_sandbox_flags_no_secrets_and_cleanup(tmp_path,monkeypatch):
     monkeypatch.setattr("agent_core.isolation.shutil.which", lambda name: "/mock/docker")
     workspace=tmp_path/'repo'; workspace.mkdir()

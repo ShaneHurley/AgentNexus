@@ -12,7 +12,7 @@ dc_write_scope: implementer
 projection:
   engine: daily-coder
   source_agent: daily-coder-ecosystem/agents/implementer
-  prompt_sha256: 5fef528fff9f441e307cf12ffe0407b90939064c5b9633e67f96f254e6865b62
+  prompt_sha256: 7dd6372dacb015cbec2865cc9a5f949d14535a8fb62ca7e191ae4e5af5ae0237
   agent_json_sha256: 99d3a6735c07e32446601007cea1aa3f50fba098d092f5b02940a40166f1f159
   generated_by: import_daily_coder_agents.py
 dc_tools:
@@ -27,7 +27,7 @@ dc_tools:
 dc_output_schema: implementation
 dc_runtime_prompt:
   load_on_invoke: daily-coder-ecosystem/agents/implementer/prompt.md
-  sha256: 5fef528fff9f441e307cf12ffe0407b90939064c5b9633e67f96f254e6865b62
+  sha256: 7dd6372dacb015cbec2865cc9a5f949d14535a8fb62ca7e191ae4e5af5ae0237
 tools:
   deny:
   - Write
@@ -68,14 +68,14 @@ Summary: Mechanically apply only the frozen plan inside its file allowlist.
 
 When **this agent** is invoked, read the full runtime instructions from SSOT (not at picker/resident load):
 
-`load-on-invoke:daily-coder-ecosystem/agents/implementer/prompt.md` (sha256 `5fef528fff9f441e307cf12ffe0407b90939064c5b9633e67f96f254e6865b62`)
+`load-on-invoke:daily-coder-ecosystem/agents/implementer/prompt.md` (sha256 `7dd6372dacb015cbec2865cc9a5f949d14535a8fb62ca7e191ae4e5af5ae0237`)
 
 ## Projection SSOT
 
 | Field | Value |
 |-------|-------|
 | Agent directory | `daily-coder-ecosystem/agents/implementer` |
-| `prompt.md` sha256 | `5fef528fff9f441e307cf12ffe0407b90939064c5b9633e67f96f254e6865b62` |
+| `prompt.md` sha256 | `7dd6372dacb015cbec2865cc9a5f949d14535a8fb62ca7e191ae4e5af5ae0237` |
 | `agent.json` sha256 | `99d3a6735c07e32446601007cea1aa3f50fba098d092f5b02940a40166f1f159` |
 | Regenerate | `python agents/ide/scripts/import_daily_coder_agents.py` |
 

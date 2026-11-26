@@ -12,7 +12,7 @@ dc_write_scope: none
 projection:
   engine: daily-coder
   source_agent: daily-coder-ecosystem/agents/code_reviewer
-  prompt_sha256: f1e4f4a1e77419f06fc0f55d533980ec17e6778fd07970ea44387ede233c4d99
+  prompt_sha256: b3374079665d0405c589399d26ce46742279b2b3cb2347f64fdda504ae3b28d9
   agent_json_sha256: 7058220a553abe980ce1001e8bd4fbb012a0718ecbf166dcf6ecaf8959265a56
   generated_by: import_daily_coder_agents.py
 dc_tools:
@@ -25,7 +25,7 @@ dc_tools:
 dc_output_schema: review
 dc_runtime_prompt:
   load_on_invoke: daily-coder-ecosystem/agents/code_reviewer/prompt.md
-  sha256: f1e4f4a1e77419f06fc0f55d533980ec17e6778fd07970ea44387ede233c4d99
+  sha256: b3374079665d0405c589399d26ce46742279b2b3cb2347f64fdda504ae3b28d9
 ---
 
 # Daily Coder role: code_reviewer
@@ -56,14 +56,14 @@ Summary: Review the actual diff adversarially before author commentary.
 
 When **this agent** is invoked, read the full runtime instructions from SSOT (not at picker/resident load):
 
-`load-on-invoke:daily-coder-ecosystem/agents/code_reviewer/prompt.md` (sha256 `f1e4f4a1e77419f06fc0f55d533980ec17e6778fd07970ea44387ede233c4d99`)
+`load-on-invoke:daily-coder-ecosystem/agents/code_reviewer/prompt.md` (sha256 `b3374079665d0405c589399d26ce46742279b2b3cb2347f64fdda504ae3b28d9`)
 
 ## Projection SSOT
 
 | Field | Value |
 |-------|-------|
 | Agent directory | `daily-coder-ecosystem/agents/code_reviewer` |
-| `prompt.md` sha256 | `f1e4f4a1e77419f06fc0f55d533980ec17e6778fd07970ea44387ede233c4d99` |
+| `prompt.md` sha256 | `b3374079665d0405c589399d26ce46742279b2b3cb2347f64fdda504ae3b28d9` |
 | `agent.json` sha256 | `7058220a553abe980ce1001e8bd4fbb012a0718ecbf166dcf6ecaf8959265a56` |
 | Regenerate | `python agents/ide/scripts/import_daily_coder_agents.py` |
 

@@ -18,6 +18,9 @@
     "allow": ["python", "python3", "py", "pytest", "npm", "npx", "node", "go", "cargo", "dotnet", "git", "make", "ruff", "mypy"],
     "max_timeout_s": 21600
   },
+  "execution_policy": {
+    "image": "sha256:aa3514ea094be44019bdec994034592e12f4a56ff0f909fded16f4be35ef7d80"
+  },
   "network_policy": {
     "default": "deny",
     "read_only_web_enabled": true,

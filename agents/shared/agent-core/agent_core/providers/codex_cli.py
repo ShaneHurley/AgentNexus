@@ -35,7 +35,7 @@ from agent_core.providers.base import Invocation,InvocationResult,Provider,Provi
 from agent_core.providers.http import ProviderError
 
 CLI_VERSION="codex-cli 0.162.0-alpha.2"
-SUPPORTED_VERSIONS=(CLI_VERSION,"codex-cli 0.162.0-alpha.17.2")
+SUPPORTED_VERSIONS=(CLI_VERSION,"codex-cli 0.162.0-alpha.17.2","codex-cli 0.163.0-alpha.10.2")
 LEGACY_ENVELOPE_VERSION="anx_codex_role_v1"
 ENVELOPE_VERSION="anx_codex_role_v2"
 ADAPTER_VERSION=2
@@ -44,6 +44,10 @@ MAX_OUTPUT_BYTES=1_000_000
 MAX_EVENTS=10_000
 DISABLED_FEATURES=('agent_message_board', 'analytics_plan_history', 'api_key_cyber_access_programs', 'api_key_model_discovery', 'apply_patch_preserve_line_endings', 'apply_patch_streaming_events', 'apps', 'artifact', 'auth_elicitation', 'background_paginated_rollout_migration', 'bedrock_setup_wizard', 'browser_annotation_api', 'browser_use', 'browser_use_external', 'browser_use_full_cdp_access', 'chronicle', 'code_mode', 'code_mode_host', 'code_mode_interrupt', 'code_mode_only', 'code_mode_prewarm', 'codex_apps_mcp_2026_07_28', 'compaction_image_budget', 'computer_use', 'concurrent_reasoning_summaries', 'content_item_kinds', 'context_management', 'current_time_reminder', 'cwd_relative_turn_diffs', 'daemon_auto_start', 'default_mode_request_user_input', 'defer_mailbox_preemption', 'deferred_executor', 'deferred_tool_world_state', 'enable_mcp_apps', 'enable_request_compression', 'exec_permission_approvals', 'executed_tool_call_metadata', 'executor_capability_discovery', 'external_agent_memory_import', 'fast_mode', 'goals', 'guardian_approval', 'guardian_conversation_history_tools', 'guardian_enhanced_node_repl_transcripts', 'guardian_node_repl_transcript_images', 'guardian_reuse_parent_compaction', 'guardian_root_handoff_context', 'guardianv2', 'guardianv2_decisions_comparison', 'hooks', 'image_generation', 'image_resize_notice', 'in_app_browser', 'in_app_chat', 'in_app_dictation', 'in_app_local_automation', 'in_app_updates', 'in_app_voice', 'instant_interrupt', 'local_thread_store_compression', 'login_shell_package_path', 'mcp_2026_07_28', 'mcp_oauth_refresh_coordination', 'memories', 'mentions_v2', 'model_catalog_in_context', 'multi_agent', 'multi_agent_v2', 'multi_agent_v2_dynamic_tools', 'network_proxy', 'non_prefixed_mcp_tool_names', 'nonfatal_clock_read_errors', 'omit_app_server_notification_media', 'plugin_sharing', 'plugins', 'powershell_shell_version', 'prefer_mxc', 'prevent_idle_sleep', 'psp', 'realtime_conversation', 'reasoning_effort_override', 'recommended_plugins', 'remote_plugin', 'request_permissions_tool', 'respect_system_proxy', 'retain_client_developer_messages', 'rollout_budget', 'runtime_metrics', 'secret_auth_storage', 'send_message_to_user_async', 'shell_snapshot', 'shell_snapshot_v2', 'shell_tool', 'shell_zsh_fork', 'skill_mcp_dependency_install', 'skill_search', 'sleep_tool', 'standalone_web_search', 'step_model_switching', 'system_proxy_fallback', 'terminal_visualization_instructions', 'token_budget', 'tool_call_mcp_elicitation', 'tool_suggest', 'unbounded_connection_retries', 'unified_exec', 'unified_exec_tty', 'unified_image_budget', 'use_agent_identity', 'use_xaa', 'view_image', 'windows_sandbox_service', 'workspace_dependencies', 'worktrees', 'write_stdin_approval')
 DISABLED_FEATURES+=('cli_daybreak','code_mode_only_strict_3p_tools','code_mode_tool_search','incremental_tools','stable_environment_tools','ultrafast_mode')
+# Removed in codex-cli 0.163: passing this legacy flag emits an error item in
+# JSONL even though the CLI ignores it. Keep the transport configuration clean
+# so a configuration warning cannot be mistaken for a native tool attempt.
+DISABLED_FEATURES=tuple(name for name in DISABLED_FEATURES if name!='shell_zsh_fork')
 _DISPATCH_LOCK=threading.Lock()
 
 @dataclass(frozen=True)
@@ -102,6 +106,7 @@ def _turn_failure(event, thread_id=None):
         ("configuration","invalid_schema",("invalid schema","invalid_json_schema","schema validation")),
         ("configuration","context_capacity",("context_length_exceeded","context window","maximum context","too many tokens")),
         ("configuration","invalid_configuration",("invalid config","unknown config","unrecognized argument","invalid_request")),
+        ("configuration","deprecated_setting",("deprecated and ignored",)),
         ("transport","connection_failure",("stream disconnected","connection reset","connection failed","connection_failed","connection closed","stream_disconnected")),
         ("deadline","response_timeout",("timed out","request_timeout","deadline exceeded")),
         ("transport","service_failure",("server overloaded","server_overloaded","internal server error","server_error","internal_error")),
@@ -199,8 +204,15 @@ def parse_codex_jsonl(lines,request: Invocation,*,model: str,max_output_bytes=MA
         elif kind in {"item.started","item.updated","item.completed"}:
             item=event.get("item")
             if not isinstance(item,dict): raise _failure()
+            if item.get("type")=="error":
+                raise _turn_failure({"type":"item.error","error":item},thread_id)
             if item.get("type") not in {"agent_message","reasoning"}:
-                raise _failure("Codex native tool event denied",category="security")
+                denied=_failure("Codex native tool event denied",category="security")
+                item_type=item.get("type")
+                denied.diagnostics={"event_type":kind,
+                                    "item_type":item_type if isinstance(item_type,str) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,64}",item_type) else "unrecognized",
+                                    "event_sha256":hashlib.sha256(json.dumps(event,sort_keys=True,default=str).encode()).hexdigest()}
+                raise denied
             if kind=="item.completed" and item.get("type")=="agent_message":
                 if not isinstance(item.get("text"),str):raise _failure()
                 if message is not None:
@@ -364,7 +376,7 @@ class CodexCLIProvider(Provider):
                 args=["exec","--ignore-user-config","--ignore-rules","--strict-config","--ephemeral","--skip-git-repo-check","--sandbox","read-only","--json","--color","never","--model",self.model,"--output-schema",str(cwd/"output.schema.json")]
                 for key,value in settings.items(): args.extend(["-c",key+"="+self._toml(value)])
                 args.append("-")
-                prompt=json.dumps({"envelope_version":ENVELOPE_VERSION,"role":request.role,"instructions":request.prompt,"input_packet":request.input_packet,"tool_results":request.tool_results,"allowed_tool_requests":request.tools,"max_output_tokens_advisory":request.max_output_tokens,"output_schema":request.output_schema,"instructions_for_tools":"Return anx_codex_role_v2: output_json is a JSON-encoded role output string or null; tool_calls contain name, arguments_json (JSON-encoded arguments), call_id. Return either output or tool requests. Native tools are unavailable."},sort_keys=True)
+                prompt=json.dumps({"envelope_version":ENVELOPE_VERSION,"role":request.role,"instructions":request.prompt,"input_packet":request.input_packet,"tool_results":request.tool_results,"allowed_tool_requests":request.tools,"max_output_tokens_advisory":request.max_output_tokens,"output_schema":request.output_schema,"instructions_for_tools":"Return anx_codex_role_v2: output_json is a JSON-encoded role output string or null; tool_calls contain name, arguments_json (JSON-encoded arguments), call_id. Return either output or tool requests. Native Codex tools are unavailable. Nexus tool_calls are declarative requests only: emitting one does not execute a native tool or write in this read-only Codex sandbox. PolicyGateway separately validates approval, scope, and the effective role grant before executing any request. If filesystem.write is advertised and runtime approval evidence is supplied, request it through tool_calls; do not treat the native read-only sandbox as a prohibition on returning that JSON request."},sort_keys=True)
                 if len(prompt.encode())>1_000_000: raise _failure("Codex prompt ceiling exceeded",category="budget",acceptance="rejected")
                 code,out,err=self._run(tuple(args),input_text=prompt,cwd=str(cwd),deadline=end,max_bytes=MAX_OUTPUT_BYTES,key=request.idempotency_key)
                 if code!=0: raise _process_failure(code,out,err)

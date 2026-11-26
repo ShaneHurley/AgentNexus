@@ -68,9 +68,22 @@ class DailyCoderAdapter:
             def get(self,*args,**kwargs):raise ContractDenied("tool credential use requires SecretBroker authorization")
         engine=Orchestrator(self.root,StateStore(self.root/".daily-coder/state.sqlite"),wrapper,live=row["live"],secrets=ReferencesOnly(),
                             resource_limits={"tokens":row["limit_tokens"],"usd":row["limit_usd"],"deadline":row["deadline"]}, context_variant=row["snapshot"].get("context_policy",{}).get("variant","baseline"),reference_documents=row["snapshot"].get("reference_documents",()))
+        if row["snapshot"].get("exact_create"):
+            engine.config["exact_create"] = True
         if name=="codex_cli":
             from .codex_settings import translate_budgets
             translated=translate_budgets(engine.budgets,row["limit_tokens"],wrapper.input_overhead_tokens)
+            if row["snapshot"].get("budget_policy")=="unlimited_subscription_v1":
+                # The run is still pinned to Codex subscription and ordinary
+                # tool/approval policy. Remove only Nexus's task accounting
+                # gates; physical transport and provider limits still apply.
+                translated["thresholds"]["reserve_fraction"]=0
+                for profile in translated["profiles"].values():
+                    profile["total_tokens"]=row["limit_tokens"]
+                    profile["max_calls"]=10**9
+                    profile["rate_limit_enabled"]=False
+                engine.budget.limits.pop("max_tokens_per_day",None)
+                engine.budget.limits.pop("max_spend_usd",None)
             engine.budgets.clear();engine.budgets.update(translated)
         # Shared routing prices are the authority; unknown catalog prices must
         # not inherit unrelated legacy estimates for the same model name.

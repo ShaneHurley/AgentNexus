@@ -5,7 +5,7 @@ data, not code, so new routes can be added without touching the orchestrator.
 """
 from __future__ import annotations
 
-WORKFLOW_VERSION = "2.1"
+WORKFLOW_VERSION = "2.2"
 
 _TAIL_FULL = ["IMPLEMENT", "TEST_AUTHOR", "TEST_EXECUTE", "CODE_REVIEW", "DOCUMENT", "ALIGNMENT", "ACCEPTANCE", "COMPLETE"]
 _TAIL_TRIVIAL = ["IMPLEMENT", "TEST_EXECUTE", "CODE_REVIEW", "ALIGNMENT", "ACCEPTANCE", "COMPLETE"]

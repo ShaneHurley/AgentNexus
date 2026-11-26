@@ -95,7 +95,7 @@ agents:
   projection:
     engine: daily-coder
     source_agent: daily-coder-ecosystem/agents/code_reviewer
-    prompt_sha256: f1e4f4a1e77419f06fc0f55d533980ec17e6778fd07970ea44387ede233c4d99
+    prompt_sha256: b3374079665d0405c589399d26ce46742279b2b3cb2347f64fdda504ae3b28d9
     agent_json_sha256: 7058220a553abe980ce1001e8bd4fbb012a0718ecbf166dcf6ecaf8959265a56
 - name: daily-coder
   authority: bridge-parent
@@ -174,7 +174,7 @@ agents:
   projection:
     engine: daily-coder
     source_agent: daily-coder-ecosystem/agents/implementer
-    prompt_sha256: 5fef528fff9f441e307cf12ffe0407b90939064c5b9633e67f96f254e6865b62
+    prompt_sha256: 7dd6372dacb015cbec2865cc9a5f949d14535a8fb62ca7e191ae4e5af5ae0237
     agent_json_sha256: 99d3a6735c07e32446601007cea1aa3f50fba098d092f5b02940a40166f1f159
 - name: intake-clarifier
   authority: read-only
@@ -240,7 +240,7 @@ agents:
   projection:
     engine: daily-coder
     source_agent: daily-coder-ecosystem/agents/planner
-    prompt_sha256: 48608b988e0745870dcb1eb09670fd7587f995440963aedae4cd477d897579d9
+    prompt_sha256: bc2522d457c4f1d0477e9909613b54f50a31d5017cd1cfcefbb2b7d16437e118
     agent_json_sha256: 494a045e8344f70e244e7a1b7332533edd84fc81fbadf5f0e275631dc88ff4c5
 - name: practitioner-implementation-scout
   group: research-stack
@@ -359,7 +359,7 @@ agents:
   projection:
     engine: daily-coder
     source_agent: daily-coder-ecosystem/agents/test_executor
-    prompt_sha256: b5ed42f38e61a3782445bf9487327a00c515292685c8cf6000929d85c6f5b6f7
+    prompt_sha256: e51fa034d8391c3ea71db0274b447fb336e3bb5bd64219fc507065f1e031a4aa
     agent_json_sha256: 1f7df55bb868119515caadd9b3435f1b9886be533305f4d047ba9dabb744c0d6
 - name: use-master
   group: plan-prep-use-master

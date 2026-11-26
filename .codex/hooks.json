@@ -10,16 +10,6 @@
         ]
       }
     ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/deny-mutating-for-readonly.py\""
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [

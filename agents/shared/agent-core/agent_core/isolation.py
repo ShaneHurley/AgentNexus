@@ -1,6 +1,6 @@
 """A fail-closed Docker worker. Repository writes remain gateway-owned."""
 from __future__ import annotations
-import fnmatch, os, re, shutil, stat, subprocess, tempfile, time, selectors, signal
+import fnmatch, os, re, shutil, stat, subprocess, tempfile, time, selectors, signal, hashlib, json
 from .lifecycle import ReconciliationRequired
 from pathlib import Path
 from .skills.secret_scanner import SECRET_PATTERNS
@@ -9,13 +9,14 @@ class IsolationUnavailable(PermissionError): pass
 
 class DockerRunner:
     def __init__(self, image: str, workspace: str | Path, *, deny_paths=()):
-        if not re.fullmatch(r"[a-zA-Z0-9./_:-]+@sha256:[a-f0-9]{64}", image):
-            raise ValueError("isolated image must be pinned by sha256 digest")
+        if not isinstance(image,str) or not re.fullmatch(r"(?:[a-zA-Z0-9./_:-]+@sha256:|sha256:)[a-f0-9]{64}", image):
+            raise ValueError("isolated image must use a manifest digest or local image ID")
         self.image=image; self.workspace=Path(workspace).resolve(); self.deny_paths=tuple(deny_paths)
         if not self.workspace.is_dir(): raise ValueError("workspace must exist")
 
     def _snapshot(self, destination):
         count=total=0
+        manifest={}
         def private(name):
             return name.startswith('.') or any(x in name.lower() for x in ('secret','credential','id_rsa'))
         root_fd=os.open(self.workspace,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
@@ -44,8 +45,14 @@ class DockerRunner:
                     target=destination/rel; target.parent.mkdir(parents=True,exist_ok=True)
                     target.write_bytes(sample)
                     target.chmod(0o555 if metadata.st_mode & 0o111 else 0o444)
+                    manifest[rel.as_posix()]={"sha256":hashlib.sha256(sample).hexdigest(),"executable":bool(metadata.st_mode & 0o111)}
         finally:
             os.close(root_fd)
+        return {"sha256":hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(",", ":")).encode()).hexdigest(),"files":manifest}
+
+    def snapshot_identity(self):
+        with tempfile.TemporaryDirectory(prefix="nexus-snapshot-") as folder:
+            return self._snapshot(Path(folder))
 
     def _attach(self, command, env, timeout, cancel_check):
         """Drain bounded output while supervising an owned client process group."""
@@ -53,6 +60,7 @@ class DockerRunner:
         selector=selectors.DefaultSelector(); buffers={}
         deadline=time.monotonic()+timeout
         cancelled=timed_out=False
+        output_truncated=False
         try:
             for stream in (process.stdout,process.stderr):
                 os.set_blocking(stream.fileno(),False)
@@ -64,7 +72,10 @@ class DockerRunner:
                 for key,_ in selector.select(.1):
                     chunk=os.read(key.fileobj.fileno(),8192)
                     if not chunk: selector.unregister(key.fileobj)
-                    else: buffers[key.fileobj].extend(chunk[:max(0,20000-len(buffers[key.fileobj]))])
+                    else:
+                        remaining=max(0,20000-len(buffers[key.fileobj]))
+                        output_truncated |= len(chunk)>remaining
+                        buffers[key.fileobj].extend(chunk[:remaining])
             if cancelled or timed_out:
                 if process.poll() is None:
                     os.killpg(process.pid,signal.SIGTERM)
@@ -73,7 +84,7 @@ class DockerRunner:
                         os.killpg(process.pid,signal.SIGKILL)
                         process.wait(timeout=2)
             else: process.wait(timeout=max(.1,deadline-time.monotonic()))
-            return {"returncode":process.returncode,"timeout":timed_out,"cancelled":cancelled,
+            return {"returncode":process.returncode,"timeout":timed_out,"cancelled":cancelled,"output_truncated":output_truncated,
                     "cancellation_confirmed":cancelled,"stdout":buffers[process.stdout].decode(errors='replace'),
                     "stderr":buffers[process.stderr].decode(errors='replace')}
         except (OSError,subprocess.TimeoutExpired) as exc:
@@ -103,7 +114,7 @@ class DockerRunner:
         started=time.monotonic(); container=None
         with tempfile.TemporaryDirectory(prefix='agentnexus-worker-') as temp:
             scratch=Path(temp); workspace=scratch/'workspace'; workspace.mkdir()
-            self._snapshot(workspace)
+            snapshot=self._snapshot(workspace)
             env['DOCKER_CONFIG']=str(scratch/'docker-config'); Path(env['DOCKER_CONFIG']).mkdir()
             command=[executable,'create','--pull=never','--network=none','--read-only','--cap-drop=ALL',
                      '--security-opt=no-new-privileges','--user=65534:65534','--pids-limit=128','--memory=512m',
@@ -127,6 +138,8 @@ class DockerRunner:
                         result={'argv':argv,**self._attach([executable,'start','--attach',container],env,timeout,lambda:False)}
                 except subprocess.TimeoutExpired:
                     result={'argv':argv,'returncode':None,'timeout':True,'stdout':'','stderr':'isolated worker timed out'}
+                result['workspace_snapshot']=snapshot
+                result['worker_image']=self.image
                 result['duration_s']=round(time.monotonic()-started,3)
                 return result
             except (OSError,subprocess.TimeoutExpired) as exc:

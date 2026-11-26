@@ -2,7 +2,7 @@
 from __future__ import annotations
 import hashlib,json,time,uuid
 from agent_core.lifecycle import ReconciliationRequired
-from .tool_broker import ToolDenied,file_sha
+from .tool_broker import ToolDenied,ToolExecutionError,file_sha
 from .util import canonical_json,sha256_text
 
 class ApprovalRequired(RuntimeError):
@@ -48,15 +48,18 @@ class PolicyGateway:
         from .tool_broker import redact
         if set(arguments)-{"operation_ref","offset","limit"}: raise ToolDenied("receipt expansion cannot mix file arguments")
         operation=self.state.tool_operation(arguments["operation_ref"])
-        if not operation or operation["run_id"]!=run_id or operation["role"]!=role or operation["state"]!="completed":
+        if not operation or operation["run_id"]!=run_id or operation["state"]!="completed":
             raise ToolDenied("receipt outside current run/role or incomplete")
-        if operation["tool"] not in {"filesystem.read","filesystem.list","filesystem.search","repository.status","repository.diff","repository.history"}:
-            raise ToolDenied("receipt is not an authorized read-only result")
-        self.broker.authorize(role,operation["tool"])
+        cross_role=operation["role"]!=role
+        if cross_role and self.state.receipt_grant(run_id,role,operation["operation_id"])!=sha256_text(operation["result"]):
+            raise ToolDenied("receipt has no valid runtime evidence grant")
+        if operation["tool"] not in {"filesystem.read","filesystem.list","filesystem.search","repository.status","repository.diff","repository.history","tests.run","shell.readonly","filesystem.write","patch.apply"}:
+            raise ToolDenied("receipt type is not eligible for saved-result expansion")
+        self.broker.authorize(role,"filesystem.read" if cross_role else operation["tool"])
         source=json.loads(operation["arguments"])
         target=self.broker.safe_path(source.get("path","."))
         try:
-            self.broker.authority.tool(role,operation["tool"],target=target)
+            self.broker.authority.tool(role,"filesystem.read" if cross_role else operation["tool"],target=target)
         except PermissionError as exc:
             raise ToolDenied("receipt permission revoked") from exc
         offset=arguments.get("offset",0); limit=arguments.get("limit",6000)
@@ -73,6 +76,8 @@ class PolicyGateway:
             if self._cancel_requested(run_id) or self.state.get(run_id)["status"]=="RECONCILIATION_REQUIRED":
                 raise ReconciliationRequired("tool dispatch blocked by run status")
             self.broker.authorize(role,tool)
+            if tool=="tests.run" and plan_hash is None:
+                plan_hash=self.state.get(run_id).get("plan_hash")
             self._approved(run_id,tool,plan_hash)
             identity={"run":run_id,"role":role,"phase":phase,"tool":tool,"arguments":arguments,"plan":plan_hash}
             operation=operation_id or (sha256_text(canonical_json(identity)) if tool in WRITE_TOOLS else str(uuid.uuid4()))
@@ -80,6 +85,10 @@ class PolicyGateway:
             if old:
                 if (old["run_id"],old["role"],old["phase"],old["tool"],json.loads(old["arguments"]),old["plan_hash"]) != (run_id,role,phase,tool,arguments,plan_hash):
                     raise ReconciliationRequired("tool operation identity changed")
+                if old["state"]=="failed" and tool=="filesystem.read":
+                    failure=json.loads(old["result"])
+                    raise ToolExecutionError(failure["error"],failure["message"],
+                                             operation_id=operation,replayed=True)
                 if old["state"]=="completed":
                     if tool in WRITE_TOOLS:
                         observed=self.broker.safe_path(arguments["path"],True,plan_allowlist)
@@ -89,6 +98,9 @@ class PolicyGateway:
                 raise ReconciliationRequired("tool outcome requires explicit reconciliation")
             path=None; expected=None
             if tool in WRITE_TOOLS:
+                check = getattr(self, "before_first_write", None)
+                if check and not any(op["tool"] in WRITE_TOOLS for op in self.state.completed_tool_operations(run_id)):
+                    check()
                 path=self.broker.safe_path(arguments["path"],True,plan_allowlist)
                 if tool=="filesystem.write":
                     if path.exists() and (not arguments.get("expected_sha256") or file_sha(path)!=arguments["expected_sha256"]):
@@ -122,6 +134,23 @@ class PolicyGateway:
             if self.state.get(run_id)["status"] in {"CANCEL_REQUESTED","CANCELLED"}:
                 raise ReconciliationRequired("cancellation requested; tool receipt recorded")
             return result
+        except ToolExecutionError as exc:
+            if tool!="filesystem.read" or operation is None:
+                self.state.set_status(run_id,"RECONCILIATION_REQUIRED")
+                raise ReconciliationRequired("unexpected typed tool failure; receipt retained") from exc
+            exc.operation_id=operation
+            if not exc.replayed:
+                failure={"error":exc.code,"message":str(exc),"operation_id":operation}
+                try:
+                    self.state.finish_tool_operation(operation,failure,"failed")
+                    self.state.record_tool_call(run_id,role,phase,tool,arguments,"error",exc.code,
+                                                sha256_text(canonical_json(failure)),int((time.time()-started)*1000))
+                except BaseException as receipt_error:
+                    self.state.set_status(run_id,"RECONCILIATION_REQUIRED")
+                    if isinstance(receipt_error,Exception):
+                        raise ReconciliationRequired("failed-read receipt persistence unconfirmed") from receipt_error
+                    raise
+            raise
         except ReconciliationRequired:
             self.state.set_status(run_id,"RECONCILIATION_REQUIRED")
             raise
@@ -143,6 +172,8 @@ class PolicyGateway:
         try:
             return {"ok":True,"result":self.execute(run_id,role,phase,tool,arguments,plan_allowlist,plan_hash,operation_id)}
         except ReconciliationRequired: raise
+        except ToolExecutionError as exc:
+            return {"ok":False,"error":exc.code,"message":str(exc),"operation_id":exc.operation_id}
         except ApprovalRequired as exc:
             return {"ok":False,"error":"approval_required","message":str(exc),"kind":exc.kind}
         except ToolDenied as exc: return {"ok":False,"error":"denied","message":str(exc)}

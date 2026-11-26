@@ -354,7 +354,7 @@ class TestWorkflow(unittest.TestCase):
 
     def test_workflow_version(self):
         from daily_coder.workflow import WORKFLOW_VERSION
-        self.assertEqual(WORKFLOW_VERSION, "2.1")
+        self.assertEqual(WORKFLOW_VERSION, "2.2")
 
 
 class TestPolicy(RuntimeFixture):
@@ -510,7 +510,7 @@ class TestAcceptance(unittest.TestCase):
                           job_results=[{"kind": "tests", "state": "failed", "exit_code": 1}])
         self.assertEqual(result["verdict"], "fail")
 
-    def test_live_accepts_only_recorded_successful_test_results(self):
+    def test_live_rejects_unbound_successful_test_results(self):
         packet = {"decide": {"acceptance_criteria": ["x"]}, "plan": {"unresolved_questions": [], "file_allowlist": ["a.py"]},
                   "plan_review": {"verdict": "pass"}, "implement": {"changed_files": ["a.py"]},
                   "alignment": {"verdict": "pass"}, "code_review": {"verdict": "pass"},
@@ -520,7 +520,8 @@ class TestAcceptance(unittest.TestCase):
                           artifacts=[{"kind": k} for k in ("decide", "plan", "plan_review")],
                           approvals_ok=True, live=True, config={"acceptance": {}},
                           verification_results=[{"decision": "allow", "returncode": 0, "timeout": False}])
-        self.assertEqual(result["verdict"], "pass")
+        self.assertEqual(result["verdict"], "fail")
+        self.assertIn("approved verification is missing, stale, unrelated, or has failed expectations",result["failures"])
 
 
 class TestRecordedVerification(RuntimeFixture):

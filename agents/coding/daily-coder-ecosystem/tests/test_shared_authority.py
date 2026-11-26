@@ -14,8 +14,12 @@ def broker(tmp_path,**kw):
     return ToolBroker(tmp_path,json.loads((DC/'config/tools.json').read_text()),json.loads((DC/'config/policies.json').read_text()),**kw)
 
 def test_runtime_unknown_and_extra_callback_do_not_expand(tmp_path):
-    b=broker(tmp_path,extra_tools={'tests.run':lambda a: {'returncode':0}})
-    with pytest.raises(ToolDenied): b.execute('test_executor','tests.run',{'argv':['python','-V']})
+    called=[]
+    b=broker(tmp_path,extra_tools={'tests.run':lambda a: called.append(a)})
+    with patch.object(DockerRunner,'run',return_value={'returncode':7}) as run:
+        assert b.execute('test_executor','tests.run',{'argv':['python','-V']})['returncode']==7
+        run.assert_called_once()
+    assert not called
     with pytest.raises(ToolDenied): b.authorize('made_up','filesystem.read')
     with pytest.raises(ToolDenied): b.authorize('researcher','filesystem.write')
     with pytest.raises(ContractDenied): b.authority.memory('researcher','daily')
@@ -56,7 +60,7 @@ def test_schema4_upgrade_preserves_rows_and_schema_guard(tmp_path):
     migrated=StateStore(path)
     assert migrated.get('legacy')['request']=='request'
     assert migrated.get('legacy')['registry_hash'] is None
-    assert path.with_name(path.name+'.pre-v6').is_file()
+    assert path.with_name(path.name+'.pre-v8').is_file()
     with sqlite3.connect(path) as c: c.execute("UPDATE schema_meta SET value='999' WHERE key='version'")
     with pytest.raises(ValueError,match='newer'): StateStore(path)
 

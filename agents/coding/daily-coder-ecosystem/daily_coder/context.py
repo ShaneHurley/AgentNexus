@@ -15,20 +15,21 @@ ROLE_INPUTS: dict[str, tuple[str, ...]] = {
     "brainstormer": ("request", "research_digest"),
     "master": ("request", "research_digest", "brainstorm", "diagnosis", "frontier_advice"),
     "test_designer": ("decide",),
-    "planner": ("decide", "test_design", "research_digest", "skills"),
+    "planner": ("decide", "test_design", "research_digest", "skills", "plan_review", "diagnosis", "repair_reason"),
     "plan_reviewer": ("decide", "plan", "test_design"),
-    "implementer": ("plan_slice", "plan_hash", "skills"),
+    "implementer": ("diagnosis", "repair_reason", "plan", "plan_slice", "plan_hash", "plan_review", "skills"),
     "test_author": ("test_design", "decide", "implement_summary"),
-    "test_executor": ("verification_commands", "test_author"),
+    "test_executor": ("plan", "verification_commands", "test_author"),
     "code_reviewer": ("diff", "decide", "plan"),
     "documenter": ("decide", "implement_summary", "diff_summary"),
-    "alignment_checker": ("decide", "plan_summary", "implement_summary", "boundary"),
+    "alignment_checker": ("plan", "decide", "plan_summary", "implement_summary", "boundary"),
     "failure_diagnostician": ("failure", "phase", "evidence"),
     "frontier_advisor": ("decision_brief",),
     "skill_curator": ("run_summary",),
 }
 
 MAX_FIELD_CHARS = 6000
+MAX_REVIEW_PLAN_CHARS = 24000
 DIGEST_CHARS = 2000
 MAX_TOOL_CONTEXT_CHARS = 24000
 RECENT_TOOL_RESULTS = 4
@@ -153,10 +154,51 @@ def build_packet(role, packet, extra=None):
     sliced = {k: packet[k] for k in PINNED if k in packet}
     for key in ROLE_INPUTS.get(role, ()):
         if key in packet:
-            sliced[key] = _truncate(packet[key])
+            if role in {"plan_reviewer","implementer","test_executor","code_reviewer","alignment_checker"} and key == "plan":
+                serialized = json.dumps(packet[key], sort_keys=True, default=str)
+                if len(serialized) > MAX_REVIEW_PLAN_CHARS:
+                    raise ValueError("complete plan exceeds review bound; split the plan before inference")
+                sliced[key] = packet[key]
+            else:
+                sliced[key] = _truncate(packet[key])
     for k, v in (extra or {}).items():
-        sliced[k] = _truncate(v)
+        if k == "job_evidence" and isinstance(v, dict):
+            # Keep every command outcome complete; only the large snapshot file
+            # map is represented by its durable identity and explicit omission.
+            value = {**v, "commands": [execution_result_summary(result)
+                                      for result in v.get("commands", [])]}
+            if len(json.dumps(value, sort_keys=True, default=str)) > MAX_REVIEW_PLAN_CHARS:
+                raise ValueError("complete command evidence exceeds bound; split the task before inference")
+            sliced[k] = value
+        elif role=="failure_diagnostician" and k=="evidence":
+            if len(json.dumps(v,sort_keys=True,default=str))>MAX_REVIEW_PLAN_CHARS:
+                raise ValueError("complete diagnostic evidence exceeds bound; split the task before inference")
+            sliced[k]=v
+        else:sliced[k] = _truncate(v)
     return sliced
+
+def execution_result_summary(result):
+    """Preserve execution facts without copying the durable snapshot file map."""
+    if not isinstance(result, dict):
+        return result
+    summary = {key: result[key] for key in (
+        "argv", "returncode", "timeout", "cancelled", "cancellation_confirmed",
+        "worker_image", "duration_s", "output_truncated") if key in result}
+    for key in ("stdout", "stderr"):
+        if isinstance(result.get(key), str):
+            preview = result[key][:4000]
+            while len(json.dumps(preview)) > 4000:
+                preview = preview[:len(preview) // 2]
+            summary[key] = preview
+            summary[key + "_truncated"] = preview != result[key]
+    snapshot = result.get("workspace_snapshot")
+    if isinstance(snapshot, dict):
+        summary["workspace_snapshot"] = {
+            "sha256": snapshot.get("sha256"),
+            "file_count": len(snapshot.get("files", {})),
+            "manifest_omitted": True,
+        }
+    return summary
 
 def project_tool_results(results, max_chars=MAX_TOOL_CONTEXT_CHARS, recent=RECENT_TOOL_RESULTS):
     """Bound the serialized packet, retaining status and durable receipt references.
@@ -174,20 +216,66 @@ def project_tool_results(results, max_chars=MAX_TOOL_CONTEXT_CHARS, recent=RECEN
     def encoded(value):
         return json.dumps(value, sort_keys=True, default=str)
 
-    def reference(item):
+    def reference(item,retain_small=True):
+        if item.get("result_hash") and item.get("arguments_hash"):
+            return dict(item)  # Already projected; keep hashes of the original receipt.
         result = item.get("result") or {}
         serialized = encoded(result)
         status = {key: result[key] for key in
                   ("returncode", "timeout", "cancelled", "cancellation_confirmed")
                   if isinstance(result, dict) and key in result}
+        failed = item.get("ok") is False or bool(item.get("error")) or (
+            isinstance(result, dict) and (
+                result.get("ok") is False or bool(result.get("error")) or bool(result.get("errors"))
+                or bool(result.get("timeout")) or bool(result.get("cancelled"))
+                or isinstance(result.get("returncode"), int) and result["returncode"] != 0
+            )
+        )
+        if failed and isinstance(result, dict):
+            for key in ("ok", "error", "errors", "message", "stderr"):
+                if key in result:
+                    status[key] = _truncate(result[key], 1000)
         ref = {
             "call_id": item.get("call_id"), "tool": item.get("tool"),
             "operation_ref": item.get("operation_ref"), "ok": item.get("ok"),
-            "error": item.get("error"), "result": status,
             "result_hash": hashlib.sha256(serialized.encode()).hexdigest(),
             "arguments_hash": hashlib.sha256(encoded(item.get("arguments")).encode()).hexdigest(),
             "truncated": True, "original_chars": len(encoded(item)),
         }
+        if retain_small and not failed and isinstance(result,dict) and len(serialized)<=3000:
+            ref["result"]=dict(result)
+            ref["result_retained_in_full"]=True
+            ref["truncated"]=False
+        if item.get("error") is not None:
+            ref["error"] = item["error"]
+        if status:
+            if ref.get("result_retained_in_full"):
+                ref["result"].update(status)
+            else:
+                ref["result"] = status
+        if isinstance(result, dict) and not ref.get("result_retained_in_full") and item.get("tool") in {"tests.run", "shell.readonly", "repository.status", "repository.diff"}:
+            # The full worker manifest stays in the durable receipt. Present the
+            # actual command outcome before spending context on thousands of
+            # unrelated snapshot entries.
+            summary = {**status, **execution_result_summary(result)}
+            ref["result"] = summary
+            ref.pop("result_retained_in_full", None)
+            ref["truncated"] = True
+        if isinstance(result, dict) and item.get("tool") in {"filesystem.write", "patch.apply"}:
+            ref["result"] = {key:result[key] for key in ("path", "sha256", "reconciled") if key in result}
+            ref.pop("result_retained_in_full", None)
+            ref["truncated"] = True
+        if item.get("message"):
+            ref["message"] = _truncate(item["message"], 1000)
+        if not failed and item.get("operation_ref") and item.get("tool") in {
+                "filesystem.read", "filesystem.list", "filesystem.search",
+                "repository.status", "repository.diff", "repository.history",
+                "tests.run", "shell.readonly", "filesystem.write", "patch.apply"}:
+            ref["expand_receipt"] = {
+                "tool": "filesystem.read",
+                "arguments": {"operation_ref": item["operation_ref"], "offset": 0, "limit": 2000},
+                "note": "Historical saved result. Expansion is optional when result_retained_in_full is true; it does not refresh the file.",
+            }
         if len(encoded(item.get("arguments"))) <= 1000:
             ref["arguments"] = item.get("arguments")
         return ref
@@ -198,10 +286,28 @@ def project_tool_results(results, max_chars=MAX_TOOL_CONTEXT_CHARS, recent=RECEN
     projected.extend(latest)
     if len(encoded(projected)) <= max_chars:
         return projected
-    # Reduce observations, never their receipt identity or execution outcome.
+    # First compact oversized recent results. A single worker manifest must not
+    # evict complete, small baseline/approval/read results from the same packet.
     offset = 1 if older else 0
     for index in range(offset, len(projected)):
-        projected[index] = reference(projected[index])
+        if len(encoded(projected[index])) > 6000:
+            projected[index] = reference(projected[index])
+    if len(encoded(projected)) <= max_chars:
+        return projected
+    # Small older receipts normally remain complete. Drop inline copies only when
+    # the actual packet ceiling requires it, preserving outcome and identity.
+    candidates = [ref for item in projected
+                  for ref in (item.get("evidence", []) if item.get("compacted") else [])
+                  if ref.get("result_retained_in_full")]
+    for ref in sorted(candidates, key=lambda value: len(encoded(value.get("result"))), reverse=True):
+        ref.pop("result_retained_in_full")
+        result=ref.get("result") or {}
+        ref["result"]={key:result[key] for key in ("returncode","timeout","cancelled") if key in result}
+        ref["truncated"]=True
+        if len(encoded(projected))<=max_chars:return projected
+    # Reduce observations, never their receipt identity or execution outcome.
+    for index in range(offset, len(projected)):
+        projected[index] = reference(projected[index],retain_small=False)
         if len(encoded(projected)) <= max_chars:
             return projected
     # Arguments are convenient context, not essential receipt metadata.
@@ -209,20 +315,27 @@ def project_tool_results(results, max_chars=MAX_TOOL_CONTEXT_CHARS, recent=RECEN
         for ref in item.get("evidence", []) if item.get("compacted") else [item]:
             ref.pop("arguments", None)
     if len(encoded(projected)) > max_chars:
-        # Receipt identities, outcomes and content hashes remain mandatory.
-        # Duplicate argument hashes and size diagnostics are optional here.
+        # Both hashes are mandatory; only size diagnostics and repeatable hints can go.
         for item in projected:
             for ref in item.get("evidence", []) if item.get("compacted") else [item]:
-                ref.pop("arguments_hash", None)
                 ref.pop("original_chars", None)
+    if len(encoded(projected)) > max_chars:
+        for item in projected:
+            for ref in item.get("evidence", []) if item.get("compacted") else [item]:
+                ref.pop("expand_receipt", None)
     if len(encoded(projected)) > max_chars:
         raise ValueError("tool receipt context cannot fit; stop or split task")
     return projected
 
+def input_character_counts(prompt, packet, tool_results=None, *, tools=None, output_schema=None):
+    """Lengths only, using the serialization employed by the reservation estimator."""
+    def size(value):
+        return len(json.dumps(value, sort_keys=True, default=str))
+    return {"role_prompt": len(prompt), "input_packet": size(packet),
+            "tool_results": size(tool_results or []), "tools": size(tools) if tools is not None else 0,
+            "output_schema": size(output_schema) if output_schema is not None else 0}
+
+
 def estimate_tokens(prompt, packet, max_output_tokens, tool_results=None, *, tools=None, output_schema=None):
-    """Conservative pre-call estimate matching the provider packet shape."""
-    chars = len(prompt) + len(json.dumps(packet, sort_keys=True, default=str))
-    chars += len(json.dumps(tool_results or [], sort_keys=True, default=str))
-    if tools is not None:chars+=len(json.dumps(tools,sort_keys=True,default=str))
-    if output_schema is not None:chars+=len(json.dumps(output_schema,sort_keys=True,default=str))
-    return (chars+3)//4 + int(max_output_tokens)
+    parts = input_character_counts(prompt, packet, tool_results, tools=tools, output_schema=output_schema)
+    return (sum(parts.values()) + 3) // 4 + int(max_output_tokens)

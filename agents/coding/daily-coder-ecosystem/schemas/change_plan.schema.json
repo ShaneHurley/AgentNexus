@@ -12,18 +12,52 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "file", "operation", "summary", "verification"],
+        "required": [
+          "id",
+          "file",
+          "operation",
+          "summary",
+          "verification"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "file": { "type": "string" },
-          "operation": { "type": "string", "enum": ["create", "modify", "delete"] },
-          "summary": { "type": "string" },
-          "region": { "type": "string" },
-          "find": { "type": "string" },
-          "replace": { "type": "string" },
-          "content": { "type": "string" },
-          "verification": { "type": "string" },
-          "depends_on": { "type": "array", "items": { "type": "string" } }
+          "id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "create",
+              "modify",
+              "delete"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "find": {
+            "type": "string"
+          },
+          "replace": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "verification": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
         },
         "additionalProperties": false
       }
@@ -37,21 +71,100 @@
     "verification_commands": {
       "type": "array",
       "items": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "argv"
+            ],
+            "properties": {
+              "argv": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stdout": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
       }
     },
-    "rollback": {"type": ["string", "null"], "default": ""},
+    "rollback": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "default": ""
+    },
     "unresolved_questions": {
       "type": "array",
       "items": {
         "type": "string"
       }
     },
-    "skills": { "type": "array", "items": { "type": "string" } },
-    "estimated_tokens": { "type": "integer" }
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "estimated_tokens": {
+      "type": "integer"
+    },
+    "essential_receipts": {
+      "type": "array",
+      "maxItems": 40,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "operation_id",
+          "result_sha256"
+        ],
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "result_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
   },
   "additionalProperties": false
 }

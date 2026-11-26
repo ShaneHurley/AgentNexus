@@ -88,6 +88,8 @@ All other agents in `MANIFEST.yml` are **delegate-only** (`user_invocable: false
 6. **Optional user skills:** place personal copies under `~/.cursor/skills/` (e.g. deep-research / research-messenger skills). Repo skills live under [`agents/shared/skills/`](../shared/skills/).
 7. **Mutating work:** use `/daily-coder` and run `ide-bridge …` (see below). Parent chat may edit for pack development; audited DC/RF runs still require the bridge.
 
+Direct Codex maintenance of the Nexus repository may edit source, tests, and configuration under the user's instructions. This is separate from a Daily Coder or Research Forge mission: those executions still use `ide-bridge`, PolicyGateway, and their approval gates. Do not set `IDE_BRIDGE_ACTIVE` manually to gain write authority. The Codex project hook configuration retains `SubagentStart` and `Stop` auditing without relying on an agent-name field that Codex does not promise for `PreToolUse`.
+
 ### VS Code Copilot
 
 1. Open this repo in VS Code with Copilot Chat / agent features enabled.
@@ -159,3 +161,19 @@ Unit tests cover Cursor hooks: [`tests/`](tests/).
 - Hooks and skills: [`docs/ide-agents/hooks-and-skills.md`](../../docs/ide-agents/hooks-and-skills.md)
 - Root how-to: [`README.md`](../../README.md)
 - Roster index: [`AGENTS.md`](../../AGENTS.md)
+
+### Mark 2 implementation candidate
+
+The existing Daily Coder entry point can select the standalone coding backend:
+
+```sh
+ide-bridge daily-coder mark2 -- inspect --project . --json
+ide-bridge daily-coder mark2 -- status --project . --json
+```
+
+The wrapper uses an installed `mark2`, or this checkout's `mark 2/bootstrap.py`.
+It forwards structured CLI arguments without synthesizing an approval, environment
+write flag, provider account, or alternate state store. Mark 2 owns its exact
+plan/gateway/evidence gates. Existing legacy runs remain in their original engine.
+KEEP-6 remains unchanged. See [the kit](../../mark%202/README.md) for implementation
+status, setup, and qualification limits.

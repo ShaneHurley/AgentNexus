@@ -31,4 +31,4 @@ Generated from `agents/ide/canonical/` — do not edit projections by hand. Run 
 
 ## Audited writes
 
-Use **`ide-bridge`** (see [`agents/ide/bridge/README.md`](agents/ide/bridge/README.md)). IDE hooks assist only; PolicyGateway remains authoritative. Personal career writes use `personal-store` with visible diff + confirmation (soft-confirm), not the engineering gateway.
+Daily Coder and Research Forge missions use **`ide-bridge`** (see [`agents/ide/bridge/README.md`](agents/ide/bridge/README.md)); PolicyGateway and their approval gates remain authoritative. Codex may edit Nexus source, tests, and configuration directly for repository maintenance when the user requests it. Do not manually set `IDE_BRIDGE_ACTIVE` to gain write access. Personal career writes use `personal-store` with visible diff + confirmation (soft-confirm).

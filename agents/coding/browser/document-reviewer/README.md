@@ -9,7 +9,7 @@ Browser RCC splits **production** from **independent review**:
 | Layer | Who | What |
 |-------|-----|------|
 | Self-review | Writing Studio (author) | `SELF_REVIEW` before final draft; catches author mistakes |
-| Independent review | Document Reviewer (this family) | Separate chat; tries to disprove; `APPROVE` / `REVISE` / `BLOCK` |
+| Independent review | Document Reviewer (this family) | Separate chat; tries to disprove; `APPROVE` / `REVISE` / `BLOCK` / `INSUFFICIENT_EVIDENCE` |
 
 Code has the same split: **code-crafter** self-review → **code-reviewer** independent pass. Document Reviewer is the prose counterpart.
 
@@ -29,7 +29,7 @@ Code has the same split: **code-crafter** self-review → **code-reviewer** inde
 |---|----------------------------------|---------------------|
 | **Job** | Pull and locate what was given | Judge quality and risk |
 | **Thinks?** | Minimal — no ship verdict | Yes — adversarial |
-| **Output** | Extract + UNKNOWNs | `VERDICT` + `FINDINGS` |
+| **Output** | Extract + UNKNOWNs | Shared response envelope with `ROLE_RESULT.VERDICT` + `ROLE_RESULT.FINDINGS` |
 | **Tone** | Neutral | Hostile second opinion |
 
 **obligation-register** extracts must/should/may **without** compliance judgment. **policy-compliance** (here) compares the artifact to rules and emits a verdict.
@@ -41,7 +41,7 @@ If the user only wants “what does this PDF say?” → assemble-given. If they
 | | `writing-studio` | `document-reviewer` |
 |---|------------------|---------------------|
 | **Job** | Author draft or rewrite | Independent review |
-| **Output** | Draft + mandatory `SELF_REVIEW` | Verdict + findings only |
+| **Output** | Draft + mandatory `SELF_REVIEW` | Shared response envelope with verdict + findings; no replacement draft |
 | **Chat** | Author thread | **New chat** after draft |
 
 Writing Studio may set `READY_TO_SEND: yes` after self-review. Document Reviewer is allowed — and expected — to disagree.

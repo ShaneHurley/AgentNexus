@@ -233,8 +233,10 @@ class TestBugB_PlannerGateModeAwareness(BugM2TestBase):
             "plan_review": {"verdict": "pass"},
             "alignment": {"verdict": "pass"}
         }
+        from daily_coder.util import canonical_json,sha256_text
         res_research = evaluate(
-            run={"revision": "rev1"},
+            run={"revision": "rev1", "plan_hash":sha256_text(canonical_json(packet_research["plan"]))},
+            execution_evidence={"baseline_available":True},
             packet=packet_research,
             artifacts=[{"kind": "decide"}, {"kind": "plan"}, {"kind": "plan_review"}],
             approvals_ok=True,

@@ -56,3 +56,11 @@ class TestRouter(unittest.TestCase):
         risky = size_request('Fix typo in production database migration')
         self.assertFalse(risky['trivial_signal'])
         self.assertNotEqual(risky['profile'], 'S')
+
+    def test_public_api_exclusion_does_not_inflate_hello_world(self):
+        request='Create hello_world.py containing print("Hello, World!"). Do not edit any other file, install dependencies, or change public APIs.'
+        sized=size_request(request)
+        self.assertEqual(sized['profile'],'S')
+        self.assertTrue(sized['trivial_signal'])
+        self.assertNotIn('risk:public api',sized['reasons'])
+        self.assertNotEqual(size_request('No public API changes; repair authentication')['profile'],'S')

@@ -40,18 +40,18 @@ IDE projection is **read-only**. Side effects and audited writes happen only in 
 
 ## Runtime prompt (SSOT — load on invoke)
 
-Summary: Produce atomic exact-change tasks with zero unresolved design decisions.
+Summary: Essential handoff evidence: list every required saved tool result in the plan's
 
 When **this agent** is invoked, read the full runtime instructions from SSOT (not at picker/resident load):
 
-`load-on-invoke:daily-coder-ecosystem/agents/planner/prompt.md` (sha256 `48608b988e0745870dcb1eb09670fd7587f995440963aedae4cd477d897579d9`)
+`load-on-invoke:daily-coder-ecosystem/agents/planner/prompt.md` (sha256 `bc2522d457c4f1d0477e9909613b54f50a31d5017cd1cfcefbb2b7d16437e118`)
 
 ## Projection SSOT
 
 | Field | Value |
 |-------|-------|
 | Agent directory | `daily-coder-ecosystem/agents/planner` |
-| `prompt.md` sha256 | `48608b988e0745870dcb1eb09670fd7587f995440963aedae4cd477d897579d9` |
+| `prompt.md` sha256 | `bc2522d457c4f1d0477e9909613b54f50a31d5017cd1cfcefbb2b7d16437e118` |
 | `agent.json` sha256 | `494a045e8344f70e244e7a1b7332533edd84fc81fbadf5f0e275631dc88ff4c5` |
 | Regenerate | `python agents/ide/scripts/import_daily_coder_agents.py` |
 

@@ -120,3 +120,50 @@ def test_legacy_import_preserves_known_and_unknown_exposure(tmp_path):
     assert row["accounting"]["usage_status"]=="unknown"
     assert row["accounting"]["reserved_usd"]>0
     assert engine.calls==0
+
+
+def test_known_tokens_remain_visible_during_tool_reconciliation(tmp_path):
+    class ToolReconciliation(Engine):
+        def execute(self,row,answers=None):
+            self.calls+=1
+            return {"status":"RECONCILIATION_REQUIRED","phase":"tool",
+                    "usage":{"tokens":8404,"usd":0.0,"usage_status":"reported","unknown":True},
+                    "artifacts":[]}
+    engine=ToolReconciliation();sup=supervisor(tmp_path,engine)
+    run=sup.create_run(sup.new_session()["session_id"],"daily-coder","read",tmp_path,limit_tokens=80000)
+    out=sup.execute(run["run_id"])
+    assert out["status"]=="RECONCILIATION_REQUIRED"
+    assert out["accounting"]["tokens"]==8404
+    assert out["accounting"]["reserved_tokens"]==80000-8404
+    assert out["accounting"]["usage_status"]=="unknown"
+    assert engine.calls==1
+
+
+def test_historical_read_recovery_is_audited_and_idempotent(tmp_path):
+    from daily_coder.state_store import StateStore
+    engine=Engine();sup=supervisor(tmp_path/".agentnexus",engine)
+    # The recovery interface resolves the native ledger inside its repository.
+    sup.repository=tmp_path
+    run=sup.create_run(sup.new_session()["session_id"],"daily-coder","read",tmp_path,limit_tokens=80000)
+    key=run["run_id"];sup.store.set_alias(key,key)
+    sup.store.begin_call(key,"outer-call",80000,5.0)
+    sup.store.finish_call("outer-call","unknown")
+    native_path=tmp_path/"agents/coding/daily-coder-ecosystem/.daily-coder/state.sqlite"
+    native=StateStore(native_path)
+    native.create(key,"read",str(tmp_path),"historical-pin",key+":create")
+    native.reserve_budget(key,"model-call","2026-10-20",12000,0.0,run_token_limit=80000,run_call_limit=12)
+    native.settle_budget_reservation("model-call",8404,0.0)
+    native.record_invocation(key,"master","DECIDE",0,0,"high","pinned",8222,182,0.0,100,"ok",None,"model-call")
+    native.begin_tool_operation("old-read",key,"master","DECIDE","filesystem.read",{"path":"hello_world.py"})
+    native.set_status(key,"RECONCILIATION_REQUIRED")
+    before=sup.recover_historical_read(key)
+    assert before["eligible"] and before["reported_tokens"]==8404
+    assert sup.store.accounting(key)["reserved_tokens"]==80000
+    after=sup.recover_historical_read(key,commit=True)
+    repeated=sup.recover_historical_read(key,commit=True)
+    assert after["already_closed"] and repeated["already_closed"]
+    assert native.tool_operation("old-read")["state"]=="abandoned"
+    assert native.tool_operation("old-read")["result"] is None
+    assert sup.status(key)["accounting"]["tokens"]==8404
+    assert sup.status(key)["accounting"]["reserved_tokens"]==0
+    assert len([event for event in sup.store.events(key) if event["kind"]=="historical_read_recovery"])==1

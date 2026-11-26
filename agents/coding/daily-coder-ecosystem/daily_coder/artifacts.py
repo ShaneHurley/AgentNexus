@@ -30,6 +30,16 @@ class ArtifactStore:
         if not path.exists(): return None
         return json.loads(path.read_text(encoding="utf-8")).get("payload")
 
+    def load_verified(self, run_id, kind):
+        rows = [r for r in self.state.artifacts(run_id) if r["kind"] == kind]
+        if not rows:
+            return None
+        record = rows[-1]
+        envelope = json.loads(Path(record["path"]).read_text(encoding="utf-8"))
+        if sha256_text(canonical_json(envelope)) != record["hash"]:
+            raise ValueError("artifact digest changed: " + kind)
+        return envelope["payload"]
+
     def load_all(self,run_id):
         out={}
         for row in self.state.artifacts(run_id):

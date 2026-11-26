@@ -4,7 +4,7 @@ from pathlib import Path
 from .models import Phase, RunStatus
 from .state_machine import allowed_transition
 
-SCHEMA_VERSION=6
+SCHEMA_VERSION=8
 
 class StateStore:
     """SQLite is the sole authority. Files are immutable evidence only."""
@@ -30,7 +30,7 @@ class StateStore:
             current=int(row[0]) if row else 1
             if current > SCHEMA_VERSION: raise ValueError("database schema is newer than this runtime")
             if current < SCHEMA_VERSION and self.path.is_file():
-                backup = self.path.with_name(self.path.name + ".pre-v6")
+                backup = self.path.with_name(self.path.name + f".pre-v{SCHEMA_VERSION}")
                 if not backup.exists():
                     with sqlite3.connect(backup) as target: c.backup(target)
                     backup.chmod(0o600)
@@ -45,6 +45,12 @@ class StateStore:
                 phase TEXT NOT NULL, tool TEXT NOT NULL, arguments TEXT NOT NULL,
                 plan_hash TEXT, path TEXT, expected_output_hash TEXT, state TEXT NOT NULL,
                 result TEXT, created REAL NOT NULL, updated REAL NOT NULL)""")
+            c.execute("""CREATE TABLE IF NOT EXISTS provider_turns(
+                idem_key TEXT PRIMARY KEY, run_id TEXT NOT NULL, role TEXT NOT NULL,
+                phase TEXT NOT NULL, lane INTEGER NOT NULL, turn INTEGER NOT NULL,
+                response TEXT NOT NULL, created REAL NOT NULL)""")
+            c.execute("CREATE INDEX IF NOT EXISTS idx_provider_turns_run ON provider_turns(run_id,role,phase,lane,turn)")
+            c.execute("CREATE TABLE IF NOT EXISTS receipt_grants(run_id TEXT, role TEXT, operation_id TEXT, result_hash TEXT, PRIMARY KEY(run_id,role,operation_id))")
             c.execute("INSERT INTO schema_meta VALUES('version',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",(str(SCHEMA_VERSION),))
             c.execute("CREATE INDEX IF NOT EXISTS idx_runs_updated ON runs(updated DESC)")
     def _migrate_v2(self,c):
@@ -188,6 +194,61 @@ class StateStore:
         with self._connect() as c:
             return [dict(row) for row in c.execute("SELECT * FROM tool_operations WHERE run_id=? AND state='pending'",(run_id,))]
 
+    def completed_tool_operations(self,run_id,*,limit=None):
+        if limit is not None and (type(limit) is not int or not 1<=limit<=10000):
+            raise ValueError("invalid completed-operation limit")
+        with self._connect() as c:
+            query="SELECT * FROM tool_operations WHERE run_id=? AND state='completed' ORDER BY created"
+            return [dict(row) for row in c.execute(query+(' LIMIT ?' if limit else ''),
+                                                   (run_id,limit) if limit else (run_id,))]
+
+    def grant_receipt(self,run_id,role,operation_id,result_hash):
+        with self._connect() as c:
+            c.execute("INSERT OR IGNORE INTO receipt_grants VALUES(?,?,?,?)",(run_id,role,operation_id,result_hash))
+
+    def receipt_grant(self,run_id,role,operation_id):
+        with self._connect() as c:
+            row=c.execute("SELECT result_hash FROM receipt_grants WHERE run_id=? AND role=? AND operation_id=?",
+                          (run_id,role,operation_id)).fetchone()
+            return row[0] if row else None
+
+    def abandon_historical_read_and_cancel(self,run_id,operation_id,expected_tokens):
+        """Close a proven idle legacy read without inventing a historical result.
+
+        The caller owns the supervisor and native run locks. The disposition,
+        cancellation, and evidence event commit in one native transaction.
+        """
+        with self._lock,self._connect() as c:
+            c.execute("BEGIN IMMEDIATE")
+            row=c.execute("SELECT status FROM runs WHERE run_id=?",(run_id,)).fetchone()
+            if not row: raise KeyError(run_id)
+            operation=c.execute("SELECT * FROM tool_operations WHERE operation_id=? AND run_id=?",(operation_id,run_id)).fetchone()
+            if not operation or operation["tool"]!="filesystem.read" or operation["result"] is not None:
+                raise ValueError("historical read identity or result changed")
+            if row["status"]=="CANCELLED" and operation["state"]=="abandoned":
+                return {"run_id":run_id,"operation_id":operation_id,"tokens":expected_tokens,"status":"CANCELLED"}
+            if row["status"]!="RECONCILIATION_REQUIRED" or operation["state"]!="pending":
+                raise ValueError("historical run is not in the inspected reconciliation state")
+            pending=c.execute("SELECT COUNT(*) FROM tool_operations WHERE run_id=? AND state='pending'",(run_id,)).fetchone()[0]
+            active_budget=c.execute("SELECT COUNT(*) FROM budget_reservations WHERE run_id=? AND state='reserved'",(run_id,)).fetchone()[0]
+            active_jobs=c.execute("SELECT COUNT(*) FROM jobs WHERE run_id=? AND state IN ('pending','running','cancel_requested')",(run_id,)).fetchone()[0]
+            active_approval=c.execute("SELECT COUNT(*) FROM approvals WHERE run_id=? AND state='pending'",(run_id,)).fetchone()[0]
+            if pending!=1 or active_budget or active_jobs or active_approval:
+                raise ValueError("historical run has another unresolved operation")
+            usage=c.execute("SELECT COALESCE(SUM(input_tokens+output_tokens),0),COUNT(*) FROM invocations WHERE run_id=? AND status='ok'",(run_id,)).fetchone()
+            other_invocations=c.execute("SELECT COUNT(*) FROM invocations WHERE run_id=? AND status!='ok'",(run_id,)).fetchone()[0]
+            reservations=c.execute("SELECT COALESCE(SUM(actual_tokens),0),COUNT(*) FROM budget_reservations WHERE run_id=? AND state='settled'",(run_id,)).fetchone()
+            if other_invocations or usage[1]!=reservations[1] or usage[0]!=reservations[0] or usage[0]!=expected_tokens:
+                raise ValueError("historical native usage is not fully settled")
+            now=time.time()
+            c.execute("UPDATE tool_operations SET state='abandoned',updated=? WHERE operation_id=? AND state='pending'",(now,operation_id))
+            c.execute("UPDATE runs SET status='CANCELLED',updated=? WHERE run_id=?",(now,run_id))
+            c.execute("INSERT OR IGNORE INTO events(run_id,old_phase,new_phase,kind,payload,idem_key,created) VALUES(?,?,?,?,?,?,?)",
+                      (run_id,None,c.execute("SELECT phase FROM runs WHERE run_id=?",(run_id,)).fetchone()[0],
+                       "recovery_abandoned_read",json.dumps({"operation_id":operation_id,"disposition":"abandoned_without_result","reported_tokens":expected_tokens},sort_keys=True),
+                       f"{run_id}:recovery:abandon:{operation_id}",now))
+            return {"run_id":run_id,"operation_id":operation_id,"tokens":expected_tokens,"status":"CANCELLED"}
+
     def set_status(self,run_id,status):
         with self._lock,self._connect() as c:
             c.execute("BEGIN IMMEDIATE")
@@ -240,7 +301,7 @@ class StateStore:
             return [dict(r) for r in c.execute("SELECT * FROM artifacts WHERE run_id=? ORDER BY created",(run_id,))]
 
     # --- audit --------------------------------------------------------
-    def record_invocation(self,run_id,role,phase,lane,turn,tier,model,it,ot,usd,latency_ms,status,error,idem_key):
+    def record_invocation(self,run_id,role,phase,lane,turn,tier,model,it,ot,usd,latency_ms,status,error,idem_key,*,response=None):
         with self._lock,self._connect() as c:
             c.execute("BEGIN IMMEDIATE")
             cur=c.execute("INSERT OR IGNORE INTO invocations(run_id,role,phase,lane,turn,tier,model,input_tokens,output_tokens,est_usd,latency_ms,status,error,idem_key,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -249,9 +310,20 @@ class StateStore:
                 return False
             c.execute("UPDATE runs SET est_usd=est_usd+?,updated=? WHERE run_id=?",(usd,time.time(),run_id))
             if status=="ok":
+                if response is None:
+                    # Legacy callers remain supported, but their intermediate
+                    # responses cannot be replayed after an interruption.
+                    pass
+                else:
+                    c.execute("INSERT INTO provider_turns VALUES(?,?,?,?,?,?,?,?)",
+                              (idem_key,run_id,role,phase,lane,turn,json.dumps(response,sort_keys=True),time.time()))
                 c.execute("INSERT INTO usage VALUES(?,?,?,?,?) ON CONFLICT(run_id,role) DO UPDATE SET calls=calls+1,input_tokens=input_tokens+excluded.input_tokens,output_tokens=output_tokens+excluded.output_tokens",
                           (run_id,role,1,it,ot))
             return True
+    def provider_turn(self,idem_key):
+        with self._connect() as c:
+            row=c.execute("SELECT response FROM provider_turns WHERE idem_key=?",(idem_key,)).fetchone()
+            return json.loads(row[0]) if row else None
     def record_tool_call(self,run_id,role,phase,tool,arguments,decision,reason=None,result_hash=None,duration_ms=0,
                          result_summary=None):
         with self._lock,self._connect() as c:
@@ -311,6 +383,12 @@ class StateStore:
         with self._connect() as c:
             r=c.execute("SELECT state FROM approvals WHERE run_id=? AND kind=? AND subject_hash IS ?",(run_id,kind,subject_hash)).fetchone()
             return r[0] if r else None
+    def approval_record(self,run_id,kind,subject_hash):
+        """Return the durable decision, including actor and decision time."""
+        with self._connect() as c:
+            row=c.execute("SELECT run_id,kind,subject_hash,state,actor,created,decided FROM approvals "
+                          "WHERE run_id=? AND kind=? AND subject_hash IS ?",(run_id,kind,subject_hash)).fetchone()
+            return dict(row) if row else None
     def pending_approvals(self):
         with self._connect() as c:
             return [dict(r) for r in c.execute("SELECT * FROM approvals WHERE state='pending' ORDER BY created")]
@@ -406,8 +484,11 @@ class StateStore:
                     raise ValueError("run spend reservation exceeds configured limit")
             run_reserved=c.execute("SELECT COALESCE(SUM(estimated_tokens),0),COUNT(*) FROM budget_reservations "
                                    "WHERE run_id=? AND state='reserved'",(run_id,)).fetchone()
-            if int(usage[1])+int(run_reserved[0])+estimated_tokens>run_token_limit:
-                raise ValueError("run token reservation exceeds profile budget")
+            remaining = run_token_limit - int(usage[1]) - int(run_reserved[0])
+            if estimated_tokens > remaining:
+                exc = ValueError(f"run token reservation exceeds profile budget (requested {estimated_tokens}, remaining {remaining})")
+                exc.remaining_tokens = remaining
+                raise exc
             if int(usage[0])+int(run_reserved[1])+1>run_call_limit:
                 raise ValueError("run call reservation exceeds profile budget")
 
@@ -423,7 +504,7 @@ class StateStore:
             c.execute("INSERT INTO budget_reservations(reservation_id,run_id,day,estimated_tokens,estimated_usd,state,created,updated) "
                       "VALUES(?,?,?,?,?,'reserved',?,?)",
                       (reservation_id,run_id,day,estimated_tokens,estimated_usd,now,now))
-            return {"reserved":estimated_tokens,"est_usd":estimated_usd,"reused":False}
+            return {"reserved":estimated_tokens,"est_usd":estimated_usd,"reused":False,"remaining_tokens_before":remaining}
 
     def release_budget_reservation(self,reservation_id):
         with self._lock,self._connect() as c:

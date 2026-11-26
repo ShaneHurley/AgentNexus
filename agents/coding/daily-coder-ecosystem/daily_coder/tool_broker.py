@@ -7,6 +7,14 @@ from agent_core.isolation import DockerRunner, IsolationUnavailable
 
 class ToolDenied(PermissionError): pass
 
+class ToolExecutionError(RuntimeError):
+    """A known failed built-in read; carries no uncertain side effects."""
+    def __init__(self, code, message, *, operation_id=None, replayed=False):
+        super().__init__(message)
+        self.code = code
+        self.operation_id = operation_id
+        self.replayed = replayed
+
 DEFAULT_COMMAND_ALLOW=["python","python3","py","pytest","npm","npx","node","go","cargo","dotnet","git","make","ruff","mypy"]
 SECRET_PATTERNS=[re.compile(r"(?i)\b(api[-_ ]?key|secret|password|passwd|token|bearer|authorization)\b\s*[:=]\s*\S+"),
                  re.compile(r"\b(sk-|ghp_|gho_|xox[baprs]-)[A-Za-z0-9_\-]{10,}"),
@@ -60,7 +68,16 @@ class ToolBroker:
         deny=self.policy.get("path_policy",{}).get("deny",[])
         if any(fnmatch.fnmatch(rel,g) for g in deny): raise ToolDenied("path denied by policy")
         if write and self.policy.get("path_policy",{}).get("write_requires_plan_allowlist",True):
-            if not plan_allowlist or not any(fnmatch.fnmatch(rel,g) for g in plan_allowlist):
+            normalized=[]
+            for entry in plan_allowlist or ():
+                if not isinstance(entry,str) or not entry or ".." in Path(entry).parts:
+                    raise ToolDenied("invalid approved plan path")
+                pattern=Path(entry)
+                if pattern.is_absolute():
+                    try: pattern=pattern.relative_to(self.repo)
+                    except ValueError as exc: raise ToolDenied("approved plan path escapes repository") from exc
+                normalized.append(pattern.as_posix())
+            if not normalized or not any(fnmatch.fnmatch(rel,g) for g in normalized):
                 raise ToolDenied("write path not in approved plan allowlist")
         return p
 
@@ -79,9 +96,20 @@ class ToolBroker:
             target=self.safe_path(args.get("path","."),tool in {"filesystem.write","patch.apply"},plan_allowlist)
             try: self.authority.tool(role,tool,target=target,write=tool in {"filesystem.write","patch.apply"})
             except ContractDenied as exc: raise ToolDenied(str(exc)) from exc
-        if tool=="filesystem.read" and args.get("view")=="outline":
-            from agent_core.efficiency_tools import repo_outline
-            return repo_outline(target,self.authority.effective(role))
+        if tool=="filesystem.read":
+            if tool in self._extra:
+                raise ToolDenied("typed built-in operations cannot be replaced by plugin callbacks")
+            try:
+                if args.get("view")=="outline":
+                    from agent_core.efficiency_tools import repo_outline
+                    return repo_outline(target,self.authority.effective(role))
+                return self._t_filesystem_read(args,plan_allowlist)
+            except ToolDenied:
+                raise
+            except (FileNotFoundError,IsADirectoryError,PermissionError) as exc:
+                code = ("file_not_found" if isinstance(exc,FileNotFoundError) else
+                        "is_a_directory" if isinstance(exc,IsADirectoryError) else "permission_denied")
+                raise ToolExecutionError(code,"Built-in filesystem read failed: "+code) from exc
         if tool in self._extra:
             if tool.startswith(("filesystem.","patch.","repository.")):
                 raise ToolDenied("typed built-in operations cannot be replaced by plugin callbacks")
@@ -138,7 +166,17 @@ class ToolBroker:
         if p.exists():
             if not expected: raise ToolDenied("expected_sha256 is required when overwriting an existing file")
             if expected!=file_sha(p): raise ToolDenied("file changed since it was read; re-read before writing")
-        p.parent.mkdir(parents=True,exist_ok=True); p.write_text(a["content"],encoding="utf-8")
+        elif expected:
+            raise ToolDenied("expected file disappeared before writing")
+        p.parent.mkdir(parents=True,exist_ok=True)
+        if expected:
+            p.write_text(a["content"],encoding="utf-8")
+        else:
+            try:
+                with p.open("x",encoding="utf-8") as destination:
+                    destination.write(a["content"])
+            except FileExistsError as exc:
+                raise ToolDenied("target appeared before create") from exc
         return {"path":a["path"],"bytes":len(a["content"]),"sha256":file_sha(p)}
     def _t_patch_apply(self,a,plan_allowlist=None):
         p=self.safe_path(a["path"],True,plan_allowlist); original=p.read_text(encoding="utf-8")

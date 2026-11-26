@@ -47,6 +47,7 @@ def main(argv=None):
 
     approve=sub.add_parser('approve'); approve.add_argument('run_id')
     approve.add_argument('--kind',default='plan'); approve.add_argument('--actor',default='cli-user')
+    approve.add_argument('--plan-hash',help='Exact reviewed plan hash shown by status')
     approve.add_argument('--reject',action='store_true'); approve.add_argument('--note')
 
     pending=sub.add_parser('pending')
@@ -116,22 +117,44 @@ def main(argv=None):
     if a.cmd=='doctor':
         print(json.dumps({'python':'ok','tree_errors':validate_tree(root()),'runtime':str(runtime()),
                           'providers':list(PROVIDERS),'secrets':SecretStore(runtime()/'secrets.json').list()},indent=2)); return
+    if a.cmd in {'cancel','status','approve','resume'}:
+        try: selected_run=store.get(a.run_id)
+        except KeyError:
+            print(json.dumps({'ok':False,'error':'run_not_found','run_id':a.run_id,
+                              'detail':'Use daily-coder runs to list actual run IDs.'}))
+            return 3
     if a.cmd=='cancel':
         print(json.dumps(store.request_cancel(a.run_id),indent=2)); return 0
     if a.cmd=='status':
-        row=store.get(a.run_id)
+        row=selected_run
         row['pending_approvals']=[x for x in store.pending_approvals() if x['run_id']==a.run_id]
         row['jobs']=store.jobs(a.run_id)
+        if row['status']=='WAITING_HUMAN' and row.get('plan_hash') and any(
+                approval['kind']=='plan' and approval['subject_hash']==row['plan_hash']
+                for approval in row['pending_approvals']):
+            row['next_action']={'kind':'approve_plan','plan_hash':row['plan_hash'],
+                                'command':f'daily-coder approve {a.run_id} --kind plan --plan-hash {row["plan_hash"]} --actor HUMAN_NAME'}
+        elif row['status']=='RECONCILIATION_REQUIRED':
+            row['next_action']={'kind':'inspect_recovery','detail':'Do not resume; inspect the unresolved operation and exposure through the supervised recovery interface.'}
+        elif row['status']=='ACTIVE':
+            row['next_action']={'kind':'resume','command':f'daily-coder resume {a.run_id}'}
         print(json.dumps(row,indent=2,default=str)); return
     if a.cmd=='runs':
         print(json.dumps(store.list_runs(a.limit),indent=2,default=str)); return
     if a.cmd=='pending':
         print(json.dumps(store.pending_approvals(),indent=2,default=str)); return
     if a.cmd=='approve':
-        row=store.get(a.run_id)
-        ok=store.decide_approval(a.run_id,a.kind,row.get('plan_hash'),'rejected' if a.reject else 'approved',a.actor,a.note)
+        row=selected_run
+        if (a.kind!='plan' or row['status']!='WAITING_HUMAN' or not row.get('plan_hash')
+                or (a.plan_hash is not None and a.plan_hash!=row['plan_hash'])
+                or store.approval_state(a.run_id,'plan',row.get('plan_hash'))!='pending'):
+            print(json.dumps({'ok':False,'error':'approval_unavailable','run_id':a.run_id,
+                              'detail':'No matching pending reviewed plan exists; inspect daily-coder status.'}))
+            return 3
+        ok=store.decide_approval(a.run_id,a.kind,row['plan_hash'],'rejected' if a.reject else 'approved',a.actor,a.note)
         print(json.dumps({'run_id':a.run_id,'kind':a.kind,'decided':ok,
-                          'state':store.approval_state(a.run_id,a.kind,row.get('plan_hash'))},indent=2)); return
+                          'plan_hash':row['plan_hash'],
+                          'state':store.approval_state(a.run_id,a.kind,row['plan_hash'])},indent=2)); return
     if a.cmd=='jobs':
         print(json.dumps(store.jobs(a.run_id,a.active),indent=2,default=str)); return
     if a.cmd=='job':
@@ -183,6 +206,10 @@ def main(argv=None):
                    port=a.port or server_cfg.get('port',8765),token=a.token,
                    auth_required=server_cfg.get('auth_required',True)); return
 
+    if a.cmd=='resume' and selected_run['status']=='RECONCILIATION_REQUIRED':
+        print(json.dumps({'ok':False,'error':'reconciliation_required','run_id':a.run_id,
+                          'detail':'Inspect recovery; ordinary resume would risk duplicate external work.'}))
+        return 3
     orch=_orchestrator(a,store)
     try:
         result=orch.start(a.request,a.repo) if a.cmd=='run' else orch.run(a.run_id)

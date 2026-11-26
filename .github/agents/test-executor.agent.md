@@ -40,18 +40,18 @@ IDE projection is **read-only**. Side effects and audited writes happen only in 
 
 ## Runtime prompt (SSOT — load on invoke)
 
-Summary: Run approved tests and interpret raw results skeptically.
+Summary: When supplied, `approval_evidence` and `audited_execution_evidence` are bounded runtime records. Check their timestamps, file scope, command output, and exit codes; do not treat a matching hash alone as approval. Saved tool receipts can be expanded without rerunning a command.
 
 When **this agent** is invoked, read the full runtime instructions from SSOT (not at picker/resident load):
 
-`load-on-invoke:daily-coder-ecosystem/agents/test_executor/prompt.md` (sha256 `b5ed42f38e61a3782445bf9487327a00c515292685c8cf6000929d85c6f5b6f7`)
+`load-on-invoke:daily-coder-ecosystem/agents/test_executor/prompt.md` (sha256 `e51fa034d8391c3ea71db0274b447fb336e3bb5bd64219fc507065f1e031a4aa`)
 
 ## Projection SSOT
 
 | Field | Value |
 |-------|-------|
 | Agent directory | `daily-coder-ecosystem/agents/test_executor` |
-| `prompt.md` sha256 | `b5ed42f38e61a3782445bf9487327a00c515292685c8cf6000929d85c6f5b6f7` |
+| `prompt.md` sha256 | `e51fa034d8391c3ea71db0274b447fb336e3bb5bd64219fc507065f1e031a4aa` |
 | `agent.json` sha256 | `1f7df55bb868119515caadd9b3435f1b9886be533305f4d047ba9dabb744c0d6` |
 | Regenerate | `python agents/ide/scripts/import_daily_coder_agents.py` |
 

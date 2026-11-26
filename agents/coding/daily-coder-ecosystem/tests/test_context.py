@@ -96,6 +96,13 @@ class TestRoleInputs(unittest.TestCase):
         self.assertEqual(val["_chars"], len(blob))
         self.assertEqual(len(val["preview"]), MAX_FIELD_CHARS)
 
+    def test_implementer_receives_review_in_addition_to_hash(self):
+        packet={"ORIGINAL_REQUEST":"create hello world","plan_hash":"abc",
+                "plan_review":{"verdict":"pass","findings":[]},"plan_slice":[{"file":"hello_world.py"}]}
+        sliced=build_packet("implementer",packet)
+        self.assertEqual(sliced["plan_review"],packet["plan_review"])
+        self.assertEqual(sliced["plan_hash"],"abc")
+
     def test_digest_helpers_respect_digest_chars(self):
         huge_plan = {
             "change_units": [{"id": f"u{i}", "summary": "s" * 200} for i in range(50)],

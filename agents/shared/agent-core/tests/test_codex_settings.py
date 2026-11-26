@@ -46,6 +46,8 @@ def test_unknown_fields_and_symlink_configuration_deny(tmp_path):
 def test_reviewed_updated_version_requires_its_own_pins(tmp_path):
     configure(tmp_path,{**PINS,"version":"codex-cli 0.162.0-alpha.17.2"},confirmed=True,provider_factory=Ready)
     assert load_settings(tmp_path,provider_factory=Ready)["codex_configuration"]["version"]=="codex-cli 0.162.0-alpha.17.2"
+    configure(tmp_path,{**PINS,"version":"codex-cli 0.163.0-alpha.10.2"},confirmed=True,provider_factory=Ready)
+    assert load_settings(tmp_path,provider_factory=Ready)["codex_configuration"]["version"]=="codex-cli 0.163.0-alpha.10.2"
     with pytest.raises(ValueError):configure(tmp_path,{**PINS,"version":"codex-cli future"},confirmed=True,provider_factory=Ready)
 
 def test_cli_provider_failure_is_structured_not_traceback(tmp_path,capsys,monkeypatch):
@@ -53,7 +55,7 @@ def test_cli_provider_failure_is_structured_not_traceback(tmp_path,capsys,monkey
     from agent_core.providers.http import ProviderError
     from agent_core.nexus_cli import main
     def failure(*args,**kwargs):raise ProviderError("private diagnostic",category="configuration",remote_acceptance="rejected")
-    monkeypatch.setattr(settings,"load_settings",failure)
+    monkeypatch.setattr(settings,"inspect_readiness",failure)
     assert main(["--repository",str(tmp_path),"codex","inspect"])==3
     value=json.loads(capsys.readouterr().out)
     assert value["error"]=="ProviderError" and value["category"]=="configuration"

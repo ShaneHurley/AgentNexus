@@ -1,5 +1,6 @@
 import json
 import os
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -13,11 +14,23 @@ INSTALL = ROOT / 'install.py'
 
 
 def call(script, *args, cwd, data=None):
-    env = dict(os.environ, SIMPLEIDE_PROJECT=str(cwd), SIMPLEIDE_HOME=str(cwd / 'shared'), HOME=str(cwd / 'isolated-home'),
-               GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1', SIMPLEIDE_STORE='')
-    return subprocess.run([sys.executable, str(script), *args], cwd=cwd, env=env,
-                          text=True, input=json.dumps(data) if data is not None else None,
-                          capture_output=True)
+    env = dict(os.environ, SIMPLEIDE_PROJECT=str(cwd), SIMPLEIDE_HOME=str(cwd / 'shared'),
+               HOME=str(cwd / 'isolated-home'), GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
+               SIMPLEIDE_STORE='', LC_ALL='C.UTF-8', TZ='UTC')
+    timeout = float(os.environ.get('SX_TEST_TIMEOUT', '120'))
+    proc = subprocess.Popen([sys.executable, str(script), *args], cwd=cwd, env=env, text=True,
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            start_new_session=True)
+    try:
+        out, err = proc.communicate(input=json.dumps(data) if data is not None else None, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+        raise subprocess.TimeoutExpired(proc.args, timeout)
+    return subprocess.CompletedProcess(proc.args, proc.returncode, out, err)
 
 
 class Commands(unittest.TestCase):

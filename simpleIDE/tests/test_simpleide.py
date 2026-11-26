@@ -1,6 +1,7 @@
 """Run: python3 -m unittest discover -s tests -v   (from the simpleIDE folder)"""
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -15,10 +16,25 @@ except ImportError:  # Python < 3.11
 
 
 def run(script, *args, cwd=None, env=None, input=None):
-    e = dict(os.environ, **(env or {}))
-    r = subprocess.run([sys.executable, str(script), *args], cwd=cwd, env=e,
-                       capture_output=True, text=True, input=input)
-    return r.returncode, r.stdout + r.stderr
+    base = Path(cwd) if cwd is not None else Path(tempfile.gettempdir()) / "simpleide-test"
+    e = dict(os.environ, HOME=str(base / "isolated-home"), SIMPLEIDE_HOME=str(base / "shared"),
+             GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", SIMPLEIDE_STORE="",
+             LC_ALL="C.UTF-8", TZ="UTC")
+    e.update(env or {})
+    timeout = float(os.environ.get("SX_TEST_TIMEOUT", "120"))
+    proc = subprocess.Popen([sys.executable, str(script), *args], cwd=cwd, env=e, text=True,
+                            stdin=subprocess.PIPE if input is not None else None,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        out, _ = proc.communicate(input=input, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.wait()
+        raise subprocess.TimeoutExpired(proc.args, timeout)
+    return proc.returncode, out
 
 
 class Mem(unittest.TestCase):

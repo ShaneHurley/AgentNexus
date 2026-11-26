@@ -32,6 +32,7 @@ Local rules occupy one managed block in `AGENTS.md`; Claude gets an import. Both
 python3 .simpleide/sx.py mem search 'export timeout' --host codex --session SESSION
 python3 .simpleide/sx.py task start export --size MEDIUM --mode checks_required --goal 'Fix export' --criteria 'CSV includes all rows in order'
 python3 .simpleide/sx.py task bind export --request P1
+python3 .simpleide/sx.py check --preflight
 python3 .simpleide/sx.py check --task export
 python3 .simpleide/sx.py scope --base HEAD --allow 'src/**' --allow 'tests/**'
 python3 .simpleide/sx.py pack --task export --base HEAD

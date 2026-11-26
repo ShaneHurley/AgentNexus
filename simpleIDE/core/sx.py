@@ -1199,7 +1199,8 @@ def check_cmd(root, name, task):
                 if code:
                     con.execute("UPDATE run SET check_failures=check_failures+1 WHERE task=?", (task,))
         failed |= code != 0
-        messages.append(f"{n}: {status} ({duration:.2f}s; exit {code})")
+        broken = f" (broken: exit {code}; run sx check --preflight)" if code in (126, 127) else ""
+        messages.append(f"{n}: {status} ({duration:.2f}s; exit {code}){broken}")
         if code:
             with artifact.open(errors="replace") as output:
                 count = 0
@@ -2516,7 +2517,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="sx.py")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("mem")
-    c = sub.add_parser("check"); c.add_argument("name", nargs="?"); c.add_argument("--task", default="")
+    c = sub.add_parser("check"); c.add_argument("name", nargs="?"); c.add_argument("--task", default=""); c.add_argument("--preflight", action="store_true")
     s = sub.add_parser("scope"); s.add_argument("--base", required=True); s.add_argument("--allow", action="append", default=[])
     p = sub.add_parser("pack"); p.add_argument("--task", required=True); p.add_argument("--base", required=True); p.add_argument("--allow", action="append", default=[])
     w = sub.add_parser("worktree"); w.add_argument("action", choices=("add", "merge", "clean", "reconcile")); w.add_argument("slug"); w.add_argument("piece", nargs="?"); w.add_argument("--discard", action="store_true"); w.add_argument("--apply", action="store_true")
@@ -2590,7 +2591,16 @@ def main(argv=None):
     try:
         if args.cmd == "mem": return mem_main(rest)
         if rest: ap.error("unrecognized arguments: " + " ".join(rest))
-        if args.cmd == "check": return check_cmd(root, args.name, args.task)
+        if args.cmd == "check":
+            if args.preflight:
+                try:
+                    sys.path.insert(0, str(Path(__file__).resolve().parent))
+                    import preflight
+                except ImportError:
+                    print("preflight module missing; rerun install.py")
+                    return 2
+                return preflight.preflight_cmd(root, args.name, args.task, check_config, store_root, sha)
+            return check_cmd(root, args.name, args.task)
         if args.cmd == "scope": return scope_cmd(root, args.base, args.allow)
         if args.cmd == "pack": return pack_cmd(root, args.task, args.base, args.allow)
         if args.cmd == "worktree": return worktree_cmd(root, args.action, args.slug, args.piece, args.discard, args.apply)

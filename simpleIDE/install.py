@@ -490,7 +490,7 @@ def install_plan(args):
         else: ins.write(path,text)
 
     # Runtime stays available on last-host uninstall; memory is never an owned asset.
-    for name in ("sx.py", "mem.py", "legacy-owned-hashes.json"):
+    for name in ("sx.py", "mem.py", "preflight.py", "legacy-owned-hashes.json"):
         owned(mem_dir / name, (SRC / "core" / name).read_text(), hosts)
     owned(mem_dir / "models.json",json.dumps(models,indent=2)+"\n",hosts)
     if not args.is_global:

@@ -10,7 +10,9 @@ Run `python3 sx.py -h` for commands.
 """
 import argparse
 import ast
+import base64
 from contextlib import contextmanager
+from decimal import Decimal, InvalidOperation, localcontext
 import math
 import fnmatch
 import hashlib
@@ -150,8 +152,8 @@ def store_root(root):
     return target
 
 
-def ledger(root):
-    return connect(store_root(root) / ".simpleide/project.db")
+def ledger(root, *, timeout=30):
+    return connect(store_root(root) / ".simpleide/project.db", role="project", timeout=timeout)
 
 
 def identity(con):
@@ -197,37 +199,116 @@ def sql_script(con, script):
         con.execute(statement)
 
 
-def connect(path):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(str(path), timeout=30)
-    con.row_factory = sqlite3.Row
+PROJECT_SCHEMA = """
+CREATE TABLE task_plan (
+ task TEXT NOT NULL REFERENCES run(task), revision INTEGER NOT NULL CHECK(revision>0),
+ digest TEXT NOT NULL, payload BLOB NOT NULL,
+ PRIMARY KEY(task,revision), UNIQUE(task,digest)
+);
+CREATE TABLE task_closure (
+ task TEXT PRIMARY KEY REFERENCES run(task), digest TEXT NOT NULL UNIQUE,
+ intent BLOB NOT NULL, payload BLOB NOT NULL, markdown TEXT NOT NULL
+);
+CREATE TABLE task_waiver (
+ task TEXT NOT NULL, plan_digest TEXT NOT NULL, requirement TEXT NOT NULL,
+ candidate TEXT NOT NULL, decision_id INTEGER NOT NULL REFERENCES rec(id) ON DELETE RESTRICT,
+ observation_id INTEGER REFERENCES check_obs(id) ON DELETE RESTRICT, missing_state TEXT,
+ reason TEXT NOT NULL CHECK(length(trim(reason))>0), actor TEXT NOT NULL,
+ FOREIGN KEY(task,plan_digest) REFERENCES task_plan(task,digest),
+ CHECK((observation_id IS NOT NULL AND missing_state IS NULL)
+    OR (observation_id IS NULL AND missing_state IS NOT NULL AND missing_state='missing')),
+ UNIQUE(task,plan_digest,requirement,candidate)
+);
+CREATE TABLE usage_receipt (
+ source TEXT NOT NULL, scope TEXT NOT NULL, receipt TEXT NOT NULL, metric TEXT NOT NULL,
+ task TEXT NOT NULL REFERENCES run(task), payload BLOB NOT NULL,
+ PRIMARY KEY(source,scope,receipt,metric)
+);
+CREATE TABLE nexus_intent (
+ task TEXT NOT NULL, plan_digest TEXT NOT NULL, operation TEXT NOT NULL,
+ request BLOB NOT NULL, run_id TEXT, created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(task,operation), FOREIGN KEY(task,plan_digest) REFERENCES task_plan(task,digest)
+);
+CREATE TABLE nexus_observation (
+ task TEXT NOT NULL, plan_digest TEXT NOT NULL, digest TEXT NOT NULL,
+ payload BLOB NOT NULL, observed TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(task,plan_digest,digest),
+ FOREIGN KEY(task,plan_digest) REFERENCES task_plan(task,digest)
+);
+CREATE TABLE task_verdict (
+ id INTEGER PRIMARY KEY, closure TEXT NOT NULL REFERENCES task_closure(digest),
+ actor TEXT NOT NULL, judgment TEXT NOT NULL, evidence TEXT NOT NULL,
+ previous INTEGER REFERENCES task_verdict(id), ts TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE(closure,actor,judgment,evidence)
+);
+ALTER TABLE check_obs ADD COLUMN plan_digest TEXT;
+ALTER TABLE check_obs ADD COLUMN evidence_sha256 TEXT;
+CREATE TRIGGER protect_v1_start BEFORE INSERT ON check_obs WHEN new.plan_digest IS NULL BEGIN
+ SELECT RAISE(ABORT,'legacy check writer must restart');
+END;
+CREATE TRIGGER protect_v1_finish BEFORE UPDATE ON check_obs WHEN old.plan_digest IS NULL BEGIN
+ SELECT RAISE(ABORT,'legacy check writer must restart');
+END;
+"""
+
+
+def backup_store(path, version):
+    backup = path.with_name(path.name + ".pre-v%d-%s.bak" % (version, uuid.uuid4().hex))
+    source = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=30)
+    dest = sqlite3.connect(str(backup))
     try:
+        source.backup(dest)
+    finally:
+        source.close()
+        dest.close()
+
+
+def connect(path, *, role, migrate=False, timeout=30):
+    path = Path(path).resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(str(path), timeout=timeout)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys=ON")
+    try:
+        version = con.execute("PRAGMA user_version").fetchone()[0]
+        if role == "project" and version == 2:
+            store_role = con.execute("SELECT value FROM meta WHERE key='store_role'").fetchone()
+            if not store_role or store_role[0] != role:
+                raise ValueError("simpleIDE store role mismatch")
+            return con
         with con:
             con.execute("BEGIN IMMEDIATE")
             tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             version = con.execute("PRAGMA user_version").fetchone()[0]
-            if version > SCHEMA_VERSION:
+            if tables and "rec" not in tables and not tables <= {"run", "dispatch", "search_log", "sqlite_sequence"}:
+                raise ValueError("unrecognized simpleIDE store")
+            if "document_source" in tables and role != "catalog":
+                raise ValueError("documentation catalog cannot be opened as a ledger")
+            if version and not {"rec", "run", "meta", "check_obs"} <= tables:
+                raise ValueError("unrecognized simpleIDE store")
+            if "meta" in tables:
+                stored_role = con.execute("SELECT value FROM meta WHERE key='store_role'").fetchone()
+                if stored_role and stored_role[0] != role:
+                    raise ValueError("simpleIDE store role mismatch")
+            if version > (2 if role == "project" else SCHEMA_VERSION):
                 raise ValueError("store schema is newer than this runtime")
             if version < SCHEMA_VERSION:
                 if tables:
-                    backup = path.with_name(path.name + ".pre-v%d-%s.bak" % (SCHEMA_VERSION, uuid.uuid4().hex))
-                    source = sqlite3.connect(str(path), timeout=30)
-                    dest = sqlite3.connect(str(backup))
-                    try:
-                        source.backup(dest)
-                    finally:
-                        source.close(); dest.close()
+                    backup_store(path, SCHEMA_VERSION)
                 if "rec" in tables:
                     for trigger in ("rec_ai", "rec_ad", "rec_au"):
                         con.execute("DROP TRIGGER IF EXISTS " + trigger)
                     con.execute("DROP TABLE IF EXISTS rec_fts")
+                    sequence = (con.execute("SELECT seq FROM sqlite_sequence WHERE name='rec'").fetchone()
+                                if "sqlite_sequence" in tables else None)
                     old_columns = [r[1] for r in con.execute("PRAGMA table_info(rec)")]
                     con.execute("ALTER TABLE rec RENAME TO rec_legacy")
                     sql_script(con, SCHEMA[:SCHEMA.index("CREATE INDEX")])
                     columns = ",".join(old_columns)
                     con.execute("INSERT INTO rec(" + columns + ") SELECT " + columns + " FROM rec_legacy")
                     con.execute("DROP TABLE rec_legacy")
+                    if sequence:
+                        con.execute("UPDATE sqlite_sequence SET seq=max(seq,?) WHERE name='rec'", (sequence[0],))
                 sql_script(con, SCHEMA)
                 additions = {
                     "rec": {"uses": "INTEGER NOT NULL DEFAULT 0", "host": "TEXT NOT NULL DEFAULT ''",
@@ -262,6 +343,14 @@ CREATE TABLE hook_observation(id INTEGER PRIMARY KEY, host TEXT, session_id TEXT
                 con.execute("INSERT INTO meta VALUES('migration',?)", (time.strftime("%Y-%m-%d %H:%M:%S"),))
                 con.execute("UPDATE run SET provenance='legacy-unverified' WHERE outcome<>''")
                 con.execute("PRAGMA user_version=" + str(SCHEMA_VERSION))
+            if role == "project" and version < 2:
+                if version == 1:
+                    if not migrate:
+                        raise ValueError("v1 project: quiesce all writers and run task migrate")
+                    backup_store(path, 2)
+                sql_script(con, PROJECT_SCHEMA)
+                con.execute("PRAGMA user_version=2")
+            con.execute("INSERT OR IGNORE INTO meta VALUES('store_role',?)", (role,))
             # A fallback-only ledger may gain FTS on a later interpreter, at the same schema version.
             existed = has_fts(con)
             try:
@@ -380,7 +469,7 @@ def sync(pcon):
     rows = pcon.execute("SELECT * FROM rec WHERE shared=1").fetchall()
     if not rows:
         return 0
-    scon = connect(shared_path())
+    scon = connect(shared_path(), role="shared")
     for r in rows:
         insert(scon, r["kind"], r["title"], r["body"], r["task"], r["tags"], r["refs"],
                r["project"], 2, r["ts"])
@@ -425,6 +514,35 @@ def line(prefix, r, width=160):
     return " ".join(bits) + " | " + r["title"] + (" :: " + body if body else "")
 
 
+def catalog(con, args):
+    """Page through project records without reading their bodies into the prompt."""
+    if not 1 <= args.limit <= 100 or not 0 <= args.after <= 2**63 - 1:
+        raise ValueError("catalog requires limit 1..100 and a nonnegative SQLite record ID")
+    clauses = ["id > ?"]
+    params = [args.after]
+    for column, value in (("task", args.task), ("kind", args.kind)):
+        if value is not None:
+            clauses.append(column + " = ?")
+            params.append(value)
+    def has_tag(raw, needle):
+        return needle in {tag.casefold() for tag in re.split(r"[,\s]+", raw) if tag}
+    con.create_function("has_tag", 2, has_tag)
+    for tag in args.tag:
+        if not tag or re.search(r"[,\s]", tag):
+            raise ValueError("pass each tag as one word with its own --tag")
+        clauses.append("has_tag(tags, ?)")
+        params.append(tag.casefold())
+    query = "SELECT id, kind, substr(title,1,97) FROM rec WHERE " + " AND ".join(clauses)
+    rows = con.execute(query + " ORDER BY id LIMIT ?", [*params, args.limit + 1]).fetchall()
+    for ident, kind, title in rows[:args.limit]:
+        compact = " ".join(title.split())
+        print(f"P{ident} {kind} | " + (compact[:96] + "…" if len(title) == 97 else compact))
+    if not rows:
+        print("no matches")
+    elif len(rows) > args.limit:
+        print("more: repeat with --after " + str(rows[args.limit - 1][0]))
+
+
 def record_number(ident, prefix=None):
     if not isinstance(ident, str) or not re.fullmatch(r"[PSps][1-9][0-9]{0,17}", ident):
         raise ValueError("record ID must be P<number> or S<number>")
@@ -466,6 +584,13 @@ def mem_main(argv=None):
     s.add_argument("--scope", choices=("all", "project", "shared"), default="all")
     s.add_argument("--limit", type=int, default=5)
 
+    cat = sub.add_parser("catalog", help="page through project record titles by exact task, kind and tags")
+    cat.add_argument("--task")
+    cat.add_argument("--kind", choices=KINDS)
+    cat.add_argument("--tag", action="append", default=[], help="exact tag; repeat to require all tags")
+    cat.add_argument("--after", type=int, default=0, help="return records after this numeric ID")
+    cat.add_argument("--limit", type=int, default=5)
+
     sh = sub.add_parser("show", help="print full records, e.g. show P12 S3")
     sh.add_argument("ids", nargs="+")
     sh.add_argument("--search-id", type=int)
@@ -496,10 +621,10 @@ def mem_main(argv=None):
     ppath = store_root(root) / ".simpleide" / "project.db"
 
     def pdb():
-        return connect(ppath)
+        return connect(ppath, role="project")
 
     def sdb():
-        return connect(shared_path())
+        return connect(shared_path(), role="shared")
 
     if args.cmd in ("add", "lesson"):
         if args.cmd == "add" and args.kind != "goal" and (args.request or args.retry_of):
@@ -508,12 +633,19 @@ def mem_main(argv=None):
         kind = "lesson" if args.cmd == "lesson" else args.kind
         share = 1 if (args.cmd == "lesson" and not args.local) else 0
         con = pdb()
-        rid, created = insert(con, kind, args.title, read_body(args.body), args.task,
-                              args.tags, args.refs, root.name, share,
-                              request=getattr(args, "request", None), retry_of=getattr(args, "retry_of", None))
-        if args.cmd == "add" and kind == "goal" and args.task and args.size:
-            con.execute("UPDATE run SET size=? WHERE task=?", (args.size, args.task))
-            con.commit()
+        with transaction(con):
+            new_task = kind == "goal" and args.task and not con.execute(
+                "SELECT 1 FROM run WHERE task=?", (args.task,)).fetchone()
+            rid, created = insert(con, kind, args.title, read_body(args.body), args.task,
+                                  args.tags, args.refs, root.name, share,
+                                  request=getattr(args, "request", None), retry_of=getattr(args, "retry_of", None))
+            if kind == "goal" and args.task and args.size:
+                con.execute("UPDATE run SET size=? WHERE task=?", (args.size, args.task))
+            if new_task:
+                config = check_config(root)
+                record_plan(con, root, args.task, config)
+                if config is None:
+                    con.execute("UPDATE run SET provenance='legacy-cli' WHERE task=?", (args.task,))
         msg = "P%d %s %s" % (rid, kind, "saved" if created else "already recorded")
         if share:
             try:
@@ -525,6 +657,9 @@ def mem_main(argv=None):
         print(msg)
         if kind == "goal" and not getattr(args, "request", None):
             print("Unbound task; use sx task bind " + args.task + " --request Pn (or --host HOST --session ID).")
+
+    elif args.cmd == "catalog":
+        catalog(pdb(), args)
 
     elif args.cmd == "search":
         if not 1 <= args.limit <= 100:
@@ -584,6 +719,18 @@ def mem_main(argv=None):
         print("\n".join(line("P", r) for r in rows) if rows else "nothing recorded yet")
 
     elif args.cmd == "export":
+        con = pdb()
+        closure = con.execute("SELECT markdown FROM task_closure WHERE task=?", (args.task,)).fetchone()
+        if closure:
+            text = closure["markdown"]
+            if args.out:
+                out = Path(args.out)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(text, encoding="utf-8")
+                print("wrote " + str(out))
+            else:
+                print(text)
+            return 0
         q, a2 = "SELECT * FROM rec", []
         if args.task:
             q, a2 = q + " WHERE task=?", [args.task]
@@ -626,8 +773,12 @@ def mem_main(argv=None):
             number = record_number(ident)
             if con.execute("SELECT 1 FROM run WHERE request_id=? OR result_id=? UNION ALL SELECT 1 FROM rec WHERE resolved_by=? UNION ALL SELECT 1 FROM check_obs WHERE record_id=? LIMIT 1", (number,number,number,number)).fetchone():
                 raise ValueError("record supports a durable association; retain it and record a correction")
-            n = con.execute("DELETE FROM rec WHERE id=?", (number,)).rowcount
-            con.commit()
+            with transaction(con):
+                if ident[:1].upper() == "P" and con.execute(
+                        "SELECT 1 FROM rec JOIN task_closure ON task_closure.task=rec.task "
+                        "WHERE rec.id=? AND rec.kind IN ('goal','criteria','decision','result')", (number,)).fetchone():
+                    raise ValueError("closed task evidence is immutable")
+                n = con.execute("DELETE FROM rec WHERE id=?", (number,)).rowcount
             print("%s %s" % (ident.upper(), "deleted" if n else "not found"))
 
     elif args.cmd == "resolve":
@@ -655,7 +806,7 @@ def mem_main(argv=None):
             if not path.exists():
                 print("%s: %s (not created yet)" % (name, path))
                 continue
-            con = connect(path)
+            con = connect(path, role=name)
             counts = con.execute("SELECT kind, COUNT(*) n FROM rec GROUP BY kind ORDER BY n DESC").fetchall()
             print("%s: %s fts5=%s %s" % (name, path, "yes" if has_fts(con) else "no",
                                          ", ".join("%s=%d" % (c["kind"], c["n"]) for c in counts) or "empty"))
@@ -667,7 +818,7 @@ def mem_main(argv=None):
         for prefix, path in (("P", ppath), ("S", shared_path())):
             if not path.exists():
                 continue
-            rows = connect(path).execute(
+            rows = connect(path, role="project" if prefix == "P" else "shared").execute(
                 "SELECT * FROM rec WHERE kind='lesson' AND uses=0 "
                 "AND datetime(ts) < datetime('now','-90 days') ORDER BY id").fetchall()
             for row in rows:
@@ -691,21 +842,28 @@ def changed(root, base):
 
 
 def proposed_checks(root):
-    checks = {}
-    if (root / "pyproject.toml").exists():
-        checks["test"] = "python3 -m pytest -q"
+    tests = {}
+    other_checks = {}
+    if (root / "pyproject.toml").is_file() or (root / "pytest.ini").is_file():
+        tests["python"] = "python3 -m pytest -q"
     if (root / "package.json").exists():
         try:
             scripts = json.loads((root / "package.json").read_text()).get("scripts", {})
-            for key in ("test", "lint", "typecheck"):
+            if "test" in scripts:
+                tests["npm"] = "npm run test"
+            for key in ("lint", "typecheck"):
                 if key in scripts:
-                    checks[key] = "npm run " + key
+                    other_checks[key] = "npm run " + key
         except (ValueError, OSError):
             pass
     if (root / "Cargo.toml").exists():
-        checks["test"] = "cargo test"
+        tests["cargo"] = "cargo test"
     if (root / "go.mod").exists():
-        checks["test"] = "go test ./..."
+        tests["go"] = "go test ./..."
+    if len(tests) == 1:
+        return {"test": next(iter(tests.values())), **other_checks}
+    checks = {f"{name}-test": command for name, command in tests.items()}
+    checks.update(other_checks)
     return checks
 
 
@@ -725,11 +883,150 @@ def check_config(root):
         validate_slug(name)
         if not isinstance(command, str) or not command.strip():
             raise ValueError("invalid check command: " + name)
+    ids = cfg.get("requirement_ids", {})
+    if not isinstance(ids, dict) or any(name not in cfg["checks"] or not isinstance(ident, str)
+                                       for name, ident in ids.items()):
+        raise ValueError("requirement_ids must map check labels to stable IDs")
+    effective_ids = [ids.get(label, label) for label in cfg["checks"]]
+    for ident in effective_ids:
+        validate_slug(ident)
+    if len(set(effective_ids)) != len(effective_ids):
+        raise ValueError("requirement IDs must be unique")
+    inputs = cfg.get("inputs", {})
+    if not isinstance(inputs, dict) or any(
+            name not in cfg["checks"] or not isinstance(files, list) or
+            any(not isinstance(file, str) or not file or Path(file).is_absolute() or
+                ".." in Path(file).parts for file in files)
+            for name, files in inputs.items()):
+        raise ValueError("inputs must map check names to project-relative file lists")
     return cfg
 
 
 def config_hash(cfg):
     return hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":")).encode("utf-8")
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def active_plan(con, task):
+    return con.execute("SELECT * FROM task_plan WHERE task=? ORDER BY revision DESC LIMIT 1", (task,)).fetchone()
+
+
+def task_records(con, task, kind):
+    return [dict(row) for row in con.execute("SELECT * FROM rec WHERE task=? AND kind=? ORDER BY id", (task, kind))]
+
+
+def named_inputs(root, files):
+    fingerprints = []
+    for name in files:
+        file = root / name
+        try:
+            file.resolve(strict=True).relative_to(root)
+            if not file.is_file():
+                return None
+            fingerprints.append({"path": name, "type": "symlink" if file.is_symlink() else "file",
+                                 "sha256": sha(file.read_bytes())})
+        except (OSError, ValueError, RuntimeError):
+            return None
+    return fingerprints
+
+
+def harness_digest():
+    runtime = Path(__file__).resolve()
+    manifest_path = runtime.with_name("install-manifest.json")
+    assets = {runtime.name: sha(runtime.read_bytes())}
+    if manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text())
+        base = runtime.parent.parent
+        for relative in sorted(manifest["assets"]):
+            path = (base / relative).resolve(strict=True)
+            path.relative_to(base)
+            assets[relative] = sha(path.read_bytes())
+    return sha(canonical(assets))
+
+
+def record_plan(con, root, task, config, *, parent=None, decision=None, reason=None, actor=None,
+                mode=None, artifact=None):
+    run = con.execute("SELECT * FROM run WHERE task=?", (task,)).fetchone()
+    if not run or run["outcome"]:
+        raise ValueError("plan requires an open task")
+    previous = active_plan(con, task)
+    if (previous["digest"] if previous else None) != parent:
+        raise ValueError("stale plan parent; current digest: " + (previous["digest"] if previous else "none"))
+    checks = config["checks"] if config and config.get("confirmed") is True else {}
+    mode = mode or ("checks_required" if checks else "undecided")
+    if mode == "checks_required" and not checks:
+        raise ValueError("checks_required needs confirmed checks")
+    requirements = []
+    if mode == "checks_required":
+        for name, command in sorted(checks.items()):
+            files = config.get("inputs", {}).get(name, [])
+            pinned = named_inputs(root, files)
+            if pinned is None:
+                raise ValueError("unreadable verifier input for " + name)
+            requirements.append({"id": config.get("requirement_ids", {}).get(name, name),
+                                 "label": name, "command": command, "inputs": pinned})
+    number = previous["revision"] + 1 if previous else 1
+    criteria = task_records(con, task, "criteria")
+    if mode == "evidence_only" and not criteria:
+        raise ValueError("evidence_only requires at least one recorded criterion")
+    body = canonical({
+        "version": 1, "project": identity(con), "task": task, "attempt": task,
+        "retry_of": run["retry_of"], "mode": mode, "revision": number,
+        "parent": parent, "decision": decision, "reason": reason, "actor": actor,
+        "criteria": criteria,
+        "requirements": requirements, "artifact": artifact,
+        "harness_sha256": harness_digest(),
+    })
+    digest = sha(body)
+    con.execute("INSERT INTO task_plan VALUES(?,?,?,?)", (task, number, digest, body))
+    return digest
+
+
+def requirement_evidence(con, root, task, plan, fingerprint):
+    if not plan:
+        return []
+    payload = json.loads(plan["payload"])
+    if payload["mode"] == "undecided":
+        return [{"id": "mode", "state": "undecided", "observation": None}]
+    evidence = []
+    try:
+        harness = harness_digest()
+    except (OSError, ValueError, KeyError):
+        harness = None
+    for requirement in payload["requirements"]:
+        name = requirement["id"]
+        row = con.execute(
+            "SELECT * FROM check_obs WHERE task=? AND name=? AND plan_digest=? AND execution_root=? "
+            "ORDER BY id DESC LIMIT 1", (task, name, plan["digest"], str(root))).fetchone()
+        if not row:
+            state = "missing"
+        elif row["command"] != requirement["command"]:
+            state = "command changed; amend required"
+        elif row["exit_code"] is None or row["exit_code"] < 0:
+            state = "interrupted"
+        elif row["exit_code"]:
+            state = "failed"
+        elif not fingerprint:
+            state = "unknown"
+        elif row["before_hash"] != fingerprint or row["after_hash"] != fingerprint:
+            state = "stale"
+        elif not row["evidence_sha256"]:
+            state = "unknown"
+        else:
+            pinned = requirement["inputs"]
+            actual = named_inputs(root, [item["path"] for item in pinned])
+            state = ("unknown" if actual is None or harness is None else "stale"
+                     if actual != pinned or payload["harness_sha256"] != harness else "current")
+        evidence.append({**requirement, "state": state, "observation": dict(row) if row else None})
+    return evidence
 
 
 def revision(root, depth=0):
@@ -794,7 +1091,7 @@ def check_states(con, root, task):
     states = []
     for name in cfg["checks"]:
         row = con.execute("SELECT * FROM check_obs WHERE task=? AND name=? AND execution_root=? ORDER BY id DESC LIMIT 1",
-                          (task, name, str(root))).fetchone()
+                          (task, cfg.get("requirement_ids", {}).get(name, name), str(root))).fetchone()
         if not row:
             state = "missing"
         elif row["exit_code"] is None or row["exit_code"] < 0:
@@ -850,6 +1147,15 @@ def check_cmd(root, name, task):
     failed, messages = False, []
     con = ledger(root)
     if (root / ".simpleide/context.json").exists(): task = selected_task(con,root,task)
+    with transaction(con):
+        plan = active_plan(con, task)
+        run = con.execute("SELECT outcome,provenance FROM run WHERE task=?", (task,)).fetchone()
+        if (plan and json.loads(plan["payload"])["mode"] == "undecided"
+                and run and not run["outcome"] and run["provenance"] == "legacy-cli"):
+            record_plan(con, root, task, cfg, parent=plan["digest"],
+                        reason="First explicitly confirmed check execution", actor="legacy CLI")
+            plan = active_plan(con, task)
+    required = {item["id"]: item for item in json.loads(plan["payload"])["requirements"]} if plan else {}
     for n in names:
         artifact_dir = store_root(root) / ".simpleide/artifacts" / (task or "untagged")
         artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -857,10 +1163,15 @@ def check_cmd(root, name, task):
         artifact = Path(filename)
         before = revision(root)
         command = checks[n]
+        requirement_id = cfg.get("requirement_ids", {}).get(n, n)
+        pinned = required.get(requirement_id)
+        files = [item["path"] for item in pinned["inputs"]] if pinned else cfg.get("inputs", {}).get(n, [])
+        input_before = named_inputs(root, files)
         with transaction(con):
             rid, _ = insert(con, "test", n + ": RUNNING", command, task, refs=str(artifact))
-            obs = con.execute("INSERT INTO check_obs(record_id,task,name,command,config_hash,execution_root,before_hash,artifact) VALUES(?,?,?,?,?,?,?,?)",
-                              (rid, task, n, command, config_hash(cfg), str(root), before, str(artifact))).lastrowid
+            plan_digest = plan["digest"] if pinned else ""
+            obs = con.execute("INSERT INTO check_obs(record_id,task,name,command,config_hash,execution_root,before_hash,artifact,plan_digest) VALUES(?,?,?,?,?,?,?,?,?)",
+                              (rid, task, requirement_id, command, config_hash(cfg), str(root), before, str(artifact), plan_digest)).lastrowid
         start = time.monotonic()
         code = -1
         try:
@@ -873,9 +1184,18 @@ def check_cmd(root, name, task):
         finally:
             duration = time.monotonic() - start
             status = "PASS" if code == 0 else "FAIL" if code > 0 else "INTERRUPTED"
+            after = revision(root)
+            input_after = named_inputs(root, files)
+            if input_after is None or input_before != input_after or (pinned and input_before != pinned["inputs"]):
+                after = None
+            with artifact.open("rb") as output:
+                digest = hashlib.sha256()
+                for block in iter(lambda: output.read(65536), b""):
+                    digest.update(block)
             with transaction(con):
                 con.execute("UPDATE rec SET title=? WHERE id=?", (n + ": " + status, rid))
-                con.execute("UPDATE check_obs SET after_hash=?,exit_code=?,duration=? WHERE id=?", (revision(root), code, duration, obs))
+                con.execute("UPDATE check_obs SET after_hash=?,exit_code=?,duration=?,evidence_sha256=? WHERE id=?",
+                            (after, code, duration, digest.hexdigest(), obs))
                 if code:
                     con.execute("UPDATE run SET check_failures=check_failures+1 WHERE task=?", (task,))
         failed |= code != 0
@@ -983,7 +1303,7 @@ def archive_worker(con, root, entry):
     manifest = {"parent_store": identity(con), "worker": str(worker)}
     artifacts = worker / ".simpleide/artifacts"
     if local_db.exists():
-        legacy = connect(local_db)
+        legacy = connect(local_db, role="project")
         backup = directory / ("store-" + identity(legacy) + ".db")
         dest = sqlite3.connect(backup)
         legacy.backup(dest)
@@ -1251,33 +1571,77 @@ def budget_report(install_dir, manifest, timing):
         for h in ("claude", "cursor", "codex"):
             if h in hosts:
                 hook_host = h; break
-        handlers = [
-            ("capture-request", "{}"),
-            ("dispatch-guard", "{}"),
-            ("shell-guard", json.dumps({"command": "true"})),
-            ("return-log", "{}"),
-            ("stop-check", "{}"),
-            ("resume", "{}"),
-        ]
         limit_ms = float(os.environ.get("SIMPLEIDE_HOOK_BUDGET_MS", "100"))
-        with tempfile.TemporaryDirectory() as td:
-            temp_path = Path(td)
-            shared_dir = temp_path / "shared"
-            shared_dir.mkdir(parents=True, exist_ok=True)
-            env = dict(os.environ, SIMPLEIDE_PROJECT=str(temp_path), SIMPLEIDE_HOME=str(shared_dir))
-            for handler, stdin_data in handlers:
-                cmd = [sys.executable, str(Path(__file__).resolve()), "hook", handler, "--host", hook_host]
-                subprocess.run(cmd, cwd=str(temp_path), env=env, input=stdin_data, text=True, capture_output=True)
-                durations = []
-                for _ in range(3):
-                    t0 = time.monotonic()
-                    subprocess.run(cmd, cwd=str(temp_path), env=env, input=stdin_data, text=True, capture_output=True)
-                    durations.append((time.monotonic() - t0) * 1000.0)
-                durations.sort()
-                median_ms = durations[1]
-                over = median_ms > limit_ms
-                if over: ok = False
-                lines.append(f"budget hook {handler}: {median_ms:.1f} / {limit_ms:.0f} ms {'OVER' if over else 'ok'}")
+        timing_lines, timing_ok = measure_hooks(hook_host, limit_ms)
+        lines.extend(timing_lines)
+        ok &= timing_ok
+    return lines, ok
+
+
+def measure_hooks(host, limit_ms):
+    identity_fields = {"session_id": "budget-parent", "conversation_id": "budget-parent",
+                       "subagent_type": "sx-worker"}
+    handlers = {
+        "capture-request": {"prompt": "budget fixture", "session_id": "budget-parent"},
+        "dispatch-guard": identity_fields,
+        "shell-guard": {"command": "true"},
+        "return-log": {**identity_fields, "summary": "STATUS: done"},
+        "stop-check": identity_fields,
+        "resume": identity_fields,
+    }
+    runtime = [sys.executable, str(Path(__file__).resolve()), "hook"]
+
+    def invoke(event, payload, directory, env):
+        return subprocess.run([*runtime, event, "--host", host], cwd=directory, env=env,
+                              input=json.dumps(payload), text=True, capture_output=True, timeout=10)
+
+    def valid(result, event):
+        if result.returncode or result.stderr.strip():
+            return False
+        if not result.stdout.strip():
+            return event != "resume"
+        if event == "resume" and host != "cursor":
+            return result.stdout.startswith(("simpleIDE task: ", "simpleIDE session unbound;"))
+        try:
+            response = json.loads(result.stdout)
+        except ValueError:
+            return False
+        return (isinstance(response, dict) and response.get("permission") != "deny"
+                and response.get("hookSpecificOutput", {}).get("permissionDecision") != "deny")
+
+    lines, ok = [], True
+    for handler, payload in handlers.items():
+        with tempfile.TemporaryDirectory(prefix="sx-budget-") as temp:
+            env = dict(os.environ, SIMPLEIDE_PROJECT=temp, SIMPLEIDE_HOME=str(Path(temp) / "shared"))
+            env.pop("SIMPLEIDE_STORE", None)
+            env.pop("SIMPLEIDE_TASK", None)
+            durations = []
+            for sample in range(4):
+                details = {**payload}
+                if handler in ("dispatch-guard", "return-log"):
+                    details.update(agent_id=f"budget-child-{sample}", tool_call_id=f"budget-call-{sample}",
+                                   tool_input={"prompt": "GOAL: measure handler\nDONE WHEN: timings recorded"})
+                try:
+                    if handler == "return-log" and not valid(invoke("dispatch-guard", details, temp, env), "dispatch-guard"):
+                        break
+                    started = time.monotonic()
+                    result = invoke(handler, details, temp, env)
+                    elapsed = (time.monotonic() - started) * 1000.0
+                    if not valid(result, handler):
+                        break
+                    durations.append(elapsed)
+                except (OSError, subprocess.TimeoutExpired):
+                    break
+            if len(durations) != 4:
+                ok = False
+                lines.append(f"budget hook {handler}: INVALID fixture ({len(durations)}/4 successful)")
+                continue
+            first, *warm = durations
+            median = sorted(warm)[1]
+            over = max(first, median) > limit_ms
+            ok &= not over
+            lines.append(f"budget hook {handler}: first {first:.1f} ms (n=1), warm median {median:.1f} ms (n=3) "
+                         f"/ {limit_ms:.0f} ms {'OVER' if over else 'ok'}")
     return lines, ok
 
 
@@ -1328,7 +1692,7 @@ def doctor_cmd(root, timing=False):
     print("store: " + identity(con) + "; path=" + str(store_root(root)) + "; integrity=" + str(healthy))
     print("python: " + sys.version.split()[0] + "; FTS5: " + ("yes" if has_fts(con) else "no"))
     try:
-        connect(shared_path()).close(); print("shared db: writable")
+        connect(shared_path(), role="shared").close(); print("shared db: writable")
     except (OSError,sqlite3.Error): print("shared db: lessons will queue")
     budget_lines, budget_ok = budget_report(install_dir, manifest, timing)
     for line in budget_lines:
@@ -1338,31 +1702,453 @@ def doctor_cmd(root, timing=False):
     return 0 if ok else 1
 
 
+def task_decision(con, task, ident):
+    number = record_number(ident, "P")
+    row = con.execute("SELECT * FROM rec WHERE id=? AND task=? AND kind='decision'", (number, task)).fetchone()
+    if not row:
+        raise ValueError("decision must belong to this task")
+    return dict(row)
+
+
+def render_closure(snapshot):
+    run, intent = snapshot["run"], snapshot["intent"]
+    lines = [f"# {run['task']} — work record", "", "Store: " + snapshot["store"],
+             "Primary request: " + ("P%d" % run["request_id"] if run["request_id"] else "unavailable"),
+             f"Outcome: {intent['outcome']}; provenance=explicit; actor={intent['actor']}",
+             "Closure evidence", ""]
+    if intent["exception"]:
+        lines.extend(["Legacy exception=P%d" % intent["exception"], ""])
+    for label, value in (("Refs", intent["refs"]), ("Candidate", snapshot["candidate"]),
+                         ("Plan digest", snapshot["plan_digest"]), ("Plan history", snapshot["plans"]),
+                         ("Active evidence", snapshot["checks"]), ("Observation history", snapshot["observations"]),
+                         ("Diagnostic", snapshot["diagnostic"]), ("Exception", snapshot["exception"]),
+                         ("Reviewed artifact", {key: val for key, val in (snapshot["artifact"] or {}).items()
+                                                if key != "original_base64"}), ("Reviews", snapshot["reviews"])):
+        lines.extend([label, "", "    " + json.dumps(value, ensure_ascii=False, sort_keys=True), ""])
+    for kind, heading in EXPORT_ORDER:
+        records = [record for record in snapshot["records"] if record["kind"] == kind]
+        if not records:
+            continue
+        lines.extend(["## " + heading, ""])
+        for record in records:
+            literal = [f"P{record['id']} {record['title']}", record["body"], "Refs: " + record["refs"]]
+            if record["resolved_by"]:
+                literal.append("resolved by P%d" % record["resolved_by"])
+            lines.extend("    " + line for line in "\n".join(literal).split("\n"))
+            lines.append("")
+    return "\n".join(lines)
+
+
+def prior_close(con, task, intent):
+    saved = con.execute("SELECT digest,intent FROM task_closure WHERE task=?", (task,)).fetchone()
+    if not saved:
+        return None
+    if saved["intent"] != intent:
+        raise ValueError("terminal outcome conflicts with stored closure")
+    return saved["digest"]
+
+
+def apply_waivers(con, task, plan, candidate, checks):
+    for check in checks:
+        if check["state"] == "current" or not candidate or not plan:
+            continue
+        waiver = con.execute(
+            "SELECT * FROM task_waiver WHERE task=? AND plan_digest=? AND requirement=? AND candidate=?",
+            (task, plan["digest"], check["id"], candidate)).fetchone()
+        obs = check.get("observation")
+        if waiver and waiver["observation_id"] == (obs["id"] if obs else None):
+            check.update(state="waived", waiver={**dict(waiver), "decision":
+                task_decision(con, task, "P%d" % waiver["decision_id"])})
+
+
+
 def close_task(con, root, args):
     validate_slug(args.slug)
+    intent = {"outcome": args.outcome, "result": record_number(args.result, "P"),
+              "actor": args.by, "refs": args.refs.strip(),
+              "exception": record_number(args.exception, "P") if args.exception else None,
+              "reviews": sorted({record_number(review, "P") for review in args.review})}
+    encoded = canonical(intent)
+    previous = prior_close(con, args.slug, encoded)
+    if previous:
+        return previous
     if args.outcome == "accepted" and (root / ".simpleide/context.json").exists():
         raise ValueError("accepted closure requires the integrated parent execution checkout")
+    diagnostic = None
+    try:
+        candidate = revision(root)
+        check_config(root)
+    except (OSError, ValueError) as err:
+        candidate, diagnostic = None, str(err)
+    observed_plan = active_plan(con, args.slug)
+    artifact = None
+    location = json.loads(observed_plan["payload"])["artifact"] if observed_plan else None
+    if location:
+        try:
+            path = (root / location).resolve(strict=True)
+            path.relative_to(root)
+            original = path.read_bytes()
+        except (ValueError, OSError) as err:
+            if args.outcome == "accepted":
+                replay = prior_close(con, args.slug, encoded)
+                if replay:
+                    return replay
+                raise
+            diagnostic = "; ".join(part for part in (diagnostic, str(err)) if part)
+        else:
+            artifact = {"path": location, "sha256": sha(original),
+                        "original_base64": base64.b64encode(original).decode("ascii")}
+            candidate = "artifact:" + artifact["sha256"]
     with transaction(con):
+        previous = prior_close(con, args.slug, encoded)
+        if previous:
+            return previous
         row = con.execute("SELECT * FROM run WHERE task=?", (args.slug,)).fetchone()
-        result = con.execute("SELECT * FROM rec WHERE id=? AND kind='result' AND task=?", (record_number(args.result, "P"), args.slug)).fetchone()
-        if not row or not result or not args.refs.strip():
+        result = con.execute("SELECT * FROM rec WHERE id=? AND kind='result' AND task=?",
+                             (intent["result"], args.slug)).fetchone()
+        if not row or not result or not intent["refs"]:
             raise ValueError("close requires an existing task, its result P record, and evidence refs")
-        refs = args.refs
-        if args.exception:
-            decision = con.execute("SELECT * FROM rec WHERE id=? AND task=? AND kind='decision'", (record_number(args.exception,"P"),args.slug)).fetchone()
-            if not decision:
-                raise ValueError("acceptance exception must be a decision in this task")
-            refs += " exception=" + args.exception
         if row["outcome"]:
-            if (row["outcome"], row["result_id"], row["actor"], row["outcome_refs"]) == (args.outcome, result["id"], args.by, refs):
-                return
-            raise ValueError("terminal outcome is immutable; export evidence for an explicit correction")
-        states = check_states(con, root, args.slug)
-        summaries = check_summary(con, root, args.slug)
-        if args.outcome == "accepted" and any(st != "current" for _, st in states) and not args.exception:
-            raise ValueError("acceptance requires current checks or --exception Pdecision: " + " | ".join(summaries))
+            raise ValueError("historical outcome is immutable")
+        plan = active_plan(con, args.slug)
+        if (plan["digest"] if plan else None) != (observed_plan["digest"] if observed_plan else None):
+            raise ValueError("plan changed during closure; retry against the active plan")
+        checks = requirement_evidence(con, root, args.slug, plan, candidate)
+        reviews = []
+        if artifact and args.outcome == "accepted":
+            for review in intent["reviews"]:
+                reviews.append(task_decision(con, args.slug, "P%d" % review))
+            for criterion in json.loads(plan["payload"])["criteria"]:
+                expected = f"criterion=P{criterion['id']} sha256={artifact['sha256']} judgment=accepted"
+                if not any(review["refs"] == expected for review in reviews):
+                    checks.append({"id": "P%d" % criterion["id"], "state": "missing criterion review"})
+        if not plan:
+            if diagnostic:
+                checks = [{"id": "config", "state": "unavailable"}]
+            else:
+                checks = [{"id": "plan", "state": "baseline adoption required"}]
+        apply_waivers(con, args.slug, plan, candidate, checks)
+        decision = task_decision(con, args.slug, args.exception) if args.exception else None
+        blockers = [check for check in checks if check["state"] not in ("current", "waived")]
+        if decision:
+            if row["provenance"] != "legacy-cli":
+                raise ValueError("frozen tasks require task waive or amend")
+            # Compatibility form is safe only when it identifies one evaluated obligation.
+            if len(blockers) != 1 or blockers[0]["state"] != "unknown":
+                raise ValueError("--exception requires exactly one observed blocking requirement; use task waive or amend")
+            blockers[0].update(state="waived", waiver=decision)
+            blockers = []
+        if args.outcome == "accepted" and diagnostic and not plan:
+            raise ValueError("acceptance unavailable: " + diagnostic)
+        if args.outcome == "accepted" and blockers:
+            raise ValueError("acceptance requires frozen check evidence: " +
+                             " | ".join(f"{check['id']}: {check['state']}" for check in blockers))
+        records = [dict(record) for record in con.execute(
+            "SELECT * FROM rec WHERE task=? OR id=? ORDER BY id", (args.slug, row["request_id"]))]
+        payload = {"version": 1, "renderer": 1, "store": identity(con), "run": dict(row), "intent": intent,
+                   "candidate": candidate, "plan": json.loads(plan["payload"]) if plan else None,
+                   "plan_digest": plan["digest"] if plan else None, "checks": checks,
+                   "diagnostic": diagnostic, "exception": decision, "records": records,
+                   "artifact": artifact, "reviews": reviews,
+                   "plans": [json.loads(revision["payload"]) for revision in con.execute(
+                       "SELECT payload FROM task_plan WHERE task=? ORDER BY revision", (args.slug,))],
+                   "observations": [dict(observation) for observation in con.execute(
+                       "SELECT * FROM check_obs WHERE task=? ORDER BY id", (args.slug,))]}
+        data = canonical(payload)
+        digest = sha(data)
+        con.execute("INSERT INTO task_closure VALUES(?,?,?,?,?)", (args.slug, digest, encoded, data, render_closure(payload)))
+        refs = intent["refs"] + (" exception=" + args.exception if decision else "")
         con.execute("UPDATE run SET end=CURRENT_TIMESTAMP,outcome=?,provenance='explicit',actor=?,result_id=?,outcome_refs=? WHERE task=?",
-                    (args.outcome, args.by, result["id"], refs, args.slug))
+                    (args.outcome, args.by, intent["result"], refs, args.slug))
+        return digest
+
+
+def validate_artifact(mode, artifact):
+    if mode == "evidence_only":
+        if not artifact or Path(artifact).is_absolute() or ".." in Path(artifact).parts:
+            raise ValueError("evidence_only requires a project-relative --artifact")
+    elif artifact:
+        raise ValueError("--artifact requires evidence_only")
+
+
+def plan_action(con, root, args):
+    validate_slug(args.slug)
+    if args.action == "start":
+        if not args.goal.strip() or not args.criteria.strip():
+            raise ValueError("task start requires a goal and criteria")
+        if con.execute("SELECT 1 FROM run WHERE task=?", (args.slug,)).fetchone():
+            raise ValueError("task already exists")
+        insert(con, "goal", args.goal, task=args.slug, retry_of=args.retry_of)
+        insert(con, "criteria", args.criteria, task=args.slug)
+        con.execute("UPDATE run SET size=? WHERE task=?", (args.size, args.slug))
+        config = check_config(root) if args.mode == "checks_required" else None
+        validate_artifact(args.mode, args.artifact)
+        print(record_plan(con, root, args.slug, config, mode=args.mode, artifact=args.artifact))
+    elif args.action == "amend":
+        if not args.reason.strip():
+            raise ValueError("amendment requires a reason")
+        decision = task_decision(con, args.slug, args.decision)
+        validate_artifact(args.mode, args.artifact)
+        config = None if args.mode in ("evidence_only", "undecided") else check_config(root)
+        print(record_plan(con, root, args.slug, config, parent=args.parent, decision=decision,
+                          reason=args.reason, actor=args.by, mode=args.mode, artifact=args.artifact))
+    elif args.action == "waive":
+        plan = active_plan(con, args.slug)
+        candidate = revision(root)
+        if not plan or plan["digest"] != args.plan or not candidate or candidate != args.candidate:
+            raise ValueError("waiver requires the active plan and matching candidate")
+        if con.execute("SELECT outcome FROM run WHERE task=?", (args.slug,)).fetchone()[0]:
+            raise ValueError("waiver requires an open task")
+        evidence = next((entry for entry in requirement_evidence(con, root, args.slug, plan, candidate)
+                         if entry["id"] == args.requirement and "command" in entry), None)
+        observation = evidence and evidence["observation"]
+        if (not evidence or evidence["state"] == "current" or
+                (observation["id"] if observation else None) != args.observation):
+            raise ValueError("waiver must identify this requirement's latest observation or missing state")
+        if observation and (observation["before_hash"] != candidate or observation["after_hash"] != candidate):
+            raise ValueError("waiver observation belongs to a different candidate")
+        decision = task_decision(con, args.slug, args.decision)
+        con.execute("INSERT INTO task_waiver VALUES(?,?,?,?,?,?,?,?,?)",
+                    (args.slug, args.plan, args.requirement, candidate, decision["id"], args.observation,
+                     None if observation else "missing", args.reason, args.by))
+    else:
+        closure = con.execute("SELECT digest FROM task_closure WHERE task=?", (args.slug,)).fetchone()
+        if not closure or closure["digest"] != args.closure or not args.evidence.strip() or not args.by.strip():
+            raise ValueError("verdict requires the task closure, named actor and judgment evidence")
+        previous = con.execute("SELECT max(id) FROM task_verdict WHERE closure=?", (args.closure,)).fetchone()[0]
+        con.execute("INSERT OR IGNORE INTO task_verdict(closure,actor,judgment,evidence,previous) VALUES(?,?,?,?,?)",
+                    (args.closure, args.by.strip(), args.judgment, args.evidence.strip(), previous))
+
+
+def import_nexus(con, root, args):
+    plan = active_plan(con, args.slug)
+    if not plan or plan["digest"] != args.plan:
+        raise ValueError("Nexus import requires the active plan digest")
+    source = Path(args.supervisor_dir).resolve()
+    command = [args.bridge, "observe-run", args.run_id, "--supervisor-dir", str(source),
+               "--session-id", args.session_id, "--workspace", str(root), "--engine", args.engine,
+               "--mode", args.mode]
+    observed = subprocess.run(command, capture_output=True, text=True)
+    if observed.returncode:
+        raise ValueError(observed.stderr.strip() or "supervisor observation failed")
+    payload = json.loads(observed.stdout)
+    expected = {"version": 1, "run_id": args.run_id, "engine": args.engine, "session_id": args.session_id,
+                "workspace": str(root), "mode": args.mode, "live": args.mode == "live",
+                "source": str(source / "sessions.sqlite")}
+    if not isinstance(payload, dict) or any(payload.get(key) != val for key, val in expected.items()):
+        raise ValueError("supervisor returned mismatched observation")
+    data = canonical(payload)
+    digest = sha(data)
+    with transaction(con):
+        current = active_plan(con, args.slug)
+        if not current or current["digest"] != args.plan:
+            raise ValueError("plan changed during Nexus observation")
+        con.execute("INSERT OR IGNORE INTO nexus_observation(task,plan_digest,digest,payload) VALUES(?,?,?,?)",
+                    (args.slug, args.plan, digest, data))
+    print(digest)
+
+
+def prepare_nexus(con, root, args):
+    validate_slug(args.operation)
+    if args.limit_tokens <= 0:
+        raise ValueError("token limit must be positive")
+    source = str(Path(args.supervisor_dir).resolve())
+    request = json.loads(args.request) if args.engine == "research-forge" else args.request
+    intent = canonical({"engine": args.engine, "mode": args.mode, "workspace": str(root),
+                        "destination": source, "session": args.session_id, "plan": args.plan,
+                        "limit_tokens": args.limit_tokens, "request": request})
+    with transaction(con):
+        prior = con.execute("SELECT * FROM nexus_intent WHERE task=? AND operation=?",
+                            (args.slug, args.operation)).fetchone()
+        if prior:
+            if intent != prior["request"]:
+                raise ValueError("operation conflicts with saved Nexus intent")
+            if prior["run_id"]:
+                print(prior["run_id"])
+                return
+        else:
+            plan = active_plan(con, args.slug)
+            run = con.execute("SELECT outcome FROM run WHERE task=?", (args.slug,)).fetchone()
+            if (not plan or plan["digest"] != args.plan or not run or run["outcome"]
+                    or json.loads(plan["payload"])["mode"] == "undecided"):
+                raise ValueError("Nexus preparation requires the frozen plan of an open task")
+            con.execute("INSERT INTO nexus_intent(task,plan_digest,operation,request) VALUES(?,?,?,?)",
+                        (args.slug, args.plan, args.operation, intent))
+    operation_key = sha(canonical([identity(con), args.slug, args.operation]))
+    rendered_request = canonical(request).decode() if args.engine == "research-forge" else request
+    command = [args.bridge, "prepare-run", "--operation-key", operation_key, "--supervisor-dir", source,
+               "--session-id", args.session_id, "--workspace", str(root), "--engine", args.engine,
+               "--mode", args.mode, "--limit-tokens", str(args.limit_tokens), "--request=" + rendered_request]
+    try:
+        observed = subprocess.run(command, capture_output=True, text=True, timeout=60)
+        if observed.returncode:
+            raise ValueError(observed.stderr.strip() or "bridge preparation failed")
+        row = json.loads(observed.stdout)
+        if (row["engine"] != args.engine or row["live"] != (args.mode == "live")
+                or row["session_id"] != args.session_id or str(uuid.UUID(row["run_id"])) != row["run_id"]):
+            raise ValueError("bridge returned a mismatched run")
+        run_id = row["run_id"]
+    except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as err:
+        raise ValueError("Nexus intent pending reconciliation; retry identical intent: " + str(err)) from err
+    with transaction(con):
+        saved = con.execute("SELECT run_id FROM nexus_intent WHERE task=? AND operation=?",
+                            (args.slug, args.operation)).fetchone()[0]
+        if saved and saved != run_id:
+            raise ValueError("conflicting recovered run IDs; reconcile before execution")
+        con.execute("UPDATE nexus_intent SET run_id=? WHERE task=? AND operation=?",
+                    (run_id, args.slug, args.operation))
+    print(run_id)
+
+
+def usage_key(receipt):
+    return tuple(receipt[field] for field in ("source", "scope", "receipt", "metric"))
+
+
+def record_usage(con, task, raw):
+    receipt = json.loads(raw)
+    if not isinstance(receipt, dict):
+        raise ValueError("usage receipt must be an object")
+    required = ("source", "scope", "receipt", "metric", "unit", "amount", "evidence", "temporality")
+    if any(not isinstance(receipt.get(key), str) or not receipt[key].strip() for key in required):
+        raise ValueError("usage receipt requires text fields: " + ", ".join(required))
+    try:
+        amount = Decimal(receipt["amount"])
+        if not amount.is_finite() or amount < 0 or len(amount.as_tuple().digits) > 60 or abs(amount.adjusted()) > 60:
+            raise ValueError("usage amount is out of range")
+    except InvalidOperation as err:
+        raise ValueError("usage amount must be an exact decimal string") from err
+    moment = receipt.get("sequence")
+    if receipt["temporality"] == "cumulative":
+        if not isinstance(receipt.get("epoch"), str) or not receipt["epoch"] or type(moment) is not int or moment < 0:
+            raise ValueError("cumulative usage requires a counter epoch and nonnegative integer sequence")
+    elif receipt["temporality"] != "delta":
+        raise ValueError("usage temporality must be delta or cumulative")
+    for field in ("parent", "corrects"):
+        value = receipt.get(field)
+        if value is not None and (not isinstance(value, list) or len(value) != 4
+                                  or any(not isinstance(item, str) or not item for item in value)):
+            raise ValueError(field + " must be a complete receipt key")
+    if receipt.get("overlap", "unknown") not in ("unknown", "independent", "included"):
+        raise ValueError("invalid usage overlap state")
+    if receipt.get("overlap") == "included" and not receipt.get("parent"):
+        raise ValueError("included usage requires parent receipt key")
+    with localcontext() as context:
+        context.prec = 150
+        receipt["amount"] = format(amount.normalize(), "f")
+    receipt["task"] = task
+    data = canonical(receipt)
+    key = usage_key(receipt)
+    previous = con.execute("SELECT payload FROM usage_receipt WHERE source=? AND scope=? AND receipt=? AND metric=?",
+                           key).fetchone()
+    if previous:
+        if previous["payload"] != data:
+            raise ValueError("usage receipt key conflicts with recorded contents")
+        return
+    if receipt.get("corrects"):
+        old = con.execute("SELECT payload,task FROM usage_receipt WHERE source=? AND scope=? AND receipt=? AND metric=?",
+                          receipt["corrects"]).fetchone()
+        previous = json.loads(old["payload"]) if old else {}
+        if not old or old["task"] != task or any(receipt.get(field) != previous.get(field)
+                       for field in ("source", "scope", "metric", "unit", "currency", "temporality", "epoch", "sequence")):
+            raise ValueError("correction must reference existing usage with matching measurement scope")
+        for existing in con.execute("SELECT payload FROM usage_receipt WHERE task=?", (task,)):
+            if json.loads(existing["payload"]).get("corrects") == receipt["corrects"]:
+                raise ValueError("receipt already corrected; reference the latest correction")
+    con.execute("INSERT INTO usage_receipt VALUES(?,?,?,?,?,?)", (*key, task, data))
+
+
+def task_usage(con, task):
+    receipts = [json.loads(row[0]) for row in con.execute(
+        "SELECT payload FROM usage_receipt WHERE task=? ORDER BY rowid", (task,))]
+    corrected = {tuple(row["corrects"]): usage_key(row) for row in receipts if row.get("corrects")}
+    current = {usage_key(row): row for row in receipts if usage_key(row) not in corrected}
+    counters = {}
+    deltas = []
+    unresolved = []
+    for key, row in current.items():
+        if row.get("overlap") == "included":
+            parent = tuple(row["parent"])
+            while parent in corrected:
+                parent = corrected[parent]
+            owner = current.get(parent)
+            if not owner or owner.get("overlap") != "independent" or any(
+                    row.get(field) != owner.get(field) for field in ("metric", "unit", "currency")):
+                unresolved.append({"receipt": key, "reason": "unresolved parent coverage"})
+            continue
+        if row.get("overlap") != "independent":
+            unresolved.append({"receipt": key, "reason": "unknown overlap"})
+            continue
+        if row["temporality"] == "delta":
+            deltas.append(row)
+            continue
+        series = tuple(row.get(field) for field in ("source", "scope", "metric", "unit", "currency", "epoch"))
+        counters.setdefault(series, []).append(row)
+    totals = {}
+    for series in counters.values():
+        ordered = sorted(series, key=lambda row: row["sequence"])
+        counters_valid = ordered[0].get("baseline") == "zero" and all(
+            new["sequence"] > old["sequence"] and Decimal(new["amount"]) >= Decimal(old["amount"])
+            for old, new in zip(ordered, ordered[1:]))
+        if counters_valid:
+            deltas.append(ordered[-1])
+        else:
+            unresolved.append({"receipt": usage_key(ordered[-1]), "reason": "missing baseline or inconsistent counter"})
+    with localcontext() as context:
+        context.prec = 150
+        for row in deltas:
+            key = (row["metric"], row["unit"], row.get("currency"))
+            totals[key] = totals.get(key, Decimal(0)) + Decimal(row["amount"])
+    return {"totals": [{"metric": metric, "unit": unit, "currency": currency, "amount": format(total, "f")}
+                       for (metric, unit, currency), total in totals.items()],
+            "unresolved": unresolved, "receipts": receipts}
+
+
+def task_status(con, root, task, host="", session=""):
+    task = selected_task(con, root, task or "", host or "", session or "")
+    if not task:
+        choices = [row[0] for row in con.execute("SELECT task FROM run WHERE outcome='' ORDER BY task")]
+        if len(choices) != 1:
+            raise ValueError("select a task explicitly; open tasks: " + ", ".join(choices))
+        task = choices[0]
+    run = con.execute("SELECT * FROM run WHERE task=?", (task,)).fetchone()
+    if not run:
+        raise ValueError("unknown task: " + task)
+    plan = active_plan(con, task)
+    closure = con.execute("SELECT digest,payload FROM task_closure WHERE task=?", (task,)).fetchone()
+    payload = json.loads(closure["payload"]) if closure else None
+    try:
+        candidate = payload["candidate"] if payload else revision(root)
+    except OSError:
+        candidate = None
+    checks = payload["checks"] if payload else requirement_evidence(con, root, task, plan, candidate)
+    if not payload:
+        apply_waivers(con, task, plan, candidate, checks)
+    blockers = [entry["id"] for entry in checks if entry["state"] not in ("current", "waived")]
+    mode = json.loads(plan["payload"])["mode"] if plan else None
+    if run["outcome"]:
+        next_action = "review saved delivery or append attributable verdict"
+    elif not plan or mode == "undecided":
+        next_action = "adopt or amend the task plan"
+    elif blockers:
+        next_action = "resolve frozen checks: " + ", ".join(blockers)
+    elif mode == "evidence_only":
+        next_action = "record artifact review and close"
+    else:
+        next_action = "record result and close"
+    judgments = [dict(row) for row in con.execute("SELECT * FROM task_verdict WHERE closure=? ORDER BY id",
+                                                 (closure["digest"] if closure else None,))]
+    intents = [dict(row) for row in con.execute(
+        "SELECT operation,plan_digest,run_id,created FROM nexus_intent WHERE task=? ORDER BY rowid", (task,))]
+    nexus = [{"plan": row["plan_digest"], "digest": row["digest"], "observed": row["observed"],
+              "engine_observation": json.loads(row["payload"])} for row in con.execute(
+                  "SELECT * FROM nexus_observation WHERE task=? ORDER BY rowid", (task,))]
+    print(json.dumps({"schema_version": 2, "task": task, "outcome": run["outcome"],
+                      "plan": plan["digest"] if plan else None, "mode": mode, "candidate": candidate,
+                      "closure": closure["digest"] if closure else None,
+                      "checks": checks, "blockers": blockers, "next_action": next_action,
+                      "verdicts": judgments, "usage": task_usage(con, task), "nexus": nexus, "nexus_intents": intents, "resume": [sys.executable, str(Path(__file__).resolve()),
+                                                         "task", "status", task]}, ensure_ascii=False))
+
 
 
 def stats_cmd(root, task=None, cost=None, tokens=None, usage_source=None):
@@ -1586,7 +2372,8 @@ def hook_cmd(root, event, host=None):
             raise ValueError("hook input must be a JSON object")
     except (ValueError, OSError) as err:
         raise ValueError("Invalid hook input: " + str(err))
-    con = ledger(root)
+    observational = event in ("capture-request", "return-log", "resume")
+    con = ledger(root, timeout=0.05 if observational else 30)
     tool = host or ("cursor" if "subagent_type" in payload or "conversation_id" in payload else "codex" if "hook_event_name" in payload else "claude")
     task = payload.get("task_slug") or os.environ.get("SIMPLEIDE_TASK", "")
     session, child, call_id = dispatch_identity(payload)
@@ -1735,7 +2522,63 @@ def main(argv=None):
     w = sub.add_parser("worktree"); w.add_argument("action", choices=("add", "merge", "clean", "reconcile")); w.add_argument("slug"); w.add_argument("piece", nargs="?"); w.add_argument("--discard", action="store_true"); w.add_argument("--apply", action="store_true")
     t = sub.add_parser("task"); ts = t.add_subparsers(dest="action", required=True)
     tb = ts.add_parser("bind"); tb.add_argument("slug"); tb.add_argument("--request"); tb.add_argument("--host", choices=("claude","cursor","codex","antigravity")); tb.add_argument("--session")
-    cl = ts.add_parser("close"); cl.add_argument("slug"); cl.add_argument("--outcome", choices=("accepted","failed","abandoned"), required=True); cl.add_argument("--result", required=True); cl.add_argument("--by", choices=("user","assistant"), required=True); cl.add_argument("--refs", required=True); cl.add_argument("--exception")
+    cl = ts.add_parser("close"); cl.add_argument("slug"); cl.add_argument("--outcome", choices=("accepted","failed","abandoned"), required=True); cl.add_argument("--result", required=True); cl.add_argument("--by", choices=("user","assistant"), required=True); cl.add_argument("--refs", required=True); cl.add_argument("--exception"); cl.add_argument("--review", action="append", default=[])
+    start = ts.add_parser("start")
+    start.add_argument("slug")
+    start.add_argument("--goal", required=True)
+    start.add_argument("--criteria", required=True)
+    start.add_argument("--size", choices=("SMALL", "MEDIUM", "LARGE"), required=True)
+    start.add_argument("--mode", choices=("undecided", "checks_required", "evidence_only"), default="undecided")
+    start.add_argument("--artifact")
+    start.add_argument("--retry-of")
+    amend = ts.add_parser("amend")
+    amend.add_argument("slug")
+    amend.add_argument("--parent", required=True, help="active digest or 'none' for baseline adoption")
+    amend.add_argument("--decision", required=True)
+    amend.add_argument("--reason", required=True)
+    amend.add_argument("--by", required=True)
+    amend.add_argument("--mode", choices=("undecided", "checks_required", "evidence_only"))
+    amend.add_argument("--artifact")
+    waive = ts.add_parser("waive")
+    waive.add_argument("slug")
+    for flag in ("plan", "candidate", "requirement", "decision", "reason", "by"):
+        waive.add_argument("--" + flag, required=True)
+    source = waive.add_mutually_exclusive_group(required=True)
+    source.add_argument("--observation", type=int)
+    source.add_argument("--missing", action="store_true")
+    verdict = ts.add_parser("verdict")
+    verdict.add_argument("slug")
+    verdict.add_argument("--closure", required=True)
+    verdict.add_argument("--by", required=True)
+    verdict.add_argument("--judgment", choices=("accepted", "rejected"), required=True)
+    verdict.add_argument("--evidence", required=True)
+    status = ts.add_parser("status")
+    status.add_argument("slug", nargs="?")
+    status.add_argument("--json", action="store_true")
+    status.add_argument("--host", choices=("claude", "cursor", "codex", "antigravity"))
+    status.add_argument("--session")
+    prepared = ts.add_parser("prepare-nexus")
+    prepared.add_argument("slug")
+    prepared.add_argument("operation")
+    for flag in ("plan", "supervisor-dir", "session-id", "request"):
+        prepared.add_argument("--" + flag, required=True)
+    prepared.add_argument("--engine", choices=("daily-coder", "research-forge"), required=True)
+    prepared.add_argument("--mode", choices=("live", "simulated"), required=True)
+    prepared.add_argument("--limit-tokens", type=int, default=80000)
+    prepared.add_argument("--bridge", default="ide-bridge")
+    nexus = ts.add_parser("import-nexus")
+    nexus.add_argument("slug")
+    nexus.add_argument("run_id")
+    nexus.add_argument("--plan", required=True)
+    nexus.add_argument("--supervisor-dir", required=True)
+    nexus.add_argument("--session-id", required=True)
+    nexus.add_argument("--engine", choices=("daily-coder", "research-forge"), required=True)
+    nexus.add_argument("--mode", choices=("live", "simulated"), required=True)
+    nexus.add_argument("--bridge", default="ide-bridge")
+    usage = ts.add_parser("usage")
+    usage.add_argument("slug")
+    usage.add_argument("--receipt", required=True, help="JSON receipt or - for stdin")
+    ts.add_parser("migrate")
     td = ts.add_parser("dispatches"); td.add_argument("slug")
     tc = ts.add_parser("cancel"); tc.add_argument("slug"); tc.add_argument("--dispatch", type=int, required=True); tc.add_argument("--refs", required=True)
     doc = sub.add_parser("doctor"); doc.add_argument("--budgets", action="store_true")
@@ -1752,13 +2595,34 @@ def main(argv=None):
         if args.cmd == "pack": return pack_cmd(root, args.task, args.base, args.allow)
         if args.cmd == "worktree": return worktree_cmd(root, args.action, args.slug, args.piece, args.discard, args.apply)
         if args.cmd == "task":
+            if args.action == "migrate":
+                con = connect(store_root(root) / ".simpleide/project.db", role="project", migrate=True)
+                print("project schema 2; store " + identity(con))
+                return 0
             con = ledger(root)
-            with con:
-                con.execute("BEGIN IMMEDIATE")
+            if args.action == "close":
+                print(close_task(con, root, args))
+                return 0
+            if args.action == "prepare-nexus":
+                prepare_nexus(con, root, args)
+                return 0
+            if args.action == "import-nexus":
+                import_nexus(con, root, args)
+                return 0
+            if args.action == "status":
+                with con:
+                    con.execute("BEGIN")
+                    task_status(con, root, args.slug, args.host, args.session)
+                return 0
+            with transaction(con):
                 if args.action == "bind":
                     bind_task(con, args.slug, args.request, args.host, args.session)
-                elif args.action == "close":
-                    close_task(con, root, args)
+                elif args.action in ("start", "amend", "waive", "verdict"):
+                    if args.action == "amend" and args.parent == "none":
+                        args.parent = None
+                    plan_action(con, root, args)
+                elif args.action == "usage":
+                    record_usage(con, args.slug, read_body(args.receipt))
                 elif args.action == "cancel":
                     if not con.execute("UPDATE dispatch SET state='cancelled',return_status=? WHERE id=? AND task=? AND state IN ('pending','unknown','started')",
                                        ("cancelled: " + args.refs, args.dispatch, args.slug)).rowcount:
@@ -1777,7 +2641,16 @@ def main(argv=None):
             print(marker)
             return 0
         if args.cmd == "stats": return stats_cmd(root, args.task, args.cost, args.tokens, args.usage_source)
-        if args.cmd == "hook": return hook_cmd(root, args.event, args.host)
+        if args.cmd == "hook":
+            try:
+                return hook_cmd(root, args.event, args.host)
+            except (ValueError, OSError, sqlite3.Error) as err:
+                if args.event not in ("capture-request", "return-log", "resume"):
+                    raise
+                print("simpleIDE observation unavailable: " + str(err), file=sys.stderr)
+                if args.host == "codex":
+                    print("{}")
+                return 0
     except (ValueError, OSError, sqlite3.Error) as err:
         print("sx: " + str(err), file=sys.stderr)
         return 2

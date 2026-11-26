@@ -1,5 +1,6 @@
 """Repair contracts: disposable homes, stores and Git repositories only."""
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import importlib.util
 import json
 import os
@@ -103,11 +104,11 @@ class Repairs(unittest.TestCase):
         original = sx.FTS
         with patch.object(sx, 'FTS', original + '\nINVALID MIGRATION SQL;'):
             with self.assertRaises(sqlite3.Error):
-                sx.connect(path)
+                sx.connect(path, role="project")
         with sqlite3.connect(path) as c:
             self.assertEqual(c.execute('SELECT id,uid FROM rec').fetchall(), [(7, 'legacy')])
             self.assertNotIn('AUTOINCREMENT', c.execute("SELECT sql FROM sqlite_master WHERE name='rec'").fetchone()[0])
-        sx.connect(path).close()
+        sx.connect(path, role="project").close()
 
     def test_concurrent_first_open_and_duplicate(self):
         with ThreadPoolExecutor(max_workers=8) as pool:
@@ -179,6 +180,18 @@ class Repairs(unittest.TestCase):
         path.parent.mkdir(exist_ok=True)
         path.write_text(json.dumps({'confirmed': True, 'checks': checks}))
 
+    def recorded_review(self, task):
+        path = self.root / "reviewed.txt"
+        path.write_text("Reviewed fixture document")
+        criterion = self.ok("mem", "add", "criteria", "Document is complete", "--task", task).split()[0]
+        plan = json.loads(self.ok("task", "status", task))["plan"]
+        decision = self.ok("mem", "add", "decision", "Approve document review plan", "--task", task).split()[0]
+        self.ok("task", "amend", task, "--parent", plan, "--decision", decision, "--reason", "Review artifact",
+                "--by", "fixture user", "--mode", "evidence_only", "--artifact", path.name)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        return self.ok("mem", "add", "decision", "Review criterion accepted", "--task", task,
+                       "--refs", f"criterion={criterion} sha256={digest} judgment=accepted").split()[0]
+
     def test_outcomes_are_explicit_immutable_and_filtered(self):
         self.ok('mem', 'add', 'goal', 'Failed task', '--task', 'bad')
         result = self.ok('mem', 'add', 'result', 'Blocked; failed', '--task', 'bad').split()[0]
@@ -189,7 +202,7 @@ class Repairs(unittest.TestCase):
         self.ok('mem', 'add', 'goal', 'Retry', '--task', 'good', '--retry-of', 'bad')
         self.assertNotEqual(self.cli('task', 'close', 'good', '--outcome', 'accepted', '--result', result, '--by', 'user', '--refs', 'decision').returncode, 0)
         r2 = self.ok('mem', 'add', 'result', 'Document delivered', '--task', 'good').split()[0]
-        self.ok('task', 'close', 'good', '--outcome', 'accepted', '--result', r2, '--by', 'assistant', '--refs', 'document evidence')
+        self.ok('task', 'close', 'good', '--outcome', 'accepted', '--result', r2, '--by', 'assistant', '--refs', 'document evidence', '--review', self.recorded_review('good'))
         out = self.ok('stats', '--task', 'good', '--tokens', '42', '--cost', '0.1', '--usage-source', 'manual observation')
         self.assertIn('tasks=1', out)
         self.assertIn('assistant=1', out)
@@ -217,6 +230,12 @@ class Repairs(unittest.TestCase):
         self.checks({'test': 'echo passed', 'lint': 'echo changed command'})
         self.assertIn('stale', self.ok('pack', '--task', 't', '--base', 'HEAD'))
         self.assertNotEqual(self.cli(*close).returncode, 0)
+        self.ok('check', '--task', 't')
+        self.assertIn('amend required', self.cli(*close).stderr)
+        plan = json.loads(self.ok('task', 'status', 't'))['plan']
+        decision = self.ok('mem', 'add', 'decision', 'Approve changed checks', '--task', 't').split()[0]
+        self.ok('task', 'amend', 't', '--parent', plan, '--decision', decision,
+                '--reason', 'Revised commands', '--by', 'user')
         self.ok('check', '--task', 't')
         self.ok(*close)
 
@@ -425,9 +444,9 @@ class Repairs(unittest.TestCase):
         self.ok('mem', 'resolve', question, '--decision', decision)
         self.assertIn('open questions: 0', self.ok('hook', 'resume', '--host', 'codex', payload={'session_id':'s'}))
         result = self.ok('mem', 'add', 'result', 'Done', '--task', 't').split()[0]
-        self.ok('task', 'close', 't', '--outcome', 'accepted', '--result', result, '--by', 'assistant', '--refs', 'artifact')
+        self.ok('task', 'close', 't', '--outcome', 'accepted', '--result', result, '--by', 'assistant', '--refs', 'artifact', '--review', self.recorded_review('t'))
         export = self.ok('mem', 'export', '--task', 't')
-        for expected in ('Store:', 'Primary request: P1', 'explicit', 'assistant', 'resolved by ' + decision, 'Verbatim\ns'):
+        for expected in ('Store:', 'Primary request: P1', 'explicit', 'assistant', 'resolved by ' + decision, 'Verbatim\n    s'):
             self.assertIn(expected, export)
 
     def test_legacy_outcome_and_shared_store_migration(self):
@@ -532,7 +551,7 @@ class Repairs(unittest.TestCase):
         request=self.capture('s')
         self.ok('mem','add','goal','First','--task','first','--request',request)
         result=self.ok('mem','add','result','Done','--task','first').split()[0]
-        self.ok('task','close','first','--outcome','accepted','--result',result,'--by','assistant','--refs','document')
+        self.ok('task','close','first','--outcome','accepted','--result',result,'--by','assistant','--refs','document','--review',self.recorded_review('first'))
         next_request=self.capture('s')
         self.ok('mem','add','goal','Next','--task','next','--request',next_request)
         self.assertIn('task: next',self.ok('hook','resume','--host','codex',payload={'session_id':'s'}))

@@ -32,12 +32,48 @@ class Commands(unittest.TestCase):
     def sx(self, *args, data=None):
         return call(SX, *args, cwd=self.root, data=data)
 
+    def test_installed_check_proposal_keeps_all_discovered_test_commands(self):
+        installed = call(INSTALL, '--target', str(self.root), '--tools', 'codex', cwd=self.root)
+        self.assertEqual(installed.returncode, 0, installed.stderr)
+        runtime = self.root / '.simpleide/sx.py'
+        config_path = self.root / '.simpleide/config.json'
+        (self.root / 'pytest.ini').touch()
+        (self.root / 'package.json').write_text(json.dumps({'scripts': {'test': 'unit', 'lint': 'lint'}}))
+        (self.root / 'Cargo.toml').touch()
+        (self.root / 'go.mod').touch()
+        proposal = call(runtime, 'check', cwd=self.root)
+        self.assertEqual(proposal.returncode, 2, proposal.stderr)
+        expected = {'python-test': 'python3 -m pytest -q', 'npm-test': 'npm run test',
+                    'cargo-test': 'cargo test', 'go-test': 'go test ./...', 'lint': 'npm run lint'}
+        self.assertEqual(json.loads(config_path.read_text()), {'confirmed': False, 'checks': expected})
+        custom = '{"confirmed": false, "checks": {"test": "project-defined"}}'
+        config_path.write_text(custom)
+        pending = call(runtime, 'check', cwd=self.root)
+        self.assertEqual(pending.returncode, 2, pending.stderr)
+        self.assertEqual(config_path.read_text(), custom)
+
+    def test_catalog_pages_exact_tags_without_body_or_loss(self):
+        for title, tags in [('first', 'Schema, PIN'), ('second', 'pin schema'),
+                            ('substring', 'pins schema'), ('legacy', '')]:
+            result = self.sx('mem', 'add', 'note', title, '--body', 'retained detail',
+                             '--tags', tags, '--task', 'upgrade', '--refs', 'source.md')
+            self.assertEqual(result.returncode, 0, result.stderr)
+        args = ('mem', 'catalog', '--task', 'upgrade', '--tag', 'pin', '--tag', 'schema', '--limit', '1')
+        first = self.sx(*args)
+        self.assertEqual(first.stdout.splitlines(), ['P1 note | first', 'more: repeat with --after 1'])
+        self.assertEqual(self.sx(*args, '--after', '1').stdout.strip(), 'P2 note | second')
+        self.assertIn('P4 note | legacy', self.sx('mem', 'catalog').stdout)
+        detail = self.sx('mem', 'show', 'P1').stdout
+        self.assertIn('retained detail', detail)
+        self.assertIn('source.md', detail)
+
     def test_check_proposal_and_failing_artifact(self):
         (self.root / 'pyproject.toml').write_text('[tool.pytest.ini_options]\n')
         proposed = self.sx('check', 'test', '--task', 't')
         self.assertEqual(proposed.returncode, 2)
         cfg = json.loads((self.root / '.simpleide/config.json').read_text())
         self.assertFalse(cfg['confirmed'])
+        self.assertEqual(cfg['checks'], {'test': 'python3 -m pytest -q'})
         cfg = {'confirmed': True, 'checks': {'test': f'{sys.executable} -c "raise SystemExit(1)"'}}
         (self.root / '.simpleide/config.json').write_text(json.dumps(cfg))
         run = self.sx('check', 'test', '--task', 't')

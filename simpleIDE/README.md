@@ -30,8 +30,7 @@ Local rules occupy one managed block in `AGENTS.md`; Claude gets an import. Both
 
 ```sh
 python3 .simpleide/sx.py mem search 'export timeout' --host codex --session SESSION
-python3 .simpleide/sx.py mem add goal 'Fix export' --task export --size MEDIUM --request P1
-python3 .simpleide/sx.py mem add criteria 'CSV is complete' --task export --body 'Include all rows in order'
+python3 .simpleide/sx.py task start export --size MEDIUM --mode checks_required --goal 'Fix export' --criteria 'CSV includes all rows in order'
 python3 .simpleide/sx.py task bind export --request P1
 python3 .simpleide/sx.py check --task export
 python3 .simpleide/sx.py scope --base HEAD --allow 'src/**' --allow 'tests/**'
@@ -45,13 +44,15 @@ python3 .simpleide/sx.py doctor --budgets
 python3 .simpleide/sx.py context standalone
 ```
 
-Substitute actual captured request/result IDs from command output. If no capture exists, omit `--request`, then deliberately bind with `task bind export --host codex --session SESSION`. A new session never selects another session's newest task. Results do not close tasks. Closure requires accepted/failed/abandoned, the task's result ID, actor and evidence. `--by user` is attribution, not proof: reference the actual user's judgment. Blocked remains open. Completed slugs are immutable; use a fresh slug and optional `--retry-of export`.
+Substitute actual captured request/result IDs from command output. If no capture exists, bind with `task bind export --host codex --session SESSION`. A new session never selects another session's newest task. Results do not close tasks. Closure requires accepted/failed/abandoned, the task's result ID, actor and evidence. `--by user` is attribution, not proof: reference the actual user's judgment. Blocked remains open. Completed slugs are immutable; use a fresh slug and optional `--retry-of export`.
 
-First `check` proposes `.simpleide/config.json`; inspect and set `confirmed: true`. Logs stream to unique durable artifacts. Summaries include every configured check and distinguish failed, missing, interrupted, stale and unknown freshness. Accepted closure requires current checks, or an explicit task decision referenced by `--exception Pn`. Non-code tasks without configured checks can close using recorded evidence. See the documented fingerprint exclusions and rollback limits.
+Run `check` to propose `.simpleide/config.json`, then inspect it and set `confirmed: true` before starting a checks-required task. Logs stream to unique durable artifacts. The task plan preserves its obligations when defaults change. Use `task status` to inspect progress and `task amend` or `task waive` to record an attributable scope decision. Use `--mode evidence_only --artifact PATH` for a reviewed document and attach criterion-level decisions at close. Historical exports and later user verdicts are available independently. Existing v1 projects require explicit cutover. [Upgrade and recovery handoff](docs/upgrade-progress-2026-11-23.md)
 
 `stats --task` filters before aggregation, separates user-attributed, assistant and legacy-unverified acceptance, and prints token/cost coverage. Record observed usage with `stats --task export --tokens 123 --cost 0.01 --usage-source 'actual observation'`; missing usage remains unknown. Failed attempts remain in task totals.
 
 ## Worktrees and memory
+
+Use the [SQLite documentation and lookup guide](docs/sqlite-documentation-and-lookup.md) to find the reviewed papers by tag, open individual records, archive new editions, and restore original files.
 
 ```sh
 python3 .simpleide/sx.py worktree add export parser

@@ -1,0 +1,44 @@
+{
+  "schema": "m1-live-acceptance/v1",
+  "recorded_at": "2026-10-28T15:07:50.162614+00:00",
+  "status": "ACCEPTED",
+  "provider_live_certified": true,
+  "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+  "installation": "fresh wheel mark2_coder-0.1.0-py3-none-any.whl in disposable site-packages",
+  "project": "/Users/shurley/.mark2-orchestrator/m1-live-2026-10-28-sol/project",
+  "task_id": "37f85edb-14a5-4b99-98b8-18655ad10189",
+  "requested_identity": {
+    "model": "gpt-5.6-sol",
+    "effort": "low",
+    "billing": "subscription",
+    "confirmed_model": null,
+    "confirmed_effort": null,
+    "confirmation_status": "requested_only"
+  },
+  "slug_correction": {
+    "rejected_slug": "gpt-5.6",
+    "reason": "ChatGPT account model_not_found",
+    "selected_slug": "gpt-5.6-sol",
+    "selected_slug_source": "first-party Codex ChatGPT catalog"
+  },
+  "gateway_effects": [
+    "tests.run negative control failed as required",
+    "filesystem.read",
+    "patch.apply labels.py",
+    "tests.run positive Docker check passed"
+  ],
+  "docker_image": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+  "usage": {
+    "provider_attempts": 3,
+    "provider_tokens": 18151,
+    "additional_cash_usd": 0,
+    "status": "reported"
+  },
+  "acceptance_artifact": "sha256:2993980dd69748ecb1aa45767f14e9032effb00877fa23e1a327d7acf32062c1",
+  "privacy": {
+    "credential_contents_inspected": false,
+    "raw_account_payload_retained": false,
+    "login_or_logout_performed": false
+  },
+  "catalog_pin_note": "Live pins and packaged account-source use catalog sha256 90e5564467317b431e207374132556548f8c4e734b0bccdee70b96a6d0021800 after display_name/serde completion. Historical preflight m1-preflight-2026-10-28-available.json still records the pre-expansion catalog sha256 0904a393 and is not rewritten."
+}

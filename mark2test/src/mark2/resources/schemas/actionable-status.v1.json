@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/actionable-status/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "actionable-status/v1"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "task_status": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string"
+    },
+    "authority": {
+      "type": "string"
+    },
+    "status_command_succeeded": {
+      "const": true
+    },
+    "task_accepted": {
+      "type": "boolean"
+    },
+    "installation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "installation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "blocker": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "known_effects": {
+      "type": "object",
+      "properties": {
+        "completed_operations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "receipt_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "completed_operations",
+        "receipt_refs"
+      ],
+      "additionalProperties": false
+    },
+    "unknown_effects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preserved_work": {
+      "type": "object",
+      "properties": {
+        "plan_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorization_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "snapshot_inventory_preserved": {
+          "type": "boolean"
+        },
+        "checkpoint_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workspace_current": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "workspace_observation_error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "plan_hash",
+        "authorization_ref",
+        "snapshot_inventory_preserved",
+        "checkpoint_refs",
+        "workspace_current",
+        "workspace_observation_error"
+      ],
+      "additionalProperties": false
+    },
+    "next_safe_action": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "COMMAND",
+            "OPERATOR",
+            "NONE"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command_argv": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "required_artifact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requires_authority": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "description",
+        "command_argv",
+        "required_artifact",
+        "requires_authority"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "COMMAND"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "command_argv": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 6
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "command_argv": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "usage": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "task_status",
+    "phase",
+    "authority",
+    "status_command_succeeded",
+    "task_accepted",
+    "installation_ref",
+    "installation",
+    "blocker",
+    "known_effects",
+    "unknown_effects",
+    "preserved_work",
+    "next_safe_action",
+    "usage"
+  ],
+  "additionalProperties": false
+}

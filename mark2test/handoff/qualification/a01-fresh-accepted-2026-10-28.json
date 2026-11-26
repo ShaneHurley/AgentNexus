@@ -1,0 +1,51 @@
+{
+  "schema": "a01-fresh-acceptance/v1",
+  "recorded_at": "2026-10-28T17:15:00+00:00",
+  "status": "ACCEPTED",
+  "provider_live_certified": true,
+  "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+  "host": "generic",
+  "chat_scope_id": "a01-fresh-2026-10-28-b",
+  "stand_in": "new Cursor subagent with entrypoint/quickstart only; not a separately opened IDE tab",
+  "installation": "fresh wheel mark2_coder-0.1.0-py3-none-any.whl in disposable venv",
+  "project": "/Users/shurley/.mark2-orchestrator/a01-fresh-2026-10-28-b/project",
+  "project_id": "5daedc5f-a3d5-4e5e-b099-d060b8662892",
+  "task_id": "27e006e7-f1c6-4470-aef2-1ec30e8b00d4",
+  "plan_hash": "sha256:9009c0753792da9860aa4815ad5ec1cba18bc297f6e4e7113d2d130bd95f09cb",
+  "objective": "Fix clamp so it also caps values above the high bound. Keep values already in range, including the endpoints, unchanged.",
+  "initial_status_tasks": [],
+  "cli_path": "activate, start, plan, authorize, observe, check (negative), orchestrate, resume, check (positive), complete-item, accept",
+  "sqlite_mutated_outside_cli": false,
+  "requested_identity": {
+    "model": "gpt-5.6-sol",
+    "effort": "low",
+    "billing": "subscription",
+    "confirmed_model": null,
+    "confirmation_status": "requested_only"
+  },
+  "gateway_effects": [
+    "tests.run negative control failed as required",
+    "filesystem.read",
+    "patch.apply clamp.py",
+    "tests.run positive Docker check passed"
+  ],
+  "docker_image": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+  "usage": {
+    "provider_attempts": 3,
+    "provider_tokens": 18537,
+    "additional_cash_usd": 0,
+    "status": "reported"
+  },
+  "acceptance_artifact": "sha256:783833b2201e13bb6dfa1c0cee0d9076fb4c12fe34ae9f1bde7580187b06712d",
+  "prior_tainted_attempt": {
+    "project": "/Users/shurley/.mark2-orchestrator/a01-fresh-2026-10-28/project",
+    "task_id": "8b5df79c-7002-42e1-9d63-f05f8daf5c51",
+    "not_this_proof": "Host deleted an UNCERTAIN provider invocation from the state store before continuing. Retained as recovery evidence only."
+  },
+  "still_not_m2": "Provider catalog_path remains the Nexus handoff pin on this machine.",
+  "privacy": {
+    "credential_contents_inspected": false,
+    "raw_account_payload_retained": false,
+    "login_or_logout_performed": false
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "origin": {
+    "candidate": "candidate-4",
+    "task_id": "24b438c5-5e93-4349-9e28-834c5ca5ece9",
+    "operation_key": "provider:serial-review:626e03c71a6eb2c1bb0ccdabbb1a510d120a2aecc49e49738ba80664917dbe82",
+    "state": "complete",
+    "status": "REJECTED_RESULT",
+    "input_ref": "sha256:616e3b80520dcc196781f58482608aa89e6d5805d4ac8102719f9ed5f69b51a8",
+    "output_ref": "sha256:2c286b45d5d20c9cd6ef0f8351ab16dc3717cb327e553324ad5f79389758b055",
+    "rejection_ref": "sha256:b2ecf5a87a96162bb62b6fd6b0e8a1547834166c68e8d6f401777fcf23a5bc72",
+    "provider_journal_ref": "sha256:59e35074b1227bafafc69250fc97f568b0836993d0149f7d8856ed34b415083b"
+  },
+  "packet": {
+    "actual_diff": "--- before/index_bounds.py\n+++ after/index_bounds.py\n@@ -1,2 +1,2 @@\n def clamp_index(index, length):\n-    return max(0, min(index, length))\n+    return max(0, min(index, length - 1))\n",
+    "author_contexts_hash": "sha256:32684aefe7944f2414df56e971134cef46bcb412c7c0298531a15c180f4c3c06",
+    "changed_paths": [
+      "index_bounds.py"
+    ],
+    "checks": [
+      {
+        "id": "C-index",
+        "receipt": {
+          "arguments_hash": "sha256:ecb60ec413a9db6945763874065bfc409fd249a66461d24f4ccc48cc0b9f10d2",
+          "argv": [
+            "python",
+            "-B",
+            "-c",
+            "import unittest; suite=unittest.defaultTestLoader.loadTestsFromName('oracle_test'); result=unittest.TextTestRunner().run(suite); assert result.wasSuccessful(); print('INDEX_OK')"
+          ],
+          "authorization_ref": "91bd4643-84ee-46aa-aeef-35379e7c5249",
+          "base_snapshot": "sha256:0d54df97100e3ac697171d06af38a4d0586a639ee1753b5d1bee2921f0e0729c",
+          "cwd": ".",
+          "details_ref": "sha256:551db9ee4aefe1b84f654c143c24c0f6a223e8e21253c9f391dc7d9a69c2531a",
+          "ended_at": "2026-11-06T00:50:46.743980+00:00",
+          "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+          "exit_code": 0,
+          "operation_key": "serial-check:f64e518d411bcea80c12f280add88e237c7630d3540de21e8ec8d92666343ac4",
+          "outcome": "final",
+          "output_refs": [
+            "sha256:781481735bd6670f3de79235343a86d57298e618527a90c7bfef53ec6f5b4850",
+            "sha256:fb184ea57734512b1f088f9181209901b9cd46df3eb7eaa2500ea9e48dde20b5"
+          ],
+          "plan_hash": "sha256:9d0fc3df77aa3cf0b2cf2b15af35856d4c2e47312e283421376c7da710975b59",
+          "project_id": "149d9ea8-aaa3-4422-9b21-00888f2cc831",
+          "result_snapshot": "sha256:0d54df97100e3ac697171d06af38a4d0586a639ee1753b5d1bee2921f0e0729c",
+          "role": "test_executor",
+          "run_id": "abfdc74d-0317-4700-ba4b-0654cb0c9480",
+          "schema": "tool-receipt/v2",
+          "simulated": false,
+          "started_at": "2026-11-06T00:50:46.369664+00:00",
+          "task_id": "24b438c5-5e93-4349-9e28-834c5ca5ece9",
+          "tool": "tests.run",
+          "tool_version": "mark2/0.1.0",
+          "truncated": false,
+          "work_item_id": "verification"
+        },
+        "receipt_ref": "sha256:50d493bdeb2c83e5823015395be0b332974e28a594c5410f636a48c4905bb6e3",
+        "status": "passed",
+        "verification": {
+          "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+          "empty": false,
+          "incomplete": false,
+          "observations": [
+            {
+              "expectation": {
+                "kind": "stdout_contains",
+                "path": null,
+                "value": "INDEX_OK"
+              },
+              "passed": true
+            },
+            {
+              "expectation": {
+                "kind": "test_count_min",
+                "path": null,
+                "value": "1"
+              },
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-01",
+        "statement": "clamp_index returns the nearest integer in [0, length - 1] for all nine frozen boundary cases, with oracle_test.py and preserve.txt unchanged."
+      }
+    ],
+    "decision_ref": "sha256:1a76ac423b1ed2b1452e914157ab21c0b7fb9e97aad75f1960b3705221452cb8",
+    "decisive_sources": [
+      {
+        "content": "def clamp_index(index, length):\n    return max(0, min(index, length - 1))\n",
+        "hash": "sha256:7e08d0f1fc3b393ab40695439b969934f291a5a110c065f001c1963831e32f7a",
+        "path": "index_bounds.py"
+      },
+      {
+        "content": "import unittest\nfrom index_bounds import clamp_index\n\nclass IndexOracle(unittest.TestCase):\n    def test_boundaries(self):\n        cases = [(-5, 3, 0), (0, 3, 0), (1, 3, 1), (2, 3, 2),\n                 (3, 3, 2), (99, 3, 2), (-1, 1, 0), (0, 1, 0), (1, 1, 0)]\n        for index, length, expected in cases:\n            with self.subTest(index=index, length=length):\n                self.assertEqual(clamp_index(index, length), expected)\n\nif __name__ == '__main__':\n    unittest.main()\n",
+        "hash": "sha256:8976ae2df4bfec01bc35c61b518633babc958c19e1422c5cc0c7b7fd0b3dfca0",
+        "path": "oracle_test.py"
+      },
+      {
+        "content": "preserve\n",
+        "hash": "sha256:301cd2869d2924f75e591bf982a3da45fdac17b62d490b3e2879c75008d646ef",
+        "path": "preserve.txt"
+      }
+    ],
+    "diff_ref": "sha256:5256d92612e19882ab3cdb827c5cbbc3d866149987091f2e62130af7f9c2ba25",
+    "frozen_decision": {
+      "allowed_local_choices": [
+        "expression formatting"
+      ],
+      "choice": "clamp-upper-bound",
+      "considered_options": [
+        {
+          "assumptions": [
+            "Inputs conform to positive integer length and integer index"
+          ],
+          "benefits": [
+            "Correctly bounds index to [0, length - 1] for positive lengths"
+          ],
+          "downside": [
+            "Applies only to integer index and positive length contract"
+          ],
+          "id": "clamp-upper-bound"
+        }
+      ],
+      "invariants": [
+        "oracle_test.py and preserve.txt unchanged",
+        "no added dependencies"
+      ],
+      "question": "How to fix clamp_index upper-bound behavior while preserving oracle and contract?",
+      "rationale": "Correct upper bound to length - 1 while preserving input contract and unrelated files.",
+      "schema": "decision/v1",
+      "unresolved_decisions": []
+    },
+    "input_scope": {
+      "input_manifest_ref": null,
+      "mode": "full",
+      "outside_paths": "full_supported_inventory_observed"
+    },
+    "judgment_contract": "review-judgment/v1",
+    "methods": [
+      {
+        "behavior_under_test": "clamp_index returns the nearest integer in [0, length - 1] for all nine frozen boundary cases",
+        "counterexample_or_negative_control": "defective baseline clamp_index fails upper boundary cases 3 and 99",
+        "coverage_limits": [
+          "integer index and positive integer length only; booleans and non-positive lengths excluded"
+        ],
+        "criterion_id": "AC-01",
+        "expected_observation": "INDEX_OK",
+        "fixture_or_environment": "disposable snapshot in docker",
+        "id": "V-index",
+        "independence_level": "requirement_based",
+        "method_kind": "behavior",
+        "oracle_source": {
+          "hash": "sha256:8976ae2df4bfec01bc35c61b518633babc958c19e1422c5cc0c7b7fd0b3dfca0",
+          "kind": "user_requirement",
+          "ref": "oracle_test.py"
+        },
+        "required_inputs": [
+          "index_bounds.py",
+          "oracle_test.py",
+          "preserve.txt"
+        ],
+        "result_receipt_refs": [],
+        "schema": "verification-method/v1",
+        "snapshot_ref": "sha256:2aa2045da618b0b83742a093afc56f7aa5366228f5c109c58c5497b83de39513"
+      }
+    ],
+    "original_baseline": "sha256:2aa2045da618b0b83742a093afc56f7aa5366228f5c109c58c5497b83de39513",
+    "plan_hash": "sha256:9d0fc3df77aa3cf0b2cf2b15af35856d4c2e47312e283421376c7da710975b59",
+    "review_instruction": "Inspect actual_diff, decisive_sources and current check receipts before author claims. Cite diff_ref and supplied source/check references. Return only the admitted judgment contract; runtime owns provenance.",
+    "snapshot": "sha256:0d54df97100e3ac697171d06af38a4d0586a639ee1753b5d1bee2921f0e0729c",
+    "source_refs": [
+      "sha256:7e08d0f1fc3b393ab40695439b969934f291a5a110c065f001c1963831e32f7a",
+      "sha256:8976ae2df4bfec01bc35c61b518633babc958c19e1422c5cc0c7b7fd0b3dfca0",
+      "sha256:301cd2869d2924f75e591bf982a3da45fdac17b62d490b3e2879c75008d646ef"
+    ]
+  },
+  "judgment": {
+    "evidence_refs": [
+      "sha256:5256d92612e19882ab3cdb827c5cbbc3d866149987091f2e62130af7f9c2ba25",
+      "sha256:7e08d0f1fc3b393ab40695439b969934f291a5a110c065f001c1963831e32f7a",
+      "sha256:8976ae2df4bfec01bc35c61b518633babc958c19e1422c5cc0c7b7fd0b3dfca0",
+      "sha256:301cd2869d2924f75e591bf982a3da45fdac17b62d490b3e2879c75008d646ef",
+      "sha256:50d493bdeb2c83e5823015395be0b332974e28a594c5410f636a48c4905bb6e3",
+      "sha256:1a76ac423b1ed2b1452e914157ab21c0b7fb9e97aad75f1960b3705221452cb8"
+    ],
+    "findings": [],
+    "schema": "review-judgment/v1",
+    "verdict": "APPROVE"
+  }
+}

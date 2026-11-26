@@ -1,0 +1,86 @@
+{
+  "schema": "m1-qualification-preflight/v1",
+  "recorded_at": "2026-10-28T14:58:45.789980+00:00",
+  "status": "AVAILABLE",
+  "user_authority": "Explicit approval in the orchestrator chat to re-pin Codex, renew the route, re-read every required window, prove ChatGPT source identity, and complete one live small gateway task",
+  "installed_transport": {
+    "executable": "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+    "version": "codex-cli 0.164.0-alpha.11.1",
+    "executable_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+    "catalog_sha256": "0904a393d9ffbbe92da49b88d5f43d848cd923f4746372ef634523e36b2f3cf1",
+    "app_server_schema_bundle_sha256": "bba14643885c64e81190be8a1dd153be3656b292834e0bb4e8d858145a2290e3"
+  },
+  "requested_identity": {
+    "model": "gpt-5.6",
+    "effort": "low",
+    "effort_reason": "S/low-risk implementer dispatch uses effort_for=low; the earlier medium candidate could not be selected for this task",
+    "billing": "subscription",
+    "confirmed_model": null,
+    "confirmed_effort": null,
+    "confirmation_status": "not_observed_no_inference"
+  },
+  "route_renewal": {
+    "previous_expires_at": "2026-10-29T01:45:00+00:00",
+    "expires_at": "2026-10-29T18:00:00+00:00",
+    "route_manifest_hash": "sha256:01b161efb631c349d5f382535cc686b551d3fe36522f6e0e275fce9eb7feef49",
+    "transport_hash": "sha256:715268c1d387dfcb3783aa1d3bc8d8d08db66edbf7cfe9246238eff46688c1f8"
+  },
+  "sanitized_observation": {
+    "authentication_method": "chatgpt",
+    "billing_route": "subscription",
+    "confidence": "confirmed_method",
+    "ordinary_usage_allowed": true,
+    "opaque_account_id": "sha256:d4d6ac5afd8e62bd5f37d0bf08f2df748d7d5fed7584e6b5993ac12121f2fe7a",
+    "opaque_workspace_id": null,
+    "identity_pin": "sha256:3796f3448306d39a92ad9c8a0c34618fd7083890791ca89b46be0726ad995d69",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+    "eligibility": "available",
+    "blockers": [],
+    "quota_windows": [
+      {
+        "id": "account:ordinary_usage",
+        "status": "available"
+      },
+      {
+        "id": "codex:primary",
+        "status": "available",
+        "used_percent": 0,
+        "duration_minutes": 300,
+        "reset_at": "2026-10-28T19:58:45+00:00"
+      },
+      {
+        "id": "codex:secondary",
+        "status": "available",
+        "used_percent": 0,
+        "duration_minutes": 10080,
+        "reset_at": "2026-11-04T14:58:45+00:00"
+      },
+      {
+        "id": "codex:spend_control",
+        "status": "available"
+      }
+    ]
+  },
+  "source_equivalence": {
+    "same_env_filter": true,
+    "metadata_authentication_method": "chatgpt",
+    "diagnostics_login_status": "Logged in using ChatGPT",
+    "inference_forced_login_method": "chatgpt",
+    "inference_ignores_user_config": true
+  },
+  "privacy": {
+    "credential_contents_inspected": false,
+    "raw_account_payload_retained": false,
+    "raw_email_retained": false,
+    "login_or_logout_performed": false,
+    "auth_selector_or_store_changed": false
+  },
+  "effects": {
+    "model_requests": 0,
+    "api_spend": false,
+    "reset_credits_consumed": 0,
+    "account_switched": false,
+    "project_gateway_effects": 0,
+    "compatibility_allowlist_changed": false
+  }
+}

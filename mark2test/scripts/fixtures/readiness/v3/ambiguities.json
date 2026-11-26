@@ -1,0 +1,25 @@
+{
+  "resolved_by_existing_text": [
+    {
+      "basis": "No selected quote includes conflict; Conflicts give quote_id None. Retain all distinct reasons.",
+      "topic": "Conflict plus other invalid quotes"
+    },
+    {
+      "basis": "Invariance is stated under a selected quote. Unselected reports may acquire after_cutoff/missing_price reasons.",
+      "topic": "Future append with no selected quote"
+    }
+  ],
+  "revision": "readiness/v2",
+  "unresolved_excluded_cases": [
+    {
+      "handling": "Do not freeze expected combined time-reason output or claim this combination covered until an owner decision. Individual missing/future/stale predicates are covered separately.",
+      "question": "Does missing_quote_time suppress other time-related reasons, or should every evaluable time predicate add its reason?",
+      "topic": "A single quote has a missing timestamp and the other timestamp is after cutoff or stale"
+    },
+    {
+      "handling": "No new normalization, error contract or expected result is invented.",
+      "question": "Malformed/non-numeric timestamps/prices/lines, absent game/quote identifiers or incomparable identifier types have no prescribed error behavior.",
+      "topic": "Inputs outside the declared structural domain"
+    }
+  ]
+}

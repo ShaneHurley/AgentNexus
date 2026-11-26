@@ -1,0 +1,107 @@
+{
+  "configuration": {
+    "catalog_path": "/Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/configuration/codex-catalog.json",
+    "executable": "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+    "expected_catalog_sha256": "cf8921f5c78b164d2e123228541d0ab74de3edef61bbf35ee8b3661c53fd2a63",
+    "expected_executable_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+    "expected_version": "codex-cli 0.165.0-alpha.1.2",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "low"
+  },
+  "configuration_hash": "sha256:ee0e799c7f87e9440c73baae445ae8206079563060f3441f2415e612e160f00b",
+  "hashes": {
+    "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+    "security_config_sha256": "0ea8e3e768a30e407c9e08f5de47255519c86626bc9980a39cde2b7a077f2db8",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+    "transport_hash": "sha256:ee0e799c7f87e9440c73baae445ae8206079563060f3441f2415e612e160f00b"
+  },
+  "limitations": [
+    "Metadata and pinned transport configuration only; no model entitlement, role qualification or accepted-task claim",
+    "Exact environment and pin only; relocation requires new context evidence"
+  ],
+  "observation": {
+    "auth": {
+      "adapter_version": "account-status/1",
+      "authentication_method": "chatgpt",
+      "billing_route": "subscription",
+      "confidence": "confirmed_method",
+      "expires_at": "2026-11-06T00:42:07.756220+00:00",
+      "observed_at": "2026-11-06T00:40:07.756220+00:00",
+      "opaque_account_id": "sha256:192835e7a7167096ded14576cd4632383743171e498804e9949e45ca1259ae2e",
+      "opaque_workspace_id": null,
+      "provider": "codex_cli",
+      "refresh_status": "valid",
+      "schema": "auth-observation/v1"
+    },
+    "blockers": [],
+    "eligibility": "available",
+    "identity_pin": "sha256:12fe9e0b00d165f64e2af340956eb4f2cf409afb6b7ca573b2d153554d9c2a63",
+    "model_entitlement": "not_tested",
+    "observed_at": "2026-11-06T00:40:07.756220+00:00",
+    "ordinary_usage_allowed": true,
+    "possible_recheck_at": null,
+    "project_id": "b4d01c62-9e17-48c5-9999-5be97db5008b",
+    "quota_windows": [
+      {
+        "duration_minutes": null,
+        "id": "account:ordinary_usage",
+        "reset_at": null,
+        "status": "available",
+        "used_percent": null
+      },
+      {
+        "duration_minutes": 300,
+        "id": "codex:primary",
+        "reset_at": "2026-11-06T05:21:57+00:00",
+        "status": "available",
+        "used_percent": 39
+      },
+      {
+        "duration_minutes": 10080,
+        "id": "codex:secondary",
+        "reset_at": "2026-11-11T17:22:42+00:00",
+        "status": "available",
+        "used_percent": 54
+      },
+      {
+        "duration_minutes": null,
+        "id": "codex:spend_control",
+        "reset_at": null,
+        "status": "available",
+        "used_percent": null
+      }
+    ],
+    "refresh_requested": false,
+    "route_pin": {
+      "billing": "subscription",
+      "effort": "low",
+      "model": "gpt-6.1-sol",
+      "provider": "codex_cli",
+      "quota_bucket_ids": [
+        "codex"
+      ],
+      "route_id": "low",
+      "route_manifest_hash": "sha256:0d6850cfd6d77d102909bfe5bac8e5023bf674b94a8eac9cfaaed996ae39e033",
+      "transport_hash": "sha256:ee0e799c7f87e9440c73baae445ae8206079563060f3441f2415e612e160f00b"
+    },
+    "schema": "provider-observation/v1",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+    "valid_until": "2026-11-06T00:42:07.756220+00:00",
+    "workspace_identity": "unavailable"
+  },
+  "observation_ref": "sha256:6f468eebed58e39b0cc957cfb62cef4a772d32e803acc634c968d430def21ca5",
+  "proof": {
+    "credential_contents_inspected": false,
+    "inference_forced_login_method": "chatgpt",
+    "inference_ignores_user_config": true,
+    "metadata_authentication_method": "chatgpt",
+    "metadata_billing_route": "subscription",
+    "metadata_inherits_user_config": true,
+    "raw_account_payload_retained": false,
+    "same_source_context": true
+  },
+  "recorded_at": "2026-11-06T00:40:07.825100+00:00",
+  "schema": "account-source-equivalence/v1",
+  "source": "human: execute the approved Mark 2 S live qualification handoff supplied in this chat on 2026-11-05",
+  "status": "verified"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "evaluation-catalog/v1",
+  "frozen": false,
+  "quality_rubric_hash": null,
+  "authority_tools_context_hash": null,
+  "status": "Diagnostic fixtures only; no held-out provider qualification or savings claim",
+  "tasks": [
+    {"id": "tiny-text", "split": "train", "fixture": "tests/test_runtime.py::test_small_real_gateway_result_and_preserved_dirty_file"},
+    {"id": "behavior-boundaries", "split": "train", "fixture": "tests/test_smoke_behavior.py::test_real_behavior_negative_control_and_project_isolation"},
+    {"id": "one-line-high-risk", "split": "train", "fixture": "tests/test_runtime.py::test_high_risk_fabricated_independent_review_is_rejected"},
+    {"id": "medium-dependencies", "split": "train", "fixture": "tests/test_runtime.py::test_dependencies_enforced_before_mutation"},
+    {"id": "missing-context", "split": "train", "fixture": "tests/test_runtime.py::test_context_protected_fields_reference_grants_and_oversize"},
+    {"id": "crash-after-write", "split": "train", "fixture": "tests/test_runtime.py::test_committed_patch_reconciles_without_repeating_effect"},
+    {"id": "unknown-provider", "split": "train", "fixture": "tests/test_dispatch.py::test_unknown_provider_outcome_retains_reservation_and_never_retries"},
+    {"id": "fresh-chat-history", "split": "train", "fixture": "tests/test_runtime.py::test_two_same_named_repositories_and_fresh_history"},
+    {"id": "preserved-replan", "split": "train", "fixture": "tests/test_runtime.py::test_replan_preserves_completed_partial_writes"},
+    {"id": "actual-review-diff", "split": "train", "fixture": "tests/test_dispatch.py::test_reviewer_receives_runtime_actual_diff_not_supplied_harmless_artifact"}
+  ]
+}

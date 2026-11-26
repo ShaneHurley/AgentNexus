@@ -1,0 +1,132 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "authorization/v2"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "implementer",
+          "test_author",
+          "documenter",
+          "test_executor"
+        ]
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "filesystem.read",
+          "patch.apply",
+          "tests.run"
+        ]
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "expires_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "max_operations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "max_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 18000
+    },
+    "additional_cash_allowance_usd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "execution_mode": {
+      "enum": [
+        "local",
+        "docker",
+        "simulated"
+      ]
+    },
+    "revoked": {
+      "type": "boolean"
+    },
+    "closeout_policy": {
+      "type": "string",
+      "enum": [
+        "preserve_delayed_closeout",
+        "strict_execution_window"
+      ]
+    },
+    "execution_policy": {
+      "type": "string",
+      "enum": [
+        "durable_active_budget",
+        "strict_execution_window"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "project_id",
+    "task_id",
+    "plan_hash",
+    "source",
+    "scope",
+    "roles",
+    "tools",
+    "expires_at",
+    "max_operations",
+    "max_seconds",
+    "additional_cash_allowance_usd",
+    "execution_mode",
+    "revoked"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/authorization/v2"
+}

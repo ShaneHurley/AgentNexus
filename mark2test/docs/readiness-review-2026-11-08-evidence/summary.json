@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-08",
+  "active_source": "/Users/shurley/Documents/AgentNexus/mark2test",
+  "initial_comparison": {
+    "unchanged": 297,
+    "changed": 26,
+    "only_testing": 7,
+    "only_original": 0,
+    "excluded": [
+      "builds",
+      "distributions",
+      "environments",
+      "caches",
+      "private_project_state"
+    ]
+  },
+  "snapshot_runtime_hash": "sha256:1e48aa01e38def14e5cfaed208fdb732ae88ff0abcc51fc21e047ddf46095750",
+  "snapshot_resource_hash": "sha256:deb4d93e973eed4a55b9ecac0a882fffdd173767594838243dac56a1966ddf8b",
+  "offline_full_suite": {
+    "passed": 789,
+    "failed": 3,
+    "deselected": 39,
+    "seconds": 309.42,
+    "failure_causes": [
+      "hardcoded mark2test child import path in a relocated audit copy",
+      "new assertion expected error code in human error text",
+      "new assertion omitted ARTIFACT_MISSING from expected errors"
+    ]
+  },
+  "focused_recheck": {
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 13.06,
+    "scope": [
+      "tests/test_durable_continuation.py",
+      "tests/test_prompt_rendering.py"
+    ],
+    "runtime_source_changes": false,
+    "test_adjustments": "Used concurrent writer corrected assertions and retained required parent folder name."
+  },
+  "checkout_differences_since_snapshot": [
+    "tests/test_prompt_rendering.py",
+    "src/mark2/dispatch.py",
+    "src/mark2/review.py",
+    "src/mark2/providers/codex_subscription.py",
+    "src/mark2/providers/base.py",
+    "src/mark2/resources/runtime-integrity.json",
+    "src/mark2/resources/manifest.json"
+  ],
+  "live_model_calls": 0,
+  "runtime_source_edits_by_this_review": false,
+  "later_checkout_resource_checks": {
+    "status": "VALID",
+    "runtime_hash": "sha256:92476e3ce7d8663f7ea389494db202060bf3e538d73853694d3f96a196de7481",
+    "full_suite_applies": false,
+    "reason": "Concurrent provider/dispatch edits after frozen audit snapshot"
+  }
+}

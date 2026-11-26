@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "project-profile/v1"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "conventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+          },
+          "source_hash": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "confidence": {
+            "enum": [
+              "observed",
+              "tentative"
+            ]
+          }
+        },
+        "required": [
+          "rule",
+          "source",
+          "source_hash",
+          "confidence"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "roots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "command_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "purpose",
+    "languages",
+    "conventions",
+    "roots",
+    "command_refs",
+    "restrictions"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/project-profile/v1"
+}

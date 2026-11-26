@@ -1,0 +1,78 @@
+name: Mark 2 offline contracts and installed package verification
+on:
+  push:
+    paths: ['mark2test/**', 'agents/ide/bridge/**', 'agents/ide/tests/**', '.github/workflows/mark2.yml']
+  pull_request:
+    paths: ['mark2test/**', 'agents/ide/bridge/**', 'agents/ide/tests/**', '.github/workflows/mark2.yml']
+
+jobs:
+  offline-mark2test:
+    name: Mark 2 Offline CI (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r mark2test/requirements-dev.txt
+
+      - name: Source identity protection (editable install)
+        run: |
+          python -m pip install --no-build-isolation -e mark2test
+          python -c "import mark2; from pathlib import Path; p = Path(mark2.__file__).resolve(); assert 'mark2test/src' in str(p), f'Expected mark2test/src, got {p}'"
+
+      - name: Resource and projection integrity checks
+        working-directory: mark2test
+        run: |
+          python scripts/validate_resources.py
+          python scripts/generate_projections.py --check
+
+      - name: Offline source test suite
+        working-directory: mark2test
+        run: |
+          python -m pytest -q -p no:cacheprovider --lane offline --junitxml=offline-mark2test.xml
+
+      - name: Clean-environment build, installation, and offline verification
+        working-directory: mark2test
+        run: |
+          python scripts/build_release.py --internal --install-dir dist/ci-installed-mark2 --verify --set-active
+
+      - name: Installed CLI launcher identity verification outside checkout
+        run: |
+          mkdir -p /tmp/outside_project
+          LAUNCHER="mark2test/dist/ci-installed-mark2/venv/bin/mark2"
+          python -c "import subprocess, json; res = json.loads(subprocess.check_output(['$LAUNCHER', 'validate'])); assert res['status'] == 'VALID' and res['assets'] == 111, f'Unexpected: {res}'"
+          python -c "import subprocess, json; res = json.loads(subprocess.check_output(['$LAUNCHER', 'doctor', '--project', '/tmp/outside_project', '--metadata-only'])); assert res['resources']['assets'] == 111"
+
+      - name: Public run and continue acceptance regressions
+        working-directory: mark2test
+        run: |
+          python -m pytest -v -p no:cacheprovider tests/test_g06_g02_acceptance.py tests/test_installation_identity.py
+
+      - name: Bridge runtime selection, fail-closed validation, and containment tests
+        env:
+          PYTHONPATH: agents/shared/agent-core:agents/ide/bridge
+        run: |
+          python -m pytest -v -p no:cacheprovider agents/ide/tests/test_mark2_bridge.py agents/ide/tests/test_mark2_selected_cli.py
+
+      - name: Log excluded release lanes
+        run: |
+          echo "=== EXCLUDED RELEASE LANES NOTICE ==="
+          echo "1. docker: Digest-pinned Docker checks excluded (requires local Docker daemon and image pre-pull)."
+          echo "2. installed_transport: Transport bundle checks excluded (requires pre-built bundle fixture)."
+          echo "3. live_provider: Live inference excluded (requires MARK2_LIVE_PROVIDER_AUTHORIZED=1 and provider secrets)."
+          echo "All offline contract, clean build, installed CLI, and bridge selection gates have executed."
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mark2test-offline-${{ matrix.python }}
+          path: mark2test/offline-mark2test.xml

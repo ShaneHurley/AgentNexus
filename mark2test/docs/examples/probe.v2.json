@@ -1,0 +1,35 @@
+{
+  "schema": "probe/v2",
+  "probe_id": "P-01",
+  "question": "Does the isolated fixture metric support the candidate design?",
+  "hypothesis": "The declared fixture metric is inside the success bound",
+  "comparison": [
+    "candidate",
+    "reviewed reference bound"
+  ],
+  "fixture": "Frozen policy-permitted repository inputs; diagnostic scope only",
+  "maximum_duration_seconds": 120,
+  "maximum_model_calls": 0,
+  "permitted_effects": [
+    "probe-output/result.txt"
+  ],
+  "measurement": "Finite metric field in one complete JSON stdout object",
+  "success_threshold": "Lower is better; metric <= 1",
+  "failure_threshold": "Metric >= 2",
+  "inconclusive_rule": "Return to planning with preserved evidence; do not promote the candidate",
+  "cleanup": "Preserve bounded stdout/stderr and receipt, then remove the disposable workspace",
+  "decision_if_pass": "Consider the candidate in a separately reviewed implementation decision",
+  "decision_if_fail": "Reject this candidate in the stated fixture scope",
+  "can_change_decision": true,
+  "snapshot_ref": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "check_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "check_id": "C-PROBE",
+  "cash_allowance_usd": 0,
+  "measurement_spec": {
+    "source": "stdout_json_number",
+    "json_key": "metric",
+    "direction": "lower_is_better",
+    "success_boundary": 1,
+    "failure_boundary": 2
+  }
+}

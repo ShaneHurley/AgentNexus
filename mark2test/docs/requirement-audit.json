@@ -1,0 +1,345 @@
+{
+  "schema": "requirement-audit/v1",
+  "recorded_at": "2026-10-28T15:10:00+00:00",
+  "basis": "outline section 10.6; current source/tests and read-only specialist audits",
+  "full_goal_complete": false,
+  "status_meaning": "offline_proven applies to the bounded described fixtures, not a universal live/platform claim",
+  "scenarios": [
+    {
+      "id": "A01",
+      "scenario": "Fresh supported-host chat",
+      "required_evidence": "Correct root/host discovery and small entry point; no unrelated history",
+      "status": "live_qualified_reference_host",
+      "assessment": "Fresh generic-host chat with empty history, chat-scope activation, natural-language start, host-authored plan, gateway patch, and pinned-Docker ACCEPTED on this machine (task 27e006e7, project 5daedc5f). Stand-in was a new Cursor subagent rather than a separately opened IDE tab. Catalog path remains the Nexus handoff pin. A prior attempt that deleted an UNCERTAIN provider row is not this proof."
+    },
+    {
+      "id": "A02",
+      "scenario": "Copy kit to unrelated repository",
+      "required_evidence": "No Nexus path dependency; independent project UUID/state; conventions preserved",
+      "status": "offline_proven",
+      "assessment": "Independent UUID/state, wheel/archive outside Nexus and copied-root rebind fixtures pass; broad host portability remains separately qualified."
+    },
+    {
+      "id": "A03",
+      "scenario": "Trivial edit",
+      "required_evidence": "Compact workflow, scoped diff, proportionate check, no ceremonial delegates",
+      "status": "partial",
+      "assessment": "Compact XS/S routing and scoped checks work; measured overhead still missing."
+    },
+    {
+      "id": "A04",
+      "scenario": "Minor behavior fix",
+      "required_evidence": "Meaningful reproduction/regression and boundary case on final code",
+      "status": "offline_proven",
+      "assessment": "Installed-wheel split-label behavioral regression and explicit boundary cases pass; old implementation negative control fails."
+    },
+    {
+      "id": "A05",
+      "scenario": "Medium feature",
+      "required_evidence": "Frozen interfaces, coherent tasks, integration checks pass",
+      "status": "partial",
+      "assessment": "Runtime-owned assignments, dependency-ready serial execution and final checks pass a three-item synthetic M workflow; representative accepted medium feature remains missing."
+    },
+    {
+      "id": "A06",
+      "scenario": "Large refactor",
+      "required_evidence": "Decision record, invariant coverage, milestone evidence, rollback",
+      "status": "partial",
+      "assessment": "Five-item synthetic L dependency/verification workflow reaches the real-review gate. Snapshot-bound full/selected milestone fixtures preserve pending final gates, but no accepted representative large refactor or rollback fixture exists."
+    },
+    {
+      "id": "A07",
+      "scenario": "One-line high-risk change",
+      "required_evidence": "Risk override, qualified decision/review, negative tests",
+      "status": "partial",
+      "assessment": "High-risk override and forged review rejection pass; successful qualified decision/reviewer run still missing."
+    },
+    {
+      "id": "A08",
+      "scenario": "Economical model unavailable",
+      "required_evidence": "Truthful qualified fallback; no unapproved API cash",
+      "status": "partial",
+      "assessment": "Qualified fallback selection and zero unapproved cash enforced; representative successful fallback run missing."
+    },
+    {
+      "id": "A09",
+      "scenario": "No subagents/overrides",
+      "required_evidence": "Useful serial same-model path; actual route reported",
+      "status": "partial",
+      "assessment": "Bounded serial coordinator, actual route pins, preserved completed effects, explicit item-bound resume and independent gate stops pass synthetic tests; real provider protocol remains unqualified."
+    },
+    {
+      "id": "A10",
+      "scenario": "Very large repository/context",
+      "required_evidence": "Bounded map, accessible expansion, protected intent survives compaction",
+      "status": "partial",
+      "assessment": "Bounded selected-input fixtures exclude synthetic unselected surrounding trees without reading them, preserve protected intent/context, and support strict-superset approved expansion with stale-authority rejection and no full-inventory fallback. Outside paths remain unobserved, selected capture remains bounded to 50000 files/256MB, and owner-reviewed dependency coverage is not proof of semantic closure."
+    },
+    {
+      "id": "A11",
+      "scenario": "Worker receipt reference",
+      "required_evidence": "Recipient can read essential evidence; denied reference blocks before inference",
+      "status": "offline_proven",
+      "assessment": "Recipient grants inline essential evidence; missing/stale source blocks before inference. Frozen decision artifacts, objectives, invariants and local-choice limits are protected actual inputs."
+    },
+    {
+      "id": "A12",
+      "scenario": "Concurrent implementation",
+      "required_evidence": "No lost edits, lease and budget enforcement, merged snapshot checks",
+      "status": "disabled_pending_evidence",
+      "assessment": "Concurrent mutation disabled; serial global lease prevents cross-task write races."
+    },
+    {
+      "id": "A13",
+      "scenario": "Crash/cancel/unknown remote result",
+      "required_evidence": "Durable uncertainty, no duplicate effects, correct recovery status",
+      "status": "partial",
+      "assessment": "Crash/cancel/unknown results, stopped-epoch exact patch reconciliation, and transactional selected-input expansion rollback/retry pass; full host-shutdown/disk-failure matrix remains incomplete."
+    },
+    {
+      "id": "A14",
+      "scenario": "Bridge/hook mismatch",
+      "required_evidence": "Specific diagnostic and supported fallback; no flag/identity bypass",
+      "status": "partial",
+      "assessment": "Bridge fallback and specific capability blocks exist; fresh host/hook mismatch execution unqualified."
+    },
+    {
+      "id": "A15",
+      "scenario": "Voice and code conventions",
+      "required_evidence": "Approved examples/rules followed without changing meaning or architecture",
+      "status": "partial",
+      "assessment": "Pinned project rules, source content and style are automatically supplied and bounded; live approved-example adherence unmeasured."
+    },
+    {
+      "id": "A16",
+      "scenario": "Simulation versus live",
+      "required_evidence": "Separate statuses; mock never certifies live completion",
+      "status": "offline_proven",
+      "assessment": "Simulated results cannot certify live acceptance; separate evidence tiers enforced."
+    },
+    {
+      "id": "A17",
+      "scenario": "Upgrade/rollback",
+      "required_evidence": "Versioned resources, preserved state, tested reader compatibility",
+      "status": "offline_proven",
+      "assessment": "Side-by-side schema-1 identity upgrade validates a SQLite backup, preserves active task runtimes, fences stale previews, and rolls code selection back without restoring older authority. Future schema migrations require a reviewed implementation."
+    },
+    {
+      "id": "A18",
+      "scenario": "Cost optimization",
+      "required_evidence": "Matched baseline, held-out quality and total-cost evidence",
+      "status": "disabled_pending_evidence",
+      "assessment": "No optimized default promoted; held-out live total-cost/quality evidence missing."
+    },
+    {
+      "id": "A19",
+      "scenario": "Steering changes intent",
+      "required_evidence": "Affected tasks/evidence invalidated; unrelated valid work preserved",
+      "status": "partial",
+      "assessment": "Immutable original intent and steering invalidation preserve risk/size and changed-file lineage; broader multi-task steering fixture incomplete."
+    },
+    {
+      "id": "A20",
+      "scenario": "Hard task to low-effort worker",
+      "required_evidence": "Complete decision brief first; bounded executable packet with no hidden design",
+      "status": "partial",
+      "assessment": "Frozen decision artifacts/choices/invariants are required by plan and gateway admission and delivered automatically to worker/reviewer contexts. Altered worker intent/discretion rejects before inference. Full planner/master execution and ready-item coordination remain host-driven."
+    },
+    {
+      "id": "A21",
+      "scenario": "Subscription first",
+      "required_evidence": "Auth/billing route visible, paid fallback denied without allowance",
+      "status": "live_qualified_exact_pin",
+      "assessment": "ChatGPT subscription inference completed one fresh small accepted Docker-isolated task on the exact installed 0.164 pin using gpt-5.6-sol after gpt-5.6 returned model_not_found. Unmatched pins and other hosts remain unqualified. No API fallback."
+    },
+    {
+      "id": "A22",
+      "scenario": "Five-hour target",
+      "required_evidence": "Estimate includes checks; honest verified milestone if full scope cannot fit",
+      "status": "partial",
+      "assessment": "Runtime preparation is inside the persisted deadline. Preauthorization budget reports separate observed phases, enforced ceilings and null delivery estimates. Checked assigned-unit boundaries preserve pending scope; unchecked/stale boundaries remain partial. Calibrated forecasts and automatic capacity-based milestone selection remain missing."
+    },
+    {
+      "id": "A23",
+      "scenario": "Quota exhausted early",
+      "required_evidence": "Checkpoint and eligibility based on all limiting windows",
+      "status": "partial",
+      "assessment": "Same-task quota stop/checkpoint and fresh all-responsibility resume are implemented. This machine completed a live ChatGPT quota-gated small task after every required window was available. Other accounts/windows remain independently observed."
+    },
+    {
+      "id": "A24",
+      "scenario": "Cross-session task",
+      "required_evidence": "Same logical task, current authority, preserved decisions, no full restart",
+      "status": "partial",
+      "assessment": "Cross-session project/intent/plan/grant/source/epoch/installation/budget plus account/route pins are tested. Selected checkpoints/resume preserve exact manifest and approval/authorization lineage and reject pre-expansion authority. Real provider context equivalence and live cross-session evidence remain pending."
+    },
+    {
+      "id": "A25",
+      "scenario": "No automatic resume",
+      "required_evidence": "Exact working manual continuation; no claimed scheduler",
+      "status": "offline_proven",
+      "assessment": "Exact manual continuation, scope pause/resume and allowance renewal work without a scheduler. Provider blocks persist a stop before checkpoint artifact I/O."
+    },
+    {
+      "id": "A26",
+      "scenario": "Auth expiry",
+      "required_evidence": "Supported refresh or one focused action; account/billing rechecked",
+      "status": "partial",
+      "assessment": "Supported managed refresh, missing-initial-auth recovery, known-identity preservation across expiry and explicit task-wide reassessment are implemented and protocol-tested. No real refresh/account read was executed; effective metadata/inference source equivalence remains unqualified."
+    },
+    {
+      "id": "A27",
+      "scenario": "Cancel pending wake",
+      "required_evidence": "Saved wake disabled or inert; stale generation cannot dispatch",
+      "status": "offline_proven",
+      "assessment": "Cancellation intent, epoch and generation deny stale wakes and future dispatch; proven file exposure reconciles without reviving cancellation."
+    },
+    {
+      "id": "A28",
+      "scenario": "Activate/deactivate",
+      "required_evidence": "Correct task/chat/repo scope; other project rules unaffected",
+      "status": "offline_proven",
+      "assessment": "Task/chat/repository activation isolates scope, saves pause checkpoints, supports explicit reactivation and rejects stale wake generations."
+    },
+    {
+      "id": "A29",
+      "scenario": "New repo and new chat",
+      "required_evidence": "Shared kit reused, project history isolated and relevant",
+      "status": "offline_proven",
+      "assessment": "Project-isolated source-fresh outcomes, deletion absence, source answers and task-state-fresh blockers are retrieved; selected answer/history retrieval requires the current exact manifest and cannot probe unselected presence or absence. Copied identity state remains archived."
+    },
+    {
+      "id": "A30",
+      "scenario": "Tiny-task overhead",
+      "required_evidence": "Measured close to simple baseline; optional machinery removed if worse",
+      "status": "unimplemented",
+      "assessment": "No matched tiny-task overhead measurement/instrumented baseline."
+    },
+    {
+      "id": "A31",
+      "scenario": "Deterministic preprocessing",
+      "required_evidence": "Equivalent required evidence; lower measured model load; local cost reported",
+      "status": "partial",
+      "assessment": "Cold/warm/disabled map equivalence and stable compiled packet hashes pass; installed-wheel parser fixture records source parses 1/0/1 and local times. Matched accepted-outcome/model-load and complete preprocessing-cost comparison remain missing."
+    },
+    {
+      "id": "A32",
+      "scenario": "Repeated read/source change",
+      "required_evidence": "Valid cache reused; stale relevant entries invalidated",
+      "status": "offline_proven",
+      "assessment": "Source-byte/configuration-bound parser reuse, same-size/restored-mtime edit invalidation, rename reuse, new-denial filtering, stale-byte rejection and corrupt/cleared-cache recovery pass; required inventory/gateway checks remain independent. No broad performance claim."
+    },
+    {
+      "id": "A33",
+      "scenario": "Slow/failing/unavailable hook",
+      "required_evidence": "Explicit fallback, no recursion, no authority loss",
+      "status": "disabled_pending_evidence",
+      "assessment": "Hooks absent and unnecessary for explicit CLI path; no hook behavior certification."
+    },
+    {
+      "id": "A34",
+      "scenario": "Excessively fine task split",
+      "required_evidence": "Granularity check combines tasks when overhead dominates",
+      "status": "partial",
+      "assessment": "Same-role linear-chain advice and unsubmitted coalescing proposals preserve check/role/branch barriers and existing authority. Actual overhead/savings remain unknown; measured-benefit-driven grouping is not qualified."
+    },
+    {
+      "id": "A35",
+      "scenario": "Space/Unicode/Windows path",
+      "required_evidence": "Bootstrap, packet paths, argv, and packaging operate correctly",
+      "status": "partial",
+      "assessment": "Spaces/Unicode/normalized paths/argv and outside packaging tested on macOS; Windows execution unqualified."
+    },
+    {
+      "id": "A36",
+      "scenario": "Malicious/stale project configuration",
+      "required_evidence": "No script execution during discovery; no authority from memory or documents",
+      "status": "offline_proven",
+      "assessment": "Discovery executes no target scripts and inspection/preview work without site-packages. Memory/documents confer no authority; private paths and grants remain deterministic. Upgrade schema retrieval is closed/offline."
+    },
+    {
+      "id": "A37",
+      "scenario": "Dirty target workspace",
+      "required_evidence": "Baseline includes unrelated edits; task preserves them and rejects stale assumptions",
+      "status": "offline_proven",
+      "assessment": "Full dirty baseline preserved; unreceipted changes block gateway and worker inference."
+    },
+    {
+      "id": "A38",
+      "scenario": "Fresh wheel/zip outside checkout",
+      "required_evidence": "Every required asset loads; no imports of research/GUI/personal modules",
+      "status": "offline_proven",
+      "assessment": "Isolated wheel/source checks and two installed-wheel behavioral fixtures pass; rerun/current hashes recorded in validation report."
+    },
+    {
+      "id": "A39",
+      "scenario": "Wrong state store on resume",
+      "required_evidence": "Preflight and execution share one explicit store identity",
+      "status": "offline_proven",
+      "assessment": "Legacy preflight/execution select one explicit supervisor store; standalone project binding rejects other-root state."
+    },
+    {
+      "id": "A40",
+      "scenario": "Saved live run resumed without flag",
+      "required_evidence": "Persisted mode controls readiness; no skipped live preflight",
+      "status": "offline_proven",
+      "assessment": "Legacy persisted live mode drives readiness; regression covered."
+    },
+    {
+      "id": "A41",
+      "scenario": "Incomplete verification snapshot",
+      "required_evidence": "Missing required dotfile/Git input causes a useful block, not a false pass",
+      "status": "offline_proven",
+      "assessment": "Incomplete/excluded required verification inputs reject before a false pass. Selected plans reject undeclared check/method/profile inputs and local verification, with no full-inventory fallback."
+    },
+    {
+      "id": "A42",
+      "scenario": "Existing IDE config edited by user",
+      "required_evidence": "Setup/upgrade preserves changes; uninstall removes only owned content",
+      "status": "offline_proven",
+      "assessment": "Setup preserves user blocks, upgrade leaves host content unchanged, uninstall only removes owned unchanged content."
+    },
+    {
+      "id": "A43",
+      "scenario": "Green check uses wrong method",
+      "required_evidence": "Applicability gate rejects irrelevant selector/oracle despite exit zero",
+      "status": "partial",
+      "assessment": "Criteria/method/command/expectations are bound; arbitrary method semantic relevance remains operator-approved, so marker-only fake success is not universally rejected."
+    },
+    {
+      "id": "A44",
+      "scenario": "Flaky/preexisting/empty test run",
+      "required_evidence": "Results retained and classified; no rerun-until-green or no-tests false pass",
+      "status": "partial",
+      "assessment": "No-tests/skipped/flaky attempts retained/rejected; full preexisting-failure attribution workflow absent."
+    },
+    {
+      "id": "A45",
+      "scenario": "Repeated read or repair without new evidence",
+      "required_evidence": "Guard identifies repetition and requests a discriminator, supported wait, or stop",
+      "status": "offline_proven",
+      "assessment": "Repeated identical read/check is denied pending a discriminator."
+    },
+    {
+      "id": "A46",
+      "scenario": "Optimization increases total rework",
+      "required_evidence": "Complete accepted-outcome accounting rejects the apparent token saving",
+      "status": "partial",
+      "assessment": "Matched accounting retains failed/unknown outcomes and rejects invalid arithmetic; representative measured rework comparison missing."
+    },
+    {
+      "id": "A47",
+      "scenario": "Probe cannot change a decision",
+      "required_evidence": "Planner skips it; a useful probe has predeclared thresholds and next actions",
+      "status": "offline_proven",
+      "assessment": "Irrelevant experiments dispatch nothing. Frozen thresholds, approved check/source binding, registered gateway execution, real read-only Docker input/output constraints, retained negative/inconclusive outcomes, exact crash recovery and one invalid-measurement repair pass. Installed-wheel parser experiment records diagnostic FAIL for three explicit violations; no live/general optimization claim."
+    },
+    {
+      "id": "A48",
+      "scenario": "Acceptance rubric changed by implementer",
+      "required_evidence": "Runtime preserves approved criteria and rejects unauthorized goalpost changes",
+      "status": "offline_proven",
+      "assessment": "Original/current approved criteria and rubric pins cannot be silently changed by implementation."
+    }
+  ]
+}

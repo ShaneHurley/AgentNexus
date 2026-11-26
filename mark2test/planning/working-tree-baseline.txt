@@ -1,0 +1,65 @@
+ M .codex/hooks.json
+ M .codex/hooks/deny-mutating-for-readonly.py
+ M AGENTS.md
+ M agents/coding/browser/document-reviewer/README.md
+ M agents/coding/daily-coder-ecosystem/agents/code_reviewer/prompt.md
+ M agents/coding/daily-coder-ecosystem/agents/implementer/prompt.md
+ M agents/coding/daily-coder-ecosystem/agents/planner/prompt.md
+ M agents/coding/daily-coder-ecosystem/agents/test_executor/prompt.md
+ M agents/coding/daily-coder-ecosystem/config/policies.json
+ M agents/coding/daily-coder-ecosystem/daily_coder/acceptance.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/cli.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/context.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/orchestrator.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/policy.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/router.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/state_store.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/tool_broker.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/tool_schemas.py
+ M agents/coding/daily-coder-ecosystem/daily_coder/workflow.py
+ M agents/coding/daily-coder-ecosystem/schemas/change_plan.schema.json
+ M agents/coding/daily-coder-ecosystem/schemas/review.schema.json
+ M agents/coding/daily-coder-ecosystem/tests/test_bugs_m2.py
+ M agents/coding/daily-coder-ecosystem/tests/test_context.py
+ M agents/coding/daily-coder-ecosystem/tests/test_context_bounds.py
+ M agents/coding/daily-coder-ecosystem/tests/test_phase3_lifecycle.py
+ M agents/coding/daily-coder-ecosystem/tests/test_receipt_expansion.py
+ M agents/coding/daily-coder-ecosystem/tests/test_router.py
+ M agents/coding/daily-coder-ecosystem/tests/test_runtime.py
+ M agents/coding/daily-coder-ecosystem/tests/test_shared_authority.py
+ M agents/ide/README.md
+ M agents/ide/bridge/ide_bridge/cli.py
+ M agents/ide/bridge/ide_bridge/daily_coder.py
+ M agents/ide/bridge/ide_bridge/supervised.py
+ M agents/ide/policy/write-allowlist-agents.json
+ M agents/ide/tests/test_supervised_bridge.py
+ M agents/shared/agent-core/agent_core/codex_settings.py
+ M agents/shared/agent-core/agent_core/engine_adapters.py
+ M agents/shared/agent-core/agent_core/isolation.py
+ M agents/shared/agent-core/agent_core/nexus_cli.py
+ M agents/shared/agent-core/agent_core/providers/codex_cli.py
+ M agents/shared/agent-core/agent_core/sessions.py
+ M agents/shared/agent-core/agent_core/supervisor.py
+ M agents/shared/agent-core/tests/test_codex_cli.py
+ M agents/shared/agent-core/tests/test_codex_settings.py
+ M agents/shared/agent-core/tests/test_isolated_runner.py
+ M agents/shared/agent-core/tests/test_supervisor.py
+ M agents/shared/browser/profiles/README.md
+ M agents/shared/browser/profiles/document-reviewer.profile.md
+?? agents/coding/daily-coder-ecosystem/daily_coder/execution_evidence.py
+?? agents/coding/daily-coder-ecosystem/tests/test_cli_actionable_status.py
+?? agents/coding/daily-coder-ecosystem/tests/test_implementer_approval_evidence.py
+?? agents/coding/daily-coder-ecosystem/tests/test_scripted_orchestration_integration.py
+?? agents/coding/daily-coder-ecosystem/tests/test_stable_acceptance.py
+?? agents/coding/daily-coder-ecosystem/tests/test_worker_integration.py
+?? agents/ide/bridge/ide_bridge/verification_recovery.py
+?? agents/ide/tests/test_codex_maintenance_hooks.py
+?? agents/shared/agent-core/agent_core/readiness.py
+?? agents/shared/agent-core/tests/test_readiness.py
+?? docs/nexus-stability.md
+?? docs/plans/DAILY_CODER_ASTRA_OVERHAUL_PROMPT.md
+?? docs/research/AUTONOMOUS_EXECUTION_ROADMAP.md
+?? docs/research/IMPLEMENTATION_TASKS_WITH_RESEARCH_LINKS.md
+?? docs/research/NEW_PAPERS_2026_SWEEP.md
+?? docs/roadmap/
+?? five-whys/

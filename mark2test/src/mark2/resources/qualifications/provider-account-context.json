@@ -1,0 +1,42 @@
+{
+  "schema": "provider-context-qualification/v1",
+  "reason": "Verified ChatGPT source equivalence for the exact installed 0.164 transport: metadata inherits user config and still reports chatgpt; inference ignores user config and forces chatgpt; both use the same filtered environment and HOME/CODEX_HOME source context. Unmatched pins remain unqualified.",
+  "contexts": [
+    {
+      "status": "verified",
+      "expected_version": "codex-cli 0.164.0-alpha.11.1",
+      "transport_hash": "sha256:a8f4c62d53d745cf7ded18bb33b82f6c35c269fc1105456a786db8d17d75f7f3",
+      "security_config_sha256": "92d133d9d87e0dbe0ad831fce1e00aba6b2f2da6432d07590f2e0ffcb22f0cf2",
+      "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+      "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+      "evidence_asset": "qualifications/codex-0.164-account-source.json"
+    },
+    {
+      "expected_version": "codex-cli 0.164.0-alpha.11.1",
+      "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+      "security_config_sha256": "92d133d9d87e0dbe0ad831fce1e00aba6b2f2da6432d07590f2e0ffcb22f0cf2",
+      "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+      "status": "verified",
+      "transport_hash": "sha256:b8f4274e339cdf2d548c4e30127e72185a1f285596c4fcda0d86a6a3fba149fe",
+      "evidence_asset": "qualifications/m2-portable-low-account-source.json"
+    },
+    {
+      "expected_version": "codex-cli 0.164.0-alpha.11.1",
+      "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+      "security_config_sha256": "8985b371828c76e1ede672f405618067fada087e41740e99498d3ef5327ef8f5",
+      "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+      "status": "verified",
+      "transport_hash": "sha256:e7f8d3cf4f5638161d0cbf99054ed9b74e9c1750d4f97c9ac8464c01eb233c30",
+      "evidence_asset": "qualifications/m2-portable-medium-account-source.json"
+    },
+    {
+      "expected_version": "codex-cli 0.165.0-alpha.1.2",
+      "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+      "security_config_sha256": "0ea8e3e768a30e407c9e08f5de47255519c86626bc9980a39cde2b7a077f2db8",
+      "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+      "status": "verified",
+      "transport_hash": "sha256:ee0e799c7f87e9440c73baae445ae8206079563060f3441f2415e612e160f00b",
+      "evidence_asset": "qualifications/daily-s-codex-0.165-account-source.json"
+    }
+  ]
+}

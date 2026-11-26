@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mark2-coder"
+version = "0.1.0"
+description = "Portable, project-scoped coding execution and evidence runtime"
+requires-python = ">=3.10"
+dependencies = ["jsonschema==4.26.0"]
+
+[project.scripts]
+mark2 = "mark2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+mark2 = ["resources/**/*", "resources/manifest.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--import-mode=importlib"
+
+markers = [
+ "offline: deterministic tests without environment prerequisites",
+ "docker: real digest-pinned Docker checks",
+ "installed_transport: exact installed distribution transport",
+ "process_inspection: process visibility and descendant termination",
+ "live_provider: explicitly authorized live provider inference",
+]

@@ -1,0 +1,2306 @@
+{
+  "cases": [
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "known_regression",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_price"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "regression_conflict_missing_price",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "invalid-price",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "opponent_mismatch"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_opponent_mismatch",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "C",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_quote_time"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_missing_quote_time",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": null
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "after_cutoff",
+          "conflicting_quotes"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_after_cutoff",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 21
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "stale_quote"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_stale_quote",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 9,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "unpaired_lines"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_unpaired_lines",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 4,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_quote_time"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_missing_observed",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": null,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "after_cutoff",
+          "conflicting_quotes"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_future_observed",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 21,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_price"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_missing_away_price",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": null,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "unpaired_lines"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_missing_home_line",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": null,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "unpaired_lines"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_missing_away_line",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": null,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "opponent_mismatch"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_plus_wrong_home",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "C",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "invalid",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_price",
+          "unpaired_lines"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "conflict_multiple_invalid_duplicate_reasons",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": null,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 4,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad3",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "missing_price",
+          "unpaired_lines"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "multiple_invalid_without_valid_quotes",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": null,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 4,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad3",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_price",
+          "opponent_mismatch",
+          "unpaired_lines"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "one_invalid_multiple_unambiguous_reasons",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "C",
+          "away_line": 4,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_input_time",
+          "missing_price"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g"
+      },
+      "id": "forecast_absent_with_conflict_and_invalid",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": false,
+        "reasons": [
+          "missing_input_time"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g"
+      },
+      "id": "forecast_absent_with_selected_quote",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Forecast reasons still apply independently.",
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "missing_input_time",
+          "missing_price"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": null
+      },
+      "id": "forecast_null_with_conflict_and_invalid",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": false,
+        "reasons": [
+          "missing_input_time"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": null
+      },
+      "id": "forecast_null_with_selected_quote",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Forecast reasons still apply independently.",
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes",
+          "future_inputs",
+          "missing_price"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 21
+      },
+      "id": "forecast_future_with_conflict_and_invalid",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": false,
+        "reasons": [
+          "future_inputs"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 21
+      },
+      "id": "forecast_future_with_selected_quote",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Forecast reasons still apply independently.",
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "missing_input_time",
+          "no_quote"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g"
+      },
+      "id": "forecast_missing_with_no_quotes",
+      "quotes": [],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "future_inputs",
+          "missing_price"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 21
+      },
+      "id": "forecast_future_with_invalid_quote",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "With no selected quote, retain sorted unique rejection reasons.",
+        "Conflicts give quote_id None."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "a",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "equivalent_latest_duplicates_select_smallest",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "z",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "a",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Equivalent duplicates choose lexicographically smallest id."
+      ]
+    },
+    {
+      "all_input_permutations": true,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "a",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "equivalent_duplicates_suppress_invalid",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "z",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "a",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Equivalent duplicates choose lexicographically smallest id.",
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_suppresses_opponent_mismatch",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "C",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_suppresses_missing_quote_time",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": null
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_suppresses_after_cutoff",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 21
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_suppresses_stale_quote",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad",
+          "observed_at": 9,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_suppresses_unpaired_lines",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 4,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_suppresses_missing_price",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "bad",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "future",
+          "observed_at": 30,
+          "published_at": 30
+        }
+      ],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "selected_future_append_invariance",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": true,
+      "requirement_basis": [
+        "If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "future",
+          "observed_at": 30,
+          "published_at": 30
+        }
+      ],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": false,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": false,
+        "reasons": [
+          "future_inputs"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 21
+      },
+      "id": "selected_with_forecast_rejection_future_append",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": true,
+      "requirement_basis": [
+        "Forecast reasons still apply independently.",
+        "If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "after_cutoff",
+          "conflicting_quotes"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "unselected_conflict_retains_future_rejection",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "future",
+          "observed_at": 21,
+          "published_at": 21
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Future-append invariance is stated only for a selected quote.",
+        "With no selected quote, retain sorted unique rejection reasons."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "after_cutoff"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "unselected_no_quote_has_no_invariance_promise",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "future",
+          "observed_at": 21,
+          "published_at": 21
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Missing eligible game quotes gives no_quote only if no more specific rejection exists.",
+        "Future-append invariance is stated only for a selected quote."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "latest_only_conflict_scope",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -125,
+          "id": "old",
+          "observed_at": 15,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Choose the maximum observed_at among valid quotes."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": null,
+        "quote_ready": false,
+        "ready": false,
+        "reasons": [
+          "conflicting_quotes"
+        ]
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "ignore_other_game_invalids",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -120,
+          "id": "q2",
+          "observed_at": 16,
+          "published_at": 15
+        },
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "other",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": null,
+          "id": "foreign",
+          "observed_at": 16,
+          "published_at": 15
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Ignore other game IDs."
+      ]
+    },
+    {
+      "all_input_permutations": false,
+      "append_quotes": [],
+      "classification": "frozen_public_evaluation",
+      "cutoff": 20,
+      "expected": {
+        "cutoff": 20,
+        "forecast_ready": true,
+        "game_id": "g",
+        "quote_id": "q1",
+        "quote_ready": true,
+        "ready": true,
+        "reasons": []
+      },
+      "game": {
+        "away": "B",
+        "home": "A",
+        "id": "g",
+        "input_time": 10
+      },
+      "id": "inclusive_cutoff_and_age_boundary",
+      "quotes": [
+        {
+          "away": "B",
+          "away_line": 3.5,
+          "away_price": -110,
+          "game_id": "g",
+          "home": "A",
+          "home_line": -3.5,
+          "home_price": -110,
+          "id": "q1",
+          "observed_at": 10,
+          "published_at": 20
+        }
+      ],
+      "require_selected_append_invariance": false,
+      "requirement_basis": [
+        "Both timestamps present <= cutoff; age cutoff-observed_at <=10."
+      ]
+    }
+  ],
+  "expected_output_basis": "Explicit frozen specification, never reference or candidate output",
+  "held_out": false,
+  "immutable_inputs_and_deterministic_render_checked_for_every_case": true,
+  "revision": "readiness/v2"
+}

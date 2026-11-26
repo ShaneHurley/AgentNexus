@@ -1,0 +1,36 @@
+{
+  "id": "codex-0.164-gpt-5.6-sol-m1",
+  "provider": "codex_cli",
+  "model": "gpt-5.6-sol",
+  "authorized": true,
+  "available": true,
+  "billing": "subscription",
+  "efforts": [
+    "low"
+  ],
+  "context_tokens": 40000,
+  "qualification": {
+    "roles": [
+      "implementer"
+    ],
+    "sizes": [
+      "S"
+    ],
+    "risks": [
+      "low"
+    ],
+    "expires_at": "2026-10-29T18:00:00+00:00",
+    "critical_failures": 0
+  },
+  "observed_seconds_per_accepted": null,
+  "quota_bucket_ids": [
+    "codex"
+  ],
+  "quota_requirements": {
+    "codex": [
+      "primary",
+      "secondary",
+      "spend_control"
+    ]
+  }
+}

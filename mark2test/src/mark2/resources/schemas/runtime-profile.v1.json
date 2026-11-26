@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "runtime-profile/v1"
+    },
+    "activation_scope": {
+      "enum": [
+        "task",
+        "chat",
+        "repository"
+      ]
+    },
+    "execution_mode": {
+      "enum": [
+        "gateway",
+        "manual"
+      ]
+    },
+    "billing_policy": {
+      "const": "subscription_first"
+    },
+    "additional_cash_allowance_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "maximum_investigation_children": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "maximum_mutation_workers": {
+      "const": 1
+    },
+    "repair_attempts_before_replan": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "continuation_enabled": {
+      "type": "boolean"
+    },
+    "optional_hooks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "max_operations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "max_seconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    }
+  },
+  "required": [
+    "schema",
+    "activation_scope",
+    "execution_mode",
+    "billing_policy",
+    "additional_cash_allowance_usd",
+    "maximum_investigation_children",
+    "maximum_mutation_workers",
+    "repair_attempts_before_replan",
+    "continuation_enabled",
+    "optional_hooks",
+    "max_operations",
+    "max_seconds"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/runtime-profile/v1"
+}

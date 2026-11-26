@@ -1,0 +1,729 @@
+{
+  "schema": "implementation-validation/v1",
+  "recorded_at": "2026-10-28T15:10:00+00:00",
+  "release_status": "internal_candidate_full_overhaul_incomplete",
+  "engine": "mark2-coder 0.1.0",
+  "baseline_revision": "cd4d44a9e22d863e1ddae4e756f28142b6b019cd",
+  "source_tree_hash": "sha256:9cb4f7bb6088806160cf31646d037f9da8cce3750d1e8bd58999b2288c1f41e2",
+  "resource_hash": "sha256:5c654c6eb5b13a99a4363d6cf5aca148b12219283a0ea4c6d47d7b6478a434ad",
+  "contracts": 59,
+  "roles": 17,
+  "resources": 92,
+  "environment": {
+    "python": "3.10.8",
+    "pytest": "9.1.1",
+    "jsonschema": "4.26.0",
+    "uv_available": false,
+    "os": "macOS"
+  },
+  "current_evidence": {
+    "as_of": "2026-10-28T15:10:00+00:00",
+    "full_suite": {
+      "collected": 363,
+      "passed": 363,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 90.49
+    },
+    "distribution": {
+      "status": "DISTRIBUTION_VERIFIED",
+      "assets": 92,
+      "archive_files": 205,
+      "source_checkout_on_import_path": false,
+      "provider_live_certified": false,
+      "wheel_project_id": "8177f38c-89c9-43fd-a7a8-b6f87d898d0c",
+      "installed_behavior_fixtures": [
+        {
+          "acceptance": "sha256:24ce081b60916f9f6b016e5212287cbe6ef7976ca97203b181f8ac3cc1cd9167",
+          "project_id": "6d9ab23e-966c-419d-8dda-258700a3a564",
+          "task_id": "66af856f-8cc6-4d06-97f2-afc55b8b69b8",
+          "provider_live_certified": false
+        },
+        {
+          "acceptance": "sha256:7fddeb84ae68f7f8747a9e498e00ccea9924a8db6d1552a9b73e33d83d1b41e7",
+          "project_id": "0db1645b-5d9b-4fc9-ba2e-0fb99fa7b27f",
+          "task_id": "e3da004b-6e11-4dd0-828f-144a7964108b",
+          "provider_live_certified": false
+        }
+      ],
+      "diagnostic_probe": {
+        "project_id": "7e88505c-5d3c-4715-81cf-e28ec6842585",
+        "task_id": "da973f0a-548c-4338-8a88-bb25cfaeb05c",
+        "verdict": "FAIL",
+        "implementation_accepted": false,
+        "provider_live_certified": false
+      },
+      "parser_cache": {
+        "status": "PARSER_CACHE_EQUIVALENCE_VERIFIED",
+        "cold_parse_calls": 1,
+        "warm_parse_calls": 0,
+        "disabled_parse_calls": 1,
+        "model_calls": 0,
+        "general_performance_qualified": false
+      }
+    },
+    "checks_array_policy": "Historical entries retain their original results; the final entries are the current Q4/Q5 evidence.",
+    "live_qualification": {
+      "status": "ACCEPTED",
+      "provider_live_certified": true,
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "task_id": "37f85edb-14a5-4b99-98b8-18655ad10189",
+      "acceptance_artifact": "sha256:2993980dd69748ecb1aa45767f14e9032effb00877fa23e1a327d7acf32062c1",
+      "requested_model": "gpt-5.6-sol",
+      "requested_effort": "low",
+      "billing": "subscription",
+      "confirmed_model": null,
+      "provider_attempts": 3,
+      "provider_tokens": 18151,
+      "cli": "codex-cli 0.164.0-alpha.11.1",
+      "note": "Fresh standalone wheel; gateway read/patch plus pinned-Docker check. gpt-5.6 was rejected by ChatGPT as model_not_found before this pin. Independent review: Composer 2.5 ACCEPT after Claude/Gemini quota auto-switched to Grok and those runs were discarded. A01 recorded separately as task 27e006e7 on a fresh generic-host chat."
+    }
+  },
+  "checks": [
+    {
+      "command": "MARK2_DOCKER_IMAGE=python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 python -m pytest -q -p no:cacheprovider -s",
+      "cwd": "mark 2",
+      "status": "passed",
+      "passed": 96,
+      "skipped": 0,
+      "duration_seconds": 11.48
+    },
+    {
+      "command": "python -m pytest tests/test_runtime.py::test_command_argument_order_duplicates_and_empty_arguments_are_preserved -q",
+      "cwd": "mark 2",
+      "status": "passed",
+      "passed": 1
+    },
+    {
+      "command": "python -m pytest tests/test_codex_transport.py::test_authentication_method_mismatch_never_launches_forced_login_inference -q",
+      "cwd": "mark 2",
+      "status": "passed",
+      "passed": 1
+    },
+    {
+      "command": "python -m pytest agents/coding/daily-coder-ecosystem/tests agents/ide/tests -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed_with_required_docker_access",
+      "passed": 274,
+      "subtests_passed": 41,
+      "duration_seconds": 53.62
+    },
+    {
+      "command": "python -m unittest discover -s tests -v",
+      "cwd": "agents/coding/daily-coder-ecosystem",
+      "status": "passed",
+      "passed": 132,
+      "duration_seconds": 20.068
+    },
+    {
+      "command": "python -m daily_coder validate",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "command": "python scripts/verify_distribution.py",
+      "cwd": "mark 2",
+      "status": "passed_with_required_docker_access",
+      "wheel": "mark2_coder-0.1.0-py3-none-any.whl",
+      "installed_behavior_repositories": 2,
+      "source_checkout_on_import_path": false,
+      "behavior_cases": 4,
+      "negative_controls": "old behavior fails before each scoped fix",
+      "provider_live_certified": false
+    },
+    {
+      "command": "canonical import/sync --check",
+      "status": "passed"
+    },
+    {
+      "command": "agent-nexus --repository . agents audit --check",
+      "status": "passed",
+      "public_agents": 6,
+      "findings": []
+    },
+    {
+      "command": "ruff check --select F821,F822,F823,E9; resource/schema validation; projection drift",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check -- scoped changed paths",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "status": "preexisting_baseline_whitespace_failures",
+      "paths": [
+        "AGENTS.md",
+        "agents/coding/browser/document-reviewer/README.md",
+        "agents/shared/browser/profiles/README.md"
+      ],
+      "reports": 5,
+      "unchanged_from_baseline": true
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed_with_required_docker_access",
+      "passed": 158,
+      "skipped": 0,
+      "duration_seconds": 33.58
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed_with_required_docker_access",
+      "installed_behavior_repositories": 2,
+      "source_checkout_on_import_path": false,
+      "archive_files": 149,
+      "provider_live_certified": false,
+      "resource_hash": "sha256:739e45aa65635edf1c447c2ce7d1f3b35cb52e0fee149f3443975a8b20a411bc"
+    },
+    {
+      "command": "generate_projections.py --check; validate_resources.py; ruff --select E9,F63,F7,F82; compileall; scoped git diff --check",
+      "status": "passed",
+      "historical_current_at_recording": true,
+      "superseded_by": "current_evidence"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed_with_required_docker_and_process_inspection_access",
+      "passed": 207,
+      "skipped": 0,
+      "duration_seconds": 46.17,
+      "historical_current_at_recording": true,
+      "superseded_by": "current_evidence"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "status": "passed_with_required_docker_access",
+      "archive_files": 157,
+      "installed_behavior_repositories": 2,
+      "source_checkout_on_import_path": false,
+      "source_archive_bootstrap_without_site_packages": true,
+      "provider_live_certified": false,
+      "resource_hash": "sha256:d81517ae9ae97452ee623102a22f5df494a2cef6c9287e54077fe66922a203f1"
+    },
+    {
+      "command": "codex app-server --print-startup-config",
+      "status": "configuration_validation_only_passed",
+      "exit_code": 0,
+      "json_top_level_keys": [
+        "appServerVersion",
+        "configRequirements"
+      ],
+      "available_auth_selector_fields": [],
+      "raw_output_discarded": true,
+      "server_started": false
+    },
+    {
+      "command": "codex login status (normal keychain access; raw output discarded)",
+      "status": "CHATGPT_SIGN_IN_CONFIRMED",
+      "exit_code": 0,
+      "authentication_modified": false
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed",
+      "passed": 234,
+      "skipped": 0,
+      "duration_seconds": 57.32,
+      "log": "/tmp/mark2-tests-serial-policy-audited.log"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "log": "/tmp/mark2-distribution-serial-policy-audited.log",
+      "source_checkout_on_import_path": false,
+      "archive_files": 164
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed",
+      "passed": 257,
+      "skipped": 0,
+      "duration_seconds": 56.88,
+      "resource_hash": "sha256:bc092d049ad5b9b53507fc1363b09bcdab2f073100cdf6b4bd215ebb4a62664f",
+      "log": "/tmp/mark2-tests-probes-final.log"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "source_checkout_on_import_path": false,
+      "archive_files": 173,
+      "log": "/tmp/mark2-distribution-probes.log"
+    },
+    {
+      "command": "validate_resources; generate_projections --check; ruff E9,F63,F7,F82; compileall; scoped git diff --check",
+      "status": "passed"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed",
+      "passed": 277,
+      "skipped": 0,
+      "duration_seconds": 63.9,
+      "resource_hash": "sha256:195b3e529c2e23477754186e51768a93ff00d3c02dd9965b18792cf5a75e0a63",
+      "log": "/tmp/mark2-tests-budgeting-audited.log"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "source_checkout_on_import_path": false,
+      "archive_files": 180,
+      "log": "/tmp/mark2-distribution-budgeting.log",
+      "note": "Runtime verified before final documentation/report refresh; final archive is rebuilt afterward"
+    },
+    {
+      "command": "compileall; ruff E9,F63,F7,F82; validate_resources; generate_projections --check; scoped git diff --check",
+      "status": "passed"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider",
+      "cwd": ".",
+      "status": "passed",
+      "passed": 298,
+      "skipped": 0,
+      "duration_seconds": 65.24,
+      "resource_hash": "sha256:75526bec2db68958b5d2addf383d62e1ac3ef68d31ae53439d567162eb5fd63e",
+      "log": "/tmp/mark2-tests-symbol-cache-final.log"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "source_checkout_on_import_path": false,
+      "archive_files": 184,
+      "log": "/tmp/mark2-distribution-symbol-cache-final.log",
+      "note": "Runtime verified before final documentation/report refresh; final internal archive rebuilt afterward"
+    },
+    {
+      "command": "compileall; ruff E9,F63,F7,F82; generate_projections --check; resource validation; scoped git diff --check",
+      "status": "passed"
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider -rs",
+      "cwd": ".",
+      "status": "passed",
+      "collected": 358,
+      "passed": 358,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 94.26,
+      "resource_hash": "sha256:37f70d2eebb6679180f67ae480d5101d17cbc61235d1a76920bbf6d214e65fc2",
+      "current_full_suite": false,
+      "historical_full_suite": true
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "source_checkout_on_import_path": false,
+      "archive_files": 203,
+      "assets": 91,
+      "provider_live_certified": false,
+      "resource_hash": "sha256:37f70d2eebb6679180f67ae480d5101d17cbc61235d1a76920bbf6d214e65fc2",
+      "runtime_hash": "sha256:f504a563c78a4aac4108c5dace008a7505b54dbadab14d9881a40faffe7e8aed"
+    },
+    {
+      "command": ".venv/bin/python 'mark 2/scripts/generate_projections.py' --check",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "changed": []
+    },
+    {
+      "command": ".venv/bin/python -m ruff check --no-cache --select E9,F63,F7,F82 'mark 2/src' 'mark 2/scripts' 'mark 2/tests'",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python 'mark 2/scripts/validate_resources.py'",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "assets": 91,
+      "resource_hash": "sha256:37f70d2eebb6679180f67ae480d5101d17cbc61235d1a76920bbf6d214e65fc2",
+      "runtime_hash": "sha256:f504a563c78a4aac4108c5dace008a7505b54dbadab14d9881a40faffe7e8aed"
+    },
+    {
+      "command": ".venv/bin/python 'mark 2/scripts/build_release.py' --internal",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "wheel": "mark2_coder-0.1.0-py3-none-any.whl",
+      "archive": "mark2-coder-0.1.0-internal.zip",
+      "public_release_attempted": false
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "exit_code": 0,
+      "source_checkout_on_import_path": false,
+      "archive_files": 203,
+      "assets": 91,
+      "provider_live_certified": false,
+      "resource_hash": "sha256:37f70d2eebb6679180f67ae480d5101d17cbc61235d1a76920bbf6d214e65fc2",
+      "runtime_hash": "sha256:f504a563c78a4aac4108c5dace008a7505b54dbadab14d9881a40faffe7e8aed",
+      "current_distribution_verification": true
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python -m pytest -c 'mark 2/pyproject.toml' 'mark 2/tests' -q -p no:cacheprovider -rs",
+      "cwd": ".",
+      "status": "passed",
+      "collected": 363,
+      "passed": 363,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 90.49,
+      "resource_hash": "sha256:5c654c6eb5b13a99a4363d6cf5aca148b12219283a0ea4c6d47d7b6478a434ad",
+      "current_full_suite": true
+    },
+    {
+      "command": "MARK2_DOCKER_IMAGE=<pinned-existing-image> .venv/bin/python 'mark 2/scripts/verify_distribution.py'",
+      "cwd": ".",
+      "status": "passed",
+      "source_checkout_on_import_path": false,
+      "archive_files": 205,
+      "assets": 92,
+      "provider_live_certified": false,
+      "resource_hash": "sha256:5c654c6eb5b13a99a4363d6cf5aca148b12219283a0ea4c6d47d7b6478a434ad",
+      "runtime_hash": "sha256:c4f7e166da17adc5e3bcbe4889f0f218ac170114ac1852a1645fc1232faf63ce"
+    }
+  ],
+  "historical_docker_fixture": {
+    "image": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+    "network": "none",
+    "implicit_pull": false,
+    "receipt": "sha256:d67690736658b9b4c86ca79c2a0e626c7b63589164f880a4287ee70886bb9c69",
+    "acceptance": "sha256:d34e90195de9e14ec98b0d3d7ccd0ebb48fcb13da1b05647fbfe048d5f83d887",
+    "raw_state": "disposable fixture; not imported as authority"
+  },
+  "historical_installed_wheel_fixtures": [
+    {
+      "acceptance": "sha256:8d7b4e9f2a01b3dcefadbd0e05adbf3e9c0af9bb958df43b9bd2469b1581a817",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:d540bc05a249f863c5ad27e37cf39a93fe64f495c1582bf43efb5a9312e27fdb",
+      "positive_check": "sha256:bb8d35c7782ffed403a6d9c795a26df432412737d0c2f089ce95f3431066198a",
+      "project_id": "b688e196-751b-4370-8d5e-576edaa58b91",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "b1d401f1-eaac-41ea-b2c4-6c9a863cd5cd"
+    },
+    {
+      "acceptance": "sha256:0ad178c03c26cb18ff0a86d3d89db9acec1fe87d4430af492e4ef47e4e74ca01",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:36c1d7b39b49e50650f9f2caa1c6a54a8280ec86c8f68deb59fd8f511f8c15f5",
+      "positive_check": "sha256:e5659c78487c857efda569fd668a852ce26c88109646d8d805177c833fbe5413",
+      "project_id": "cc0f3045-fb3b-4d21-ba6e-b2f6a9045092",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "066be4f9-0ff3-4618-adbe-9887b915513e"
+    }
+  ],
+  "prior_environment_failures": {
+    "sandboxed_process_inspection": "ps unavailable; passed with required access",
+    "sandboxed_docker": "required fixtures unavailable; passed with required access",
+    "passing_skips_used_as_release_evidence": false
+  },
+  "authentication_incident": {
+    "cause": "offline loopback probe used a conflicting forced_login_method against the existing CLI auth state",
+    "observed_effect": "CLI reported ChatGPT method mismatch, Logging out; subsequent status checks reported Not logged in",
+    "external_model_request_sent": false,
+    "credential_values_inspected_or_logged": false,
+    "probe_shipped_in_kit": false,
+    "recovery": "RESTORED_AND_VERIFIED",
+    "runtime_regression": "non-ChatGPT auth method rejects before production inference",
+    "recovery_evidence": [
+      "supported codex login process exited 0: Successfully logged in",
+      "normal-keychain codex login status exited 0: Logged in using ChatGPT"
+    ],
+    "verified_at": "2026-10-26T18:31:25.970844+00:00",
+    "later_preservation_check": {
+      "status": "CHATGPT_SIGN_IN_CONFIRMED",
+      "configuration_validation_only": true,
+      "real_account_or_quota_reads": false,
+      "credential_values_inspected_or_logged": false,
+      "recorded_at": "2026-10-27T04:14:34.001819+00:00"
+    }
+  },
+  "blockers": [
+    "second-host live execution; Claude executable unavailable",
+    "usable local provider configuration; current pin uses this machine and the Nexus handoff catalog path",
+    "public licensing for extracted shared provider",
+    "held-out live optimization qualification before promotion"
+  ],
+  "no_live_provider_inference": false,
+  "no_scheduler_installed": true,
+  "no_api_spending": true,
+  "legacy_history_migrated_or_rewritten": false,
+  "legacy_unknown_reservation_released": false,
+  "preservation": "all baseline dirty paths outside named legacy repairs and generator-owned outputs retain their original hashes",
+  "source_tree_hash_basis": "SHA256 of json.dumps({posix_relative_path: 'sha256:'+file_sha256}, sort_keys=True, separators=(',', ':')) for regular non-symlink files under src/, scripts/, and tests/; excludes __pycache__, .pytest_cache, *.egg-info, and *.pyc. Implemented by scripts/source_tree_hash.py. Historical Q5 value sha256:0a31b9ad999aefa4c4d3fc15a358404d28a15fefa5932b867921ae1f07973183 reproduces from shadow commit 391240a (180 files) and was left stale through Q6 source edits.",
+  "runtime_hash": "sha256:c4f7e166da17adc5e3bcbe4889f0f218ac170114ac1852a1645fc1232faf63ce",
+  "prior_installed_wheel_fixtures": [
+    {
+      "project_id": "979889a6-9653-4964-bd87-f8ed27bfcd2d",
+      "task_id": "1cb5436c-eac0-4291-8ead-2503f28fad6a",
+      "acceptance": "sha256:7c9117bcee6a1d95f4b62d18529df2a2cc0b4a5a617533085ff84491d4f4286f"
+    },
+    {
+      "project_id": "6588bbf8-dacb-467e-8ca6-41185d720966",
+      "task_id": "69bff80a-d851-4287-a5d3-db2a4f208891",
+      "acceptance": "sha256:b251d32a82e68dc3631e932d54ed910bbeb15aefa92733aa34a5c854b3ee911e"
+    },
+    {
+      "acceptance": "sha256:5043949273228ac6e71934dda33b2310c199ebc1decb038eac3d64e358d9745b",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:9d671d4c9fec638f391f30043ea393673c10f444420245745db2a846fc3df62a",
+      "positive_check": "sha256:3a7aedcf7801d1dedabdc703657184a37ba0d8a8155eb7d24f4e6c41d0bfb862",
+      "project_id": "840eb9ee-cb7f-4ba9-8812-413706648093",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "d0755a4f-5232-4fd4-8a4f-9d955bdd50cd"
+    },
+    {
+      "acceptance": "sha256:4522edd60eff123ae567f3d23088f20c7e868cd207a66d7f0a53b05a9eb48c01",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:8fca77db39c8e201d09bf939980dc0ca4aad7543760957a37a619f49b99c8d6f",
+      "positive_check": "sha256:c53bb164407c70bb71a080a39cd9aa2b94027f356282ca4981d130832fe72f2c",
+      "project_id": "92058e42-a316-4683-8f82-bf71ed4ea061",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "1ea2754c-c01d-419b-8381-9ee0cfa6e06d"
+    },
+    {
+      "acceptance": "sha256:53b05a86ecdddfe8a28e8640c0c766edf45fa7e620ea8c6edaff06a0b9178de5",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:b97adbc6e6a4e7e2549cca3053447297d7c996df977247cf04df672ae481eb8f",
+      "positive_check": "sha256:96e83d4fff623c29df3798d29a40f7dd682e8b3db40cc11b3db0ec251d708b52",
+      "project_id": "e3b699d5-2d48-4ca8-94a6-d7f22f8e4a96",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "c7f4af25-091c-4b0c-8424-d58c69b989a7"
+    },
+    {
+      "acceptance": "sha256:9de0d8e2988bd70598ad191395264b34fce9c30a68401f5c7221f4d0c7de868a",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:85a9437d9e38c28d654c0b2214e8267d628a431a2e764f0fb3bf11dccf1ce403",
+      "positive_check": "sha256:9d0682d531677efcbaabc83c2bde9871316e8851c03d1eebb30125013c3f781b",
+      "project_id": "2b44bcdd-2b85-4947-9f8f-d494b4d38da8",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "19e53078-f5ff-46b6-94c9-74d00e7ace62"
+    },
+    {
+      "acceptance": "sha256:cd1d29d31dcbd47f9ab3775f4bde2f6fa782333c23ed602bc720506f31f0914a",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:a927c076710785f985aa8e01c332b544338180e21066dfb6db8aff856657db74",
+      "positive_check": "sha256:4f3e09954dfd8d257913cffba28172c21a46dabc3cd6241ba271a2abc7fc25b6",
+      "project_id": "0b31d8df-20c5-4f4f-975a-05f7edc6f3bf",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "c968392a-5d48-46cf-a6d0-c8e97d932802"
+    },
+    {
+      "acceptance": "sha256:5e7c829c3b404bb7988c19f2f6b9bc403fa679cd17e127b21f2e0ea4167ba960",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:6ddf9af332a32ff906a537ec5794fe1e82855f62ec89e66e400eae3fdba092eb",
+      "positive_check": "sha256:00b3357adeef2ab05c4897ec9e68bc0f60653601442e4e82cb92e873081d9018",
+      "project_id": "92c27a88-63ac-44b1-860d-154bb44bad79",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "bc8ae046-7f17-4cbd-a137-c2956f3be7fd"
+    },
+    {
+      "acceptance": "sha256:35801a56b40ef511975d5bb8f6f4b687ca0994368472c744263d9ecbb0f0b94e",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:7d8962126f0748198de81de2297484f24d1b2c3cfdfcedc9cf17eef238aaf0ee",
+      "positive_check": "sha256:f80ec5bd6a55e41cbc5fda17895dc39fa443fcea37f6c572a63c03076d23bdcd",
+      "project_id": "9b6ae03a-2a3e-4842-929e-a39fbaaec6d0",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "1ad4d375-f056-4312-a76b-a9f429327da7"
+    },
+    {
+      "acceptance": "sha256:a86e9063f44bebe1e33d191439f24bbbc2ecad09366f75241aca8b6a331f9515",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:d5d7487fbec83043ed7eb5dcf966d8358a7464468215c6cf6e5b4e991678aa15",
+      "positive_check": "sha256:9aff66e3b6980d171c87de92c14080cda6d2a0266d46f5f63d763d2eba163add",
+      "project_id": "82bae565-81d9-47e7-bc4e-8cb72f2731d2",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "519b2bef-1910-40fb-9a11-a49ccaa71964"
+    },
+    {
+      "acceptance": "sha256:77dc305ccff4f165d1fc33e16a1720b0bd34fa371f84116ab0e57d8ed7de7955",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:064ba9bc25b25eedbc4818c4af8f897b968a683ecd67a23d914ca51027e907aa",
+      "positive_check": "sha256:f10f96ab22af93f1d71c3730cf658054ad381fd59ec0422a6a98f4811acd0529",
+      "project_id": "2849075e-05c4-47e6-a8db-7a787aa7689e",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "e029d654-917b-48fb-a0b8-475b7319a34f"
+    },
+    {
+      "acceptance": "sha256:84c7d4d078a2772e7caa677b4381bc96a82e359f9c053c91f0ffa3ebffa55714",
+      "evidence_tier": "ISOLATED_EXECUTION_VERIFIED",
+      "negative_control": "sha256:a2585ec5cb625e763b8324da80a51ce0bcddac818bd7f31d5451d6c17ec2ba69",
+      "positive_check": "sha256:4a42a80c086c0ceea2dc1434a176c68645d22f75e6dce0fbaa53b1602667ad86",
+      "project_id": "fc20a15d-ec4e-42b5-80be-aaae9965305b",
+      "provider_live_certified": false,
+      "status": "ACCEPTED",
+      "task_id": "ac064653-e7df-409a-b718-2b5abfb59a7a"
+    }
+  ],
+  "requirement_audit": "requirement-audit.json",
+  "full_goal_complete": false,
+  "review": {
+    "mode": "independent read-only source audits",
+    "current_execution_evidence": "363-test suite with zero skips; installed-wheel distribution verification; one live ChatGPT gpt-5.6-sol small task ACCEPTED with provider_live_certified true and pinned-Docker evidence",
+    "findings_repaired": [
+      "task-wide account continuity across new route IDs",
+      "durable new limits after failed resume",
+      "unknown initial window coverage",
+      "bounded server-request rejection",
+      "captured child auth environment",
+      "pre-spawn metadata budget/pin checks",
+      "atomic task-wide explicit reassessment with current effort",
+      "dispatch stop before checkpoint artifact I/O",
+      "real inference denied for unqualified account-source context",
+      "real frozen decision validation and protected worker/reviewer delivery",
+      "stdlib-only inspection and preview",
+      "ordered admitted plan/snapshot chain for unexecuted worker tools",
+      "role-specific worker-task/v2 return contracts",
+      "all author contexts retained for reviewer separation",
+      "write-generation freshness in check reuse and operation identity",
+      "provider inference preserves final write/check/review allowance",
+      "denied indirect snapshot/profile/review/baseline/context/history reads",
+      "canonical deny prefixes and conservative case/Unicode alias matching",
+      "protected-name inventory aliases and Git pointer exclusion",
+      "probe classification derived from approved decision/check binding",
+      "registered canonical probe attempts enforced at gateway",
+      "invalid/deep/duplicate/nonfinite/huge numeric measurements cannot decide",
+      "completed measurement recovery uses immutable execution timestamps",
+      "valid inconclusive observations cannot be reclassified as measurement defects",
+      "source aliases and conflicting/excluded output mounts denied before probe admission",
+      "wrapped reviewer outputs recognized for capacity assessment",
+      "fresh protocol counts separated from necessary remaining-operation floor",
+      "timing write failure preserves committed intake/checkpoint/acceptance result",
+      "unknown/missing timing remains visible without liveness claim",
+      "unchecked or stale unit boundary cannot become verified milestone",
+      "measurement plans cannot require original mutations or receive patch grants",
+      "selected parser bytes must match observed identity before cache lookup",
+      "denied and unsupported source identities omitted before model navigation",
+      "granted symlink/unsafe/denied inputs fail before inference",
+      "cache indexes reclaimed after external cache clearing",
+      "optional navigation cannot displace essential protected context",
+      "cache metrics excluded from compiled packet hashes"
+    ]
+  },
+  "implementation_gaps": [
+    "representative accepted medium and large task execution",
+    "independently established semantic dependency closure beyond owner-reviewed selected paths",
+    "calibrated phase-inclusive estimates, automatic capacity-based coherent milestone selection and measured granularity benefits",
+    "stronger semantic method applicability",
+    "measured overhead/preprocessing/rework and held-out optimization evidence",
+    "full natural-objective planner/decision-role execution beyond host-driven resources",
+    "account-source qualification remains pin-exact; unmatched HOME/catalog/executable/effort stay unqualified"
+  ],
+  "real_account_or_quota_read_performed": true,
+  "synthetic_qualification_stubs_used_only_in_tests": true,
+  "validation_corrections": [
+    {
+      "log": "/tmp/mark2-tests-serial-policy.log",
+      "result": "224 passed, one assertion mismatch",
+      "cause": "Git-denied required input now rejects before admission as PROJECT_DENIED instead of later SNAPSHOT_INPUT",
+      "resolution": "Updated regression asserts earlier denial and no check invocation; audited suite passes"
+    },
+    {
+      "log": "/tmp/mark2-distribution-symbol-cache.log",
+      "result": "embedded verifier SyntaxError before its fixture executed",
+      "cause": "Newline escaping in the generated isolated verification program",
+      "resolution": "Replaced the nested escape with chr(10), compile-checked the embedded program, then reran distribution successfully"
+    }
+  ],
+  "coordinator_evidence": {
+    "mode": "synthetic inference with real gateway writes/local checks",
+    "medium_units": 3,
+    "large_units": 5,
+    "completed_work_preserved": true,
+    "review_gate_bypassed": false,
+    "real_accepted_medium_large_qualified": false
+  },
+  "historical_installed_wheel_probe": {
+    "status": "DIAGNOSTIC_PROBE_VERIFIED",
+    "project_id": "f6780cba-ee62-4086-9ce8-359fff231333",
+    "task_id": "c1399750-4239-43ef-ba6b-66efbdbc7f06",
+    "probe_result": "sha256:50a376f7f6d0f755417107375def8bcc635d99691f628fcb1fb0b6dda6dfa8fb",
+    "receipt": "sha256:fb6bcc5a3e8e09e6bc9e194aac115a2157f8bac97a7eebb8ce63abe663129ac2",
+    "verdict": "FAIL",
+    "measurement": 3,
+    "model_calls": 0,
+    "provider_live_certified": false,
+    "implementation_accepted": false
+  },
+  "probe_execution": {
+    "contract": "probe/v2",
+    "approval": "full specification pinned through decision/v2.probe_refs and exact check/source hashes",
+    "result": "probe-result/v1",
+    "repair": "probe-repair/v1, at most one eligible invalid-measurement repair",
+    "isolation": "read-only inputs, declared fresh file mounts, pinned Docker, no network",
+    "diagnostic_receipts_certify_implementation": false,
+    "new_provider_calls": 0,
+    "live_provider_qualified": false,
+    "original_source_mutation_grant": false
+  },
+  "budget_evidence": {
+    "contract": "budget-assessment/v1",
+    "stages": [
+      "unplanned",
+      "proposed_plan",
+      "authorized_plan"
+    ],
+    "calibrated_delivery_estimates_available": false,
+    "phase_observations": "phase-observation/v1 for full mode and v2 for selected mode, with entry/exit pins, exact selected authority and monotonic intervals",
+    "phase_totals_exclusive": false,
+    "host_work_before_runtime_start": "unknown",
+    "checked_boundary": "milestone/v1 for full mode and v2 for selected mode, overall_accepted always false",
+    "granularity": "read-only advice and unsubmitted coalescing proposals; no measured savings",
+    "automatic_capacity_based_milestone_selection": false
+  },
+  "historical_installed_wheel_parser_cache": {
+    "status": "PARSER_CACHE_EQUIVALENCE_VERIFIED",
+    "cold_parse_calls": 1,
+    "warm_parse_calls": 0,
+    "disabled_parse_calls": 1,
+    "cold_seconds": 0.015574082965031266,
+    "warm_seconds": 0.003006207989528775,
+    "disabled_seconds": 0.0127708749496378,
+    "scope": "800 generated function definitions; parsing/navigation only, no accepted-outcome performance qualification",
+    "model_calls": 0,
+    "executed_project_code": false
+  },
+  "context_cache_evidence": {
+    "selection": "task paths/query tokens/parent neighbors/lexical fallback; policy and grant filtered",
+    "cache_contract": "symbol-cache/v1",
+    "source_proof": "selected byte hash plus parser/Python/encoding/extraction configuration",
+    "worker_packet_equivalence": "cold and warm packet hashes match; operational cache metrics excluded",
+    "optional_navigation": "explicitly omitted before displacing essential context",
+    "full_inventory_admission_unchanged": true,
+    "selected_input_admission": "exact owner-reviewed paths, immutable manifest/approval lineage, strict-superset expansion, no full-inventory fallback, outside paths unobserved",
+    "general_speed_or_model_savings_qualified": false,
+    "inventory_limits": {
+      "files": 50000,
+      "bytes": 256000000
+    }
+  }
+}

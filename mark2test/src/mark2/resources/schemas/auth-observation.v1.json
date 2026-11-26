@@ -1,0 +1,103 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "auth-observation/v1"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "adapter_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "authentication_method": {
+      "enum": [
+        "chatgpt",
+        "api_key",
+        "unknown",
+        "none"
+      ]
+    },
+    "billing_route": {
+      "enum": [
+        "subscription",
+        "api",
+        "unknown"
+      ]
+    },
+    "opaque_account_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "opaque_workspace_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "confidence": {
+      "enum": [
+        "confirmed_method",
+        "unverified"
+      ]
+    },
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "refresh_status": {
+      "enum": [
+        "unknown",
+        "interactive_required",
+        "valid"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "provider",
+    "adapter_version",
+    "authentication_method",
+    "billing_route",
+    "opaque_account_id",
+    "opaque_workspace_id",
+    "observed_at",
+    "confidence",
+    "expires_at",
+    "refresh_status"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/auth-observation/v1"
+}

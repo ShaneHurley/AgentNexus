@@ -1,0 +1,99 @@
+{
+  "schema": "m1-qualification-preflight/v1",
+  "recorded_at": "2026-10-28T04:47:03.716957+00:00",
+  "status": "BLOCKED_QUOTA_LIMITED",
+  "user_authority": "Resume instruction to wait for the observed weekly reset, re-pin Codex, renew the route, re-read every required window, then continue M1 live qualification",
+  "installed_transport": {
+    "executable": "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+    "version": "codex-cli 0.164.0-alpha.11.1",
+    "executable_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+    "catalog_sha256": "0904a393d9ffbbe92da49b88d5f43d848cd923f4746372ef634523e36b2f3cf1",
+    "pin_changed_from_prior_preflight": false
+  },
+  "requested_identity": {
+    "model": "gpt-5.6",
+    "effort": "medium",
+    "billing": "subscription",
+    "confirmed_model": null,
+    "confirmed_effort": null,
+    "confirmation_status": "not_observed_no_inference"
+  },
+  "sanitized_observation": {
+    "authentication_method": "chatgpt",
+    "billing_route": "subscription",
+    "confidence": "confirmed_method",
+    "ordinary_usage_allowed": true,
+    "opaque_account_id": "sha256:55e165565d546ceedb38a40e58f140119c4cd34ce00a4737562fb0c13dc825ff",
+    "opaque_workspace_id": null,
+    "identity_pin": "sha256:ad0e3f327452bebe4cedff2899e1126a404e2df2ae39034a13f1fef94a437c38",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+    "route_manifest_hash": "sha256:19213c054a63a629f4d6d8b38659055713055410819c01bba7c252a212ebeb21",
+    "transport_hash": "sha256:c00be3b59892b2e6a8b1ffe09704d9ed4c6cb8365bbcdd30f9ddfd24a62960bd",
+    "eligibility": "limited",
+    "blockers": [
+      "QUOTA_LIMITED"
+    ],
+    "quota_windows": [
+      {
+        "id": "account:ordinary_usage",
+        "status": "available"
+      },
+      {
+        "id": "codex:primary",
+        "status": "available",
+        "used_percent": 0,
+        "duration_minutes": 300,
+        "reset_at": "2026-10-28T09:47:03+00:00"
+      },
+      {
+        "id": "codex:secondary",
+        "status": "limited",
+        "used_percent": 100,
+        "duration_minutes": 10080,
+        "reset_at": "2026-11-02T06:13:38+00:00"
+      },
+      {
+        "id": "codex:spend_control",
+        "status": "available"
+      }
+    ]
+  },
+  "privacy": {
+    "credential_contents_inspected": false,
+    "raw_account_payload_retained": false,
+    "raw_email_retained": false,
+    "login_or_logout_performed": false,
+    "auth_selector_or_store_changed": false
+  },
+  "effects": {
+    "model_requests": 0,
+    "api_spend": false,
+    "reset_credits_consumed": 0,
+    "account_switched": false,
+    "project_gateway_effects": 0,
+    "compatibility_allowlist_changed": false,
+    "route_declaration_renewed": false
+  },
+  "supported_login_status": "Logged in using ChatGPT",
+  "pinned_docker_image_id": "sha256:ce9a404c2c0138e747a43e6ea022d2f7e670ed868df35d627a663ba7fb940ea9",
+  "route_qualification_expires_at": "2026-10-29T01:45:00+00:00",
+  "route_renewal_deferred_reason": "Candidate route is still inside its recorded expiry. Renew only after the weekly window is actually available and the then-current executable/version/hash are re-pinned.",
+  "next_eligible_time": "2026-11-02T06:13:38+00:00",
+  "next_eligible_time_meaning": "Earliest observed reset only; not permission or a promise of availability",
+  "remaining_m1_evidence": [
+    "every required quota window available on a fresh read",
+    "review and renew the candidate route declaration against then-current pins",
+    "metadata-versus-inference account-source equivalence",
+    "installed 0.164 inference and native-tool-denial protocol",
+    "fresh standalone installation",
+    "one real small task with gateway effects",
+    "pinned-Docker verification",
+    "deterministic accepted evidence"
+  ],
+  "resume_requirements": [
+    "wait until after 2026-11-02T06:13:38+00:00, then re-pin the then-current Codex executable/version/hash",
+    "review and renew the candidate route declaration, which expires first at 2026-10-29T01:45:00+00:00",
+    "repeat the bounded sanitized observation",
+    "require every declared quota window to be available before inference"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "continuation/v1"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "checkpoint_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "scheduler_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generation": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "cancellation_epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "eligible_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eligibility_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "status": {
+      "enum": [
+        "manual",
+        "scheduled",
+        "cancelled",
+        "blocked"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "task_id",
+    "checkpoint_ref",
+    "scheduler_id",
+    "generation",
+    "cancellation_epoch",
+    "eligible_at",
+    "eligibility_evidence",
+    "status"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/continuation/v1"
+}

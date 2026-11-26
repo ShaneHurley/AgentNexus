@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/probe-result/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "probe-result/v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "probe_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "probe_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "receipt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "repeat_of": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "verdict": {
+      "enum": [
+        "SKIPPED",
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE"
+      ]
+    },
+    "measurement": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "runtime_elapsed_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "eligible_current": {
+      "type": "boolean"
+    },
+    "actual_cash_usd": {
+      "const": 0
+    },
+    "model_calls": {
+      "const": 0
+    },
+    "measurement_defect": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "repeat_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "uniqueItems": true,
+      "maxItems": 16
+    },
+    "repair_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "probe_id",
+    "reason",
+    "decision",
+    "probe_ref",
+    "plan_hash",
+    "snapshot",
+    "receipt",
+    "repeat_of",
+    "attempt",
+    "verdict",
+    "measurement",
+    "runtime_elapsed_seconds",
+    "eligible_current",
+    "actual_cash_usd",
+    "model_calls",
+    "measurement_defect",
+    "repeat_source",
+    "evidence_refs",
+    "repair_ref"
+  ],
+  "additionalProperties": false
+}

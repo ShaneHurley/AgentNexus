@@ -1,0 +1,11 @@
+{
+  "live_calls": 0,
+  "sentinels": {
+    "CHOICE_SENTINEL_avoid_network": true,
+    "RATIONALE_SENTINEL_offline_only": true,
+    "EXCLUSION_SENTINEL_no_network": true
+  },
+  "context_token_estimate": 1697,
+  "serialized_utf8_bytes": 7357,
+  "serialized_bytes_div4_estimate": 1840
+}

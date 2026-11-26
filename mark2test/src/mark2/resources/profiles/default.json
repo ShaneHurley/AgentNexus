@@ -1,0 +1,14 @@
+{
+  "schema": "runtime-profile/v1",
+  "activation_scope": "task",
+  "execution_mode": "gateway",
+  "billing_policy": "subscription_first",
+  "additional_cash_allowance_usd": 0,
+  "maximum_investigation_children": 2,
+  "maximum_mutation_workers": 1,
+  "repair_attempts_before_replan": 2,
+  "continuation_enabled": false,
+  "optional_hooks": [],
+  "max_operations": 100,
+  "max_seconds": 18000
+}

@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "manifest/v1"
+    },
+    "package_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxProperties": 200
+    },
+    "compatible_schemas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "package_version",
+    "assets",
+    "compatible_schemas",
+    "adapters"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/manifest/v1"
+}

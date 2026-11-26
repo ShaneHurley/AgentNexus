@@ -1,0 +1,1440 @@
+# Mark 2 and Nexus file index
+
+Generated from the working filesystem on October 27, 2026. Original root: `/Users/shurley/Documents/AgentNexus`.
+Links are relative to this directory so the index travels with the workspace. Listing a file means it existed and was indexed, **not** that its contents were reviewed or that a test passed.
+See [START-HERE.md](START-HERE.md) for implementation priorities and [WORKING-STATE.json](WORKING-STATE.json) for hashes and current checks.
+
+## Scope and exclusions
+
+- Indexed 206 Mark 2 files (including these four handoff deliverables), 806 files in supporting Nexus trees, and 28 additional Nexus configuration/reference files.
+- Excluded private `.mark2/` and legacy `.daily-coder/` stores, credentials, secret-like files, virtual environments, `__pycache__`, test caches, and other generated build trees. Raw state and account information are not included.
+- Prior wheel/archive output in `../dist/` is a historical build artifact. The `../build/` and `../src/mark2_coder.egg-info/` trees are generated; regenerate from the current source after validation.
+- The research/planning inventory is historical; this file reflects current file presence, but a path inventory is not a complete code review.
+
+## Mark 2 source, contracts, tests, and documents
+
+## Directory map
+
+24 Mark 2 folders and 282 supporting Nexus folders are linked below. Excluded private/generated trees are described above.
+
+### Mark 2 folders
+
+- [mark 2/](..)
+- [mark 2/.github/](../.github)
+- [mark 2/.github/workflows/](../.github/workflows)
+- [mark 2/benchmarks/](../benchmarks)
+- [mark 2/docs/](../docs)
+- [mark 2/docs/examples/](../docs/examples)
+- [mark 2/handoff/](.)
+- [mark 2/planning/](../planning)
+- [mark 2/scripts/](../scripts)
+- [mark 2/src/](../src)
+- [mark 2/src/mark2/](../src/mark2)
+- [mark 2/src/mark2/hosts/](../src/mark2/hosts)
+- [mark 2/src/mark2/providers/](../src/mark2/providers)
+- [mark 2/src/mark2/resources/](../src/mark2/resources)
+- [mark 2/src/mark2/resources/migrations/](../src/mark2/resources/migrations)
+- [mark 2/src/mark2/resources/profiles/](../src/mark2/resources/profiles)
+- [mark 2/src/mark2/resources/qualifications/](../src/mark2/resources/qualifications)
+- [mark 2/src/mark2/resources/roles/](../src/mark2/resources/roles)
+- [mark 2/src/mark2/resources/schemas/](../src/mark2/resources/schemas)
+- [mark 2/src/mark2/resources/skills/](../src/mark2/resources/skills)
+- [mark 2/src/mark2/resources/templates/](../src/mark2/resources/templates)
+- [mark 2/src/mark2/resources/templates/hosts/](../src/mark2/resources/templates/hosts)
+- [mark 2/src/mark2/workers/](../src/mark2/workers)
+- [mark 2/tests/](../tests)
+
+### Supporting Nexus folders
+
+- [.claude/](../../.claude)
+- [.claude/agents/](../../.claude/agents)
+- [.codex/](../../.codex)
+- [.codex/hooks/](../../.codex/hooks)
+- [.cursor/](../../.cursor)
+- [.cursor/agents/](../../.cursor/agents)
+- [.github/](../../.github)
+- [.github/agents/](../../.github/agents)
+- [.github/workflows/](../../.github/workflows)
+- [agents/](../../agents)
+- [agents/coding/](../../agents/coding)
+- [agents/coding/daily-coder-ecosystem/](../../agents/coding/daily-coder-ecosystem)
+- [agents/coding/daily-coder-ecosystem/agents/](../../agents/coding/daily-coder-ecosystem/agents)
+- [agents/coding/daily-coder-ecosystem/agents/alignment_checker/](../../agents/coding/daily-coder-ecosystem/agents/alignment_checker)
+- [agents/coding/daily-coder-ecosystem/agents/brainstormer/](../../agents/coding/daily-coder-ecosystem/agents/brainstormer)
+- [agents/coding/daily-coder-ecosystem/agents/code_reviewer/](../../agents/coding/daily-coder-ecosystem/agents/code_reviewer)
+- [agents/coding/daily-coder-ecosystem/agents/documenter/](../../agents/coding/daily-coder-ecosystem/agents/documenter)
+- [agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/](../../agents/coding/daily-coder-ecosystem/agents/failure_diagnostician)
+- [agents/coding/daily-coder-ecosystem/agents/frontier_advisor/](../../agents/coding/daily-coder-ecosystem/agents/frontier_advisor)
+- [agents/coding/daily-coder-ecosystem/agents/implementer/](../../agents/coding/daily-coder-ecosystem/agents/implementer)
+- [agents/coding/daily-coder-ecosystem/agents/master/](../../agents/coding/daily-coder-ecosystem/agents/master)
+- [agents/coding/daily-coder-ecosystem/agents/plan_reviewer/](../../agents/coding/daily-coder-ecosystem/agents/plan_reviewer)
+- [agents/coding/daily-coder-ecosystem/agents/planner/](../../agents/coding/daily-coder-ecosystem/agents/planner)
+- [agents/coding/daily-coder-ecosystem/agents/researcher/](../../agents/coding/daily-coder-ecosystem/agents/researcher)
+- [agents/coding/daily-coder-ecosystem/agents/sizer/](../../agents/coding/daily-coder-ecosystem/agents/sizer)
+- [agents/coding/daily-coder-ecosystem/agents/skill_curator/](../../agents/coding/daily-coder-ecosystem/agents/skill_curator)
+- [agents/coding/daily-coder-ecosystem/agents/test_author/](../../agents/coding/daily-coder-ecosystem/agents/test_author)
+- [agents/coding/daily-coder-ecosystem/agents/test_designer/](../../agents/coding/daily-coder-ecosystem/agents/test_designer)
+- [agents/coding/daily-coder-ecosystem/agents/test_executor/](../../agents/coding/daily-coder-ecosystem/agents/test_executor)
+- [agents/coding/daily-coder-ecosystem/baselines/](../../agents/coding/daily-coder-ecosystem/baselines)
+- [agents/coding/daily-coder-ecosystem/config/](../../agents/coding/daily-coder-ecosystem/config)
+- [agents/coding/daily-coder-ecosystem/daily_coder/](../../agents/coding/daily-coder-ecosystem/daily_coder)
+- [agents/coding/daily-coder-ecosystem/daily_coder/dashboard/](../../agents/coding/daily-coder-ecosystem/daily_coder/dashboard)
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/](../../agents/coding/daily-coder-ecosystem/daily_coder/providers)
+- [agents/coding/daily-coder-ecosystem/docs/](../../agents/coding/daily-coder-ecosystem/docs)
+- [agents/coding/daily-coder-ecosystem/examples/](../../agents/coding/daily-coder-ecosystem/examples)
+- [agents/coding/daily-coder-ecosystem/models/](../../agents/coding/daily-coder-ecosystem/models)
+- [agents/coding/daily-coder-ecosystem/schemas/](../../agents/coding/daily-coder-ecosystem/schemas)
+- [agents/coding/daily-coder-ecosystem/skills/](../../agents/coding/daily-coder-ecosystem/skills)
+- [agents/coding/daily-coder-ecosystem/skills/adaptive-routing/](../../agents/coding/daily-coder-ecosystem/skills/adaptive-routing)
+- [agents/coding/daily-coder-ecosystem/skills/adversarial-review/](../../agents/coding/daily-coder-ecosystem/skills/adversarial-review)
+- [agents/coding/daily-coder-ecosystem/skills/alignment-control/](../../agents/coding/daily-coder-ecosystem/skills/alignment-control)
+- [agents/coding/daily-coder-ecosystem/skills/context-compaction/](../../agents/coding/daily-coder-ecosystem/skills/context-compaction)
+- [agents/coding/daily-coder-ecosystem/skills/documentation/](../../agents/coding/daily-coder-ecosystem/skills/documentation)
+- [agents/coding/daily-coder-ecosystem/skills/exact-change-planning/](../../agents/coding/daily-coder-ecosystem/skills/exact-change-planning)
+- [agents/coding/daily-coder-ecosystem/skills/frontier-escalation/](../../agents/coding/daily-coder-ecosystem/skills/frontier-escalation)
+- [agents/coding/daily-coder-ecosystem/skills/meaningful-testing/](../../agents/coding/daily-coder-ecosystem/skills/meaningful-testing)
+- [agents/coding/daily-coder-ecosystem/skills/read-only-research/](../../agents/coding/daily-coder-ecosystem/skills/read-only-research)
+- [agents/coding/daily-coder-ecosystem/skills/skill-lifecycle/](../../agents/coding/daily-coder-ecosystem/skills/skill-lifecycle)
+- [agents/coding/daily-coder-ecosystem/tests/](../../agents/coding/daily-coder-ecosystem/tests)
+- [agents/coding/daily-coder-ecosystem/tools/](../../agents/coding/daily-coder-ecosystem/tools)
+- [agents/ide/](../../agents/ide)
+- [agents/ide/.ide-agents/](../../agents/ide/.ide-agents)
+- [agents/ide/.ide-agents/.ide-agents/](../../agents/ide/.ide-agents/.ide-agents)
+- [agents/ide/.ide-agents/.ide-agents/audit/](../../agents/ide/.ide-agents/.ide-agents/audit)
+- [agents/ide/.ide-agents/audit/](../../agents/ide/.ide-agents/audit)
+- [agents/ide/bridge/](../../agents/ide/bridge)
+- [agents/ide/bridge/ide_bridge/](../../agents/ide/bridge/ide_bridge)
+- [agents/ide/canonical/](../../agents/ide/canonical)
+- [agents/ide/config/](../../agents/ide/config)
+- [agents/ide/contracts/](../../agents/ide/contracts)
+- [agents/ide/deepseek-harness/](../../agents/ide/deepseek-harness)
+- [agents/ide/deepseek-harness/default-workspace/](../../agents/ide/deepseek-harness/default-workspace)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/academic-evidence-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/academic-evidence-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-evidence-reviewer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-evidence-reviewer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-skeptic/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-skeptic)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alignment-checker/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alignment-checker)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alternatives-analogy-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alternatives-analogy-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/brainstormer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/brainstormer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/charter-planner/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/charter-planner)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/citation-verifier/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/citation-verifier)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/code-reviewer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/code-reviewer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/daily-coder/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/daily-coder)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/deep-research/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/deep-research)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/documenter/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/documenter)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-extractor/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-extractor)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-integrator/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-integrator)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-diagnostician/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-diagnostician)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-unfavorable-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-unfavorable-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/frontier-advisor/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/frontier-advisor)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/implementer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/implementer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/intake-clarifier/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/intake-clarifier)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/internal-authority-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/internal-authority-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master-orchestrator/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master-orchestrator)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/official-standards-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/official-standards-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-prep/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-prep)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-reviewer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-reviewer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/planner/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/planner)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/practitioner-implementation-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/practitioner-implementation-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/principal-director/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/principal-director)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/recommendation-scorer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/recommendation-scorer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/report-composer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/report-composer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-messenger/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-messenger)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-planner/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-planner)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/researcher/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/researcher)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/sizer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/sizer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/skill-curator/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/skill-curator)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/source-scout/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/source-scout)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/targeted-gap-researcher/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/targeted-gap-researcher)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-author/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-author)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-designer/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-designer)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-executor/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-executor)
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/use-master/](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/use-master)
+- [agents/ide/policy/](../../agents/ide/policy)
+- [agents/ide/reports/](../../agents/ide/reports)
+- [agents/ide/scripts/](../../agents/ide/scripts)
+- [agents/ide/templates/](../../agents/ide/templates)
+- [agents/ide/tests/](../../agents/ide/tests)
+- [agents/shared/](../../agents/shared)
+- [agents/shared/agent-core/](../../agents/shared/agent-core)
+- [agents/shared/agent-core/agent_core/](../../agents/shared/agent-core/agent_core)
+- [agents/shared/agent-core/agent_core/providers/](../../agents/shared/agent-core/agent_core/providers)
+- [agents/shared/agent-core/agent_core/skills/](../../agents/shared/agent-core/agent_core/skills)
+- [agents/shared/agent-core/config/](../../agents/shared/agent-core/config)
+- [agents/shared/agent-core/profiles/](../../agents/shared/agent-core/profiles)
+- [agents/shared/agent-core/profiles/style/](../../agents/shared/agent-core/profiles/style)
+- [agents/shared/agent-core/schemas/](../../agents/shared/agent-core/schemas)
+- [agents/shared/agent-core/schemas/shared/](../../agents/shared/agent-core/schemas/shared)
+- [agents/shared/agent-core/schemas/toolkit/](../../agents/shared/agent-core/schemas/toolkit)
+- [agents/shared/agent-core/schemas/writing/](../../agents/shared/agent-core/schemas/writing)
+- [agents/shared/agent-core/shared-agents/](../../agents/shared/agent-core/shared-agents)
+- [agents/shared/agent-core/shared-agents/artifact-style-enforcer/](../../agents/shared/agent-core/shared-agents/artifact-style-enforcer)
+- [agents/shared/agent-core/shared-agents/documentation-curator/](../../agents/shared/agent-core/shared-agents/documentation-curator)
+- [agents/shared/agent-core/shared-agents/evidence-synthesizer/](../../agents/shared/agent-core/shared-agents/evidence-synthesizer)
+- [agents/shared/agent-core/shared-agents/source-inspector/](../../agents/shared/agent-core/shared-agents/source-inspector)
+- [agents/shared/agent-core/tests/](../../agents/shared/agent-core/tests)
+- [agents/shared/agent-core/tests/fixtures/](../../agents/shared/agent-core/tests/fixtures)
+- [docs/](../../docs)
+- [docs/architecture/](../../docs/architecture)
+- [docs/decisions/](../../docs/decisions)
+- [docs/ide-agents/](../../docs/ide-agents)
+- [docs/personal-skills/](../../docs/personal-skills)
+- [docs/plans/](../../docs/plans)
+- [docs/research/](../../docs/research)
+- [docs/research/sources/](../../docs/research/sources)
+- [docs/reviews/](../../docs/reviews)
+- [implementing/](../../implementing)
+- [implementing/aider/](../../implementing/aider)
+- [implementing/antigravity/](../../implementing/antigravity)
+- [implementing/bolt/](../../implementing/bolt)
+- [implementing/browser_agents/](../../implementing/browser_agents)
+- [implementing/browser_agents/families/](../../implementing/browser_agents/families)
+- [implementing/browser_agents/families/code-crafter/](../../implementing/browser_agents/families/code-crafter)
+- [implementing/browser_agents/families/code-crafter/examples/](../../implementing/browser_agents/families/code-crafter/examples)
+- [implementing/browser_agents/families/code-crafter/variants/](../../implementing/browser_agents/families/code-crafter/variants)
+- [implementing/browser_agents/families/code-crafter/variants/bridge-handoff/](../../implementing/browser_agents/families/code-crafter/variants/bridge-handoff)
+- [implementing/browser_agents/families/code-crafter/variants/debug-root-cause/](../../implementing/browser_agents/families/code-crafter/variants/debug-root-cause)
+- [implementing/browser_agents/families/code-crafter/variants/patch-draft/](../../implementing/browser_agents/families/code-crafter/variants/patch-draft)
+- [implementing/browser_agents/families/code-crafter/variants/rollback-plan/](../../implementing/browser_agents/families/code-crafter/variants/rollback-plan)
+- [implementing/browser_agents/families/code-crafter/variants/self-review-only/](../../implementing/browser_agents/families/code-crafter/variants/self-review-only)
+- [implementing/browser_agents/families/code-crafter/variants/test-checklist/](../../implementing/browser_agents/families/code-crafter/variants/test-checklist)
+- [implementing/browser_agents/families/code-reviewer/](../../implementing/browser_agents/families/code-reviewer)
+- [implementing/browser_agents/families/code-reviewer/examples/](../../implementing/browser_agents/families/code-reviewer/examples)
+- [implementing/browser_agents/families/code-reviewer/variants/](../../implementing/browser_agents/families/code-reviewer/variants)
+- [implementing/browser_agents/families/code-reviewer/variants/diff-adversarial/](../../implementing/browser_agents/families/code-reviewer/variants/diff-adversarial)
+- [implementing/browser_agents/families/code-reviewer/variants/pr-checklist/](../../implementing/browser_agents/families/code-reviewer/variants/pr-checklist)
+- [implementing/browser_agents/families/code-reviewer/variants/regression-hunt/](../../implementing/browser_agents/families/code-reviewer/variants/regression-hunt)
+- [implementing/browser_agents/families/code-reviewer/variants/security-focus/](../../implementing/browser_agents/families/code-reviewer/variants/security-focus)
+- [implementing/browser_agents/families/code-reviewer/variants/test-gap/](../../implementing/browser_agents/families/code-reviewer/variants/test-gap)
+- [implementing/browser_agents/families/daily-coder/](../../implementing/browser_agents/families/daily-coder)
+- [implementing/browser_agents/families/document-reviewer/](../../implementing/browser_agents/families/document-reviewer)
+- [implementing/browser_agents/families/document-reviewer/examples/](../../implementing/browser_agents/families/document-reviewer/examples)
+- [implementing/browser_agents/families/document-reviewer/variants/](../../implementing/browser_agents/families/document-reviewer/variants)
+- [implementing/browser_agents/families/document-reviewer/variants/academic-integrity/](../../implementing/browser_agents/families/document-reviewer/variants/academic-integrity)
+- [implementing/browser_agents/families/document-reviewer/variants/audience-clarity/](../../implementing/browser_agents/families/document-reviewer/variants/audience-clarity)
+- [implementing/browser_agents/families/document-reviewer/variants/claims-evidence/](../../implementing/browser_agents/families/document-reviewer/variants/claims-evidence)
+- [implementing/browser_agents/families/document-reviewer/variants/docx-adversarial/](../../implementing/browser_agents/families/document-reviewer/variants/docx-adversarial)
+- [implementing/browser_agents/families/document-reviewer/variants/pdf-adversarial/](../../implementing/browser_agents/families/document-reviewer/variants/pdf-adversarial)
+- [implementing/browser_agents/families/document-reviewer/variants/policy-compliance/](../../implementing/browser_agents/families/document-reviewer/variants/policy-compliance)
+- [implementing/browser_agents/families/document-reviewer/variants/spec-completeness/](../../implementing/browser_agents/families/document-reviewer/variants/spec-completeness)
+- [implementing/browser_agents/families/kitchen-cooking/](../../implementing/browser_agents/families/kitchen-cooking)
+- [implementing/browser_agents/families/kitchen-cooking/examples/](../../implementing/browser_agents/families/kitchen-cooking/examples)
+- [implementing/browser_agents/families/kitchen-cooking/variants/](../../implementing/browser_agents/families/kitchen-cooking/variants)
+- [implementing/browser_agents/families/kitchen-cooking/variants/allergy-diet-scan/](../../implementing/browser_agents/families/kitchen-cooking/variants/allergy-diet-scan)
+- [implementing/browser_agents/families/kitchen-cooking/variants/batch-prep/](../../implementing/browser_agents/families/kitchen-cooking/variants/batch-prep)
+- [implementing/browser_agents/families/kitchen-cooking/variants/brainstorm/](../../implementing/browser_agents/families/kitchen-cooking/variants/brainstorm)
+- [implementing/browser_agents/families/kitchen-cooking/variants/equipment-limited/](../../implementing/browser_agents/families/kitchen-cooking/variants/equipment-limited)
+- [implementing/browser_agents/families/kitchen-cooking/variants/leftover-rescue/](../../implementing/browser_agents/families/kitchen-cooking/variants/leftover-rescue)
+- [implementing/browser_agents/families/kitchen-cooking/variants/meal-plan/](../../implementing/browser_agents/families/kitchen-cooking/variants/meal-plan)
+- [implementing/browser_agents/families/kitchen-cooking/variants/recipe/](../../implementing/browser_agents/families/kitchen-cooking/variants/recipe)
+- [implementing/browser_agents/families/kitchen-cooking/variants/vibe-cook/](../../implementing/browser_agents/families/kitchen-cooking/variants/vibe-cook)
+- [implementing/browser_agents/families/learning-coach/](../../implementing/browser_agents/families/learning-coach)
+- [implementing/browser_agents/families/learning-coach/examples/](../../implementing/browser_agents/families/learning-coach/examples)
+- [implementing/browser_agents/families/learning-coach/variants/](../../implementing/browser_agents/families/learning-coach/variants)
+- [implementing/browser_agents/families/learning-coach/variants/exam-prep/](../../implementing/browser_agents/families/learning-coach/variants/exam-prep)
+- [implementing/browser_agents/families/learning-coach/variants/flashcards/](../../implementing/browser_agents/families/learning-coach/variants/flashcards)
+- [implementing/browser_agents/families/learning-coach/variants/map-topic/](../../implementing/browser_agents/families/learning-coach/variants/map-topic)
+- [implementing/browser_agents/families/learning-coach/variants/mental-model/](../../implementing/browser_agents/families/learning-coach/variants/mental-model)
+- [implementing/browser_agents/families/learning-coach/variants/quiz/](../../implementing/browser_agents/families/learning-coach/variants/quiz)
+- [implementing/browser_agents/families/learning-coach/variants/rubric-review/](../../implementing/browser_agents/families/learning-coach/variants/rubric-review)
+- [implementing/browser_agents/families/learning-coach/variants/socratic/](../../implementing/browser_agents/families/learning-coach/variants/socratic)
+- [implementing/browser_agents/families/learning-coach/variants/source-synthesis/](../../implementing/browser_agents/families/learning-coach/variants/source-synthesis)
+- [implementing/browser_agents/families/learning-coach/variants/study-plan/](../../implementing/browser_agents/families/learning-coach/variants/study-plan)
+- [implementing/browser_agents/families/learning-coach/variants/teach/](../../implementing/browser_agents/families/learning-coach/variants/teach)
+- [implementing/browser_agents/families/mission-control/](../../implementing/browser_agents/families/mission-control)
+- [implementing/browser_agents/families/mission-control/examples/](../../implementing/browser_agents/families/mission-control/examples)
+- [implementing/browser_agents/families/mission-control/variants/](../../implementing/browser_agents/families/mission-control/variants)
+- [implementing/browser_agents/families/mission-control/variants/phase-assemble/](../../implementing/browser_agents/families/mission-control/variants/phase-assemble)
+- [implementing/browser_agents/families/mission-control/variants/phase-code-review/](../../implementing/browser_agents/families/mission-control/variants/phase-code-review)
+- [implementing/browser_agents/families/mission-control/variants/phase-context/](../../implementing/browser_agents/families/mission-control/variants/phase-context)
+- [implementing/browser_agents/families/mission-control/variants/phase-doc-review/](../../implementing/browser_agents/families/mission-control/variants/phase-doc-review)
+- [implementing/browser_agents/families/mission-control/variants/phase-fix-review/](../../implementing/browser_agents/families/mission-control/variants/phase-fix-review)
+- [implementing/browser_agents/families/mission-control/variants/phase-implement/](../../implementing/browser_agents/families/mission-control/variants/phase-implement)
+- [implementing/browser_agents/families/mission-control/variants/phase-plan/](../../implementing/browser_agents/families/mission-control/variants/phase-plan)
+- [implementing/browser_agents/families/mission-control/variants/phase-plan-review/](../../implementing/browser_agents/families/mission-control/variants/phase-plan-review)
+- [implementing/browser_agents/families/mission-control/variants/phase-research/](../../implementing/browser_agents/families/mission-control/variants/phase-research)
+- [implementing/browser_agents/families/plan-prep-researcher/](../../implementing/browser_agents/families/plan-prep-researcher)
+- [implementing/browser_agents/families/plan-reviewer/](../../implementing/browser_agents/families/plan-reviewer)
+- [implementing/browser_agents/families/planner/](../../implementing/browser_agents/families/planner)
+- [implementing/browser_agents/families/plans-and-places/](../../implementing/browser_agents/families/plans-and-places)
+- [implementing/browser_agents/families/plans-and-places/examples/](../../implementing/browser_agents/families/plans-and-places/examples)
+- [implementing/browser_agents/families/plans-and-places/variants/](../../implementing/browser_agents/families/plans-and-places/variants)
+- [implementing/browser_agents/families/plans-and-places/variants/budget-optimizer/](../../implementing/browser_agents/families/plans-and-places/variants/budget-optimizer)
+- [implementing/browser_agents/families/plans-and-places/variants/dietary-cross-check/](../../implementing/browser_agents/families/plans-and-places/variants/dietary-cross-check)
+- [implementing/browser_agents/families/plans-and-places/variants/discover-events/](../../implementing/browser_agents/families/plans-and-places/variants/discover-events)
+- [implementing/browser_agents/families/plans-and-places/variants/errand-route/](../../implementing/browser_agents/families/plans-and-places/variants/errand-route)
+- [implementing/browser_agents/families/plans-and-places/variants/event-run-of-show/](../../implementing/browser_agents/families/plans-and-places/variants/event-run-of-show)
+- [implementing/browser_agents/families/plans-and-places/variants/group-constraints/](../../implementing/browser_agents/families/plans-and-places/variants/group-constraints)
+- [implementing/browser_agents/families/plans-and-places/variants/packing-list/](../../implementing/browser_agents/families/plans-and-places/variants/packing-list)
+- [implementing/browser_agents/families/plans-and-places/variants/trip-itinerary/](../../implementing/browser_agents/families/plans-and-places/variants/trip-itinerary)
+- [implementing/browser_agents/families/plans-and-places/variants/weather-contingency/](../../implementing/browser_agents/families/plans-and-places/variants/weather-contingency)
+- [implementing/browser_agents/families/research-desk/](../../implementing/browser_agents/families/research-desk)
+- [implementing/browser_agents/families/research-desk/examples/](../../implementing/browser_agents/families/research-desk/examples)
+- [implementing/browser_agents/families/research-desk/variants/](../../implementing/browser_agents/families/research-desk/variants)
+- [implementing/browser_agents/families/research-desk/variants/assemble-given/](../../implementing/browser_agents/families/research-desk/variants/assemble-given)
+- [implementing/browser_agents/families/research-desk/variants/compare-options/](../../implementing/browser_agents/families/research-desk/variants/compare-options)
+- [implementing/browser_agents/families/research-desk/variants/contradiction-audit/](../../implementing/browser_agents/families/research-desk/variants/contradiction-audit)
+- [implementing/browser_agents/families/research-desk/variants/deep/](../../implementing/browser_agents/families/research-desk/variants/deep)
+- [implementing/browser_agents/families/research-desk/variants/field-extract/](../../implementing/browser_agents/families/research-desk/variants/field-extract)
+- [implementing/browser_agents/families/research-desk/variants/gap-finder/](../../implementing/browser_agents/families/research-desk/variants/gap-finder)
+- [implementing/browser_agents/families/research-desk/variants/medium/](../../implementing/browser_agents/families/research-desk/variants/medium)
+- [implementing/browser_agents/families/research-desk/variants/obligation-register/](../../implementing/browser_agents/families/research-desk/variants/obligation-register)
+- [implementing/browser_agents/families/research-desk/variants/phd/](../../implementing/browser_agents/families/research-desk/variants/phd)
+- [implementing/browser_agents/families/research-desk/variants/quick/](../../implementing/browser_agents/families/research-desk/variants/quick)
+- [implementing/browser_agents/families/research-desk/variants/source-check/](../../implementing/browser_agents/families/research-desk/variants/source-check)
+- [implementing/browser_agents/families/research-desk/variants/table-capture/](../../implementing/browser_agents/families/research-desk/variants/table-capture)
+- [implementing/browser_agents/families/thinking-lab/](../../implementing/browser_agents/families/thinking-lab)
+- [implementing/browser_agents/families/thinking-lab/examples/](../../implementing/browser_agents/families/thinking-lab/examples)
+- [implementing/browser_agents/families/thinking-lab/variants/](../../implementing/browser_agents/families/thinking-lab/variants)
+- [implementing/browser_agents/families/thinking-lab/variants/cascade-risk/](../../implementing/browser_agents/families/thinking-lab/variants/cascade-risk)
+- [implementing/browser_agents/families/thinking-lab/variants/decision-reversibility/](../../implementing/browser_agents/families/thinking-lab/variants/decision-reversibility)
+- [implementing/browser_agents/families/thinking-lab/variants/idea-stress-test/](../../implementing/browser_agents/families/thinking-lab/variants/idea-stress-test)
+- [implementing/browser_agents/families/thinking-lab/variants/pre-mortem/](../../implementing/browser_agents/families/thinking-lab/variants/pre-mortem)
+- [implementing/browser_agents/families/writing-studio/](../../implementing/browser_agents/families/writing-studio)
+- [implementing/browser_agents/families/writing-studio/examples/](../../implementing/browser_agents/families/writing-studio/examples)
+- [implementing/browser_agents/families/writing-studio/variants/](../../implementing/browser_agents/families/writing-studio/variants)
+- [implementing/browser_agents/families/writing-studio/variants/ads-marketing/](../../implementing/browser_agents/families/writing-studio/variants/ads-marketing)
+- [implementing/browser_agents/families/writing-studio/variants/cover-letter/](../../implementing/browser_agents/families/writing-studio/variants/cover-letter)
+- [implementing/browser_agents/families/writing-studio/variants/email/](../../implementing/browser_agents/families/writing-studio/variants/email)
+- [implementing/browser_agents/families/writing-studio/variants/form-explain/](../../implementing/browser_agents/families/writing-studio/variants/form-explain)
+- [implementing/browser_agents/families/writing-studio/variants/github-issue/](../../implementing/browser_agents/families/writing-studio/variants/github-issue)
+- [implementing/browser_agents/families/writing-studio/variants/github-pr/](../../implementing/browser_agents/families/writing-studio/variants/github-pr)
+- [implementing/browser_agents/families/writing-studio/variants/github-readme/](../../implementing/browser_agents/families/writing-studio/variants/github-readme)
+- [implementing/browser_agents/families/writing-studio/variants/homework/](../../implementing/browser_agents/families/writing-studio/variants/homework)
+- [implementing/browser_agents/families/writing-studio/variants/meeting-notes/](../../implementing/browser_agents/families/writing-studio/variants/meeting-notes)
+- [implementing/browser_agents/families/writing-studio/variants/personal-project/](../../implementing/browser_agents/families/writing-studio/variants/personal-project)
+- [implementing/browser_agents/families/writing-studio/variants/resume/](../../implementing/browser_agents/families/writing-studio/variants/resume)
+- [implementing/browser_agents/families/writing-studio/variants/self-review-only/](../../implementing/browser_agents/families/writing-studio/variants/self-review-only)
+- [implementing/browser_agents/families/writing-studio/variants/slack-update/](../../implementing/browser_agents/families/writing-studio/variants/slack-update)
+- [implementing/browser_agents/families/writing-studio/variants/study-guide/](../../implementing/browser_agents/families/writing-studio/variants/study-guide)
+- [implementing/browser_agents/families/writing-studio/variants/tech-doc/](../../implementing/browser_agents/families/writing-studio/variants/tech-doc)
+- [implementing/browser_agents/families/writing-studio/variants/tone-match/](../../implementing/browser_agents/families/writing-studio/variants/tone-match)
+- [implementing/browser_agents/harness/](../../implementing/browser_agents/harness)
+- [implementing/browser_agents/quick_paste_packs/](../../implementing/browser_agents/quick_paste_packs)
+- [implementing/claude_code/](../../implementing/claude_code)
+- [implementing/cline_roo_code/](../../implementing/cline_roo_code)
+- [implementing/cursor/](../../implementing/cursor)
+- [implementing/deepseek/](../../implementing/deepseek)
+- [implementing/glm/](../../implementing/glm)
+- [implementing/jetbrains/](../../implementing/jetbrains)
+- [implementing/kimi/](../../implementing/kimi)
+- [implementing/kirocrew/](../../implementing/kirocrew)
+- [implementing/lovable_v0/](../../implementing/lovable_v0)
+- [implementing/openhands/](../../implementing/openhands)
+- [implementing/trae/](../../implementing/trae)
+- [implementing/vscode/](../../implementing/vscode)
+- [implementing/windsurf/](../../implementing/windsurf)
+- [implementing/windsurf/workflows/](../../implementing/windsurf/workflows)
+- [implementing/zed/](../../implementing/zed)
+
+### Root entry/configuration
+
+- [mark 2/.gitignore](../.gitignore) — package or build configuration
+- [mark 2/CHANGELOG.md](../CHANGELOG.md) — package or build configuration
+- [mark 2/README.md](../README.md) — package or build configuration
+- [mark 2/THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) — package or build configuration
+- [mark 2/bootstrap.py](../bootstrap.py) — package or build configuration
+- [mark 2/mark2outline.md](../mark2outline.md) — design evidence
+- [mark 2/pyproject.toml](../pyproject.toml) — package or build configuration
+- [mark 2/requirements-dev.txt](../requirements-dev.txt) — package or build configuration
+
+### Implementation source
+
+- [mark 2/src/mark2/__init__.py](../src/mark2/__init__.py) — runtime source
+- [mark 2/src/mark2/__main__.py](../src/mark2/__main__.py) — runtime source
+- [mark 2/src/mark2/acceptance.py](../src/mark2/acceptance.py) — runtime source
+- [mark 2/src/mark2/activation.py](../src/mark2/activation.py) — runtime source
+- [mark 2/src/mark2/allowances.py](../src/mark2/allowances.py) — runtime source
+- [mark 2/src/mark2/authority.py](../src/mark2/authority.py) — runtime source
+- [mark 2/src/mark2/bootstrap.py](../src/mark2/bootstrap.py) — runtime source
+- [mark 2/src/mark2/budgeting.py](../src/mark2/budgeting.py) — runtime source
+- [mark 2/src/mark2/cli.py](../src/mark2/cli.py) — runtime source
+- [mark 2/src/mark2/context.py](../src/mark2/context.py) — runtime source
+- [mark 2/src/mark2/continuation.py](../src/mark2/continuation.py) — runtime source
+- [mark 2/src/mark2/contracts.py](../src/mark2/contracts.py) — runtime source
+- [mark 2/src/mark2/decisions.py](../src/mark2/decisions.py) — runtime source
+- [mark 2/src/mark2/dispatch.py](../src/mark2/dispatch.py) — runtime source
+- [mark 2/src/mark2/errors.py](../src/mark2/errors.py) — runtime source
+- [mark 2/src/mark2/evaluation.py](../src/mark2/evaluation.py) — runtime source
+- [mark 2/src/mark2/evidence.py](../src/mark2/evidence.py) — runtime source
+- [mark 2/src/mark2/execution.py](../src/mark2/execution.py) — runtime source
+- [mark 2/src/mark2/history.py](../src/mark2/history.py) — runtime source
+- [mark 2/src/mark2/hosts/__init__.py](../src/mark2/hosts/__init__.py) — runtime source
+- [mark 2/src/mark2/hosts/base.py](../src/mark2/hosts/base.py) — runtime source
+- [mark 2/src/mark2/hosts/claude_code.py](../src/mark2/hosts/claude_code.py) — runtime source
+- [mark 2/src/mark2/hosts/codex.py](../src/mark2/hosts/codex.py) — runtime source
+- [mark 2/src/mark2/hosts/generic.py](../src/mark2/hosts/generic.py) — runtime source
+- [mark 2/src/mark2/inputs.py](../src/mark2/inputs.py) — runtime source
+- [mark 2/src/mark2/installations.py](../src/mark2/installations.py) — runtime source
+- [mark 2/src/mark2/intake.py](../src/mark2/intake.py) — runtime source
+- [mark 2/src/mark2/milestones.py](../src/mark2/milestones.py) — runtime source
+- [mark 2/src/mark2/orchestration.py](../src/mark2/orchestration.py) — runtime source
+- [mark 2/src/mark2/planning.py](../src/mark2/planning.py) — runtime source
+- [mark 2/src/mark2/policy.py](../src/mark2/policy.py) — runtime source
+- [mark 2/src/mark2/probes.py](../src/mark2/probes.py) — runtime source
+- [mark 2/src/mark2/project.py](../src/mark2/project.py) — runtime source
+- [mark 2/src/mark2/provider_lifecycle.py](../src/mark2/provider_lifecycle.py) — runtime source
+- [mark 2/src/mark2/providers/__init__.py](../src/mark2/providers/__init__.py) — runtime source
+- [mark 2/src/mark2/providers/account_status.py](../src/mark2/providers/account_status.py) — runtime source
+- [mark 2/src/mark2/providers/base.py](../src/mark2/providers/base.py) — runtime source
+- [mark 2/src/mark2/providers/codex_subscription.py](../src/mark2/providers/codex_subscription.py) — runtime source
+- [mark 2/src/mark2/providers/mock.py](../src/mark2/providers/mock.py) — runtime source
+- [mark 2/src/mark2/providers/observations.py](../src/mark2/providers/observations.py) — runtime source
+- [mark 2/src/mark2/rebinding.py](../src/mark2/rebinding.py) — runtime source
+- [mark 2/src/mark2/recovery.py](../src/mark2/recovery.py) — runtime source
+- [mark 2/src/mark2/resources.py](../src/mark2/resources.py) — runtime source
+- [mark 2/src/mark2/review.py](../src/mark2/review.py) — runtime source
+- [mark 2/src/mark2/routing.py](../src/mark2/routing.py) — runtime source
+- [mark 2/src/mark2/runtime.py](../src/mark2/runtime.py) — runtime source
+- [mark 2/src/mark2/state.py](../src/mark2/state.py) — runtime source
+- [mark 2/src/mark2/symbols.py](../src/mark2/symbols.py) — runtime source
+- [mark 2/src/mark2/telemetry.py](../src/mark2/telemetry.py) — runtime source
+- [mark 2/src/mark2/tools.py](../src/mark2/tools.py) — runtime source
+- [mark 2/src/mark2/upgrades.py](../src/mark2/upgrades.py) — runtime source
+- [mark 2/src/mark2/util.py](../src/mark2/util.py) — runtime source
+- [mark 2/src/mark2/verification.py](../src/mark2/verification.py) — runtime source
+- [mark 2/src/mark2/workers/__init__.py](../src/mark2/workers/__init__.py) — runtime source
+- [mark 2/src/mark2/workers/base.py](../src/mark2/workers/base.py) — runtime source
+- [mark 2/src/mark2/workers/docker.py](../src/mark2/workers/docker.py) — runtime source
+
+### Packaged schemas
+
+- [mark 2/src/mark2/resources/schemas/alignment.v1.json](../src/mark2/resources/schemas/alignment.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/allowance-renewal.v1.json](../src/mark2/resources/schemas/allowance-renewal.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/answer.v1.json](../src/mark2/resources/schemas/answer.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/auth-observation.v1.json](../src/mark2/resources/schemas/auth-observation.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/authorization.v1.json](../src/mark2/resources/schemas/authorization.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/budget-assessment.v1.json](../src/mark2/resources/schemas/budget-assessment.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/change-plan.v2.json](../src/mark2/resources/schemas/change-plan.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/change-plan.v3.json](../src/mark2/resources/schemas/change-plan.v3.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/checkpoint.v1.json](../src/mark2/resources/schemas/checkpoint.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/checkpoint.v2.json](../src/mark2/resources/schemas/checkpoint.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/checkpoint.v3.json](../src/mark2/resources/schemas/checkpoint.v3.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/code-review.v2.json](../src/mark2/resources/schemas/code-review.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/continuation.v1.json](../src/mark2/resources/schemas/continuation.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/decision.v1.json](../src/mark2/resources/schemas/decision.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/decision.v2.json](../src/mark2/resources/schemas/decision.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/diagnosis.v1.json](../src/mark2/resources/schemas/diagnosis.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/documentation.v1.json](../src/mark2/resources/schemas/documentation.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/frontier-advice.v1.json](../src/mark2/resources/schemas/frontier-advice.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/history-fact.v1.json](../src/mark2/resources/schemas/history-fact.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/history-fact.v2.json](../src/mark2/resources/schemas/history-fact.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/host-capabilities.v1.json](../src/mark2/resources/schemas/host-capabilities.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/input-selection.v1.json](../src/mark2/resources/schemas/input-selection.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/manifest.v1.json](../src/mark2/resources/schemas/manifest.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/milestone.v1.json](../src/mark2/resources/schemas/milestone.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/options.v1.json](../src/mark2/resources/schemas/options.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/pause-checkpoint.v1.json](../src/mark2/resources/schemas/pause-checkpoint.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/pause-checkpoint.v2.json](../src/mark2/resources/schemas/pause-checkpoint.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/phase-observation.v1.json](../src/mark2/resources/schemas/phase-observation.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/plan-review.v1.json](../src/mark2/resources/schemas/plan-review.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/probe-repair.v1.json](../src/mark2/resources/schemas/probe-repair.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/probe-result.v1.json](../src/mark2/resources/schemas/probe-result.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/probe.v1.json](../src/mark2/resources/schemas/probe.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/probe.v2.json](../src/mark2/resources/schemas/probe.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/project-profile.v1.json](../src/mark2/resources/schemas/project-profile.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/provider-observation.v1.json](../src/mark2/resources/schemas/provider-observation.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/research-card.v1.json](../src/mark2/resources/schemas/research-card.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/route-assessment.v1.json](../src/mark2/resources/schemas/route-assessment.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/runtime-integrity.v1.json](../src/mark2/resources/schemas/runtime-integrity.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/runtime-profile.v1.json](../src/mark2/resources/schemas/runtime-profile.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/scoped-snapshot.v1.json](../src/mark2/resources/schemas/scoped-snapshot.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/skill-candidate.v1.json](../src/mark2/resources/schemas/skill-candidate.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/symbol-cache.v1.json](../src/mark2/resources/schemas/symbol-cache.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/task-brief.v1.json](../src/mark2/resources/schemas/task-brief.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/task-inputs.v1.json](../src/mark2/resources/schemas/task-inputs.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/test-authorship.v1.json](../src/mark2/resources/schemas/test-authorship.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/test-design.v1.json](../src/mark2/resources/schemas/test-design.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/tool-receipt.v2.json](../src/mark2/resources/schemas/tool-receipt.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/tool-receipt.v3.json](../src/mark2/resources/schemas/tool-receipt.v3.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/verification-method.v1.json](../src/mark2/resources/schemas/verification-method.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/verification-result.v2.json](../src/mark2/resources/schemas/verification-result.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/worker-result.v1.json](../src/mark2/resources/schemas/worker-result.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/worker-task.v1.json](../src/mark2/resources/schemas/worker-task.v1.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/worker-task.v2.json](../src/mark2/resources/schemas/worker-task.v2.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/schemas/worker-task.v3.json](../src/mark2/resources/schemas/worker-task.v3.json) — canonical packaged resource
+
+### Packaged roles
+
+- [mark 2/src/mark2/resources/roles/alignment-checker.md](../src/mark2/resources/roles/alignment-checker.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/brainstormer.md](../src/mark2/resources/roles/brainstormer.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/code-reviewer.md](../src/mark2/resources/roles/code-reviewer.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/daily-coder.md](../src/mark2/resources/roles/daily-coder.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/documenter.md](../src/mark2/resources/roles/documenter.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/failure-diagnostician.md](../src/mark2/resources/roles/failure-diagnostician.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/frontier-advisor.md](../src/mark2/resources/roles/frontier-advisor.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/implementer.md](../src/mark2/resources/roles/implementer.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/master.md](../src/mark2/resources/roles/master.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/plan-reviewer.md](../src/mark2/resources/roles/plan-reviewer.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/planner.md](../src/mark2/resources/roles/planner.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/researcher.md](../src/mark2/resources/roles/researcher.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/sizer.md](../src/mark2/resources/roles/sizer.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/skill-curator.md](../src/mark2/resources/roles/skill-curator.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/test-author.md](../src/mark2/resources/roles/test-author.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/test-designer.md](../src/mark2/resources/roles/test-designer.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/roles/test-executor.md](../src/mark2/resources/roles/test-executor.md) — canonical packaged resource
+
+### Packaged profiles, skills, templates, and metadata
+
+- [mark 2/src/mark2/resources/manifest.json](../src/mark2/resources/manifest.json) — generated package metadata or host projection
+- [mark 2/src/mark2/resources/migrations/001.sql](../src/mark2/resources/migrations/001.sql) — canonical packaged resource
+- [mark 2/src/mark2/resources/profiles/default.json](../src/mark2/resources/profiles/default.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/profiles/style.json](../src/mark2/resources/profiles/style.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/qualifications/codex-0.164-account-source.json](../src/mark2/resources/qualifications/codex-0.164-account-source.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/qualifications/provider-account-context.json](../src/mark2/resources/qualifications/provider-account-context.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/runtime-integrity.json](../src/mark2/resources/runtime-integrity.json) — generated package metadata or host projection
+- [mark 2/src/mark2/resources/skills/bounded-probe.md](../src/mark2/resources/skills/bounded-probe.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/skills/incident-diagnosis.md](../src/mark2/resources/skills/incident-diagnosis.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/skills/release-verification.md](../src/mark2/resources/skills/release-verification.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/skills/repository-onboarding.md](../src/mark2/resources/skills/repository-onboarding.md) — canonical packaged resource
+- [mark 2/src/mark2/resources/state-compatibility.json](../src/mark2/resources/state-compatibility.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/templates/hosts/claude-code.md](../src/mark2/resources/templates/hosts/claude-code.md) — generated package metadata or host projection
+- [mark 2/src/mark2/resources/templates/hosts/codex.md](../src/mark2/resources/templates/hosts/codex.md) — generated package metadata or host projection
+- [mark 2/src/mark2/resources/templates/hosts/generic.md](../src/mark2/resources/templates/hosts/generic.md) — generated package metadata or host projection
+- [mark 2/src/mark2/resources/templates/local.example.json](../src/mark2/resources/templates/local.example.json) — canonical packaged resource
+- [mark 2/src/mark2/resources/templates/project.json](../src/mark2/resources/templates/project.json) — canonical packaged resource
+
+### Tests
+
+- [mark 2/tests/__init__.py](../tests/__init__.py) — test
+- [mark 2/tests/conftest.py](../tests/conftest.py) — test
+- [mark 2/tests/test_activation.py](../tests/test_activation.py) — test
+- [mark 2/tests/test_allowances.py](../tests/test_allowances.py) — test
+- [mark 2/tests/test_budgeting.py](../tests/test_budgeting.py) — test
+- [mark 2/tests/test_cli.py](../tests/test_cli.py) — test
+- [mark 2/tests/test_codex_transport.py](../tests/test_codex_transport.py) — test
+- [mark 2/tests/test_decisions.py](../tests/test_decisions.py) — test
+- [mark 2/tests/test_dispatch.py](../tests/test_dispatch.py) — test
+- [mark 2/tests/test_docker_acceptance.py](../tests/test_docker_acceptance.py) — test
+- [mark 2/tests/test_history_context.py](../tests/test_history_context.py) — test
+- [mark 2/tests/test_orchestration.py](../tests/test_orchestration.py) — test
+- [mark 2/tests/test_probes.py](../tests/test_probes.py) — test
+- [mark 2/tests/test_provider_lifecycle.py](../tests/test_provider_lifecycle.py) — test
+- [mark 2/tests/test_rebinding.py](../tests/test_rebinding.py) — test
+- [mark 2/tests/test_reconciliation.py](../tests/test_reconciliation.py) — test
+- [mark 2/tests/test_runtime.py](../tests/test_runtime.py) — test
+- [mark 2/tests/test_runtime_integrity.py](../tests/test_runtime_integrity.py) — test
+- [mark 2/tests/test_smoke_behavior.py](../tests/test_smoke_behavior.py) — test
+- [mark 2/tests/test_snapshot_policy.py](../tests/test_snapshot_policy.py) — test
+- [mark 2/tests/test_symbol_cache.py](../tests/test_symbol_cache.py) — test
+- [mark 2/tests/test_upgrades.py](../tests/test_upgrades.py) — test
+
+### Build, validation, and smoke scripts
+
+- [mark 2/scripts/build_release.py](../scripts/build_release.py) — source script
+- [mark 2/scripts/generate_projections.py](../scripts/generate_projections.py) — source script
+- [mark 2/scripts/smoke_change.py](../scripts/smoke_change.py) — source script
+- [mark 2/scripts/smoke_probe.py](../scripts/smoke_probe.py) — source script
+- [mark 2/scripts/source_tree_hash.py](../scripts/source_tree_hash.py) — source script
+- [mark 2/scripts/validate_resources.py](../scripts/validate_resources.py) — source script
+- [mark 2/scripts/verify_distribution.py](../scripts/verify_distribution.py) — source script
+
+### Product documentation
+
+- [mark 2/docs/architecture.md](../docs/architecture.md) — documentation or research evidence
+- [mark 2/docs/bounded-probes.md](../docs/bounded-probes.md) — documentation or research evidence
+- [mark 2/docs/budgeting.md](../docs/budgeting.md) — documentation or research evidence
+- [mark 2/docs/compatibility.md](../docs/compatibility.md) — documentation or research evidence
+- [mark 2/docs/context-navigation.md](../docs/context-navigation.md) — documentation or research evidence
+- [mark 2/docs/examples/probe.v2.json](../docs/examples/probe.v2.json) — documentation or research evidence
+- [mark 2/docs/implementation-status.md](../docs/implementation-status.md) — documentation or research evidence
+- [mark 2/docs/migration.md](../docs/migration.md) — documentation or research evidence
+- [mark 2/docs/provider-observations.md](../docs/provider-observations.md) — documentation or research evidence
+- [mark 2/docs/quickstart.md](../docs/quickstart.md) — documentation or research evidence
+- [mark 2/docs/requirement-audit.json](../docs/requirement-audit.json) — documentation or research evidence
+- [mark 2/docs/troubleshooting.md](../docs/troubleshooting.md) — documentation or research evidence
+- [mark 2/docs/validation-report.json](../docs/validation-report.json) — documentation or research evidence
+
+### Research, requirements, and preserved baseline
+
+- [mark 2/planning/baseline-manifest.json](../planning/baseline-manifest.json) — design evidence
+- [mark 2/planning/coverage.md](../planning/coverage.md) — design evidence
+- [mark 2/planning/repository-inventory.tsv](../planning/repository-inventory.tsv) — design evidence
+- [mark 2/planning/requirements.md](../planning/requirements.md) — design evidence
+- [mark 2/planning/source-brief.md](../planning/source-brief.md) — design evidence
+- [mark 2/planning/validation-report.md](../planning/validation-report.md) — design evidence
+- [mark 2/planning/working-tree-baseline.txt](../planning/working-tree-baseline.txt) — design evidence
+
+### Benchmark inputs
+
+- [mark 2/benchmarks/manifest.json](../benchmarks/manifest.json) — package or build configuration
+- [mark 2/benchmarks/report-template.md](../benchmarks/report-template.md) — package or build configuration
+
+### Mark 2 CI and hidden configuration
+
+- [mark 2/.github/workflows/ci.yml](../.github/workflows/ci.yml) — package or build configuration
+
+### Handoff documents
+
+- [mark 2/handoff/FILE-INDEX.md](FILE-INDEX.md) — handoff
+- [mark 2/handoff/NEXT-AGENT-PROMPT.md](NEXT-AGENT-PROMPT.md) — handoff
+- [mark 2/handoff/START-HERE.md](START-HERE.md) — handoff
+- [mark 2/handoff/WORKING-STATE.json](WORKING-STATE.json) — handoff
+- [mark 2/handoff/packets/A01-FRESH-CHAT.md](packets/A01-FRESH-CHAT.md) — handoff
+- [mark 2/handoff/packets/Q6-INDEPENDENT-REVIEW.md](packets/Q6-INDEPENDENT-REVIEW.md) — handoff
+- [mark 2/handoff/qualification/a01-fresh-accepted-2026-10-28.json](qualification/a01-fresh-accepted-2026-10-28.json) — handoff
+
+## Supporting Nexus folders and files
+
+These trees provide lineage, research, or IDE integration. Their instructions apply only when their scope and current repository authority require them.
+
+### Nexus IDE implementation and canonical agents — [agents/ide](../../agents/ide)
+
+- [agents/ide/.ide-agents/.ide-agents/audit/.gitkeep](../../agents/ide/.ide-agents/.ide-agents/audit/.gitkeep) — Nexus source or configuration
+- [agents/ide/.ide-agents/.ide-agents/audit/sessions.jsonl](../../agents/ide/.ide-agents/.ide-agents/audit/sessions.jsonl) — Nexus source or configuration
+- [agents/ide/.ide-agents/audit/sessions.jsonl](../../agents/ide/.ide-agents/audit/sessions.jsonl) — Nexus source or configuration
+- [agents/ide/MANIFEST.yml](../../agents/ide/MANIFEST.yml) — Nexus source or configuration
+- [agents/ide/README.md](../../agents/ide/README.md) — Nexus source or configuration
+- [agents/ide/bridge/README.md](../../agents/ide/bridge/README.md) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/__init__.py](../../agents/ide/bridge/ide_bridge/__init__.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/__main__.py](../../agents/ide/bridge/ide_bridge/__main__.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/cli.py](../../agents/ide/bridge/ide_bridge/cli.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/daily_coder.py](../../agents/ide/bridge/ide_bridge/daily_coder.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/dc_runner.py](../../agents/ide/bridge/ide_bridge/dc_runner.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/env.py](../../agents/ide/bridge/ide_bridge/env.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/exec_util.py](../../agents/ide/bridge/ide_bridge/exec_util.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/exit_codes.py](../../agents/ide/bridge/ide_bridge/exit_codes.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/mark2.py](../../agents/ide/bridge/ide_bridge/mark2.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/research_forge.py](../../agents/ide/bridge/ide_bridge/research_forge.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/supervised.py](../../agents/ide/bridge/ide_bridge/supervised.py) — Nexus source or configuration
+- [agents/ide/bridge/ide_bridge/verification_recovery.py](../../agents/ide/bridge/ide_bridge/verification_recovery.py) — Nexus source or configuration
+- [agents/ide/bridge/pyproject.toml](../../agents/ide/bridge/pyproject.toml) — Nexus source or configuration
+- [agents/ide/canonical/README.md](../../agents/ide/canonical/README.md) — canonical Nexus agent
+- [agents/ide/canonical/academic-evidence-scout.md](../../agents/ide/canonical/academic-evidence-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/adversarial-evidence-reviewer.md](../../agents/ide/canonical/adversarial-evidence-reviewer.md) — canonical Nexus agent
+- [agents/ide/canonical/adversarial-skeptic.md](../../agents/ide/canonical/adversarial-skeptic.md) — canonical Nexus agent
+- [agents/ide/canonical/alignment-checker.md](../../agents/ide/canonical/alignment-checker.md) — canonical Nexus agent
+- [agents/ide/canonical/alternatives-analogy-scout.md](../../agents/ide/canonical/alternatives-analogy-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/brainstormer.md](../../agents/ide/canonical/brainstormer.md) — canonical Nexus agent
+- [agents/ide/canonical/charter-planner.md](../../agents/ide/canonical/charter-planner.md) — canonical Nexus agent
+- [agents/ide/canonical/citation-verifier.md](../../agents/ide/canonical/citation-verifier.md) — canonical Nexus agent
+- [agents/ide/canonical/code-reviewer.md](../../agents/ide/canonical/code-reviewer.md) — canonical Nexus agent
+- [agents/ide/canonical/daily-coder.md](../../agents/ide/canonical/daily-coder.md) — canonical Nexus agent
+- [agents/ide/canonical/deep-research.md](../../agents/ide/canonical/deep-research.md) — canonical Nexus agent
+- [agents/ide/canonical/documenter.md](../../agents/ide/canonical/documenter.md) — canonical Nexus agent
+- [agents/ide/canonical/evidence-extractor.md](../../agents/ide/canonical/evidence-extractor.md) — canonical Nexus agent
+- [agents/ide/canonical/evidence-integrator.md](../../agents/ide/canonical/evidence-integrator.md) — canonical Nexus agent
+- [agents/ide/canonical/failure-diagnostician.md](../../agents/ide/canonical/failure-diagnostician.md) — canonical Nexus agent
+- [agents/ide/canonical/failure-unfavorable-scout.md](../../agents/ide/canonical/failure-unfavorable-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/frontier-advisor.md](../../agents/ide/canonical/frontier-advisor.md) — canonical Nexus agent
+- [agents/ide/canonical/implementer.md](../../agents/ide/canonical/implementer.md) — canonical Nexus agent
+- [agents/ide/canonical/intake-clarifier.md](../../agents/ide/canonical/intake-clarifier.md) — canonical Nexus agent
+- [agents/ide/canonical/internal-authority-scout.md](../../agents/ide/canonical/internal-authority-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/master-orchestrator.md](../../agents/ide/canonical/master-orchestrator.md) — canonical Nexus agent
+- [agents/ide/canonical/master.md](../../agents/ide/canonical/master.md) — canonical Nexus agent
+- [agents/ide/canonical/official-standards-scout.md](../../agents/ide/canonical/official-standards-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/plan-prep.md](../../agents/ide/canonical/plan-prep.md) — canonical Nexus agent
+- [agents/ide/canonical/plan-reviewer.md](../../agents/ide/canonical/plan-reviewer.md) — canonical Nexus agent
+- [agents/ide/canonical/planner.md](../../agents/ide/canonical/planner.md) — canonical Nexus agent
+- [agents/ide/canonical/practitioner-implementation-scout.md](../../agents/ide/canonical/practitioner-implementation-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/principal-director.md](../../agents/ide/canonical/principal-director.md) — canonical Nexus agent
+- [agents/ide/canonical/recommendation-scorer.md](../../agents/ide/canonical/recommendation-scorer.md) — canonical Nexus agent
+- [agents/ide/canonical/report-composer.md](../../agents/ide/canonical/report-composer.md) — canonical Nexus agent
+- [agents/ide/canonical/research-messenger.md](../../agents/ide/canonical/research-messenger.md) — canonical Nexus agent
+- [agents/ide/canonical/research-planner.md](../../agents/ide/canonical/research-planner.md) — canonical Nexus agent
+- [agents/ide/canonical/researcher.md](../../agents/ide/canonical/researcher.md) — canonical Nexus agent
+- [agents/ide/canonical/sizer.md](../../agents/ide/canonical/sizer.md) — canonical Nexus agent
+- [agents/ide/canonical/skill-curator.md](../../agents/ide/canonical/skill-curator.md) — canonical Nexus agent
+- [agents/ide/canonical/source-scout.md](../../agents/ide/canonical/source-scout.md) — canonical Nexus agent
+- [agents/ide/canonical/targeted-gap-researcher.md](../../agents/ide/canonical/targeted-gap-researcher.md) — canonical Nexus agent
+- [agents/ide/canonical/test-author.md](../../agents/ide/canonical/test-author.md) — canonical Nexus agent
+- [agents/ide/canonical/test-designer.md](../../agents/ide/canonical/test-designer.md) — canonical Nexus agent
+- [agents/ide/canonical/test-executor.md](../../agents/ide/canonical/test-executor.md) — canonical Nexus agent
+- [agents/ide/canonical/use-master.md](../../agents/ide/canonical/use-master.md) — canonical Nexus agent
+- [agents/ide/config/token_experiments.json](../../agents/ide/config/token_experiments.json) — Nexus source or configuration
+- [agents/ide/contracts/README.md](../../agents/ide/contracts/README.md) — Nexus source or configuration
+- [agents/ide/contracts/agent-builder-blueprint.md](../../agents/ide/contracts/agent-builder-blueprint.md) — Nexus source or configuration
+- [agents/ide/contracts/builder-assistant-prompt.md](../../agents/ide/contracts/builder-assistant-prompt.md) — Nexus source or configuration
+- [agents/ide/contracts/claim-enum-map.md](../../agents/ide/contracts/claim-enum-map.md) — Nexus source or configuration
+- [agents/ide/contracts/deep-research-lane-shards.md](../../agents/ide/contracts/deep-research-lane-shards.md) — Nexus source or configuration
+- [agents/ide/contracts/deep-research-phase-index.md](../../agents/ide/contracts/deep-research-phase-index.md) — Nexus source or configuration
+- [agents/ide/contracts/design-basis.md](../../agents/ide/contracts/design-basis.md) — Nexus source or configuration
+- [agents/ide/contracts/ecosystem-compatibility.md](../../agents/ide/contracts/ecosystem-compatibility.md) — Nexus source or configuration
+- [agents/ide/contracts/evaluation-suite.md](../../agents/ide/contracts/evaluation-suite.md) — Nexus source or configuration
+- [agents/ide/contracts/evidence-and-source-rubric.md](../../agents/ide/contracts/evidence-and-source-rubric.md) — Nexus source or configuration
+- [agents/ide/contracts/messenger-output-contract.md](../../agents/ide/contracts/messenger-output-contract.md) — Nexus source or configuration
+- [agents/ide/contracts/output-template.md](../../agents/ide/contracts/output-template.md) — Nexus source or configuration
+- [agents/ide/contracts/recommendation-scoring.md](../../agents/ide/contracts/recommendation-scoring.md) — Nexus source or configuration
+- [agents/ide/contracts/research-draft-1.0.schema.json](../../agents/ide/contracts/research-draft-1.0.schema.json) — Nexus source or configuration
+- [agents/ide/contracts/research-intelligence-packet-1.0.schema.json](../../agents/ide/contracts/research-intelligence-packet-1.0.schema.json) — Nexus source or configuration
+- [agents/ide/contracts/research-messenger-contract-index.md](../../agents/ide/contracts/research-messenger-contract-index.md) — Nexus source or configuration
+- [agents/ide/contracts/research-messenger-skill-reference.md](../../agents/ide/contracts/research-messenger-skill-reference.md) — Nexus source or configuration
+- [agents/ide/contracts/subagent-contracts.md](../../agents/ide/contracts/subagent-contracts.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/PORTING.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/PORTING.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/README.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/README.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/agentnexus.patch.yml](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/agentnexus.patch.yml) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/build_patch.py](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/build_patch.py) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/build_skills.py](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/build_skills.py) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/academic-evidence-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/academic-evidence-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-evidence-reviewer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-evidence-reviewer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-skeptic/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/adversarial-skeptic/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alignment-checker/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alignment-checker/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alternatives-analogy-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/alternatives-analogy-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/brainstormer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/brainstormer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/charter-planner/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/charter-planner/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/citation-verifier/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/citation-verifier/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/code-reviewer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/code-reviewer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/daily-coder/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/daily-coder/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/deep-research/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/deep-research/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/documenter/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/documenter/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-extractor/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-extractor/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-integrator/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/evidence-integrator/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-diagnostician/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-diagnostician/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-unfavorable-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/failure-unfavorable-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/frontier-advisor/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/frontier-advisor/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/implementer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/implementer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/intake-clarifier/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/intake-clarifier/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/internal-authority-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/internal-authority-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master-orchestrator/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master-orchestrator/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/master/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/official-standards-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/official-standards-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-prep/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-prep/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-reviewer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/plan-reviewer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/planner/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/planner/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/practitioner-implementation-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/practitioner-implementation-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/principal-director/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/principal-director/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/recommendation-scorer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/recommendation-scorer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/report-composer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/report-composer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-messenger/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-messenger/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-planner/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/research-planner/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/researcher/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/researcher/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/sizer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/sizer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/skill-curator/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/skill-curator/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/source-scout/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/source-scout/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/targeted-gap-researcher/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/targeted-gap-researcher/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-author/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-author/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-designer/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-designer/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-executor/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/test-executor/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/use-master/SKILL.md](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/skills/use-master/SKILL.md) — Nexus source or configuration
+- [agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/write_profile.py](../../agents/ide/deepseek-harness/default-workspace/agentnexus-dsh/write_profile.py) — Nexus source or configuration
+- [agents/ide/policy/readonly-agents.json](../../agents/ide/policy/readonly-agents.json) — Nexus source or configuration
+- [agents/ide/policy/secret-deny-globs.json](../../agents/ide/policy/secret-deny-globs.json) — Nexus source or configuration
+- [agents/ide/policy/write-allowlist-agents.json](../../agents/ide/policy/write-allowlist-agents.json) — Nexus source or configuration
+- [agents/ide/reports/prompt-bytes-after-next.json](../../agents/ide/reports/prompt-bytes-after-next.json) — Nexus source or configuration
+- [agents/ide/reports/prompt-bytes-before-next.json](../../agents/ide/reports/prompt-bytes-before-next.json) — Nexus source or configuration
+- [agents/ide/reports/prompt-bytes.json](../../agents/ide/reports/prompt-bytes.json) — Nexus source or configuration
+- [agents/ide/scripts/_repo_layout.py](../../agents/ide/scripts/_repo_layout.py) — Nexus source or configuration
+- [agents/ide/scripts/audit_prompt_bytes.py](../../agents/ide/scripts/audit_prompt_bytes.py) — Nexus source or configuration
+- [agents/ide/scripts/import_daily_coder_agents.py](../../agents/ide/scripts/import_daily_coder_agents.py) — Nexus source or configuration
+- [agents/ide/scripts/import_rf_agents.py](../../agents/ide/scripts/import_rf_agents.py) — Nexus source or configuration
+- [agents/ide/scripts/sync_ide_agents.py](../../agents/ide/scripts/sync_ide_agents.py) — Nexus source or configuration
+- [agents/ide/templates/claude-frontmatter.yml.j2](../../agents/ide/templates/claude-frontmatter.yml.j2) — Nexus source or configuration
+- [agents/ide/templates/cursor-frontmatter.yml.j2](../../agents/ide/templates/cursor-frontmatter.yml.j2) — Nexus source or configuration
+- [agents/ide/templates/vscode-frontmatter.yml.j2](../../agents/ide/templates/vscode-frontmatter.yml.j2) — Nexus source or configuration
+- [agents/ide/tests/test_bridge_recovery.py](../../agents/ide/tests/test_bridge_recovery.py) — test
+- [agents/ide/tests/test_codex_maintenance_hooks.py](../../agents/ide/tests/test_codex_maintenance_hooks.py) — test
+- [agents/ide/tests/test_cursor_hooks.py](../../agents/ide/tests/test_cursor_hooks.py) — test
+- [agents/ide/tests/test_mark2_bridge.py](../../agents/ide/tests/test_mark2_bridge.py) — test
+- [agents/ide/tests/test_supervised_bridge.py](../../agents/ide/tests/test_supervised_bridge.py) — test
+
+### Legacy Daily Coder lineage — [agents/coding/daily-coder-ecosystem](../../agents/coding/daily-coder-ecosystem)
+
+- [agents/coding/daily-coder-ecosystem/AGENTS.md](../../agents/coding/daily-coder-ecosystem/AGENTS.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/LICENSE](../../agents/coding/daily-coder-ecosystem/LICENSE) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/MANIFEST.sha256](../../agents/coding/daily-coder-ecosystem/MANIFEST.sha256) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/README.md](../../agents/coding/daily-coder-ecosystem/README.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/SOURCES.md](../../agents/coding/daily-coder-ecosystem/SOURCES.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/alignment_checker/agent.json](../../agents/coding/daily-coder-ecosystem/agents/alignment_checker/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/alignment_checker/model.json](../../agents/coding/daily-coder-ecosystem/agents/alignment_checker/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/alignment_checker/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/alignment_checker/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/brainstormer/agent.json](../../agents/coding/daily-coder-ecosystem/agents/brainstormer/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/brainstormer/model.json](../../agents/coding/daily-coder-ecosystem/agents/brainstormer/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/brainstormer/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/brainstormer/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/code_reviewer/agent.json](../../agents/coding/daily-coder-ecosystem/agents/code_reviewer/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/code_reviewer/model.json](../../agents/coding/daily-coder-ecosystem/agents/code_reviewer/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/code_reviewer/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/code_reviewer/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/documenter/agent.json](../../agents/coding/daily-coder-ecosystem/agents/documenter/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/documenter/model.json](../../agents/coding/daily-coder-ecosystem/agents/documenter/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/documenter/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/documenter/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/agent.json](../../agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/model.json](../../agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/failure_diagnostician/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/frontier_advisor/agent.json](../../agents/coding/daily-coder-ecosystem/agents/frontier_advisor/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/frontier_advisor/model.json](../../agents/coding/daily-coder-ecosystem/agents/frontier_advisor/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/frontier_advisor/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/frontier_advisor/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/implementer/agent.json](../../agents/coding/daily-coder-ecosystem/agents/implementer/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/implementer/model.json](../../agents/coding/daily-coder-ecosystem/agents/implementer/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/implementer/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/implementer/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/master/agent.json](../../agents/coding/daily-coder-ecosystem/agents/master/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/master/model.json](../../agents/coding/daily-coder-ecosystem/agents/master/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/master/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/master/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/plan_reviewer/agent.json](../../agents/coding/daily-coder-ecosystem/agents/plan_reviewer/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/plan_reviewer/model.json](../../agents/coding/daily-coder-ecosystem/agents/plan_reviewer/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/plan_reviewer/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/plan_reviewer/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/planner/agent.json](../../agents/coding/daily-coder-ecosystem/agents/planner/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/planner/model.json](../../agents/coding/daily-coder-ecosystem/agents/planner/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/planner/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/planner/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/researcher/agent.json](../../agents/coding/daily-coder-ecosystem/agents/researcher/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/researcher/model.json](../../agents/coding/daily-coder-ecosystem/agents/researcher/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/researcher/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/researcher/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/sizer/agent.json](../../agents/coding/daily-coder-ecosystem/agents/sizer/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/sizer/model.json](../../agents/coding/daily-coder-ecosystem/agents/sizer/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/sizer/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/sizer/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/skill_curator/agent.json](../../agents/coding/daily-coder-ecosystem/agents/skill_curator/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/skill_curator/model.json](../../agents/coding/daily-coder-ecosystem/agents/skill_curator/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/skill_curator/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/skill_curator/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_author/agent.json](../../agents/coding/daily-coder-ecosystem/agents/test_author/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_author/model.json](../../agents/coding/daily-coder-ecosystem/agents/test_author/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_author/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/test_author/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_designer/agent.json](../../agents/coding/daily-coder-ecosystem/agents/test_designer/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_designer/model.json](../../agents/coding/daily-coder-ecosystem/agents/test_designer/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_designer/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/test_designer/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_executor/agent.json](../../agents/coding/daily-coder-ecosystem/agents/test_executor/agent.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_executor/model.json](../../agents/coding/daily-coder-ecosystem/agents/test_executor/model.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/agents/test_executor/prompt.md](../../agents/coding/daily-coder-ecosystem/agents/test_executor/prompt.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/baselines/orchestration-v1.json](../../agents/coding/daily-coder-ecosystem/baselines/orchestration-v1.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/budgets.json](../../agents/coding/daily-coder-ecosystem/config/budgets.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/default.json](../../agents/coding/daily-coder-ecosystem/config/default.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/models.json](../../agents/coding/daily-coder-ecosystem/config/models.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/policies.json](../../agents/coding/daily-coder-ecosystem/config/policies.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/pricing.json](../../agents/coding/daily-coder-ecosystem/config/pricing.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/token_experiments.json](../../agents/coding/daily-coder-ecosystem/config/token_experiments.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/config/tools.json](../../agents/coding/daily-coder-ecosystem/config/tools.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/__init__.py](../../agents/coding/daily-coder-ecosystem/daily_coder/__init__.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/__main__.py](../../agents/coding/daily-coder-ecosystem/daily_coder/__main__.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/acceptance.py](../../agents/coding/daily-coder-ecosystem/daily_coder/acceptance.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/artifacts.py](../../agents/coding/daily-coder-ecosystem/daily_coder/artifacts.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/benchmark.py](../../agents/coding/daily-coder-ecosystem/daily_coder/benchmark.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/budget.py](../../agents/coding/daily-coder-ecosystem/daily_coder/budget.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/cli.py](../../agents/coding/daily-coder-ecosystem/daily_coder/cli.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/context.py](../../agents/coding/daily-coder-ecosystem/daily_coder/context.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/dashboard/index.html](../../agents/coding/daily-coder-ecosystem/daily_coder/dashboard/index.html) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/escalation.py](../../agents/coding/daily-coder-ecosystem/daily_coder/escalation.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/evolution.py](../../agents/coding/daily-coder-ecosystem/daily_coder/evolution.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/execution_evidence.py](../../agents/coding/daily-coder-ecosystem/daily_coder/execution_evidence.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/github_remote.py](../../agents/coding/daily-coder-ecosystem/daily_coder/github_remote.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/handoff.py](../../agents/coding/daily-coder-ecosystem/daily_coder/handoff.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/job_runner.py](../../agents/coding/daily-coder-ecosystem/daily_coder/job_runner.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/jobs.py](../../agents/coding/daily-coder-ecosystem/daily_coder/jobs.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/models.py](../../agents/coding/daily-coder-ecosystem/daily_coder/models.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/orchestrator.py](../../agents/coding/daily-coder-ecosystem/daily_coder/orchestrator.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/policy.py](../../agents/coding/daily-coder-ecosystem/daily_coder/policy.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/__init__.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/__init__.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/anthropic.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/anthropic.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/base.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/base.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/bridge.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/bridge.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/command.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/command.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/gemini.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/gemini.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/http.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/http.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/mock.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/mock.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/openai_compat.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/openai_compat.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/providers/registry.py](../../agents/coding/daily-coder-ecosystem/daily_coder/providers/registry.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/router.py](../../agents/coding/daily-coder-ecosystem/daily_coder/router.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/schemas.py](../../agents/coding/daily-coder-ecosystem/daily_coder/schemas.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/secrets.py](../../agents/coding/daily-coder-ecosystem/daily_coder/secrets.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/server.py](../../agents/coding/daily-coder-ecosystem/daily_coder/server.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/skills.py](../../agents/coding/daily-coder-ecosystem/daily_coder/skills.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/state_machine.py](../../agents/coding/daily-coder-ecosystem/daily_coder/state_machine.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/state_store.py](../../agents/coding/daily-coder-ecosystem/daily_coder/state_store.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/storage.py](../../agents/coding/daily-coder-ecosystem/daily_coder/storage.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/tool_broker.py](../../agents/coding/daily-coder-ecosystem/daily_coder/tool_broker.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/tool_schemas.py](../../agents/coding/daily-coder-ecosystem/daily_coder/tool_schemas.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/util.py](../../agents/coding/daily-coder-ecosystem/daily_coder/util.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/validation.py](../../agents/coding/daily-coder-ecosystem/daily_coder/validation.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/web.py](../../agents/coding/daily-coder-ecosystem/daily_coder/web.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/daily_coder/workflow.py](../../agents/coding/daily-coder-ecosystem/daily_coder/workflow.py) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/GAP_AND_COST_PLAN.md](../../agents/coding/daily-coder-ecosystem/docs/GAP_AND_COST_PLAN.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/TECHNICAL.md](../../agents/coding/daily-coder-ecosystem/docs/TECHNICAL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/architecture.md](../../agents/coding/daily-coder-ecosystem/docs/architecture.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/operations.md](../../agents/coding/daily-coder-ecosystem/docs/operations.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/provider_adapter.md](../../agents/coding/daily-coder-ecosystem/docs/provider_adapter.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/requirements_traceability.md](../../agents/coding/daily-coder-ecosystem/docs/requirements_traceability.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/research_basis.md](../../agents/coding/daily-coder-ecosystem/docs/research_basis.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/security.md](../../agents/coding/daily-coder-ecosystem/docs/security.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/token-efficiency-experiments.md](../../agents/coding/daily-coder-ecosystem/docs/token-efficiency-experiments.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/docs/tool_adapter.md](../../agents/coding/daily-coder-ecosystem/docs/tool_adapter.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/examples/repository_policy.json](../../agents/coding/daily-coder-ecosystem/examples/repository_policy.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/examples/request.txt](../../agents/coding/daily-coder-ecosystem/examples/request.txt) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/models/README.md](../../agents/coding/daily-coder-ecosystem/models/README.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/pyproject.toml](../../agents/coding/daily-coder-ecosystem/pyproject.toml) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/alignment.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/alignment.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/brainstorm.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/brainstorm.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/change_plan.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/change_plan.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/decision.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/decision.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/diagnosis.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/diagnosis.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/documentation.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/documentation.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/frontier_advice.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/frontier_advice.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/implementation.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/implementation.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/research_card.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/research_card.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/review.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/review.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/sizing.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/sizing.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/skill_candidate.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/skill_candidate.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/test_authorship.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/test_authorship.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/test_design.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/test_design.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/schemas/test_evidence.schema.json](../../agents/coding/daily-coder-ecosystem/schemas/test_evidence.schema.json) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/adaptive-routing/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/adaptive-routing/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/adversarial-review/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/adversarial-review/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/alignment-control/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/alignment-control/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/context-compaction/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/context-compaction/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/documentation/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/documentation/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/exact-change-planning/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/exact-change-planning/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/frontier-escalation/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/frontier-escalation/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/meaningful-testing/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/meaningful-testing/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/read-only-research/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/read-only-research/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/skills/skill-lifecycle/SKILL.md](../../agents/coding/daily-coder-ecosystem/skills/skill-lifecycle/SKILL.md) — Nexus source or configuration
+- [agents/coding/daily-coder-ecosystem/tests/test_adversarial_m2.py](../../agents/coding/daily-coder-ecosystem/tests/test_adversarial_m2.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_benchmark_gate.py](../../agents/coding/daily-coder-ecosystem/tests/test_benchmark_gate.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_budget.py](../../agents/coding/daily-coder-ecosystem/tests/test_budget.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_bugs_m2.py](../../agents/coding/daily-coder-ecosystem/tests/test_bugs_m2.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_cli_actionable_status.py](../../agents/coding/daily-coder-ecosystem/tests/test_cli_actionable_status.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_context.py](../../agents/coding/daily-coder-ecosystem/tests/test_context.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_context_bounds.py](../../agents/coding/daily-coder-ecosystem/tests/test_context_bounds.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_escalation.py](../../agents/coding/daily-coder-ecosystem/tests/test_escalation.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_github_remote.py](../../agents/coding/daily-coder-ecosystem/tests/test_github_remote.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_handoff_preflight.py](../../agents/coding/daily-coder-ecosystem/tests/test_handoff_preflight.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_implementer_approval_evidence.py](../../agents/coding/daily-coder-ecosystem/tests/test_implementer_approval_evidence.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_network_registration.py](../../agents/coding/daily-coder-ecosystem/tests/test_network_registration.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_permissions.py](../../agents/coding/daily-coder-ecosystem/tests/test_permissions.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_phase3_lifecycle.py](../../agents/coding/daily-coder-ecosystem/tests/test_phase3_lifecycle.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_providers.py](../../agents/coding/daily-coder-ecosystem/tests/test_providers.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_receipt_expansion.py](../../agents/coding/daily-coder-ecosystem/tests/test_receipt_expansion.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_recovery_safety.py](../../agents/coding/daily-coder-ecosystem/tests/test_recovery_safety.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_router.py](../../agents/coding/daily-coder-ecosystem/tests/test_router.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_runtime.py](../../agents/coding/daily-coder-ecosystem/tests/test_runtime.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_schemas.py](../../agents/coding/daily-coder-ecosystem/tests/test_schemas.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_scripted_orchestration_integration.py](../../agents/coding/daily-coder-ecosystem/tests/test_scripted_orchestration_integration.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_shared_authority.py](../../agents/coding/daily-coder-ecosystem/tests/test_shared_authority.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_stable_acceptance.py](../../agents/coding/daily-coder-ecosystem/tests/test_stable_acceptance.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_state_machine.py](../../agents/coding/daily-coder-ecosystem/tests/test_state_machine.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_store.py](../../agents/coding/daily-coder-ecosystem/tests/test_store.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_validation.py](../../agents/coding/daily-coder-ecosystem/tests/test_validation.py) — test
+- [agents/coding/daily-coder-ecosystem/tests/test_worker_integration.py](../../agents/coding/daily-coder-ecosystem/tests/test_worker_integration.py) — test
+- [agents/coding/daily-coder-ecosystem/tools/README.md](../../agents/coding/daily-coder-ecosystem/tools/README.md) — Nexus source or configuration
+
+### Shared Agent Core lineage — [agents/shared/agent-core](../../agents/shared/agent-core)
+
+- [agents/shared/agent-core/README.md](../../agents/shared/agent-core/README.md) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/__init__.py](../../agents/shared/agent-core/agent_core/__init__.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/__main__.py](../../agents/shared/agent-core/agent_core/__main__.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/agent_inventory.py](../../agents/shared/agent-core/agent_core/agent_inventory.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/cli.py](../../agents/shared/agent-core/agent_core/cli.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/codex_settings.py](../../agents/shared/agent-core/agent_core/codex_settings.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/context_runtime.py](../../agents/shared/agent-core/agent_core/context_runtime.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/contract_schema.py](../../agents/shared/agent-core/agent_core/contract_schema.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/contracts.py](../../agents/shared/agent-core/agent_core/contracts.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/efficiency_commands.py](../../agents/shared/agent-core/agent_core/efficiency_commands.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/efficiency_tools.py](../../agents/shared/agent-core/agent_core/efficiency_tools.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/engine_adapters.py](../../agents/shared/agent-core/agent_core/engine_adapters.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/evaluation.py](../../agents/shared/agent-core/agent_core/evaluation.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/evaluation_io.py](../../agents/shared/agent-core/agent_core/evaluation_io.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/isolation.py](../../agents/shared/agent-core/agent_core/isolation.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/lifecycle.py](../../agents/shared/agent-core/agent_core/lifecycle.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/memory.py](../../agents/shared/agent-core/agent_core/memory.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/memory_authority.py](../../agents/shared/agent-core/agent_core/memory_authority.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/memory_cli.py](../../agents/shared/agent-core/agent_core/memory_cli.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/memory_portability.py](../../agents/shared/agent-core/agent_core/memory_portability.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/memory_runtime.py](../../agents/shared/agent-core/agent_core/memory_runtime.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/model_catalog.py](../../agents/shared/agent-core/agent_core/model_catalog.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/model_commands.py](../../agents/shared/agent-core/agent_core/model_commands.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/model_resolver.py](../../agents/shared/agent-core/agent_core/model_resolver.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/nexus_cli.py](../../agents/shared/agent-core/agent_core/nexus_cli.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/personal_store.py](../../agents/shared/agent-core/agent_core/personal_store.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/__init__.py](../../agents/shared/agent-core/agent_core/providers/__init__.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/anthropic.py](../../agents/shared/agent-core/agent_core/providers/anthropic.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/base.py](../../agents/shared/agent-core/agent_core/providers/base.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/codex_cli.py](../../agents/shared/agent-core/agent_core/providers/codex_cli.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/http.py](../../agents/shared/agent-core/agent_core/providers/http.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/mock.py](../../agents/shared/agent-core/agent_core/providers/mock.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/openai_compat.py](../../agents/shared/agent-core/agent_core/providers/openai_compat.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/provider.py](../../agents/shared/agent-core/agent_core/providers/provider.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/providers/registry.py](../../agents/shared/agent-core/agent_core/providers/registry.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/rate_limiter.py](../../agents/shared/agent-core/agent_core/rate_limiter.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/readiness.py](../../agents/shared/agent-core/agent_core/readiness.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/reference_context.py](../../agents/shared/agent-core/agent_core/reference_context.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/registry.py](../../agents/shared/agent-core/agent_core/registry.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/registry_snapshot.py](../../agents/shared/agent-core/agent_core/registry_snapshot.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/release_preflight.py](../../agents/shared/agent-core/agent_core/release_preflight.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/replay.py](../../agents/shared/agent-core/agent_core/replay.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/routing_runtime.py](../../agents/shared/agent-core/agent_core/routing_runtime.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/runtime_authority.py](../../agents/shared/agent-core/agent_core/runtime_authority.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/secret_broker.py](../../agents/shared/agent-core/agent_core/secret_broker.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/sessions.py](../../agents/shared/agent-core/agent_core/sessions.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/__init__.py](../../agents/shared/agent-core/agent_core/skills/__init__.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/adr_generator.py](../../agents/shared/agent-core/agent_core/skills/adr_generator.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/ast_validator.py](../../agents/shared/agent-core/agent_core/skills/ast_validator.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/code_search.py](../../agents/shared/agent-core/agent_core/skills/code_search.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/diff_tool.py](../../agents/shared/agent-core/agent_core/skills/diff_tool.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/secret_scanner.py](../../agents/shared/agent-core/agent_core/skills/secret_scanner.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/skills/summarizer.py](../../agents/shared/agent-core/agent_core/skills/summarizer.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/supervised_evaluation.py](../../agents/shared/agent-core/agent_core/supervised_evaluation.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/supervisor.py](../../agents/shared/agent-core/agent_core/supervisor.py) — Nexus source or configuration
+- [agents/shared/agent-core/agent_core/writing_lint.py](../../agents/shared/agent-core/agent_core/writing_lint.py) — Nexus source or configuration
+- [agents/shared/agent-core/config/agents.yaml](../../agents/shared/agent-core/config/agents.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/config/catalog.yaml](../../agents/shared/agent-core/config/catalog.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/config/memory-capabilities.yaml](../../agents/shared/agent-core/config/memory-capabilities.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/config/secret-capabilities.yaml](../../agents/shared/agent-core/config/secret-capabilities.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/academic-professional-f3.yaml](../../agents/shared/agent-core/profiles/style/academic-professional-f3.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/code-comment.yaml](../../agents/shared/agent-core/profiles/style/code-comment.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/discussion-post.yaml](../../agents/shared/agent-core/profiles/style/discussion-post.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/peer-collaborative-f1.yaml](../../agents/shared/agent-core/profiles/style/peer-collaborative-f1.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/professional-email.yaml](../../agents/shared/agent-core/profiles/style/professional-email.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/resume.yaml](../../agents/shared/agent-core/profiles/style/resume.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/technical-documentation-f4.yaml](../../agents/shared/agent-core/profiles/style/technical-documentation-f4.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/warm-professional-base.yaml](../../agents/shared/agent-core/profiles/style/warm-professional-base.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/profiles/style/workplace-professional-f2.yaml](../../agents/shared/agent-core/profiles/style/workplace-professional-f2.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/pyproject.toml](../../agents/shared/agent-core/pyproject.toml) — Nexus source or configuration
+- [agents/shared/agent-core/registry.yaml](../../agents/shared/agent-core/registry.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/shared/shared_result.schema.json](../../agents/shared/agent-core/schemas/shared/shared_result.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/shared/shared_task.schema.json](../../agents/shared/agent-core/schemas/shared/shared_task.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/toolkit/claim_audit.schema.json](../../agents/shared/agent-core/schemas/toolkit/claim_audit.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/writing/style_result.schema.json](../../agents/shared/agent-core/schemas/writing/style_result.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/writing/style_task.schema.json](../../agents/shared/agent-core/schemas/writing/style_task.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/writing/writing_result.schema.json](../../agents/shared/agent-core/schemas/writing/writing_result.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/schemas/writing/writing_task.schema.json](../../agents/shared/agent-core/schemas/writing/writing_task.schema.json) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/artifact-style-enforcer/README.md](../../agents/shared/agent-core/shared-agents/artifact-style-enforcer/README.md) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/artifact-style-enforcer/contract.yaml](../../agents/shared/agent-core/shared-agents/artifact-style-enforcer/contract.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/documentation-curator/README.md](../../agents/shared/agent-core/shared-agents/documentation-curator/README.md) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/documentation-curator/contract.yaml](../../agents/shared/agent-core/shared-agents/documentation-curator/contract.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/documentation-curator/prompt.md](../../agents/shared/agent-core/shared-agents/documentation-curator/prompt.md) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/evidence-synthesizer/README.md](../../agents/shared/agent-core/shared-agents/evidence-synthesizer/README.md) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/evidence-synthesizer/contract.yaml](../../agents/shared/agent-core/shared-agents/evidence-synthesizer/contract.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/source-inspector/README.md](../../agents/shared/agent-core/shared-agents/source-inspector/README.md) — Nexus source or configuration
+- [agents/shared/agent-core/shared-agents/source-inspector/contract.yaml](../../agents/shared/agent-core/shared-agents/source-inspector/contract.yaml) — Nexus source or configuration
+- [agents/shared/agent-core/tests/fixtures/codex-replay-v1.json](../../agents/shared/agent-core/tests/fixtures/codex-replay-v1.json) — test
+- [agents/shared/agent-core/tests/test_adversarial_skills.py](../../agents/shared/agent-core/tests/test_adversarial_skills.py) — test
+- [agents/shared/agent-core/tests/test_agent_inventory.py](../../agents/shared/agent-core/tests/test_agent_inventory.py) — test
+- [agents/shared/agent-core/tests/test_agent_inventory_cli.py](../../agents/shared/agent-core/tests/test_agent_inventory_cli.py) — test
+- [agents/shared/agent-core/tests/test_anx4_broker.py](../../agents/shared/agent-core/tests/test_anx4_broker.py) — test
+- [agents/shared/agent-core/tests/test_anx4_integration.py](../../agents/shared/agent-core/tests/test_anx4_integration.py) — test
+- [agents/shared/agent-core/tests/test_anx4_providers.py](../../agents/shared/agent-core/tests/test_anx4_providers.py) — test
+- [agents/shared/agent-core/tests/test_anx4_routing.py](../../agents/shared/agent-core/tests/test_anx4_routing.py) — test
+- [agents/shared/agent-core/tests/test_anx5_authority.py](../../agents/shared/agent-core/tests/test_anx5_authority.py) — test
+- [agents/shared/agent-core/tests/test_anx5_cli.py](../../agents/shared/agent-core/tests/test_anx5_cli.py) — test
+- [agents/shared/agent-core/tests/test_anx5_grants.py](../../agents/shared/agent-core/tests/test_anx5_grants.py) — test
+- [agents/shared/agent-core/tests/test_anx5_integration.py](../../agents/shared/agent-core/tests/test_anx5_integration.py) — test
+- [agents/shared/agent-core/tests/test_anx5_memory.py](../../agents/shared/agent-core/tests/test_anx5_memory.py) — test
+- [agents/shared/agent-core/tests/test_anx5_personal.py](../../agents/shared/agent-core/tests/test_anx5_personal.py) — test
+- [agents/shared/agent-core/tests/test_anx5_portability.py](../../agents/shared/agent-core/tests/test_anx5_portability.py) — test
+- [agents/shared/agent-core/tests/test_anx5_runtime.py](../../agents/shared/agent-core/tests/test_anx5_runtime.py) — test
+- [agents/shared/agent-core/tests/test_capability_contracts.py](../../agents/shared/agent-core/tests/test_capability_contracts.py) — test
+- [agents/shared/agent-core/tests/test_codex_cli.py](../../agents/shared/agent-core/tests/test_codex_cli.py) — test
+- [agents/shared/agent-core/tests/test_codex_context_budget.py](../../agents/shared/agent-core/tests/test_codex_context_budget.py) — test
+- [agents/shared/agent-core/tests/test_codex_settings.py](../../agents/shared/agent-core/tests/test_codex_settings.py) — test
+- [agents/shared/agent-core/tests/test_codex_transport_v2.py](../../agents/shared/agent-core/tests/test_codex_transport_v2.py) — test
+- [agents/shared/agent-core/tests/test_efficiency_commands.py](../../agents/shared/agent-core/tests/test_efficiency_commands.py) — test
+- [agents/shared/agent-core/tests/test_efficiency_tools.py](../../agents/shared/agent-core/tests/test_efficiency_tools.py) — test
+- [agents/shared/agent-core/tests/test_isolated_runner.py](../../agents/shared/agent-core/tests/test_isolated_runner.py) — test
+- [agents/shared/agent-core/tests/test_isolation_cancel.py](../../agents/shared/agent-core/tests/test_isolation_cancel.py) — test
+- [agents/shared/agent-core/tests/test_lifecycle.py](../../agents/shared/agent-core/tests/test_lifecycle.py) — test
+- [agents/shared/agent-core/tests/test_model_commands.py](../../agents/shared/agent-core/tests/test_model_commands.py) — test
+- [agents/shared/agent-core/tests/test_nexus_cli.py](../../agents/shared/agent-core/tests/test_nexus_cli.py) — test
+- [agents/shared/agent-core/tests/test_providers.py](../../agents/shared/agent-core/tests/test_providers.py) — test
+- [agents/shared/agent-core/tests/test_public_retrieval.py](../../agents/shared/agent-core/tests/test_public_retrieval.py) — test
+- [agents/shared/agent-core/tests/test_rate_limiter.py](../../agents/shared/agent-core/tests/test_rate_limiter.py) — test
+- [agents/shared/agent-core/tests/test_readiness.py](../../agents/shared/agent-core/tests/test_readiness.py) — test
+- [agents/shared/agent-core/tests/test_reference_context.py](../../agents/shared/agent-core/tests/test_reference_context.py) — test
+- [agents/shared/agent-core/tests/test_registry.py](../../agents/shared/agent-core/tests/test_registry.py) — test
+- [agents/shared/agent-core/tests/test_release_preflight.py](../../agents/shared/agent-core/tests/test_release_preflight.py) — test
+- [agents/shared/agent-core/tests/test_reliability_tools.py](../../agents/shared/agent-core/tests/test_reliability_tools.py) — test
+- [agents/shared/agent-core/tests/test_review_regressions.py](../../agents/shared/agent-core/tests/test_review_regressions.py) — test
+- [agents/shared/agent-core/tests/test_routing_runtime.py](../../agents/shared/agent-core/tests/test_routing_runtime.py) — test
+- [agents/shared/agent-core/tests/test_secret_grants.py](../../agents/shared/agent-core/tests/test_secret_grants.py) — test
+- [agents/shared/agent-core/tests/test_sessions.py](../../agents/shared/agent-core/tests/test_sessions.py) — test
+- [agents/shared/agent-core/tests/test_skills.py](../../agents/shared/agent-core/tests/test_skills.py) — test
+- [agents/shared/agent-core/tests/test_supervised_codex.py](../../agents/shared/agent-core/tests/test_supervised_codex.py) — test
+- [agents/shared/agent-core/tests/test_supervisor.py](../../agents/shared/agent-core/tests/test_supervisor.py) — test
+
+### Research and implementation evidence — [docs/research](../../docs/research)
+
+- [docs/research/AUTONOMOUS_EXECUTION_ROADMAP.md](../../docs/research/AUTONOMOUS_EXECUTION_ROADMAP.md) — documentation or research evidence
+- [docs/research/GAP_AND_COST_PLAN.md](../../docs/research/GAP_AND_COST_PLAN.md) — documentation or research evidence
+- [docs/research/IMPLEMENTATION_TASKS_WITH_RESEARCH_LINKS.md](../../docs/research/IMPLEMENTATION_TASKS_WITH_RESEARCH_LINKS.md) — documentation or research evidence
+- [docs/research/NEW_PAPERS_2026_SWEEP.md](../../docs/research/NEW_PAPERS_2026_SWEEP.md) — documentation or research evidence
+- [docs/research/REFERENCES.md](../../docs/research/REFERENCES.md) — documentation or research evidence
+- [docs/research/agent_orchestration_research_brief.md](../../docs/research/agent_orchestration_research_brief.md) — documentation or research evidence
+- [docs/research/agent_orchestration_research_library.md](../../docs/research/agent_orchestration_research_library.md) — documentation or research evidence
+- [docs/research/research-draft-1.0.json](../../docs/research/research-draft-1.0.json) — documentation or research evidence
+- [docs/research/sources/README.md](../../docs/research/sources/README.md) — documentation or research evidence
+- [docs/research/sources/architecture_synthesis.md](../../docs/research/sources/architecture_synthesis.md) — documentation or research evidence
+- [docs/research/sources/next_agent_checklist.md](../../docs/research/sources/next_agent_checklist.md) — documentation or research evidence
+- [docs/research/sources/original_corpus_S01-S26.md](../../docs/research/sources/original_corpus_S01-S26.md) — documentation or research evidence
+- [docs/research/sources/priority_additions_by_plan_gap.md](../../docs/research/sources/priority_additions_by_plan_gap.md) — documentation or research evidence
+
+### Nexus architecture — [docs/architecture](../../docs/architecture)
+
+- [docs/architecture/AGENT_ECOSYSTEM_OVERVIEW.md](../../docs/architecture/AGENT_ECOSYSTEM_OVERVIEW.md) — documentation or research evidence
+- [docs/architecture/FOLDER_CONVENTIONS.md](../../docs/architecture/FOLDER_CONVENTIONS.md) — documentation or research evidence
+- [docs/architecture/SHARED_ROLE_REGISTRY.md](../../docs/architecture/SHARED_ROLE_REGISTRY.md) — documentation or research evidence
+- [docs/architecture/SHARED_SUBAGENT_ARCHITECTURE.md](../../docs/architecture/SHARED_SUBAGENT_ARCHITECTURE.md) — documentation or research evidence
+- [docs/architecture/agent_orchestration_master_spec.md](../../docs/architecture/agent_orchestration_master_spec.md) — documentation or research evidence
+- [docs/architecture/architecture-overview.md](../../docs/architecture/architecture-overview.md) — documentation or research evidence
+- [docs/architecture/build-roadmap.md](../../docs/architecture/build-roadmap.md) — documentation or research evidence
+- [docs/architecture/design-lineage.md](../../docs/architecture/design-lineage.md) — documentation or research evidence
+
+### Nexus decisions — [docs/decisions](../../docs/decisions)
+
+- [docs/decisions/0002-split-data-workflow.md](../../docs/decisions/0002-split-data-workflow.md) — documentation or research evidence
+- [docs/decisions/0003-style-profiles.md](../../docs/decisions/0003-style-profiles.md) — documentation or research evidence
+- [docs/decisions/0005-additive-migration.md](../../docs/decisions/0005-additive-migration.md) — documentation or research evidence
+- [docs/decisions/ADR-REPO-LAYOUT-2026-09.md](../../docs/decisions/ADR-REPO-LAYOUT-2026-09.md) — documentation or research evidence
+- [docs/decisions/ADR-TOKEN-TOPOLOGY-2026-09.md](../../docs/decisions/ADR-TOKEN-TOPOLOGY-2026-09.md) — documentation or research evidence
+- [docs/decisions/F1-gui-rollback.md](../../docs/decisions/F1-gui-rollback.md) — documentation or research evidence
+- [docs/decisions/F2-browser-family-map.md](../../docs/decisions/F2-browser-family-map.md) — documentation or research evidence
+- [docs/decisions/F3-rf-rollback.md](../../docs/decisions/F3-rf-rollback.md) — documentation or research evidence
+- [docs/decisions/F4-dc-rollback.md](../../docs/decisions/F4-dc-rollback.md) — documentation or research evidence
+- [docs/decisions/SESSION_DESIGN_RATIONALE.md](../../docs/decisions/SESSION_DESIGN_RATIONALE.md) — documentation or research evidence
+
+### Historical implementation references — [implementing](../../implementing)
+
+- [implementing/FREE_TIER_AGENT_CHAINING_GUIDE.md](../../implementing/FREE_TIER_AGENT_CHAINING_GUIDE.md) — historical implementation reference
+- [implementing/README.md](../../implementing/README.md) — historical implementation reference
+- [implementing/aider/.aider.conf.yml](../../implementing/aider/.aider.conf.yml) — historical implementation reference
+- [implementing/aider/CONVENTIONS.md](../../implementing/aider/CONVENTIONS.md) — historical implementation reference
+- [implementing/aider/README.md](../../implementing/aider/README.md) — historical implementation reference
+- [implementing/antigravity/README.md](../../implementing/antigravity/README.md) — historical implementation reference
+- [implementing/antigravity/antigravity_bridge.py](../../implementing/antigravity/antigravity_bridge.py) — historical implementation reference
+- [implementing/antigravity/rules.md](../../implementing/antigravity/rules.md) — historical implementation reference
+- [implementing/antigravity/skills_bridge.md](../../implementing/antigravity/skills_bridge.md) — historical implementation reference
+- [implementing/antigravity/subagents.json](../../implementing/antigravity/subagents.json) — historical implementation reference
+- [implementing/bolt/README.md](../../implementing/bolt/README.md) — historical implementation reference
+- [implementing/bolt/bolt_prompt_templates.md](../../implementing/bolt/bolt_prompt_templates.md) — historical implementation reference
+- [implementing/bolt/bolt_to_nexus_sync.md](../../implementing/bolt/bolt_to_nexus_sync.md) — historical implementation reference
+- [implementing/browser_agents/README.md](../../implementing/browser_agents/README.md) — historical implementation reference
+- [implementing/browser_agents/ROUTER.yaml](../../implementing/browser_agents/ROUTER.yaml) — historical implementation reference
+- [implementing/browser_agents/driver.py](../../implementing/browser_agents/driver.py) — historical implementation reference
+- [implementing/browser_agents/families/MANIFEST.json](../../implementing/browser_agents/families/MANIFEST.json) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/HOW_TO.md](../../implementing/browser_agents/families/code-crafter/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/README.md](../../implementing/browser_agents/families/code-crafter/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/TECH.md](../../implementing/browser_agents/families/code-crafter/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/examples/output-skeleton.main.md](../../implementing/browser_agents/families/code-crafter/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/examples/task-packet.main.yaml](../../implementing/browser_agents/families/code-crafter/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/profile.md](../../implementing/browser_agents/families/code-crafter/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/bridge-handoff/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/variants/bridge-handoff/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/bridge-handoff/README.md](../../implementing/browser_agents/families/code-crafter/variants/bridge-handoff/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/debug-root-cause/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/variants/debug-root-cause/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/debug-root-cause/README.md](../../implementing/browser_agents/families/code-crafter/variants/debug-root-cause/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/patch-draft/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/variants/patch-draft/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/patch-draft/README.md](../../implementing/browser_agents/families/code-crafter/variants/patch-draft/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/rollback-plan/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/variants/rollback-plan/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/rollback-plan/README.md](../../implementing/browser_agents/families/code-crafter/variants/rollback-plan/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/self-review-only/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/variants/self-review-only/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/self-review-only/README.md](../../implementing/browser_agents/families/code-crafter/variants/self-review-only/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/test-checklist/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-crafter/variants/test-checklist/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-crafter/variants/test-checklist/README.md](../../implementing/browser_agents/families/code-crafter/variants/test-checklist/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-reviewer/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/HOW_TO.md](../../implementing/browser_agents/families/code-reviewer/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/README.md](../../implementing/browser_agents/families/code-reviewer/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/TECH.md](../../implementing/browser_agents/families/code-reviewer/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/examples/output-skeleton.main.md](../../implementing/browser_agents/families/code-reviewer/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/examples/task-packet.main.yaml](../../implementing/browser_agents/families/code-reviewer/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/profile.md](../../implementing/browser_agents/families/code-reviewer/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/diff-adversarial/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-reviewer/variants/diff-adversarial/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/diff-adversarial/README.md](../../implementing/browser_agents/families/code-reviewer/variants/diff-adversarial/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/pr-checklist/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-reviewer/variants/pr-checklist/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/pr-checklist/README.md](../../implementing/browser_agents/families/code-reviewer/variants/pr-checklist/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/regression-hunt/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-reviewer/variants/regression-hunt/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/regression-hunt/README.md](../../implementing/browser_agents/families/code-reviewer/variants/regression-hunt/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/security-focus/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-reviewer/variants/security-focus/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/security-focus/README.md](../../implementing/browser_agents/families/code-reviewer/variants/security-focus/README.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/test-gap/AGENT_MESSAGE.md](../../implementing/browser_agents/families/code-reviewer/variants/test-gap/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/code-reviewer/variants/test-gap/README.md](../../implementing/browser_agents/families/code-reviewer/variants/test-gap/README.md) — historical implementation reference
+- [implementing/browser_agents/families/daily-coder/AGENT_MESSAGE.md](../../implementing/browser_agents/families/daily-coder/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/daily-coder/README.md](../../implementing/browser_agents/families/daily-coder/README.md) — historical implementation reference
+- [implementing/browser_agents/families/daily-coder/TECH.md](../../implementing/browser_agents/families/daily-coder/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/HOW_TO.md](../../implementing/browser_agents/families/document-reviewer/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/README.md](../../implementing/browser_agents/families/document-reviewer/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/TECH.md](../../implementing/browser_agents/families/document-reviewer/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/examples/output-skeleton.main.md](../../implementing/browser_agents/families/document-reviewer/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/examples/scenario-assemble-vs-review.md](../../implementing/browser_agents/families/document-reviewer/examples/scenario-assemble-vs-review.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/examples/task-packet.main.yaml](../../implementing/browser_agents/families/document-reviewer/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/profile.md](../../implementing/browser_agents/families/document-reviewer/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/academic-integrity/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/academic-integrity/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/academic-integrity/README.md](../../implementing/browser_agents/families/document-reviewer/variants/academic-integrity/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/audience-clarity/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/audience-clarity/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/audience-clarity/README.md](../../implementing/browser_agents/families/document-reviewer/variants/audience-clarity/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/claims-evidence/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/claims-evidence/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/claims-evidence/README.md](../../implementing/browser_agents/families/document-reviewer/variants/claims-evidence/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/docx-adversarial/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/docx-adversarial/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/docx-adversarial/README.md](../../implementing/browser_agents/families/document-reviewer/variants/docx-adversarial/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/pdf-adversarial/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/pdf-adversarial/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/pdf-adversarial/README.md](../../implementing/browser_agents/families/document-reviewer/variants/pdf-adversarial/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/policy-compliance/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/policy-compliance/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/policy-compliance/README.md](../../implementing/browser_agents/families/document-reviewer/variants/policy-compliance/README.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/spec-completeness/AGENT_MESSAGE.md](../../implementing/browser_agents/families/document-reviewer/variants/spec-completeness/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/document-reviewer/variants/spec-completeness/README.md](../../implementing/browser_agents/families/document-reviewer/variants/spec-completeness/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/HOW_TO.md](../../implementing/browser_agents/families/kitchen-cooking/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/README.md](../../implementing/browser_agents/families/kitchen-cooking/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/TECH.md](../../implementing/browser_agents/families/kitchen-cooking/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/examples/output-skeleton.main.md](../../implementing/browser_agents/families/kitchen-cooking/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/examples/task-packet.main.yaml](../../implementing/browser_agents/families/kitchen-cooking/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/profile.md](../../implementing/browser_agents/families/kitchen-cooking/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/allergy-diet-scan/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/allergy-diet-scan/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/allergy-diet-scan/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/allergy-diet-scan/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/batch-prep/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/batch-prep/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/batch-prep/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/batch-prep/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/brainstorm/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/brainstorm/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/brainstorm/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/brainstorm/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/equipment-limited/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/equipment-limited/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/equipment-limited/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/equipment-limited/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/leftover-rescue/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/leftover-rescue/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/leftover-rescue/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/leftover-rescue/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/meal-plan/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/meal-plan/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/meal-plan/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/meal-plan/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/recipe/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/recipe/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/recipe/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/recipe/README.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/vibe-cook/AGENT_MESSAGE.md](../../implementing/browser_agents/families/kitchen-cooking/variants/vibe-cook/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/kitchen-cooking/variants/vibe-cook/README.md](../../implementing/browser_agents/families/kitchen-cooking/variants/vibe-cook/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/HOW_TO.md](../../implementing/browser_agents/families/learning-coach/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/README.md](../../implementing/browser_agents/families/learning-coach/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/TECH.md](../../implementing/browser_agents/families/learning-coach/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/examples/output-skeleton.main.md](../../implementing/browser_agents/families/learning-coach/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/examples/task-packet.main.yaml](../../implementing/browser_agents/families/learning-coach/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/profile.md](../../implementing/browser_agents/families/learning-coach/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/exam-prep/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/exam-prep/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/exam-prep/README.md](../../implementing/browser_agents/families/learning-coach/variants/exam-prep/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/flashcards/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/flashcards/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/flashcards/README.md](../../implementing/browser_agents/families/learning-coach/variants/flashcards/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/map-topic/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/map-topic/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/map-topic/README.md](../../implementing/browser_agents/families/learning-coach/variants/map-topic/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/mental-model/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/mental-model/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/mental-model/README.md](../../implementing/browser_agents/families/learning-coach/variants/mental-model/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/quiz/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/quiz/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/quiz/README.md](../../implementing/browser_agents/families/learning-coach/variants/quiz/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/rubric-review/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/rubric-review/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/rubric-review/README.md](../../implementing/browser_agents/families/learning-coach/variants/rubric-review/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/socratic/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/socratic/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/socratic/README.md](../../implementing/browser_agents/families/learning-coach/variants/socratic/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/source-synthesis/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/source-synthesis/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/source-synthesis/README.md](../../implementing/browser_agents/families/learning-coach/variants/source-synthesis/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/study-plan/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/study-plan/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/study-plan/README.md](../../implementing/browser_agents/families/learning-coach/variants/study-plan/README.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/teach/AGENT_MESSAGE.md](../../implementing/browser_agents/families/learning-coach/variants/teach/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/learning-coach/variants/teach/README.md](../../implementing/browser_agents/families/learning-coach/variants/teach/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/HOW_TO.md](../../implementing/browser_agents/families/mission-control/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/README.md](../../implementing/browser_agents/families/mission-control/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/TECH.md](../../implementing/browser_agents/families/mission-control/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/examples/output-skeleton.main.md](../../implementing/browser_agents/families/mission-control/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/examples/task-packet.main.yaml](../../implementing/browser_agents/families/mission-control/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/profile.md](../../implementing/browser_agents/families/mission-control/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-assemble/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-assemble/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-assemble/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-assemble/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-code-review/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-code-review/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-code-review/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-code-review/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-context/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-context/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-context/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-context/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-doc-review/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-doc-review/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-doc-review/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-doc-review/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-fix-review/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-fix-review/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-fix-review/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-fix-review/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-implement/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-implement/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-implement/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-implement/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-plan-review/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-plan-review/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-plan-review/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-plan-review/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-plan/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-plan/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-plan/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-plan/README.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-research/AGENT_MESSAGE.md](../../implementing/browser_agents/families/mission-control/variants/phase-research/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/mission-control/variants/phase-research/README.md](../../implementing/browser_agents/families/mission-control/variants/phase-research/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plan-prep-researcher/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plan-prep-researcher/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plan-prep-researcher/README.md](../../implementing/browser_agents/families/plan-prep-researcher/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plan-prep-researcher/TECH.md](../../implementing/browser_agents/families/plan-prep-researcher/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/plan-reviewer/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plan-reviewer/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plan-reviewer/README.md](../../implementing/browser_agents/families/plan-reviewer/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plan-reviewer/TECH.md](../../implementing/browser_agents/families/plan-reviewer/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/planner/AGENT_MESSAGE.md](../../implementing/browser_agents/families/planner/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/planner/README.md](../../implementing/browser_agents/families/planner/README.md) — historical implementation reference
+- [implementing/browser_agents/families/planner/TECH.md](../../implementing/browser_agents/families/planner/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/HOW_TO.md](../../implementing/browser_agents/families/plans-and-places/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/README.md](../../implementing/browser_agents/families/plans-and-places/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/TECH.md](../../implementing/browser_agents/families/plans-and-places/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/examples/output-skeleton.main.md](../../implementing/browser_agents/families/plans-and-places/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/examples/task-packet.main.yaml](../../implementing/browser_agents/families/plans-and-places/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/profile.md](../../implementing/browser_agents/families/plans-and-places/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/budget-optimizer/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/budget-optimizer/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/budget-optimizer/README.md](../../implementing/browser_agents/families/plans-and-places/variants/budget-optimizer/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/dietary-cross-check/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/dietary-cross-check/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/dietary-cross-check/README.md](../../implementing/browser_agents/families/plans-and-places/variants/dietary-cross-check/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/discover-events/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/discover-events/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/discover-events/README.md](../../implementing/browser_agents/families/plans-and-places/variants/discover-events/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/errand-route/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/errand-route/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/errand-route/README.md](../../implementing/browser_agents/families/plans-and-places/variants/errand-route/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/event-run-of-show/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/event-run-of-show/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/event-run-of-show/README.md](../../implementing/browser_agents/families/plans-and-places/variants/event-run-of-show/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/group-constraints/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/group-constraints/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/group-constraints/README.md](../../implementing/browser_agents/families/plans-and-places/variants/group-constraints/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/packing-list/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/packing-list/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/packing-list/README.md](../../implementing/browser_agents/families/plans-and-places/variants/packing-list/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/trip-itinerary/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/trip-itinerary/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/trip-itinerary/README.md](../../implementing/browser_agents/families/plans-and-places/variants/trip-itinerary/README.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/weather-contingency/AGENT_MESSAGE.md](../../implementing/browser_agents/families/plans-and-places/variants/weather-contingency/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/plans-and-places/variants/weather-contingency/README.md](../../implementing/browser_agents/families/plans-and-places/variants/weather-contingency/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/HOW_TO.md](../../implementing/browser_agents/families/research-desk/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/README.md](../../implementing/browser_agents/families/research-desk/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/TECH.md](../../implementing/browser_agents/families/research-desk/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/examples/output-skeleton.main.md](../../implementing/browser_agents/families/research-desk/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/examples/task-packet.main.yaml](../../implementing/browser_agents/families/research-desk/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/profile.md](../../implementing/browser_agents/families/research-desk/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/assemble-given/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/assemble-given/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/assemble-given/README.md](../../implementing/browser_agents/families/research-desk/variants/assemble-given/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/compare-options/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/compare-options/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/compare-options/README.md](../../implementing/browser_agents/families/research-desk/variants/compare-options/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/contradiction-audit/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/contradiction-audit/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/contradiction-audit/README.md](../../implementing/browser_agents/families/research-desk/variants/contradiction-audit/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/deep/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/deep/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/deep/README.md](../../implementing/browser_agents/families/research-desk/variants/deep/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/field-extract/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/field-extract/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/field-extract/README.md](../../implementing/browser_agents/families/research-desk/variants/field-extract/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/gap-finder/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/gap-finder/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/gap-finder/README.md](../../implementing/browser_agents/families/research-desk/variants/gap-finder/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/medium/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/medium/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/medium/README.md](../../implementing/browser_agents/families/research-desk/variants/medium/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/obligation-register/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/obligation-register/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/obligation-register/README.md](../../implementing/browser_agents/families/research-desk/variants/obligation-register/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/phd/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/phd/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/phd/README.md](../../implementing/browser_agents/families/research-desk/variants/phd/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/quick/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/quick/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/quick/README.md](../../implementing/browser_agents/families/research-desk/variants/quick/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/source-check/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/source-check/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/source-check/README.md](../../implementing/browser_agents/families/research-desk/variants/source-check/README.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/table-capture/AGENT_MESSAGE.md](../../implementing/browser_agents/families/research-desk/variants/table-capture/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/research-desk/variants/table-capture/README.md](../../implementing/browser_agents/families/research-desk/variants/table-capture/README.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/AGENT_MESSAGE.md](../../implementing/browser_agents/families/thinking-lab/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/HOW_TO.md](../../implementing/browser_agents/families/thinking-lab/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/README.md](../../implementing/browser_agents/families/thinking-lab/README.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/TECH.md](../../implementing/browser_agents/families/thinking-lab/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/examples/output-skeleton.main.md](../../implementing/browser_agents/families/thinking-lab/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/examples/task-packet.main.yaml](../../implementing/browser_agents/families/thinking-lab/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/profile.md](../../implementing/browser_agents/families/thinking-lab/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/cascade-risk/AGENT_MESSAGE.md](../../implementing/browser_agents/families/thinking-lab/variants/cascade-risk/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/cascade-risk/README.md](../../implementing/browser_agents/families/thinking-lab/variants/cascade-risk/README.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/decision-reversibility/AGENT_MESSAGE.md](../../implementing/browser_agents/families/thinking-lab/variants/decision-reversibility/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/decision-reversibility/README.md](../../implementing/browser_agents/families/thinking-lab/variants/decision-reversibility/README.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/idea-stress-test/AGENT_MESSAGE.md](../../implementing/browser_agents/families/thinking-lab/variants/idea-stress-test/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/idea-stress-test/README.md](../../implementing/browser_agents/families/thinking-lab/variants/idea-stress-test/README.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/pre-mortem/AGENT_MESSAGE.md](../../implementing/browser_agents/families/thinking-lab/variants/pre-mortem/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/thinking-lab/variants/pre-mortem/README.md](../../implementing/browser_agents/families/thinking-lab/variants/pre-mortem/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/HOW_TO.md](../../implementing/browser_agents/families/writing-studio/HOW_TO.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/README.md](../../implementing/browser_agents/families/writing-studio/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/TECH.md](../../implementing/browser_agents/families/writing-studio/TECH.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/examples/output-skeleton.main.md](../../implementing/browser_agents/families/writing-studio/examples/output-skeleton.main.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/examples/task-packet.main.yaml](../../implementing/browser_agents/families/writing-studio/examples/task-packet.main.yaml) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/profile.md](../../implementing/browser_agents/families/writing-studio/profile.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/ads-marketing/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/ads-marketing/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/ads-marketing/README.md](../../implementing/browser_agents/families/writing-studio/variants/ads-marketing/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/cover-letter/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/cover-letter/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/cover-letter/README.md](../../implementing/browser_agents/families/writing-studio/variants/cover-letter/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/email/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/email/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/email/README.md](../../implementing/browser_agents/families/writing-studio/variants/email/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/form-explain/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/form-explain/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/form-explain/README.md](../../implementing/browser_agents/families/writing-studio/variants/form-explain/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/github-issue/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/github-issue/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/github-issue/README.md](../../implementing/browser_agents/families/writing-studio/variants/github-issue/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/github-pr/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/github-pr/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/github-pr/README.md](../../implementing/browser_agents/families/writing-studio/variants/github-pr/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/github-readme/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/github-readme/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/github-readme/README.md](../../implementing/browser_agents/families/writing-studio/variants/github-readme/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/homework/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/homework/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/homework/README.md](../../implementing/browser_agents/families/writing-studio/variants/homework/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/meeting-notes/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/meeting-notes/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/meeting-notes/README.md](../../implementing/browser_agents/families/writing-studio/variants/meeting-notes/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/personal-project/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/personal-project/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/personal-project/README.md](../../implementing/browser_agents/families/writing-studio/variants/personal-project/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/resume/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/resume/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/resume/README.md](../../implementing/browser_agents/families/writing-studio/variants/resume/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/self-review-only/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/self-review-only/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/self-review-only/README.md](../../implementing/browser_agents/families/writing-studio/variants/self-review-only/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/slack-update/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/slack-update/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/slack-update/README.md](../../implementing/browser_agents/families/writing-studio/variants/slack-update/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/study-guide/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/study-guide/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/study-guide/README.md](../../implementing/browser_agents/families/writing-studio/variants/study-guide/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/tech-doc/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/tech-doc/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/tech-doc/README.md](../../implementing/browser_agents/families/writing-studio/variants/tech-doc/README.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/tone-match/AGENT_MESSAGE.md](../../implementing/browser_agents/families/writing-studio/variants/tone-match/AGENT_MESSAGE.md) — historical implementation reference
+- [implementing/browser_agents/families/writing-studio/variants/tone-match/README.md](../../implementing/browser_agents/families/writing-studio/variants/tone-match/README.md) — historical implementation reference
+- [implementing/browser_agents/harness/AUTHORITY.md](../../implementing/browser_agents/harness/AUTHORITY.md) — historical implementation reference
+- [implementing/browser_agents/harness/CALL_TIMELINE.md](../../implementing/browser_agents/harness/CALL_TIMELINE.md) — historical implementation reference
+- [implementing/browser_agents/harness/CORE_AGENT_CONTRACT.md](../../implementing/browser_agents/harness/CORE_AGENT_CONTRACT.md) — historical implementation reference
+- [implementing/browser_agents/harness/PLATFORM_NOTES.md](../../implementing/browser_agents/harness/PLATFORM_NOTES.md) — historical implementation reference
+- [implementing/browser_agents/harness/ROLE_SELECTION.md](../../implementing/browser_agents/harness/ROLE_SELECTION.md) — historical implementation reference
+- [implementing/browser_agents/harness/SECURITY_AND_RESTRICTED_ENVIRONMENTS.md](../../implementing/browser_agents/harness/SECURITY_AND_RESTRICTED_ENVIRONMENTS.md) — historical implementation reference
+- [implementing/browser_agents/harness/SOURCES.md](../../implementing/browser_agents/harness/SOURCES.md) — historical implementation reference
+- [implementing/browser_agents/harness/TASK_PACKET_TEMPLATE.md](../../implementing/browser_agents/harness/TASK_PACKET_TEMPLATE.md) — historical implementation reference
+- [implementing/browser_agents/harness/VALIDATION.md](../../implementing/browser_agents/harness/VALIDATION.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/code-crafter.md](../../implementing/browser_agents/quick_paste_packs/code-crafter.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/code-reviewer.md](../../implementing/browser_agents/quick_paste_packs/code-reviewer.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/document-reviewer.md](../../implementing/browser_agents/quick_paste_packs/document-reviewer.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/kitchen-cooking.md](../../implementing/browser_agents/quick_paste_packs/kitchen-cooking.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/learning-coach.md](../../implementing/browser_agents/quick_paste_packs/learning-coach.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/mission-control.md](../../implementing/browser_agents/quick_paste_packs/mission-control.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/plans-and-places.md](../../implementing/browser_agents/quick_paste_packs/plans-and-places.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/research-desk.md](../../implementing/browser_agents/quick_paste_packs/research-desk.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/thinking-lab.md](../../implementing/browser_agents/quick_paste_packs/thinking-lab.md) — historical implementation reference
+- [implementing/browser_agents/quick_paste_packs/writing-studio.md](../../implementing/browser_agents/quick_paste_packs/writing-studio.md) — historical implementation reference
+- [implementing/claude_code/README.md](../../implementing/claude_code/README.md) — historical implementation reference
+- [implementing/claude_code/claude_config.md](../../implementing/claude_code/claude_config.md) — historical implementation reference
+- [implementing/cline_roo_code/README.md](../../implementing/cline_roo_code/README.md) — historical implementation reference
+- [implementing/cline_roo_code/custom_modes.json](../../implementing/cline_roo_code/custom_modes.json) — historical implementation reference
+- [implementing/cursor/README.md](../../implementing/cursor/README.md) — historical implementation reference
+- [implementing/cursor/agent_shortcuts.md](../../implementing/cursor/agent_shortcuts.md) — historical implementation reference
+- [implementing/cursor/cursorrules.md](../../implementing/cursor/cursorrules.md) — historical implementation reference
+- [implementing/cursor/hooks_setup.sh](../../implementing/cursor/hooks_setup.sh) — historical implementation reference
+- [implementing/deepseek/README.md](../../implementing/deepseek/README.md) — historical implementation reference
+- [implementing/deepseek/api_integration.py](../../implementing/deepseek/api_integration.py) — historical implementation reference
+- [implementing/deepseek/r1_adversarial_reviewer.md](../../implementing/deepseek/r1_adversarial_reviewer.md) — historical implementation reference
+- [implementing/glm/README.md](../../implementing/glm/README.md) — historical implementation reference
+- [implementing/glm/api_setup.md](../../implementing/glm/api_setup.md) — historical implementation reference
+- [implementing/glm/structured_data_extractor_prompt.md](../../implementing/glm/structured_data_extractor_prompt.md) — historical implementation reference
+- [implementing/jetbrains/README.md](../../implementing/jetbrains/README.md) — historical implementation reference
+- [implementing/jetbrains/junie_guidelines.md](../../implementing/jetbrains/junie_guidelines.md) — historical implementation reference
+- [implementing/kimi/README.md](../../implementing/kimi/README.md) — historical implementation reference
+- [implementing/kimi/batch_ingest_recipe.md](../../implementing/kimi/batch_ingest_recipe.md) — historical implementation reference
+- [implementing/kimi/kimi_system_prompts.md](../../implementing/kimi/kimi_system_prompts.md) — historical implementation reference
+- [implementing/kirocrew/README.md](../../implementing/kirocrew/README.md) — historical implementation reference
+- [implementing/kirocrew/crewai_nexus.py](../../implementing/kirocrew/crewai_nexus.py) — historical implementation reference
+- [implementing/kirocrew/kirocrew_config.yaml](../../implementing/kirocrew/kirocrew_config.yaml) — historical implementation reference
+- [implementing/lovable_v0/README.md](../../implementing/lovable_v0/README.md) — historical implementation reference
+- [implementing/lovable_v0/ui_prompt_pack.md](../../implementing/lovable_v0/ui_prompt_pack.md) — historical implementation reference
+- [implementing/openhands/README.md](../../implementing/openhands/README.md) — historical implementation reference
+- [implementing/openhands/microagent_nexus.md](../../implementing/openhands/microagent_nexus.md) — historical implementation reference
+- [implementing/trae/README.md](../../implementing/trae/README.md) — historical implementation reference
+- [implementing/trae/trae_rules.md](../../implementing/trae/trae_rules.md) — historical implementation reference
+- [implementing/vscode/README.md](../../implementing/vscode/README.md) — historical implementation reference
+- [implementing/vscode/continue_config.json](../../implementing/vscode/continue_config.json) — historical implementation reference
+- [implementing/vscode/copilot-instructions.md](../../implementing/vscode/copilot-instructions.md) — historical implementation reference
+- [implementing/windsurf/README.md](../../implementing/windsurf/README.md) — historical implementation reference
+- [implementing/windsurf/windsurfrules.md](../../implementing/windsurf/windsurfrules.md) — historical implementation reference
+- [implementing/windsurf/workflows/daily_coder_workflow.md](../../implementing/windsurf/workflows/daily_coder_workflow.md) — historical implementation reference
+- [implementing/windsurf/workflows/deep_research_workflow.md](../../implementing/windsurf/workflows/deep_research_workflow.md) — historical implementation reference
+- [implementing/zed/README.md](../../implementing/zed/README.md) — historical implementation reference
+- [implementing/zed/zed_assistant_settings.json](../../implementing/zed/zed_assistant_settings.json) — historical implementation reference
+
+### Additional root instructions and host integration
+
+- [AGENTS.md](../../AGENTS.md) — Nexus source or configuration
+- [README.md](../../README.md) — Nexus source or configuration
+- [QUICKSTART.md](../../QUICKSTART.md) — Nexus source or configuration
+- [TECHNICAL_REFERENCE.md](../../TECHNICAL_REFERENCE.md) — Nexus source or configuration
+- [docs/nexus-stability.md](../../docs/nexus-stability.md) — documentation or research evidence
+- [docs/plans/DAILY_CODER_ASTRA_OVERHAUL_PROMPT.md](../../docs/plans/DAILY_CODER_ASTRA_OVERHAUL_PROMPT.md) — documentation or research evidence
+- [docs/reviews/ADVERSARIAL_REVIEW.md](../../docs/reviews/ADVERSARIAL_REVIEW.md) — documentation or research evidence
+- [docs/ide-agents/ide-agent-pack.md](../../docs/ide-agents/ide-agent-pack.md) — documentation or research evidence
+- [docs/personal-skills/README.md](../../docs/personal-skills/README.md) — documentation or research evidence
+- [.github/workflows/mark2.yml](../../.github/workflows/mark2.yml) — Nexus source or configuration
+- [.github/workflows/agentnexus.yml](../../.github/workflows/agentnexus.yml) — Nexus source or configuration
+- [.github/agents/daily-coder.agent.md](../../.github/agents/daily-coder.agent.md) — generated host projection
+- [.github/agents/implementer.agent.md](../../.github/agents/implementer.agent.md) — generated host projection
+- [.github/agents/planner.agent.md](../../.github/agents/planner.agent.md) — generated host projection
+- [.github/agents/code-reviewer.agent.md](../../.github/agents/code-reviewer.agent.md) — generated host projection
+- [.github/agents/test-executor.agent.md](../../.github/agents/test-executor.agent.md) — generated host projection
+- [.cursor/agents/daily-coder.md](../../.cursor/agents/daily-coder.md) — generated host projection
+- [.cursor/agents/implementer.md](../../.cursor/agents/implementer.md) — generated host projection
+- [.cursor/agents/planner.md](../../.cursor/agents/planner.md) — generated host projection
+- [.cursor/agents/code-reviewer.md](../../.cursor/agents/code-reviewer.md) — generated host projection
+- [.cursor/agents/test-executor.md](../../.cursor/agents/test-executor.md) — generated host projection
+- [.claude/agents/daily-coder.md](../../.claude/agents/daily-coder.md) — generated host projection
+- [.claude/agents/implementer.md](../../.claude/agents/implementer.md) — generated host projection
+- [.claude/agents/planner.md](../../.claude/agents/planner.md) — generated host projection
+- [.claude/agents/code-reviewer.md](../../.claude/agents/code-reviewer.md) — generated host projection
+- [.claude/agents/test-executor.md](../../.claude/agents/test-executor.md) — generated host projection
+- [.codex/hooks.json](../../.codex/hooks.json) — Nexus source or configuration
+- [.codex/hooks/deny-mutating-for-readonly.py](../../.codex/hooks/deny-mutating-for-readonly.py) — Nexus source or configuration
+

@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "plan-review/v1"
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "verdict": {
+      "enum": [
+        "APPROVE",
+        "REVISE",
+        "BLOCK"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "required_fix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "priority": {
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "resolved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "location",
+          "condition",
+          "consequence",
+          "required_fix",
+          "priority",
+          "resolved"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "plan_hash",
+    "verdict",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/plan-review/v1"
+}

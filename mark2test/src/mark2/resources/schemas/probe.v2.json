@@ -1,0 +1,177 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "probe/v2"
+    },
+    "probe_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "comparison": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "fixture": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "maximum_duration_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1800
+    },
+    "maximum_model_calls": {
+      "const": 0
+    },
+    "permitted_effects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "measurement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "success_threshold": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "failure_threshold": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "inconclusive_rule": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "cleanup": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "decision_if_pass": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "decision_if_fail": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "can_change_decision": {
+      "type": "boolean"
+    },
+    "snapshot_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "check_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "check_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "cash_allowance_usd": {
+      "const": 0
+    },
+    "measurement_spec": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "enum": [
+            "stdout_json_number",
+            "elapsed_seconds"
+          ]
+        },
+        "json_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "direction": {
+          "enum": [
+            "lower_is_better",
+            "higher_is_better"
+          ]
+        },
+        "success_boundary": {
+          "type": "number"
+        },
+        "failure_boundary": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "source",
+        "json_key",
+        "direction",
+        "success_boundary",
+        "failure_boundary"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "probe_id",
+    "question",
+    "hypothesis",
+    "comparison",
+    "fixture",
+    "maximum_duration_seconds",
+    "maximum_model_calls",
+    "permitted_effects",
+    "measurement",
+    "success_threshold",
+    "failure_threshold",
+    "inconclusive_rule",
+    "cleanup",
+    "decision_if_pass",
+    "decision_if_fail",
+    "can_change_decision",
+    "snapshot_ref",
+    "check_hash",
+    "check_id",
+    "cash_allowance_usd",
+    "measurement_spec"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/probe/v2"
+}

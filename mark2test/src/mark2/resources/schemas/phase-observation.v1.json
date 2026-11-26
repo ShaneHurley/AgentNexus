@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/phase-observation/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "phase-observation/v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32}$"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "phase": {
+      "enum": [
+        "intake_preparation",
+        "plan_validation",
+        "context_preparation",
+        "worker_execution",
+        "integration_verification",
+        "independent_review",
+        "checkpoint",
+        "acceptance_closeout"
+      ]
+    },
+    "plan_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "started_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "ended_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "elapsed_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "clock": {
+      "const": "monotonic_wall_interval"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "failed"
+      ]
+    },
+    "result_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "error_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "operation_key": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 200
+    },
+    "includes_nested_work": {
+      "const": true
+    },
+    "evidence_scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "end_plan_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "result_snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "start_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "start_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_epoch": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "project_id",
+    "task_id",
+    "phase",
+    "plan_hash",
+    "snapshot",
+    "started_at",
+    "ended_at",
+    "elapsed_seconds",
+    "clock",
+    "status",
+    "result_ref",
+    "error_category",
+    "operation_key",
+    "includes_nested_work",
+    "evidence_scope",
+    "end_plan_hash",
+    "result_snapshot",
+    "start_revision",
+    "end_revision",
+    "start_epoch",
+    "end_epoch"
+  ],
+  "additionalProperties": false
+}

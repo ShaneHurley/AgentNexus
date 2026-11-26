@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/scoped-snapshot/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "scoped-snapshot/v1"
+    },
+    "mode": {
+      "const": "selected_exact_paths"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "input_manifest_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "capture_generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entries_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "present_file_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "outside_paths": {
+      "const": "unobserved_and_not_gateway_accessible"
+    }
+  },
+  "required": [
+    "schema",
+    "mode",
+    "project_id",
+    "task_id",
+    "input_manifest_ref",
+    "capture_generation",
+    "entries_hash",
+    "present_file_count",
+    "outside_paths"
+  ],
+  "additionalProperties": false
+}

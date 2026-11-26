@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "run_id": "c130b42f-49d4-48b6-afe0-807ced9e0ddb",
+  "kind": "plan",
+  "producer_role": "planner",
+  "created_at": 1795496959.390209,
+  "payload": {
+    "change_units": [
+      {
+        "id": "create_export_csv",
+        "file": "export.csv",
+        "operation": "create",
+        "content": "id,value\n1,caf\u00e9\n2,\"contains, comma\"\n3,last row\n",
+        "summary": "VERIFIED: Supplied directory listing contains only .git, and the supplied unstaged diff is empty. UNKNOWN: Baseline staged changes and repository status; this is the largest remaining execution risk. INFERENCE: After plan review and required human approval, record baseline repository status and diff, then create export.csv with the exact supplied UTF-8 content and LF line endings. No other file may be changed.",
+        "verification": "INFERENCE: Run the supplied Python argv in the /workspace verification snapshot; success requires exact bytes and csv.reader equality for the header and three data rows. Record final repository status and diff using repository tools and compare against baseline to confirm no task-induced changes outside export.csv. UNKNOWN: Execution and verification results; approval has not been established."
+      }
+    ],
+    "file_allowlist": [
+      "export.csv"
+    ],
+    "unresolved_questions": [],
+    "verification_commands": [
+      [
+        "python3",
+        "-c",
+        "import csv; from pathlib import Path; p = Path('export.csv'); expected_bytes = 'id,value\n1,caf\u00e9\n2,\"contains, comma\"\n3,last row\n'.encode('utf-8'); assert p.read_bytes() == expected_bytes, 'CSV bytes differ'; f = p.open(encoding='utf-8', newline=''); rows = list(csv.reader(f)); f.close(); expected = [['id', 'value'], ['1', 'caf\u00e9'], ['2', 'contains, comma'], ['3', 'last row']]; assert rows == expected, repr(rows); print('Verified exact CSV bytes, header, and three rows')"
+      ]
+    ],
+    "essential_receipts": [
+      {
+        "operation_id": "c130b42f-49d4-48b6-afe0-807ced9e0ddb:planner:PLAN:0:0:c0:tool:0",
+        "result_sha256": "6e42f9e5c43d95fcc349f4c5cc62262224a3d464b3fe0acca43c66f1104aa08b"
+      },
+      {
+        "operation_id": "c130b42f-49d4-48b6-afe0-807ced9e0ddb:planner:PLAN:0:0:c0:tool:1",
+        "result_sha256": "257ad62faba4942ec79d8523ac5a6af6d84d4e252b9f3775c618caa49a9683db"
+      }
+    ],
+    "rollback": "INFERENCE: If rollback is needed, remove only export.csv created by this task, preserving all baseline repository state.",
+    "skills": [],
+    "estimated_tokens": 1100
+  }
+}

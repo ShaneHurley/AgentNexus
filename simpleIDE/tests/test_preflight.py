@@ -157,6 +157,22 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("WRONG-REASON", r.stdout)
 
+    def test_14_fail_control_requires_expect(self):
+        self.cfg({"c": "true"}, controls={"c": {"pass": [], "fail": ["fx"]}})
+        r = self.sx("check", "--preflight")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("fail control needs dir and expect", r.stdout)
+
+    def test_15_control_receives_sx_project_root(self):
+        self._setup_csv()
+        cmd = f'{shlex.quote(sys.executable)} "$SX_PROJECT_ROOT/check_csv.py"'
+        self.cfg({"c": cmd}, controls={"c": {"pass": ["fixtures/csv/good"], "fail": []}})
+        self.assertEqual(self.sx("check", "--preflight").returncode, 0)
+
+    def test_16_shell_keyword_if_not_broken(self):
+        self.cfg({"kw": "if true; then echo ok; fi"})
+        self.assertEqual(self.sx("check", "--preflight").returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

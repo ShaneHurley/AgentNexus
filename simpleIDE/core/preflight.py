@@ -9,7 +9,10 @@ import shlex
 import shutil
 import subprocess
 
-BUILTINS = frozenset({"cd", "test", "[", "true", "false", "exit", "export", "set"})
+BUILTINS = frozenset({
+    "cd", "test", "[", "true", "false", "exit", "export", "set",
+    "if", "for", "while", "until", "case", "[[", "!", ".", "source", "exec", "time", "command",
+})
 BROKEN_RE = re.compile(r"FileNotFoundError|No such file|SyntaxError|command not found", re.I)
 
 
@@ -34,11 +37,12 @@ def _check_parse(root, name, command):
                 return f"BROKEN not found: {prog}"
             if re.fullmatch(r"python(\d+(\.\d+)*)?", Path(prog).name, re.I):
                 rest = tokens[idx + 1 :]
-                if "-c" in rest:
-                    ci = rest.index("-c")
-                    if ci + 1 < len(rest):
+                head = rest[: rest.index("-m")] if "-m" in rest else rest
+                if "-c" in head:
+                    ci = head.index("-c")
+                    if ci + 1 < len(head):
                         try:
-                            compile(rest[ci + 1], f"<check {name}>", "exec")
+                            compile(head[ci + 1], f"<check {name}>", "exec")
                         except SyntaxError as err:
                             return f"BROKEN python -c syntax error line {err.lineno}: {err.msg}"
     return None
@@ -54,9 +58,10 @@ def _dir_hashes(cdir, sha):
     }
 
 
-def _run_control(command, cdir, art_path, timeout=300):
+def _run_control(command, cdir, art_path, root, timeout=300):
+    env = dict(os.environ, SX_PROJECT_ROOT=str(root))
     try:
-        res = subprocess.run(command, shell=True, cwd=cdir, capture_output=True, text=True, timeout=timeout)
+        res = subprocess.run(command, shell=True, cwd=cdir, env=env, capture_output=True, text=True, timeout=timeout)
         out = (res.stdout or "") + (res.stderr or "")
         art_path.write_text(out, encoding="utf-8")
         return res.returncode, out, None
@@ -98,16 +103,29 @@ def preflight_cmd(root, name, task, check_config, store_root, sha):
     root_res = root.resolve()
     for n in names:
         cdef = controls_cfg.get(n, {})
-        for entry in list(cdef.get("pass", [])) + list(cdef.get("fail", [])):
-            d = entry["dir"] if isinstance(entry, dict) else entry
-            if Path(d).is_absolute() or ".." in Path(d).parts:
-                print("preflight: control path escapes project")
-                return 2
-            try:
-                (root / d).resolve().relative_to(root_res)
-            except (ValueError, OSError):
-                print("preflight: control path escapes project")
-                return 2
+        for kind_k in ("pass", "fail"):
+            for entry in cdef.get(kind_k, []):
+                if kind_k == "fail":
+                    if not isinstance(entry, dict) or not isinstance(entry.get("dir"), str) or not entry["dir"]:
+                        print("preflight: fail control needs dir and expect")
+                        return 2
+                    if not isinstance(entry.get("expect"), str) or not entry["expect"].strip():
+                        print("preflight: fail control needs dir and expect")
+                        return 2
+                    d = entry["dir"]
+                else:
+                    d = entry.get("dir") if isinstance(entry, dict) else entry
+                    if not isinstance(d, str) or not d:
+                        print("preflight: control needs dir")
+                        return 2
+                if Path(d).is_absolute() or ".." in Path(d).parts:
+                    print("preflight: control path escapes project")
+                    return 2
+                try:
+                    (root / d).resolve().relative_to(root_res)
+                except (ValueError, OSError):
+                    print("preflight: control path escapes project")
+                    return 2
 
     confirmed = cfg.get("confirmed") is True
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -132,7 +150,7 @@ def preflight_cmd(root, name, task, check_config, store_root, sha):
                     d = item["dir"] if isinstance(item, dict) else item
                     cdir = root / d
                     ap = art_dir / f"{ts}-{n}-pass-{i}.txt"
-                    code, _, exc_cls = _run_control(cmd, cdir, ap)
+                    code, _, exc_cls = _run_control(cmd, cdir, ap, root)
                     rec = {"kind": "pass", "dir": d, "files": _dir_hashes(cdir, sha),
                            "exit_code": code, "artifact": str(ap)}
                     entry["controls"].append(rec)
@@ -145,7 +163,7 @@ def preflight_cmd(root, name, task, check_config, store_root, sha):
                         expect = item.get("expect") if isinstance(item, dict) else None
                         cdir = root / d
                         ap = art_dir / f"{ts}-{n}-fail-{i}.txt"
-                        code, out, exc_cls = _run_control(cmd, cdir, ap)
+                        code, out, exc_cls = _run_control(cmd, cdir, ap, root)
                         rec = {"kind": "fail", "dir": d, "files": _dir_hashes(cdir, sha),
                                "exit_code": code, "artifact": str(ap)}
                         entry["controls"].append(rec)

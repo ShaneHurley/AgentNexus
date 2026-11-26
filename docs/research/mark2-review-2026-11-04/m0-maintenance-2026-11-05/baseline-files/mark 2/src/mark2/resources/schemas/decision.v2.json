@@ -1,0 +1,128 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "decision/v2"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "considered_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "benefits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "downside": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "benefits",
+          "downside",
+          "assumptions"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "choice": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "invariants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "allowed_local_choices": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "unresolved_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "probe_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 4,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "question",
+    "considered_options",
+    "choice",
+    "rationale",
+    "invariants",
+    "allowed_local_choices",
+    "unresolved_decisions",
+    "probe_refs"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/decision/v2"
+}

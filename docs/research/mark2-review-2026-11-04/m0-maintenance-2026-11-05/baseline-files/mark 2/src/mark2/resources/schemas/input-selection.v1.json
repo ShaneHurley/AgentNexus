@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/input-selection/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "input-selection/v1"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "minItems": 1,
+      "maxItems": 50000,
+      "uniqueItems": true
+    },
+    "dependency_status": {
+      "enum": [
+        "provisional",
+        "owner_reviewed"
+      ]
+    },
+    "dependency_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "unresolved_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "outside_paths": {
+      "const": "unobserved_and_not_gateway_accessible"
+    }
+  },
+  "required": [
+    "schema",
+    "paths",
+    "dependency_status",
+    "dependency_basis",
+    "unresolved_inputs",
+    "limitations",
+    "outside_paths"
+  ],
+  "additionalProperties": false
+}

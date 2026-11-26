@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "frontier-advice/v1"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "recommendation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "tradeoffs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "return_to": {
+      "const": "master"
+    }
+  },
+  "required": [
+    "schema",
+    "question",
+    "recommendation",
+    "tradeoffs",
+    "uncertainties",
+    "return_to"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/frontier-advice/v1"
+}

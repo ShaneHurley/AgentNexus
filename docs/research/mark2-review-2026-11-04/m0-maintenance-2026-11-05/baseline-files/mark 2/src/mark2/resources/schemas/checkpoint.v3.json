@@ -1,0 +1,148 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "checkpoint/v3"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "resource_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "workspace_snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "original_request_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "steering_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "cancellation_epoch": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "state_revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "completed_operations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "uncertain_operations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "budget_remaining": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000000000
+    },
+    "auth_pin": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "next_action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "required_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "provider_bindings_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_manifest_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "input_coverage": {
+      "const": "selected_exact_paths"
+    }
+  },
+  "required": [
+    "schema",
+    "task_id",
+    "project_id",
+    "plan_hash",
+    "resource_hash",
+    "authorization_ref",
+    "workspace_snapshot",
+    "original_request_hash",
+    "steering_version",
+    "cancellation_epoch",
+    "state_revision",
+    "completed_operations",
+    "uncertain_operations",
+    "budget_remaining",
+    "auth_pin",
+    "next_action",
+    "required_decisions",
+    "provider_bindings_ref",
+    "input_manifest_ref",
+    "input_coverage"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/checkpoint/v3"
+}

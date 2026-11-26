@@ -1,0 +1,27 @@
+name: Mark 2 offline contracts
+on:
+  push:
+    paths: ['mark 2/**', '.github/workflows/mark2.yml']
+  pull_request:
+    paths: ['mark 2/**', '.github/workflows/mark2.yml']
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r 'mark 2/requirements-dev.txt'
+      - run: python -m pip install --no-build-isolation -e 'mark 2'
+      - run: python -m pytest -q -p no:cacheprovider
+        working-directory: mark 2
+      - run: python scripts/validate_resources.py
+        working-directory: mark 2
+      - run: python scripts/generate_projections.py --check
+        working-directory: mark 2
+      - run: python scripts/verify_distribution.py
+        working-directory: mark 2

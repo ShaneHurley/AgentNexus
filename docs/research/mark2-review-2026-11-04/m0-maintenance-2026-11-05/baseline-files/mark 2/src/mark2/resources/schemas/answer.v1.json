@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "answer/v1"
+    },
+    "original_request_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "steering_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "path",
+          "hash"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "criterion_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "maxItems": 128,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "criterion_id",
+          "paths"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "original_request_hash",
+    "steering_version",
+    "answer",
+    "sources",
+    "criterion_sources",
+    "unknowns"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/answer/v1"
+}

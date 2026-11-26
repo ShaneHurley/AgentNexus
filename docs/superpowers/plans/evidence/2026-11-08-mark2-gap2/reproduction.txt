@@ -1,0 +1,101 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.10.8, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/shurley/Documents/AgentNexus/mark2test
+configfile: pyproject.toml
+plugins: hypothesis-6.168.5, cov-7.1.0, xdist-3.8.0
+collected 1 item
+
+tests/test_controller_continue.py F                                      [100%]
+
+=================================== FAILURES ===================================
+___________ test_reproduce_operational_error_on_continue_by_task_id ____________
+
+tmp_path = PosixPath('/private/var/folders/2j/c618_bgn0f7fnjffr8pms6t80000gn/T/pytest-of-shurley/pytest-822/test_reproduce_operational_err0')
+
+    def test_reproduce_operational_error_on_continue_by_task_id(tmp_path):
+        """Calling continue_task by task_id on paused task fails with sqlite3.OperationalError."""
+        proj = make_project(tmp_path)
+        store = Store(proj)
+        worker = TrackingWorker(proj, {
+            "part1.txt": "part 1 done\n",
+            "part2.txt": "part 2 done\n",
+        })
+        routes = [route("implementer", risk="low", effort="low")]
+    
+        # Run up to max_items=1 to reach PAUSED / CHECKPOINTED
+        first = run(
+            store,
+            "Update two parts sequentially",
+            ["part1 is updated", "part2 is updated"],
+            paths=["part1.txt", "part2.txt"],
+            size="S",
+            risk="low",
+            authority_source="human:operator",
+            execution_mode="local",
+            verification=make_two_item_bundle(),
+            routes=routes,
+            provider_factory=lambda _: worker,
+            max_items=1,
+        )
+        assert first["status"] in {"PAUSED", "CHECKPOINTED"}
+        task_id = first["task_id"]
+    
+        # Now continue by task_id ONLY (no checkpoint_ref provided)
+        # On unpatched code, this triggers sqlite3.OperationalError: no such column: artifact
+>       continue_task(
+            store,
+            task_id,
+            execution_mode="local",
+            routes=routes,
+            provider_factory=lambda _: worker,
+        )
+
+tests/test_controller_continue.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+store_or_project = <mark2.state.Store object at 0x104ec1f90>
+task_id = 'c82f0b4e-2f6b-4616-a169-dee2231ce6fd', authority_source = None
+checkpoint_ref = None, execution_mode = 'local'
+execution_policy = 'durable_active_budget'
+routes = [{'id': 'mock-qualified-fixture', 'provider': 'mock', 'model': 'mock-model', 'authorized': True, ...}]
+provider_factory = <function test_reproduce_operational_error_on_continue_by_task_id.<locals>.<lambda> at 0x1048ce050>
+alignment = None, auto_align = False, operation_key = None, max_items = 16
+max_turns = 6, max_attempts = 2
+
+    def continue_task(
+        store_or_project: Store | str | Path,
+        task_id: str,
+        *,
+        authority_source: str | None = None,
+        checkpoint_ref: str | None = None,
+        execution_mode: str = "docker",
+        execution_policy: str = "durable_active_budget",
+        routes: list[dict] | None = None,
+        provider_factory: Callable[[dict], Any] | None = None,
+        alignment: dict | None = None,
+        auto_align: bool = False,
+        operation_key: str | None = None,
+        max_items: int = 16,
+        max_turns: int = 6,
+        max_attempts: int = 2,
+    ) -> dict:
+        """Resume and continue a paused, checkpointed, or awaiting task without duplicate work."""
+        store = store_or_project if isinstance(store_or_project, Store) else Store(store_or_project)
+        task_rec = store.task(task_id)
+        body = json.loads(task_rec["body"])
+    
+        # Resume if paused or checkpointed
+        if task_rec["status"] in {"PAUSED", "CHECKPOINTED"}:
+            if checkpoint_ref is None:
+                with store.connect() as db:
+>                   row = db.execute(
+                        "SELECT artifact FROM events WHERE task_id=? AND event IN ('checkpoint', 'scope_paused', 'paused') ORDER BY seq DESC",
+                        (task_id,)
+                    ).fetchone()
+E                   sqlite3.OperationalError: no such column: artifact
+
+src/mark2/controller.py:572: OperationalError
+= Mark 2 lane=offline collected=1 selected=1 excluded=0 outcomes={'passed': 0, 'failed': 1, 'skipped': 0, 'error': 0} =
+=========================== short test summary info ============================
+FAILED tests/test_controller_continue.py::test_reproduce_operational_error_on_continue_by_task_id
+============================== 1 failed in 1.85s ===============================

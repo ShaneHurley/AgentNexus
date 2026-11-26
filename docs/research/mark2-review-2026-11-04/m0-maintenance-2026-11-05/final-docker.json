@@ -1,0 +1,24 @@
+{
+  "command_argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--lane",
+    "docker",
+    "mark 2/tests",
+    "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-docker.xml"
+  ],
+  "cwd": "/Users/shurley/Documents/AgentNexus",
+  "environment": {
+    "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+    "MARK2_TRANSPORT_BUNDLE": null
+  },
+  "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "started_at": "2026-11-05T18:57:40.220507+00:00",
+  "timeout_seconds": 1200,
+  "exit_code": 0,
+  "elapsed_seconds": 25.6274779579835,
+  "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-docker.log"
+}

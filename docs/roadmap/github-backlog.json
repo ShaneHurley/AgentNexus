@@ -1,0 +1,946 @@
+{
+  "schema_version": 1,
+  "repository": "ShaneHurley/AgentNexus",
+  "sources": [
+    "docs/superpowers/plans/2026-10-09-agentnexus-roadmap.md",
+    "docs/superpowers/plans/2026-10-10-general-purpose-orchestration.md",
+    "docs/maintenance/branch-consolidation-2026-10-12.md"
+  ],
+  "policy": [
+    "All future improvements start with a task linked to an epic; implementation follows a frozen scope and acceptance contract.",
+    "One epic active at a time; up to two workers with disjoint ownership. Shared schema, registry, dependency and supervisor integration remains serial.",
+    "Keep six orchestrators, gateway enforcement, reviewed approvals, instance isolation and existing configuration pins.",
+    "Require focused negative tests, independent source review, exact-head Linux/macOS CI and truthful documentation.",
+    "Paid provider evaluation requires a separate explicit budget. Uploading issues starts no implementation or model calls.",
+    "Do not upload credentials, private project requests, runtime databases or historical secret-bearing recovery material."
+  ],
+  "items": [
+    {
+      "id": "ANX-ROADMAP",
+      "kind": "roadmap",
+      "title": "AgentNexus: future improvement roadmap",
+      "scope": "Issue-first delivery for the remaining architecture. Uploading this roadmap schedules no agents and starts no implementation.",
+      "acceptance": [
+        "Preserve completed ANX-0/4/5; reuse existing ANX-6/7 issues.",
+        "One epic active, at most two implementation workers with disjoint ownership.",
+        "Task issue, reviewed PR, exact-head CI and recorded acceptance precede completion."
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "ANX-6",
+      "kind": "epic",
+      "title": "ANX-6: Handoffs, context and dashboard",
+      "scope": "Complete real supervised execution, isolated Daily/Research/Code profiles and project instances before claiming general-purpose operational readiness.",
+      "acceptance": [
+        "Real Code read/plan/review/approval/write/isolated-test/independent-review/completion path succeeds.",
+        "Research and Daily use supported supervised adapters; unsupported actions remain explicit blockers.",
+        "Cancellation, recovery, compaction, instance isolation and CLI/dashboard state agreement pass."
+      ],
+      "depends_on": [],
+      "parent": "ANX-ROADMAP",
+      "existing_issue": 12
+    },
+    {
+      "id": "ANX-6.0",
+      "kind": "workstream",
+      "title": "ANX-6.0: Runtime prerequisites and operational baseline",
+      "scope": "Resolve the current Codex turn_failed boundary, then establish a working post-adapter baseline. Keep historical failed attempts and uncertain usage.",
+      "acceptance": [
+        "Sanitized failures identify their boundary without credentials or private content.",
+        "Concurrency one, Sol medium settings pinned, no API spending.",
+        "Baseline completion and efficiency qualification remain distinct."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6"
+    },
+    {
+      "id": "ANX-6.0.1",
+      "kind": "task",
+      "title": "ANX-6.0.1: Retain sanitized Codex failure diagnostics",
+      "scope": "Preserve safe error codes/messages/request IDs for error and turn.failed events. Distinguish account limits, authentication, configuration, deadlines, transport and validation failures.",
+      "acceptance": [
+        "Replay fixtures cover each category and credential redaction.",
+        "Reported usage survives failed validation; incomplete remote outcomes retain uncertainty.",
+        "Do not classify a generic turn_failed event as a timeout without evidence."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.2",
+      "kind": "task",
+      "title": "ANX-6.0.2: Reconcile uncertain usage and recover safely",
+      "scope": "Add supported reconciliation of incomplete provider calls; retain reservations until evidence or conservative settlement. Verify budget exhaustion, changed pins and repeated resume behavior.",
+      "acceptance": [
+        "Restart/resume cannot duplicate approved writes or known accepted calls.",
+        "Unknown subscription usage/cost never becomes zero.",
+        "Terminal states distinguish requested/acknowledged cancellation and unknown remote completion."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.3",
+      "kind": "task",
+      "title": "ANX-6.0.3: Bind and verify the isolated execution backend",
+      "scope": "Bind a reviewed digest-pinned runner through execution policy and project configuration. The existing Node boundary smoke passed; complete actual dependency preparation/build/test use.",
+      "acceptance": [
+        "Worker has no inherited secrets, host socket or default network access.",
+        "Workspace writes cannot bypass PolicyGateway.",
+        "Real build/typecheck/test verification runs in isolation; host subprocess execution is not a fallback."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.4",
+      "kind": "task",
+      "title": "ANX-6.0.4: Complete the public supervised Code fixture",
+      "scope": "Use a frozen fixture and the public CLI to read, plan, review, approve exact scope, write, run isolated tests, independently review and accept.",
+      "acceptance": [
+        "Use the same pinned model/effort/source/grants and bounded deadlines.",
+        "Record artifacts, known/unknown/cached tokens, tools, repairs and elapsed time.",
+        "No draft, queue, mock success or waiting state is labeled complete."
+      ],
+      "depends_on": [
+        "ANX-6.0.1",
+        "ANX-6.0.2",
+        "ANX-6.0.3"
+      ],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.5",
+      "kind": "task",
+      "title": "ANX-6.0.5: Support supervised Codex Research investigation",
+      "scope": "Implement the missing Research-profile investigation adapter using explicit shared contracts and read-only grants. Keep RF CLI acceptance scoped to its actually supported stages.",
+      "acceptance": [
+        "Research and Code cannot read each other's baseline answers.",
+        "Synthetic fixtures cannot become accepted live evidence.",
+        "Research cannot gain engineering write authority through a handoff."
+      ],
+      "depends_on": [
+        "ANX-6.0.1",
+        "ANX-6.0.2"
+      ],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.6",
+      "kind": "task",
+      "title": "ANX-6.0.6: Capture paired baseline and candidate measurements",
+      "scope": "Capture a working post-adapter baseline with optimizations disabled. Run three paired Research/Code repetitions on matching frozen inputs, concurrency one.",
+      "acceptance": [
+        "Separate estimates, reported/cached tokens, missing usage and subscription dollar cost.",
+        "Candidate activation requires mandatory correctness, no policy violations, comparable usage coverage and lower reported task tokens.",
+        "Replay and mock measurements do not qualify model quality."
+      ],
+      "depends_on": [
+        "ANX-6.0.4",
+        "ANX-6.0.5"
+      ],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.7",
+      "kind": "task",
+      "title": "ANX-6.0.7: Run the approved project implementation baseline",
+      "scope": "After the fixture path works, run the owner-approved private project case through the coder. Keep project plans/assets in their separate workspace and publish only sanitized orchestration measurements.",
+      "acceptance": [
+        "Complete the actual approved project acceptance criteria, not only planning.",
+        "Record bounded repairs, isolated verification and independent review.",
+        "Unverified parity, missing assets and unperformed device tests remain explicit limitations."
+      ],
+      "depends_on": [
+        "ANX-6.0.4"
+      ],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.0.8",
+      "kind": "task",
+      "title": "ANX-6.0.8: Establish issue-first delivery templates and PR checks",
+      "scope": "Add epic/task/bug templates and a PR template linking a task and its parent epic. Record scope, acceptance, ownership, dependencies, validation and evidence.",
+      "acceptance": [
+        "Every new improvement PR links its task; historical PRs are not retroactively blocked.",
+        "Freeze shared interfaces and file ownership before parallel work.",
+        "Keep one active epic and delete merged branches; GitHub issues never grant tool permissions."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.0"
+    },
+    {
+      "id": "ANX-6.A",
+      "kind": "workstream",
+      "title": "ANX-6: Handoffs and steering",
+      "scope": "Bound cross-workflow requests with runtime-validated grants, acknowledgments, reservations and cancellation.",
+      "acceptance": [
+        "Leaf workers cannot delegate.",
+        "At most two orchestration levels and two active children per root.",
+        "Parent accounting includes descendants."
+      ],
+      "depends_on": [
+        "ANX-6.0"
+      ],
+      "parent": "ANX-6",
+      "existing_issue": 13
+    },
+    {
+      "id": "ANX-6.A1",
+      "kind": "task",
+      "title": "ANX-6.A1: Implement acknowledged Code–Research handoffs",
+      "scope": "Carry objective, bounded scope, IDs, evidence, artifacts, acceptance, deadline, resources, effective grant and configuration pins.",
+      "acceptance": [
+        "Reject cycles, undeclared edges and duplicate idempotency keys.",
+        "Research may request read-only code investigation; implementation needs separately authorized parent scope.",
+        "Receiver validates and acknowledges before starting."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.A"
+    },
+    {
+      "id": "ANX-6.A2",
+      "kind": "task",
+      "title": "ANX-6.A2: Propagate cancellation and descendant accounting",
+      "scope": "Persist descendant reservations and STOP intent; cancel process groups and supported provider calls while preserving evidence.",
+      "acceptance": [
+        "Restart-safe root totals include failed and uncertain child calls.",
+        "Confirmed process termination is distinguished from unsupported remote cancellation.",
+        "No new dispatch after STOP; shutdown/reconciliation capacity remains reserved."
+      ],
+      "depends_on": [
+        "ANX-6.A1"
+      ],
+      "parent": "ANX-6.A"
+    },
+    {
+      "id": "ANX-6.A3",
+      "kind": "task",
+      "title": "ANX-6.A3: Implement KEEP/STEER/STOP and persistent questions",
+      "scope": "Evaluate recorded progress, scope and resource state. Persist versioned questions and reversible assumptions so answers steer ongoing work.",
+      "acceptance": [
+        "70% warning, 80% checkpoint and 90% stop-new-dispatch thresholds where supported.",
+        "Stop on permission violation, exhausted resources, deadline or repeated unsuccessful correction.",
+        "Authority remains in grants/approvals, never narrative summaries."
+      ],
+      "depends_on": [
+        "ANX-6.A1"
+      ],
+      "parent": "ANX-6.A"
+    },
+    {
+      "id": "ANX-6.B",
+      "kind": "workstream",
+      "title": "ANX-6: Context, caching and UI",
+      "scope": "Finish context utilities in real dispatch and complete the existing dashboard.",
+      "acceptance": [
+        "Complete request budgets include prompts, schemas and provider overhead.",
+        "Evidence stays within eight records and 4,000 estimated tokens.",
+        "GUI and CLI show the same authoritative lifecycle state."
+      ],
+      "depends_on": [
+        "ANX-6.0"
+      ],
+      "parent": "ANX-6",
+      "existing_issue": 14
+    },
+    {
+      "id": "ANX-6.B1",
+      "kind": "task",
+      "title": "ANX-6.B1: Integrate authorized context, evidence and memory",
+      "scope": "Wire source outlines, targeted spans, context packing, output reduction, extraction and authorized memory into engine dispatch.",
+      "acceptance": [
+        "Load only selected role instructions, permitted schemas and applicable skills.",
+        "Reauthorize expansion and cache hits; exclude stale/deleted/conflicted/unverified factual memory by default.",
+        "Keep sanitized originals and stable expansion references; runtime ingestion produces authorized unverified drafts."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.B"
+    },
+    {
+      "id": "ANX-6.B2",
+      "kind": "task",
+      "title": "ANX-6.B2: Validate protected state across compaction",
+      "scope": "Define typed compact state with intent, constraints, acceptance, evidence IDs, decisions, permissions, approval hashes, budgets and pending calls.",
+      "acceptance": [
+        "Five successive compactions, including changed user intent, preserve mandatory fields.",
+        "Tool-call/result IDs and required adjacency remain valid.",
+        "Reconstruct from checkpoints/originals on failure; stop or split if mandatory state will not fit."
+      ],
+      "depends_on": [
+        "ANX-6.B1"
+      ],
+      "parent": "ANX-6.B"
+    },
+    {
+      "id": "ANX-6.B3",
+      "kind": "task",
+      "title": "ANX-6.B3: Add authorized exact read-only caching",
+      "scope": "Cache normalized read-only results with dependencies, principal/scope, policy and model/prompt/schema versions.",
+      "acceptance": [
+        "Reauthorize every hit; deny cross-project and revoked-scope reuse.",
+        "Deletion, dependency changes and policy revocation invalidate cached results.",
+        "No mutating execution cache; cache retention is explicit."
+      ],
+      "depends_on": [
+        "ANX-6.B1"
+      ],
+      "parent": "ANX-6.B"
+    },
+    {
+      "id": "ANX-6.B4",
+      "kind": "task",
+      "title": "ANX-6.B4: Complete authoritative dashboard and browser submission",
+      "scope": "Reuse the dashboard for supervised sessions, steering and supported browser-family task submission; retain all ten portable paste families.",
+      "acceptance": [
+        "Queued/requested/acknowledged/completed/unknown states remain distinct.",
+        "Authenticated mutations and Host/Origin restrictions remain enforced.",
+        "Code Crafter self-review, independent Code Reviewer and Research Desk extraction/research distinctions remain intact."
+      ],
+      "depends_on": [
+        "ANX-6.A2",
+        "ANX-6.B1"
+      ],
+      "parent": "ANX-6.B"
+    },
+    {
+      "id": "ANX-6.C",
+      "kind": "workstream",
+      "title": "ANX-6.C: Profiles, instances and Daily execution",
+      "scope": "Validated profiles and project-specific configuration instances share versioned runtime code.",
+      "acceptance": [
+        "No seventh orchestrator.",
+        "Configuration copies create fresh identity, state and memory.",
+        "Existing runs keep immutable pins."
+      ],
+      "depends_on": [
+        "ANX-6.0"
+      ],
+      "parent": "ANX-6"
+    },
+    {
+      "id": "ANX-6.C1",
+      "kind": "task",
+      "title": "ANX-6.C1: Validate Daily, Research and Code profiles",
+      "scope": "Turn profile labels into reviewed references to existing capabilities, limits and workflow routing.",
+      "acceptance": [
+        "Unknown/unsupported capabilities fail explicitly.",
+        "Profiles cannot broaden user/role/parent/runtime/approval grants.",
+        "Natural-language routing selects existing workflows and follows through within authorized scope."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6.C"
+    },
+    {
+      "id": "ANX-6.C2",
+      "kind": "task",
+      "title": "ANX-6.C2: Implement isolated project instances",
+      "scope": "Add instance creation, inspection, selection, configuration diff, export/import and versioned updates.",
+      "acceptance": [
+        "Two instances have independent workspace, identity, state, memory and grants.",
+        "Templates copy configuration only; credentials and authority are bound explicitly.",
+        "CLI, IDE and dashboard agree; shared memory requires reviewed promotion."
+      ],
+      "depends_on": [
+        "ANX-6.C1"
+      ],
+      "parent": "ANX-6.C"
+    },
+    {
+      "id": "ANX-6.C3",
+      "kind": "task",
+      "title": "ANX-6.C3: Complete supervised Daily capabilities",
+      "scope": "Replace inbox-only completion for supported adapters. Exercise document planning, learning and personal skills as authorized use cases.",
+      "acceptance": [
+        "Unsupported actions yield precise blockers.",
+        "Reversible assumptions continue; genuinely material ambiguity pauses only dependent work.",
+        "Personal writes retain non-mutating preview, visible diff and confirmation."
+      ],
+      "depends_on": [
+        "ANX-6.C1"
+      ],
+      "parent": "ANX-6.C"
+    },
+    {
+      "id": "ANX-6.SEC",
+      "kind": "task",
+      "title": "ANX-6.SEC: Record credential-owner remediation",
+      "scope": "Record owner verification for any real historical credential exposure. Keep credential values and private recovery artifacts out of issues and publication.",
+      "acceptance": [
+        "Distinguish real exposures from reviewed synthetic fixtures.",
+        "Owner revocation/rotation evidence is recorded without secret values.",
+        "No automatic Git history rewrite or push-protection bypass."
+      ],
+      "depends_on": [],
+      "parent": "ANX-6"
+    },
+    {
+      "id": "ANX-6.GATE",
+      "kind": "task",
+      "title": "ANX-6.GATE: Run the complete operational release gate",
+      "scope": "Exercise the public entry point, paired profiles, approved writes, Daily ambiguity, isolated instances, interruption/resume/cancel and five compactions.",
+      "acceptance": [
+        "No duplicate writes or privilege expansion.",
+        "Independent source review and exact-head Linux/macOS CI pass.",
+        "Roadmap, quickstart and technical reference state measured results and remaining limits."
+      ],
+      "depends_on": [
+        "ANX-6.0",
+        "ANX-6.A",
+        "ANX-6.B",
+        "ANX-6.C"
+      ],
+      "parent": "ANX-6"
+    },
+    {
+      "id": "ANX-7",
+      "kind": "epic",
+      "title": "ANX-7: Measured efficiency and capability governance",
+      "scope": "Activate improvements only when they reduce complete successful-task cost without required-quality or policy regressions.",
+      "acceptance": [
+        "Compare fixed workflows, task-relevant workflows and a strong single-agent baseline.",
+        "Count retries, repairs, escalation, tools and descendants.",
+        "Activate settings/snapshots explicitly; keep rollback independent."
+      ],
+      "depends_on": [
+        "ANX-6"
+      ],
+      "parent": "ANX-ROADMAP",
+      "existing_issue": 15
+    },
+    {
+      "id": "ANX-7.A",
+      "kind": "workstream",
+      "title": "ANX-7: Optimization evaluations",
+      "scope": "Extend the existing evaluation machinery with pinned paired comparisons.",
+      "acceptance": [
+        "No critical policy failures or regression in mandatory acceptance cases.",
+        "Missing usage stays unknown.",
+        "No automatic cheap-model promotion."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7",
+      "existing_issue": 16
+    },
+    {
+      "id": "ANX-7.A1",
+      "kind": "task",
+      "title": "ANX-7.A1: Evaluate task-relevant lanes and model routing",
+      "scope": "Measure whether selective fan-out and bounded fallback improve successful-task cost.",
+      "acceptance": [
+        "At least 100 held-out tasks per role/class with repeated runs before cheap routing.",
+        "95% Wilson lower bound at least 90%, with attempts clustered by task.",
+        "Higher-consequence work retains stronger reviewed routing; Codex-only results do not qualify API models."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.A"
+    },
+    {
+      "id": "ANX-7.A2",
+      "kind": "task",
+      "title": "ANX-7.A2: Measure deterministic tools and context selection",
+      "scope": "Compare AST outlines, bounded spans, selected schemas, context packs, tool reduction and evidence extraction against the same baseline.",
+      "acceptance": [
+        "Preserve original evidence, exit status and diagnostics.",
+        "Report full-task token and latency changes; do not promise percentages.",
+        "Reusable execution logic stays in agent_core rather than duplicated script registries."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.A"
+    },
+    {
+      "id": "ANX-7.A3",
+      "kind": "task",
+      "title": "ANX-7.A3: Evaluate provider prompt caching and token counting",
+      "scope": "Keep adapter-specific prompt caching separate from result caching. Evaluate exact compatible tokenizers and label unsupported counts as estimates.",
+      "acceptance": [
+        "Report cached/reasoning/input/output categories separately.",
+        "Provider-reported usage remains authoritative.",
+        "Privacy restrictions and pinned models/configuration survive fallback."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.A"
+    },
+    {
+      "id": "ANX-7.A4",
+      "kind": "task",
+      "title": "ANX-7.A4: Evaluate optional extraction, compression and hybrid retrieval",
+      "scope": "Evaluate Trafilatura on protected-reader content, semantic compression and embeddings only against held-out misses/quality baselines.",
+      "acceptance": [
+        "No downloader bypass of network controls.",
+        "Protected authority fields never enter lossy compression.",
+        "Independent flags remain disabled unless benefits justify privacy and maintenance costs."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.A"
+    },
+    {
+      "id": "ANX-7.B",
+      "kind": "workstream",
+      "title": "ANX-7: Governed skills and specialists",
+      "scope": "Expand only for repeated justified tasks, reusing existing roles first.",
+      "acceptance": [
+        "Six public orchestrators and eight resident skills remain the ceiling.",
+        "Installation is not activation or execution permission.",
+        "No automatic skill promotion."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7",
+      "existing_issue": 17
+    },
+    {
+      "id": "ANX-7.B1",
+      "kind": "task",
+      "title": "ANX-7.B1: Add evaluated reusable skills",
+      "scope": "Consider bounded recon, provider diagnostics, memory curation, efficiency analysis and release preparation.",
+      "acceptance": [
+        "Versioned inputs/outputs, allowed parents, tools and budgets are explicit.",
+        "Held-out regressions show value; harmful additions are deactivated.",
+        "No resident boilerplate or undeclared grants."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.B"
+    },
+    {
+      "id": "ANX-7.B2",
+      "kind": "task",
+      "title": "ANX-7.B2: Qualify future leaf specialists",
+      "scope": "Consider provider conformance, retrieval quality, migration/recovery and token-cost analysis specialists.",
+      "acceptance": [
+        "Bounded leaf contracts; no recursive delegation.",
+        "Reuse researcher, test-author, reviewer, documenter and skill-curator where sufficient.",
+        "Registry/role/caller checks and measured eligibility precede activation."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.B"
+    },
+    {
+      "id": "ANX-7.B3",
+      "kind": "task",
+      "title": "ANX-7.B3: Evaluate IDE and browser instruction improvements",
+      "scope": "Reduce duplicated instructions, oversized resident prompts and unnecessary fixed fan-out across canonical IDE roles and all browser families.",
+      "acceptance": [
+        "Generated projections and link/manifest/command checks pass.",
+        "Author self-review and independent review remain separate.",
+        "Complete actual research contract shards before enabling their flag; prompt reductions require behavioral regression evidence."
+      ],
+      "depends_on": [],
+      "parent": "ANX-7.B"
+    },
+    {
+      "id": "ANX-7.GATE",
+      "kind": "task",
+      "title": "ANX-7.GATE: Publish optimization evidence and reviewed activations",
+      "scope": "Produce per-change qualification and rollback reports.",
+      "acceptance": [
+        "Pinned matching task sets and policies; no unexplained usage-coverage differences.",
+        "No critical policy failures; lower successful-task cost or documented compensating benefit.",
+        "API smoke needs its own explicit $10 total/$1 per-task budget, concurrency one, and does not qualify cheaper routing."
+      ],
+      "depends_on": [
+        "ANX-7.A",
+        "ANX-7.B"
+      ],
+      "parent": "ANX-7"
+    },
+    {
+      "id": "ANX-SERVER",
+      "kind": "epic",
+      "title": "ANX-SERVER: Portable Linux deployment",
+      "scope": "Deploy the same tested runtime on the future single-user Linux server after local operational acceptance.",
+      "acceptance": [
+        "Authenticated service, portable secret backend and isolated workers.",
+        "Consistent backup/restore and restricted local SQLite storage.",
+        "Deployment requires explicit target configuration and operational smoke evidence."
+      ],
+      "depends_on": [
+        "ANX-6"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-SERVER.1",
+      "kind": "task",
+      "title": "ANX-SERVER.1: Package and supervise the Linux service",
+      "scope": "Add locked installation, service lifecycle, restart/cancellation handling and host capability probes.",
+      "acceptance": [
+        "Clean Linux install/start/restart/resume works.",
+        "Unsupported host capabilities fail visibly.",
+        "No claim of hostile multi-tenant support."
+      ],
+      "depends_on": [],
+      "parent": "ANX-SERVER"
+    },
+    {
+      "id": "ANX-SERVER.2",
+      "kind": "task",
+      "title": "ANX-SERVER.2: Implement portable secret and worker boundaries",
+      "scope": "Bind a real authorized vault backend and reviewed pinned worker images.",
+      "acceptance": [
+        "Locked/missing/revoked credentials fail before dispatch.",
+        "No raw credentials in models, worker environments, URLs or logs.",
+        "Network/mount/resource boundaries and process termination are operationally tested."
+      ],
+      "depends_on": [],
+      "parent": "ANX-SERVER"
+    },
+    {
+      "id": "ANX-SERVER.3",
+      "kind": "task",
+      "title": "ANX-SERVER.3: Verify state migration, backup and recovery",
+      "scope": "Migrate configured instances through supported exports and consistent backups.",
+      "acceptance": [
+        "No SQLite databases on network storage.",
+        "Refuse newer unsupported schemas and silent downgrades.",
+        "Restore preserves relationships/pins; deletion and backup retention are stated accurately."
+      ],
+      "depends_on": [],
+      "parent": "ANX-SERVER"
+    },
+    {
+      "id": "ANX-DAILY",
+      "kind": "epic",
+      "title": "ANX-DAILY: Governed personal capability expansion",
+      "scope": "Add concrete personal use cases through skills and supported adapters after core profiles work.",
+      "acceptance": [
+        "Use Daily as a profile, not another orchestrator.",
+        "Each capability has task-specific grants and acceptance evidence.",
+        "External communication requires explicit authorization."
+      ],
+      "depends_on": [
+        "ANX-6"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-DAILY.1",
+      "kind": "task",
+      "title": "ANX-DAILY.1: Deliver document, learning and planning adapters",
+      "scope": "Select prioritized concrete use cases and define bounded capability contracts.",
+      "acceptance": [
+        "Input/output, permissions, retention and validation are explicit.",
+        "Personal previews are non-mutating and accepted changes confirmed.",
+        "Missing capabilities cannot masquerade as completed actions."
+      ],
+      "depends_on": [],
+      "parent": "ANX-DAILY"
+    },
+    {
+      "id": "ANX-DAILY.2",
+      "kind": "task",
+      "title": "ANX-DAILY.2: Add approved connected-service capabilities",
+      "scope": "Consider calendar/mail/files only for explicit selected use cases and connected accounts.",
+      "acceptance": [
+        "Caller/task-scoped credentials; installation grants no access.",
+        "No autonomous messages or external mutations without authorization.",
+        "Reversible assumptions and material questions persist with tasks."
+      ],
+      "depends_on": [],
+      "parent": "ANX-DAILY"
+    },
+    {
+      "id": "ANX-DAILY.3",
+      "kind": "task",
+      "title": "ANX-DAILY.3: Verify personal privacy and capability outcomes",
+      "scope": "Evaluate supported tasks across restart and project boundaries.",
+      "acceptance": [
+        "No cross-project/private-to-shared leakage.",
+        "Shared promotion is reviewed and traceable.",
+        "Deactivate capabilities that add cost without useful verified outcomes."
+      ],
+      "depends_on": [],
+      "parent": "ANX-DAILY"
+    },
+    {
+      "id": "ANX-RF-W2",
+      "kind": "epic",
+      "title": "ANX-RF-W2: Evidence lanes and curation",
+      "scope": "Compose lane fan-out, curation and saturation into supervised execution.",
+      "acceptance": [
+        "Module tests are not reported as a complete pipeline.",
+        "Shared grants, durable lifecycle, usage and artifact contracts are enforced.",
+        "The next wave starts only after this wave's acceptance gate."
+      ],
+      "depends_on": [
+        "ANX-6"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-RF-W2.1",
+      "kind": "task",
+      "title": "ANX-RF-W2.1: Freeze and implement supervised wave contracts",
+      "scope": "Compose lane fan-out, curation and saturation into supervised execution. Freeze exact stage interfaces and ownership before implementation.",
+      "acceptance": [
+        "Versioned schemas and source/evidence provenance are validated.",
+        "Leaf permissions and bounded concurrency remain enforced.",
+        "Research persistence is runtime-owned, not arbitrary engineering writes."
+      ],
+      "depends_on": [],
+      "parent": "ANX-RF-W2"
+    },
+    {
+      "id": "ANX-RF-W2.2",
+      "kind": "task",
+      "title": "ANX-RF-W2.2: Integrate checkpoints, cancellation and usage",
+      "scope": "Use the shared supervisor for durable stage boundaries, reservations and resumable execution.",
+      "acceptance": [
+        "No replay of already accepted external effects.",
+        "Unknown remote outcomes retain uncertainty and exposure.",
+        "Configuration pins and descendant accounting survive restart."
+      ],
+      "depends_on": [
+        "ANX-RF-W2.1"
+      ],
+      "parent": "ANX-RF-W2"
+    },
+    {
+      "id": "ANX-RF-W2.GATE",
+      "kind": "task",
+      "title": "ANX-RF-W2.GATE: Verify composed wave acceptance",
+      "scope": "Exercise the actual composed CLI/runtime path and adversarial failures before proceeding.",
+      "acceptance": [
+        "Independent review and exact-head Linux/macOS CI pass.",
+        "Mock, retrieved, unavailable and synthetic evidence remain distinct.",
+        "Any paid/live evaluation needs separate explicit authorization; docs state unsupported stages."
+      ],
+      "depends_on": [
+        "ANX-RF-W2.2"
+      ],
+      "parent": "ANX-RF-W2"
+    },
+    {
+      "id": "ANX-RF-W3",
+      "kind": "epic",
+      "title": "ANX-RF-W3: Scrutiny and evidence auditing",
+      "scope": "Compose methods review, skepticism, falsification and claim-evidence audit.",
+      "acceptance": [
+        "Module tests are not reported as a complete pipeline.",
+        "Shared grants, durable lifecycle, usage and artifact contracts are enforced.",
+        "The next wave starts only after this wave's acceptance gate."
+      ],
+      "depends_on": [
+        "ANX-RF-W2"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-RF-W3.1",
+      "kind": "task",
+      "title": "ANX-RF-W3.1: Freeze and implement supervised wave contracts",
+      "scope": "Compose methods review, skepticism, falsification and claim-evidence audit. Freeze exact stage interfaces and ownership before implementation.",
+      "acceptance": [
+        "Versioned schemas and source/evidence provenance are validated.",
+        "Leaf permissions and bounded concurrency remain enforced.",
+        "Research persistence is runtime-owned, not arbitrary engineering writes."
+      ],
+      "depends_on": [],
+      "parent": "ANX-RF-W3"
+    },
+    {
+      "id": "ANX-RF-W3.2",
+      "kind": "task",
+      "title": "ANX-RF-W3.2: Integrate checkpoints, cancellation and usage",
+      "scope": "Use the shared supervisor for durable stage boundaries, reservations and resumable execution.",
+      "acceptance": [
+        "No replay of already accepted external effects.",
+        "Unknown remote outcomes retain uncertainty and exposure.",
+        "Configuration pins and descendant accounting survive restart."
+      ],
+      "depends_on": [
+        "ANX-RF-W3.1"
+      ],
+      "parent": "ANX-RF-W3"
+    },
+    {
+      "id": "ANX-RF-W3.GATE",
+      "kind": "task",
+      "title": "ANX-RF-W3.GATE: Verify composed wave acceptance",
+      "scope": "Exercise the actual composed CLI/runtime path and adversarial failures before proceeding.",
+      "acceptance": [
+        "Independent review and exact-head Linux/macOS CI pass.",
+        "Mock, retrieved, unavailable and synthetic evidence remain distinct.",
+        "Any paid/live evaluation needs separate explicit authorization; docs state unsupported stages."
+      ],
+      "depends_on": [
+        "ANX-RF-W3.2"
+      ],
+      "parent": "ANX-RF-W3"
+    },
+    {
+      "id": "ANX-RF-W4",
+      "kind": "epic",
+      "title": "ANX-RF-W4: Grounded ideation and lineage",
+      "scope": "Compose evidence-backed ideation portfolios, lineage and fabrication checks.",
+      "acceptance": [
+        "Module tests are not reported as a complete pipeline.",
+        "Shared grants, durable lifecycle, usage and artifact contracts are enforced.",
+        "The next wave starts only after this wave's acceptance gate."
+      ],
+      "depends_on": [
+        "ANX-RF-W3"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-RF-W4.1",
+      "kind": "task",
+      "title": "ANX-RF-W4.1: Freeze and implement supervised wave contracts",
+      "scope": "Compose evidence-backed ideation portfolios, lineage and fabrication checks. Freeze exact stage interfaces and ownership before implementation.",
+      "acceptance": [
+        "Versioned schemas and source/evidence provenance are validated.",
+        "Leaf permissions and bounded concurrency remain enforced.",
+        "Research persistence is runtime-owned, not arbitrary engineering writes."
+      ],
+      "depends_on": [],
+      "parent": "ANX-RF-W4"
+    },
+    {
+      "id": "ANX-RF-W4.2",
+      "kind": "task",
+      "title": "ANX-RF-W4.2: Integrate checkpoints, cancellation and usage",
+      "scope": "Use the shared supervisor for durable stage boundaries, reservations and resumable execution.",
+      "acceptance": [
+        "No replay of already accepted external effects.",
+        "Unknown remote outcomes retain uncertainty and exposure.",
+        "Configuration pins and descendant accounting survive restart."
+      ],
+      "depends_on": [
+        "ANX-RF-W4.1"
+      ],
+      "parent": "ANX-RF-W4"
+    },
+    {
+      "id": "ANX-RF-W4.GATE",
+      "kind": "task",
+      "title": "ANX-RF-W4.GATE: Verify composed wave acceptance",
+      "scope": "Exercise the actual composed CLI/runtime path and adversarial failures before proceeding.",
+      "acceptance": [
+        "Independent review and exact-head Linux/macOS CI pass.",
+        "Mock, retrieved, unavailable and synthetic evidence remain distinct.",
+        "Any paid/live evaluation needs separate explicit authorization; docs state unsupported stages."
+      ],
+      "depends_on": [
+        "ANX-RF-W4.2"
+      ],
+      "parent": "ANX-RF-W4"
+    },
+    {
+      "id": "ANX-RF-W5",
+      "kind": "epic",
+      "title": "ANX-RF-W5: Director synthesis and controlled handoffs",
+      "scope": "Compose accountable director synthesis and bounded packet handoffs.",
+      "acceptance": [
+        "Module tests are not reported as a complete pipeline.",
+        "Shared grants, durable lifecycle, usage and artifact contracts are enforced.",
+        "The next wave starts only after this wave's acceptance gate."
+      ],
+      "depends_on": [
+        "ANX-RF-W4"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-RF-W5.1",
+      "kind": "task",
+      "title": "ANX-RF-W5.1: Freeze and implement supervised wave contracts",
+      "scope": "Compose accountable director synthesis and bounded packet handoffs. Freeze exact stage interfaces and ownership before implementation.",
+      "acceptance": [
+        "Versioned schemas and source/evidence provenance are validated.",
+        "Leaf permissions and bounded concurrency remain enforced.",
+        "Research persistence is runtime-owned, not arbitrary engineering writes."
+      ],
+      "depends_on": [],
+      "parent": "ANX-RF-W5"
+    },
+    {
+      "id": "ANX-RF-W5.2",
+      "kind": "task",
+      "title": "ANX-RF-W5.2: Integrate checkpoints, cancellation and usage",
+      "scope": "Use the shared supervisor for durable stage boundaries, reservations and resumable execution.",
+      "acceptance": [
+        "No replay of already accepted external effects.",
+        "Unknown remote outcomes retain uncertainty and exposure.",
+        "Configuration pins and descendant accounting survive restart."
+      ],
+      "depends_on": [
+        "ANX-RF-W5.1"
+      ],
+      "parent": "ANX-RF-W5"
+    },
+    {
+      "id": "ANX-RF-W5.GATE",
+      "kind": "task",
+      "title": "ANX-RF-W5.GATE: Verify composed wave acceptance",
+      "scope": "Exercise the actual composed CLI/runtime path and adversarial failures before proceeding.",
+      "acceptance": [
+        "Independent review and exact-head Linux/macOS CI pass.",
+        "Mock, retrieved, unavailable and synthetic evidence remain distinct.",
+        "Any paid/live evaluation needs separate explicit authorization; docs state unsupported stages."
+      ],
+      "depends_on": [
+        "ANX-RF-W5.2"
+      ],
+      "parent": "ANX-RF-W5"
+    },
+    {
+      "id": "ANX-RF-W6",
+      "kind": "epic",
+      "title": "ANX-RF-W6: Maintenance and governed adapter lifecycle",
+      "scope": "Compose maintenance/SDK/proposal workflows with controlled capability updates.",
+      "acceptance": [
+        "Module tests are not reported as a complete pipeline.",
+        "Shared grants, durable lifecycle, usage and artifact contracts are enforced.",
+        "The next wave starts only after this wave's acceptance gate."
+      ],
+      "depends_on": [
+        "ANX-RF-W5"
+      ],
+      "parent": "ANX-ROADMAP"
+    },
+    {
+      "id": "ANX-RF-W6.1",
+      "kind": "task",
+      "title": "ANX-RF-W6.1: Freeze and implement supervised wave contracts",
+      "scope": "Compose maintenance/SDK/proposal workflows with controlled capability updates. Freeze exact stage interfaces and ownership before implementation.",
+      "acceptance": [
+        "Versioned schemas and source/evidence provenance are validated.",
+        "Leaf permissions and bounded concurrency remain enforced.",
+        "Research persistence is runtime-owned, not arbitrary engineering writes."
+      ],
+      "depends_on": [],
+      "parent": "ANX-RF-W6"
+    },
+    {
+      "id": "ANX-RF-W6.2",
+      "kind": "task",
+      "title": "ANX-RF-W6.2: Integrate checkpoints, cancellation and usage",
+      "scope": "Use the shared supervisor for durable stage boundaries, reservations and resumable execution.",
+      "acceptance": [
+        "No replay of already accepted external effects.",
+        "Unknown remote outcomes retain uncertainty and exposure.",
+        "Configuration pins and descendant accounting survive restart."
+      ],
+      "depends_on": [
+        "ANX-RF-W6.1"
+      ],
+      "parent": "ANX-RF-W6"
+    },
+    {
+      "id": "ANX-RF-W6.GATE",
+      "kind": "task",
+      "title": "ANX-RF-W6.GATE: Verify composed wave acceptance",
+      "scope": "Exercise the actual composed CLI/runtime path and adversarial failures before proceeding.",
+      "acceptance": [
+        "Independent review and exact-head Linux/macOS CI pass.",
+        "Mock, retrieved, unavailable and synthetic evidence remain distinct.",
+        "Any paid/live evaluation needs separate explicit authorization; docs state unsupported stages."
+      ],
+      "depends_on": [
+        "ANX-RF-W6.2"
+      ],
+      "parent": "ANX-RF-W6"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "change": "Planning integration only; no runtime source edits or runtime tests by this merge",
+  "core_tasks": 26,
+  "core_checkboxes_preserved": 122,
+  "supplement_tasks": 8,
+  "supplement_checkboxes": 35,
+  "validation": [
+    "Local document links exist",
+    "Markdown code fences balanced",
+    "Core task numbering preserved",
+    "Original guide copied byte-for-byte"
+  ],
+  "documents": {
+    "2026-11-08-mark2-gap1-evaluation.md": "40cca7f752e9aae20d84c11cc49e9058a8ff567ec56cd1c43295c1e01f8f4361",
+    "2026-11-08-mark2-gap1-implementation.md": "14673d278f6a8f08c8083ebc4afa28960215b27da19879799898993345654a04",
+    "2026-11-08-mark2-gap1-run-prompt.md": "3ee4875c6d8788d46a41c1085da64d45c0f9a560d3eaa6665ed34299d53a2211",
+    "2026-11-08-mark2-compact-integration-supplement.md": "180194f05439221b4074bff55fd5efd10cb86f4066b96e14b24e47796c9b0b7c"
+  }
+}

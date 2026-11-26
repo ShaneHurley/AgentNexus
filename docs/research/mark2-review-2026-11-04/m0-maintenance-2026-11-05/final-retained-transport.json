@@ -1,0 +1,28 @@
+{
+  "command_argv": [
+    "mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/bin/python",
+    "-I",
+    "-B",
+    "mark 2/scripts/check_readiness_transport.py",
+    "--fixture-revision",
+    "readiness/v4",
+    "--bundle",
+    "mark 2/dist/m0-external-maintenance-20261105/candidate-2",
+    "--workspace",
+    "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/transport-workspaces",
+    "--output",
+    "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/retained-transport-report.json"
+  ],
+  "cwd": "/Users/shurley/Documents/AgentNexus",
+  "environment": {
+    "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+    "MARK2_TRANSPORT_BUNDLE": null
+  },
+  "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "started_at": "2026-11-05T19:00:51.251820+00:00",
+  "timeout_seconds": 1200,
+  "exit_code": 0,
+  "elapsed_seconds": 12.016261583077721,
+  "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-retained-transport.log"
+}

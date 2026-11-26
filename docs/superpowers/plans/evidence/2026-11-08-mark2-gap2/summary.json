@@ -1,0 +1,52 @@
+{
+  "gap": 2,
+  "title": "Automatic Continue Repair",
+  "commit_hash": "cd4d44a9e22d863e1ddae4e756f28142b6b019cd",
+  "status": "COMPLETED",
+  "resource_status": {
+    "assets": 111,
+    "resource_hash": "sha256:53df706e62c032102aaa66ad7c8cf163756e111931243e7a7a3bbf773f2c5e6b",
+    "runtime_hash": "sha256:341df5f9ff1fc85a5b539089fe9f9f79816d768fd7ca648f066c8a37cfac1a12",
+    "status": "VALID"
+  },
+  "test_counts": {
+    "offline_collected": 909,
+    "offline_selected": 870,
+    "offline_deselected": 39,
+    "offline_passed": 870,
+    "offline_failed": 0,
+    "offline_errors": 0,
+    "gap2_test_file": "tests/test_controller_continue.py",
+    "gap2_passed": 7,
+    "gap2_failed": 0
+  },
+  "files_modified": [
+    "src/mark2/runtime.py",
+    "src/mark2/controller.py",
+    "src/mark2/cli.py",
+    "src/mark2/resources/manifest.json",
+    "src/mark2/resources/runtime-integrity.json",
+    "tests/test_controller_continue.py"
+  ],
+  "verification_evidence": {
+    "reproduction_file": "docs/superpowers/plans/evidence/2026-11-08-mark2-gap2/reproduction.txt",
+    "operational_error_reproduced": true,
+    "operational_error_resolved": true,
+    "policies_normalized": [
+      "durable_active_budget",
+      "strict_execution_window"
+    ],
+    "preserved_run_config_on_restart": [
+      "execution_policy",
+      "closeout_policy",
+      "budget",
+      "verification_file"
+    ],
+    "tested_error_codes": [
+      "CHECKPOINT_NOT_FOUND",
+      "TASK_TERMINAL",
+      "STALE_TASK_REVISION",
+      "POLICY_INVALID"
+    ]
+  }
+}

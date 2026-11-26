@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-11-08T19:20:00Z",
+  "scope": "Mark 2 Gap 1 unsupported-completion defect repair and compact integration supplement S1–S8",
+  "environment": {
+    "platform": "darwin",
+    "python": "/Users/shurley/Documents/AgentNexus/.venv/bin/python",
+    "tested_package": "/Users/shurley/Documents/AgentNexus/mark2test/src/mark2/__init__.py",
+    "pytest_version": "9.1.1"
+  },
+  "runtime_integrity": {
+    "status": "VALID",
+    "resource_hash": "sha256:ceef1147747592511130dcd131a60d0245a9fcd05466a5c1a6105428ad2ef9bc",
+    "runtime_hash": "sha256:f21dc815e288763542a1fe0b2d75fe387a56780ac35fa413e757f09bf751e905",
+    "asset_count": 111,
+    "projections_check": "VALID",
+    "resources_validate": "VALID"
+  },
+  "suite_results": {
+    "full_offline_suite": {
+      "lane": "offline",
+      "collected": 902,
+      "selected": 863,
+      "excluded": 39,
+      "passed": 863,
+      "failed": 0,
+      "errors": 0,
+      "duration_seconds": 348.89
+    },
+    "s8_focused_suite": {
+      "collected": 206,
+      "selected": 204,
+      "excluded": 2,
+      "passed": 204,
+      "failed": 0,
+      "errors": 0,
+      "duration_seconds": 157.74
+    },
+    "completion_claims_suite": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "completion_cli_subprocess_suite": {
+      "collected": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "compact_controller_scenarios": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "context_admission_suite": {
+      "collected": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "codex_transport_suite": {
+      "collected": 34,
+      "passed": 34,
+      "failed": 0
+    }
+  },
+  "gap1_release_conditions": {
+    "RC1_missing_verification_preserves_task_needs_verification": "MET",
+    "RC2_unsupported_print_ok_compile_fake_stdout_denied": "MET",
+    "RC3_criteria_explicitly_mapped_qualifying_observations": "MET",
+    "RC4_no_automatic_pass_blocked_templates_reject": "MET",
+    "RC5_v2_assessment_bound_to_intent_diff_checks_per_criterion_obs": "MET",
+    "RC6_wrong_implementations_fail_corrected_pass_baseline_failures_retained": "MET",
+    "RC7_independent_review_and_uncertain_operation_fences_enforced": "MET",
+    "RC8_simulated_terminal_state_accepted_false": "MET",
+    "RC9_cli_subprocess_tested_and_source_verified": "MET"
+  },
+  "supplement_gates": {
+    "S1_semantic_context_survives_serialization_and_deduplication": "PASSED",
+    "S2_boundary_4096_fits_but_8192_overflows_blocks_before_invoke": "PASSED",
+    "S3_final_invocation_measured_and_bound_before_admission": "PASSED",
+    "S4_prepared_wire_shared_with_codex_adapter_and_stale_mutation_rejected": "PASSED",
+    "S5_reviewer_growth_forecast_surfaced_advisory_unreadable_baseline_safe": "PASSED",
+    "S6_six_demonstration_scenarios_consolidated_in_place": "PASSED",
+    "S7_output_api_compatibility_preserved_and_provider_live_certified_derived": "PASSED",
+    "S8_frozen_snapshot_revalidated_offline_suite_all_passed": "PASSED"
+  },
+  "known_limitations": {
+    "gap2": "Interruption recovery using task ID alone without explicit arguments requires gap 2 durable checkpoint discovery and config restoration.",
+    "live_lanes": "Docker and live provider lanes were not run or claimed passed; all assertions strictly reflect the offline verified test suite."
+  }
+}

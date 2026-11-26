@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/candidate-evaluation/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "candidate-evaluation/v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "expires_at": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object"
+      }
+    },
+    "provider_configs": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 2,
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "negative_control_keys": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "plan_hash",
+    "expires_at",
+    "routes",
+    "provider_configs"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "python310": {
+    "executable": "/Users/shurley/Documents/AgentNexus/.venv/bin/python",
+    "resolved": "/opt/homebrew/Cellar/python@3.10/3.10.8/Frameworks/Python.framework/Versions/3.10/bin/python3.10",
+    "sha256": "f68a006fde707f3d394d525164a6a5148c61c210df8c29d2607ff9af708d7268",
+    "version": "3.10.8 (main, Oct 13 2022, 09:48:40) [Clang 14.0.0 (clang-1400.0.29.102)]",
+    "dependencies": {
+      "pytest": "9.1.1",
+      "jsonschema": "4.26.0",
+      "setuptools": "84.0.0",
+      "wheel": "0.48.0"
+    }
+  },
+  "python312": {
+    "executable": "/private/tmp/agentnexus-m0-python312/bin/python",
+    "version": "3.12.14 (main, Aug 12 2026, 13:57:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "dependencies": {
+      "pytest": "9.1.1",
+      "jsonschema": "4.26.0",
+      "setuptools": "84.0.0",
+      "wheel": "0.48.0"
+    }
+  },
+  "docker": {
+    "server_version": "29.5.3",
+    "image": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+    "image_id": "sha256:ce9a404c2c0138e747a43e6ea022d2f7e670ed868df35d627a663ba7fb940ea9",
+    "architecture": "arm64",
+    "image_python_version": "3.12.15"
+  },
+  "host_model": {
+    "design_patch_preparation": "gpt-6.1-sol high requested",
+    "independent_review": "gpt-6.1-sol high requested",
+    "independent_alignment": "gpt-6.1-sol high requested",
+    "identity_status": "requested_only",
+    "host_usage_tokens": null,
+    "host_usage_credits": null,
+    "api_spend_authorized": false,
+    "live_candidate_inference": false
+  }
+}

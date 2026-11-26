@@ -1,0 +1,8 @@
+{
+  "schema": "project-policy/v1",
+  "deny_paths": [
+    ".git",
+    ".mark2"
+  ],
+  "allow_local_checks": false
+}

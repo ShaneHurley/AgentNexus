@@ -1,0 +1,41 @@
+{
+  "identity": {
+    "resource_hash": "sha256:a0ba6dd88625efcb8c870d14820649ce9a02213fb900f2dc09bdf3193069a2d7",
+    "runtime_hash": "sha256:542306de690a0f37b726bfed54e7db20da2d80fde1e492dbc7c15ae2344a0244",
+    "assets": 111,
+    "installation_path": "/Users/shurley/Documents/AgentNexus/mark2test",
+    "source_root": "/Users/shurley/Documents/AgentNexus/mark2test/src"
+  },
+  "no_provider_config": {
+    "execution_ready": true,
+    "offline_ready": true,
+    "live_ready": true
+  },
+  "provider_mismatch": {
+    "provider_status": "INVALID",
+    "status": "READY",
+    "execution_ready": true,
+    "blockers": [
+      "provider/model configuration mismatch"
+    ]
+  },
+  "case_normalized_policy": {
+    "canonical_policy_denies": true,
+    "discovery_files": [
+      "Private/parser.py"
+    ],
+    "restricted_file_read": true,
+    "preflight_scope_status": "READY"
+  },
+  "malformed_policy": {
+    "raised": false,
+    "files": [
+      "Private/parser.py"
+    ]
+  },
+  "advertised_scan_and_candidate_bounds": {
+    "unique_scan_files_read": 4100,
+    "returned_candidates": 32,
+    "reported_bounded": true
+  }
+}

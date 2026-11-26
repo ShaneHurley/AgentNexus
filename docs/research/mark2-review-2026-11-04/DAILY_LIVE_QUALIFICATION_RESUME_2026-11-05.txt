@@ -1,0 +1,74 @@
+Resume the daily-blocker live qualification. Do not invoke /use-master. Do not repeat the finished lifetime-contract work. Do not edit the expired October 29 route. Do not buy credits or switch to API billing.
+
+Repository: /Users/shurley/Documents/AgentNexus
+Installed candidate that stopped before inference:
+/Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/candidate-2
+Closeout:
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/daily-blocker-repair-2026-11-05/CLOSEOUT.md
+Expired witness, do not reuse:
+/Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/evidence/live-context-witness-001.json
+
+The 12 lifetime tests, offline lane, Docker lane, and contract review already passed. Candidate-2 has wheel SHA-256 031ab81165e5d383e5d3a1b2b2191c8af83738f2e601843c9b6d4c6f1db580dc. Leave that directory unchanged and build the next install beside it.
+
+TWO REMAINING BLOCKS
+
+1. Quota. At 2026-11-05T20:18:43Z the account hurl1651@kettering.edu was ChatGPT Plus, model request gpt-6.1-sol, Codex CLI 0.165.0-alpha.1.2. ordinary_usage_allowed was false. codex:primary was 100 percent and resets at 2026-11-05T23:30:01Z. codex:backend_limit was also limited. codex:secondary was 48 percent and remains available until 2026-11-11T17:22:42Z. The observation itself expired 120 seconds later. A reset timestamp does not make the old witness valid. After 23:30Z, take a new qualify-context read. Continue only when ordinary_usage_allowed is true and every quota window status is available, including backend_limit. If any window is still limited or unknown, stop and record that window. Do not infer.
+
+2. The S/low fixture cannot be authorized. planning.validate_plan sets required_independent_review only when risk is high or size is M, L, or XL. candidates.authorize requires that flag, so an S/low plan raises CANDIDATE_REVIEW. orchestration.run_serial and acceptance.accept call the reviewer only when that same flag is true. candidates.report still requires a successful code_reviewer slice. Raising the fixture to size M or risk high would qualify a different class. Production S/low tasks must keep the current lighter review rule.
+
+FIX THE CANDIDATE REVIEW GATE BEFORE ANY LIVE CALL
+
+Add one helper, for example mark2.planning.review_required(plan, body=None). It returns true when the existing size/risk rule is true, and also when body contains candidate_evaluation_ref. Do not change the production formula for plans without that reference.
+
+Use it in:
+- mark 2/src/mark2/orchestration.py run_serial, where needs_review is set
+- mark 2/src/mark2/acceptance.py, both review checks
+- mark 2/src/mark2/budgeting.py review_needed
+
+In mark 2/src/mark2/candidates.py authorize, stop treating validate_plan's production flag as the candidate gate. For every candidate plan, require pinned Docker checks and an explicit independent reviewer in the later execution path. Size S and risk low remain legal. Still reject a route that contains qualification, an evaluation longer than 7200 seconds, and a plan whose checks are not Docker.
+
+Add tests to mark 2/tests/test_qualification_lifetime.py:
+- an ordinary S/low plan still reports required_independent_review false
+- candidate-authorize accepts that S/low plan when its checks are Docker and its one route is low effort
+- the candidate task's serial path requests code_reviewer before alignment
+- acceptance of that candidate without a review is rejected
+- an M/low plan is unchanged
+- no production S/low task gains a mandatory reviewer merely by existing
+
+Run the focused lifetime, candidate, and runtime tests. Rebuild projections with mark 2/scripts/generate_projections.py. Have one read-only review of this small diff. One correction wave only.
+
+Build candidate-3 at:
+mark 2/dist/daily-blocker-repair-20261105/candidate-3
+Install its wheel into a new virtual environment. Run the new tests from that install with the checkout removed from the import path. Live commands use this launcher only.
+
+LIVE RETRY
+
+Prepare a new empty disposable fixture. Do not reuse a fixture whose authorize attempt failed. Do not point it at AgentNexus.
+
+Run qualify-context with candidate-3. This is metadata only. Save the new witness beside the old one. Proceed only if it is eligible under the rule above. The provider configuration must match the installed runtime: executable /Applications/Codex.app/Contents/Resources/codex-cli/bin/codex, the current binary hash, catalog hash, model gpt-6.1-sol, effort low, subscription billing.
+
+Then run one S/low/low evaluation:
+- implementer and code_reviewer
+- one low-effort route
+- Docker image python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+- additional API cash allowance 0
+- expires_at no more than 7200 seconds ahead
+- finish within 5400 seconds of authorize
+- at most 8 provider invocations and 80 gateway operations
+- no repair, retry, or second fixture
+- stop on quota, uncertain outcome, identity drift, or expiry
+
+Sequence: candidate-init, submit the S/low plan, candidate-authorize, authorize with execution-mode docker, execute, check, review, alignment, candidate-report.
+
+Promote only if accepted_fixture is true, both slices were tested, and there are no failed or unknown attempts. Promotion source:
+
+human: daily live resume 2026-11-05 authorizes promotion of this exact accepted S/low/low fixture only
+
+Write a promoted route under mark 2/dist/daily-blocker-repair-20261105/routes/codex-daily-s.json. Leave routes.json empty until that file exists. Then run the no-inference selector probe from the original mission: chosen for implementer and code_reviewer at S/low/low after evaluation expiry and before evidence expiry; rejected for M, XS, high risk, and the unchanged October 29 route.
+
+Skip the medium fixture unless this S promotion and selector probe pass and the fresh quota read still shows every window available. If quota is too low for a second evaluation, record Slice 8 as not started. The S result remains valid.
+
+Append the result to:
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/daily-blocker-repair-2026-11-05/LIVE_RESUME.md
+
+Include the new witness path, quota window statuses, candidate-3 hashes, whether promotion happened, and the selector result. Label it externally maintained and tested. Do not call the repository Mark 2 ACCEPTED.

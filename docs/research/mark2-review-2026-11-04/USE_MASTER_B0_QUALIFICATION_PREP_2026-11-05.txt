@@ -1,0 +1,22 @@
+/use-master
+
+Prepare B0 qualification/bootstrap for the blocked M0 mission. This is a new preparation-only mission; do not retry the expired production route or implement M0 yet.
+
+Repository: /Users/shurley/Documents/AgentNexus
+Read:
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/M0_BLOCKER_RESOLUTION_2026-11-05.md
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/MARK2_TO_MARK3_COMPLETE_MASTER_MISSION_2026-11-04.md
+
+Use the canonical agent contracts. Check the actual loaded host projection against canonical; the cited DSH use-master skill has older model policy text. Report a staged regeneration plan if needed, without hand-editing generated projections.
+
+Preserve the rejected Master output. Obtain canonical-valid plan JSON with exact permitted role identifiers, complete fields, valid dependencies, file ownership, gates and stop conditions. I allow one bounded contract-only correction if that output is invalid; no scope expansion or repeated planning loop. Do not turn Worker/Environment into role aliases or confuse host hyphenated roles with runtime underscore identifiers.
+
+Perform read-only current-state and exact retained-installation checks. Derive the actual M0 role/size/risk/effort coverage from the installed runtime, not model preferences. Identify missing transport/account-source evidence and any separate maintenance needed to package it into a new immutable candidate. Do not modify the retained executor.
+
+Prepare a concrete disposable candidate evaluation proposal, exact configuration/fixture/plan identities, finite operation/call/time limits and verification reserve. Explicitly account for the <=2-hour candidate authority and exported qualification expiry. If sufficient validity cannot cover a genuine maintenance slice after qualification, report that limitation instead of promising all M0.
+
+Preparation may produce planning artifacts only through your supported audited artifact path. If that path is unavailable, return the concrete proposal in chat rather than using native file writes.
+
+No live inference, candidate-init/task mutation, production task initialization, new qualification packaging, promotion, catalog/expiry edits, API spending, purchases or global activation are authorized in this preparation mission. Do all independent preparation, then present the exact missing approval/environment action and its scope. Candidate evaluation and evidence-backed promotion are distinct approvals.
+
+The original M0 remains R01 -> R02 -> R03 -> R10. R15's later qualification architecture remains separate from this bounded bootstrap. Do not launch repeated qualification attempts to work around an unaddressed design limitation.

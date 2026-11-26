@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/bound-review/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "bound-review/v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "operation_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "reviewer_context_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "author_contexts_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "review_packet_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "judgment_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "response_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "invocation_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "admission_request_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "installation_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "author_context_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "provider_journal_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cancellation_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "judgment_contract": {
+      "enum": [
+        "review-judgment/v1",
+        "code-review/v2"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "run_id",
+    "operation_key",
+    "reviewer_context_id",
+    "authorization_ref",
+    "author_contexts_hash",
+    "plan_hash",
+    "snapshot",
+    "review_packet_ref",
+    "judgment_ref",
+    "response_ref",
+    "invocation_ref",
+    "admission_request_ref",
+    "installation_ref",
+    "author_context_ids",
+    "provider_journal_ref",
+    "cancellation_epoch",
+    "judgment_contract"
+  ],
+  "additionalProperties": false
+}

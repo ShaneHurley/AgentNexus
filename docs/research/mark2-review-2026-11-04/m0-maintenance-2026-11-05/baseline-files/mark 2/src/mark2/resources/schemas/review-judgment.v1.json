@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "schema": {
+      "const": "review-judgment/v1"
+    },
+    "verdict": {
+      "enum": [
+        "APPROVE",
+        "REVISE",
+        "BLOCK"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "consequence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "required_fix": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "priority": {
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "resolved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "location",
+          "condition",
+          "consequence",
+          "required_fix",
+          "priority",
+          "resolved"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "verdict",
+    "findings",
+    "evidence_refs"
+  ],
+  "$id": "https://mark2.local/contracts/review-judgment/v1"
+}

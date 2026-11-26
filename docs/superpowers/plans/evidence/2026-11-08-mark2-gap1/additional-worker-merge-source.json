@@ -1,0 +1,18 @@
+{
+  "purpose": "Source inspection for merging additional worker guide; no new runtime test execution",
+  "guide_sha256": "a38576a712f570d3db49a8d0309e9cbc98c316944d98ad2b446aa074f69cd3da",
+  "files": {
+    "src/mark2/prompt_rendering.py": "bfb4ff6cf7c5c42c8c426c7d9221014c568dfb04aa987072e9a34b05baf25895",
+    "src/mark2/resources/schemas/rendered-context.v1.json": "06358d3dca7f319667f4980ab1a4857493ff75d8f3200cfe5316ae6c1c425070",
+    "src/mark2/providers/base.py": "ef79a09215f2ca7114ae2fbd44bd4b883e622baec941a4259504f7e955535f9f",
+    "src/mark2/providers/codex_subscription.py": "34444266171a69138a88ab2da1c1fb7533b5f286c3a50c5aec36ba4933c923e5",
+    "src/mark2/dispatch.py": "ab3504faa3be67af732d49f7117c62ad7db9688a18c254f1979a2edbb2b87960",
+    "src/mark2/review.py": "3e3e163fd01cd4b6ce6b4150f3516df90df7f42df87810c27a9b5e496f01014b",
+    "src/mark2/controller.py": "cc93c615efb5ab193664f22ec00ffa02d9221f3519c3b038bd7277636b778cee",
+    "src/mark2/routing.py": "6690742a009913a42a17e4e43aef5cb1e594814b6689df1dcb43d063ab62be18",
+    "src/mark2/provider_journal.py": "b65c66d2515cd44da53581e98ae6283f8ce113bc64d1bf410f3022d661c8990c",
+    "tests/test_prompt_rendering.py": "b999c8ce055a0437c0d9d49f3fc6f8d2311463eb83dacd4489cfff87c65ad52e",
+    "tests/test_context_admission.py": "db09e7a3ed78cfa279d9ba326b6c623a1cd13080e4f0225bf54a42c6de56033e",
+    "tests/test_compact_controller.py": "d3a72ae23241c4c73a194e465c3a9da7b62961fbc769bfadda9fb0556388d1b1"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "configuration": {
+    "catalog_path": "/Users/shurley/Documents/AgentNexus/mark 2/dist/m2-readiness-20261028/configuration/catalog.json",
+    "executable": "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+    "expected_catalog_sha256": "90e5564467317b431e207374132556548f8c4e734b0bccdee70b96a6d0021800",
+    "expected_executable_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+    "expected_version": "codex-cli 0.164.0-alpha.11.1",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "medium"
+  },
+  "configuration_hash": "sha256:e7f8d3cf4f5638161d0cbf99054ed9b74e9c1750d4f97c9ac8464c01eb233c30",
+  "hashes": {
+    "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+    "security_config_sha256": "8985b371828c76e1ede672f405618067fada087e41740e99498d3ef5327ef8f5",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+    "transport_hash": "sha256:e7f8d3cf4f5638161d0cbf99054ed9b74e9c1750d4f97c9ac8464c01eb233c30"
+  },
+  "limitations": [
+    "Metadata and pinned transport configuration only; no model entitlement, role qualification or accepted-task claim",
+    "Exact environment and pin only; relocation requires new context evidence"
+  ],
+  "observation": {
+    "auth": {
+      "adapter_version": "account-status/1",
+      "authentication_method": "chatgpt",
+      "billing_route": "subscription",
+      "confidence": "confirmed_method",
+      "expires_at": "2026-10-29T05:28:15.634039+00:00",
+      "observed_at": "2026-10-29T05:26:15.634039+00:00",
+      "opaque_account_id": "sha256:f7ccdc39214be22a42b2fb75cf2674c073f9ce36e2b4256a92efa8580304d0d8",
+      "opaque_workspace_id": null,
+      "provider": "codex_cli",
+      "refresh_status": "valid",
+      "schema": "auth-observation/v1"
+    },
+    "blockers": [],
+    "eligibility": "available",
+    "identity_pin": "sha256:79db1565a871462fb54e351250c9e0c4a990dddbf8d3eb2705e3849c11121dbc",
+    "model_entitlement": "not_tested",
+    "observed_at": "2026-10-29T05:26:15.634039+00:00",
+    "ordinary_usage_allowed": true,
+    "possible_recheck_at": null,
+    "project_id": "7a551ef9-a8d9-4e91-91fd-b72719bdba71",
+    "quota_windows": [
+      {
+        "duration_minutes": null,
+        "id": "account:ordinary_usage",
+        "reset_at": null,
+        "status": "available",
+        "used_percent": null
+      },
+      {
+        "duration_minutes": 300,
+        "id": "codex:primary",
+        "reset_at": "2026-10-29T08:11:41+00:00",
+        "status": "available",
+        "used_percent": 21
+      },
+      {
+        "duration_minutes": 10080,
+        "id": "codex:secondary",
+        "reset_at": "2026-11-04T15:07:22+00:00",
+        "status": "available",
+        "used_percent": 19
+      },
+      {
+        "duration_minutes": null,
+        "id": "codex:spend_control",
+        "reset_at": null,
+        "status": "available",
+        "used_percent": null
+      }
+    ],
+    "refresh_requested": false,
+    "route_pin": {
+      "billing": "subscription",
+      "effort": "medium",
+      "model": "gpt-5.6-sol",
+      "provider": "codex_cli",
+      "quota_bucket_ids": [
+        "codex"
+      ],
+      "route_id": "m2-readiness-medium",
+      "route_manifest_hash": "sha256:3ba88244a3540ff7c1c93107099e59989d333fd24bccf1644eabfc335176ae13",
+      "transport_hash": "sha256:e7f8d3cf4f5638161d0cbf99054ed9b74e9c1750d4f97c9ac8464c01eb233c30"
+    },
+    "schema": "provider-observation/v1",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b",
+    "valid_until": "2026-10-29T05:28:15.634039+00:00",
+    "workspace_identity": "unavailable"
+  },
+  "observation_ref": "sha256:348ff9000e54a8ec450b097df91d616e94369240116531a76f0f17d864e4de12",
+  "proof": {
+    "credential_contents_inspected": false,
+    "inference_forced_login_method": "chatgpt",
+    "inference_ignores_user_config": true,
+    "metadata_authentication_method": "chatgpt",
+    "metadata_billing_route": "subscription",
+    "metadata_inherits_user_config": true,
+    "raw_account_payload_retained": false,
+    "same_source_context": true
+  },
+  "recorded_at": "2026-10-29T05:26:15.691096+00:00",
+  "schema": "account-source-equivalence/v1",
+  "source": "user:01a183f3:final-frozen-config",
+  "status": "verified"
+}

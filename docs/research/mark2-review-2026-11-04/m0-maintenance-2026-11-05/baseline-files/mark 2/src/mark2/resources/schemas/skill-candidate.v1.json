@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "skill-candidate/v1"
+    },
+    "proposal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "expected_benefit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evaluation_plan": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "activation": {
+      "const": "inactive"
+    }
+  },
+  "required": [
+    "schema",
+    "proposal",
+    "provenance",
+    "expected_benefit",
+    "evaluation_plan",
+    "activation"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/skill-candidate/v1"
+}

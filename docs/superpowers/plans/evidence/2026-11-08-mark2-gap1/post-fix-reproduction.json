@@ -1,0 +1,71 @@
+{
+  "resources": {
+    "resource_hash": "sha256:ceef1147747592511130dcd131a60d0245a9fcd05466a5c1a6105428ad2ef9bc",
+    "runtime_hash": "sha256:f21dc815e288763542a1fe0b2d75fe387a56780ac35fa413e757f09bf751e905",
+    "assets": 111
+  },
+  "reproductions": {
+    "case_1_print_ok_check": {
+      "description": "Wrong text via print(\"OK\") check",
+      "make_compact_plan_error": {
+        "code": "VERIFICATION_REQUIRED",
+        "message": "Explicit verification checks and methods are required"
+      },
+      "submit_diagnostic_plan_error": {
+        "code": "VERIFICATION_REQUIRED",
+        "message": "Each criterion needs observable verification",
+        "details": {
+          "missing_criteria": [
+            "AC-01"
+          ]
+        }
+      },
+      "reached_accepted": false,
+      "confirmed_not_accepted": true,
+      "evidence": "Missing verification rejects make_compact_plan (VERIFICATION_REQUIRED); diagnostic-only check rejected at submit_plan with VERIFICATION_REQUIRED."
+    },
+    "case_2_calc_999_compile_check": {
+      "description": "Function returning 999 instead of 5 via compile-only check",
+      "make_compact_plan_error": {
+        "code": "VERIFICATION_REQUIRED",
+        "message": "Explicit verification checks and methods are required"
+      },
+      "submit_diagnostic_plan_error": {
+        "code": "VERIFICATION_REQUIRED",
+        "message": "Each criterion needs observable verification",
+        "details": {
+          "missing_criteria": [
+            "AC-01"
+          ]
+        }
+      },
+      "reached_accepted": false,
+      "confirmed_not_accepted": true,
+      "evidence": "Missing verification rejects make_compact_plan (VERIFICATION_REQUIRED); py_compile diagnostic check rejected at submit_plan with VERIFICATION_REQUIRED (missing_criteria: [AC-01])."
+    },
+    "case_3_simulated_run": {
+      "description": "Simulated controller run with auto_align=False, auto_align=True, and terminal closeout",
+      "auto_align_false": {
+        "status": "EXECUTING",
+        "stage": "AWAITING_ALIGNMENT",
+        "accepted": false,
+        "provider_live_certified": false
+      },
+      "auto_align_true": {
+        "status": "EXECUTING",
+        "stage": "AWAITING_ALIGNMENT",
+        "accepted": false,
+        "provider_live_certified": false
+      },
+      "terminal_closeout": {
+        "status": "SIMULATED",
+        "accepted": false,
+        "provider_live_certified": false,
+        "next_action": "Simulation finished; no real-task acceptance is claimed."
+      },
+      "confirmed_simulated_separate_outcome": true,
+      "confirmed_accepted_is_false": true,
+      "confirmed_live_certified_is_false": true
+    }
+  }
+}

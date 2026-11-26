@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "verification-result/v2"
+    },
+    "check_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "receipt": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "blocked",
+        "inconclusive"
+      ]
+    },
+    "method_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "check_id",
+    "snapshot",
+    "receipt",
+    "status",
+    "method_refs"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/verification-result/v2"
+}

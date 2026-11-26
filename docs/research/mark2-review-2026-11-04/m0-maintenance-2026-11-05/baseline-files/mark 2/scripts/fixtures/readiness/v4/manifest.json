@@ -1,0 +1,28 @@
+{
+  "case_count": 38,
+  "case_data_equivalence": "case_decoder.decode(encoded v4) == full parsed v2/v3 object",
+  "decoder_contract": "readiness-case-data/v1",
+  "exact_regression": "regression_conflict_missing_price",
+  "files": {
+    "ambiguities.json": "sha256:ab09020970d8a1ee2c2324fc744663919e67afff488265db67e095aa362194e1",
+    "case_decoder.py": "sha256:c17b509ec0d86f62415bf2c8548f37c3b178d0a717541f9ef5a8624ab67e2ebf",
+    "defective_readiness.py": "sha256:4451327d1d882f7daeb5d573b4b5c13051fb7e33e0a425a9d76224d7507e36da",
+    "evaluation_cases.json": "sha256:c4715676873911aac5e3faf81564ec4e5545f708468907b270e81f3ac2947d0b",
+    "oracle_test.py": "sha256:e6018f9a20e6f323c5d74717b541c77d3b6d74297bfcb115d30c209da21f1f73",
+    "reference_readiness.py": "sha256:4646e668e879ac51c2ea01720ea82d275f042c2977c5cf7f4a2338ef673d4979",
+    "reference_render.py": "sha256:40308f31f1fe1756b9c76f5214a6bfed0b21027803190d282fc1622a9d5bac04",
+    "reviewer_challenges.json": "sha256:68f78e1ef3572836b80fb74fc87c3b0fadf9146789bad2d1b0469fad3eb1c113"
+  },
+  "frozen_at": "2026-11-02",
+  "held_out": false,
+  "image": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+  "legacy_oracle": "../v1/oracle_test.py",
+  "legacy_oracle_sha256": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+  "minimum_test_count": 51,
+  "packaging": "Readable shared literal game/quote/expected/case defaults with explicit set/remove deltas; absent and null distinct",
+  "revision": "readiness/v4",
+  "semantic_revision": "readiness/v2",
+  "specification": "../v1/specification.txt",
+  "specification_sha256": "sha256:9f1f702315d0ab0607817c6957f93d4989861b6d50ff344c5965fda924959b0a",
+  "v2_case_table_sha256": "sha256:ea737902162d03408bf3687ab0fe05fe9cf264c4a1d1fe15615806ef6eeaeacc"
+}

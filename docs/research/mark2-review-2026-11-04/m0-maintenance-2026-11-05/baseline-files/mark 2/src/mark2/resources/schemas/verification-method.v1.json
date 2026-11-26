@@ -1,0 +1,137 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "verification-method/v1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "criterion_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "behavior_under_test": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "method_kind": {
+      "enum": [
+        "exact_text",
+        "behavior",
+        "invariant",
+        "denial",
+        "fault_injection",
+        "source_review",
+        "performance"
+      ]
+    },
+    "oracle_source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "user_requirement",
+            "reviewed_specification",
+            "reference_calculation",
+            "protocol_contract",
+            "trusted_behavior"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "ref",
+        "hash"
+      ],
+      "additionalProperties": false
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "fixture_or_environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "expected_observation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "counterexample_or_negative_control": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "coverage_limits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "independence_level": {
+      "enum": [
+        "requirement_based",
+        "independent_review"
+      ]
+    },
+    "snapshot_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "result_receipt_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "criterion_id",
+    "behavior_under_test",
+    "method_kind",
+    "oracle_source",
+    "required_inputs",
+    "fixture_or_environment",
+    "expected_observation",
+    "counterexample_or_negative_control",
+    "coverage_limits",
+    "independence_level",
+    "snapshot_ref",
+    "result_receipt_refs"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/verification-method/v1"
+}

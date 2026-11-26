@@ -1,0 +1,146 @@
+[
+  {
+    "path": ".github/workflows/mark2.yml",
+    "after": "c23e2adef114e9f1724ab5437ce55004d1b738d0d157cb6e1e4bce12dd906ffb"
+  },
+  {
+    "path": "mark 2/docs/troubleshooting.md",
+    "after": "7774276f1408fa5faef63d1c4873d7429c44ce36f0310720f7493b7ac270b207"
+  },
+  {
+    "path": "mark 2/pyproject.toml",
+    "after": "98408133d74515f8d8957bcbd10fe4e80856916cb62cc9ea8fbbef0a593117c3"
+  },
+  {
+    "path": "mark 2/src/mark2/acceptance.py",
+    "after": "72f666f81f7bf8e20cec2aba164dc8130eacb26e9e2303baef85b0ba56e9a40a"
+  },
+  {
+    "path": "mark 2/src/mark2/budgeting.py",
+    "after": "daf7f5c6f52b5e7bd862dccca715419654c181162edeb4669886eadbb6432091"
+  },
+  {
+    "path": "mark 2/src/mark2/cli.py",
+    "after": "62802d12a8b39e21904ef164c7ceb8ff1dea0579cb44ffcf1a21a93bc428e9d8"
+  },
+  {
+    "path": "mark 2/src/mark2/diagnostics.py",
+    "after": "aa8de33f095945fb2a283d46c2a5d5d4fb548c3adf1c5ef386d087f6356af459"
+  },
+  {
+    "path": "mark 2/src/mark2/dispatch.py",
+    "after": "25f1a5bdd9ae1a73476e037d0f7790791a83f502ee07ee4a5ed26a174ae5ca97"
+  },
+  {
+    "path": "mark 2/src/mark2/provider_journal.py",
+    "after": "b65c66d2515cd44da53581e98ae6283f8ce113bc64d1bf410f3022d661c8990c"
+  },
+  {
+    "path": "mark 2/src/mark2/provider_outcomes.py",
+    "after": "3c58f6af42580e26c89921fb8dc799379aa38fd6a72e8097746a5f33f7f98a39"
+  },
+  {
+    "path": "mark 2/src/mark2/providers/base.py",
+    "after": "29096afa33486d5d9b945cf41f036bc766ce27ab09e8254e5e717fd3bc66bcd0"
+  },
+  {
+    "path": "mark 2/src/mark2/providers/codex_subscription.py",
+    "after": "35ce9d1ee5104955f47f113527142c247c2402bf64c6c09f7eb3b1bb781a28eb"
+  },
+  {
+    "path": "mark 2/src/mark2/resources/manifest.json",
+    "after": "6fa98393d99785e9689a6aa84dbdfe2519e98df2157d48ac9eb55168ca040b2f"
+  },
+  {
+    "path": "mark 2/src/mark2/resources/runtime-integrity.json",
+    "after": "c77f92e63419b2414717652429a2487619beff2331f85186271984b59accc3bc"
+  },
+  {
+    "path": "mark 2/src/mark2/resources/schemas/actionable-status.v1.json",
+    "after": "4e25857a32734974bbdfecc4c677e167b3f99ff43727b95eed8d91c42504bc31"
+  },
+  {
+    "path": "mark 2/src/mark2/resources/schemas/usage-observation.v1.json",
+    "after": "9737d1304b92495adece85665ab0a8ae69b4183f55cf387afef1058298d30de4"
+  },
+  {
+    "path": "mark 2/src/mark2/routing.py",
+    "after": "335aaf599bdc5152ecd6845e55fc2586abcbc7d210c81383e12e2ff5c686364d"
+  },
+  {
+    "path": "mark 2/src/mark2/telemetry.py",
+    "after": "cf8fd4cc3d2184e2f6f4e14248175f44fe4a0973ddcd55898ef528d765ef6a09"
+  },
+  {
+    "path": "mark 2/src/mark2/usage.py",
+    "after": "f10339daebf74dc85ff0f0813f87f488b03be35d15844ca6912dd9c0277e1ffb"
+  },
+  {
+    "path": "mark 2/tests/conftest.py",
+    "after": "6caa841f861f66ce6956247c4fc7ac7bf99f380da601110c630274c258676420"
+  },
+  {
+    "path": "mark 2/tests/test_actionable_status.py",
+    "after": "306127e94f8f979f904811fbfe658167d4352a876c48f0f07360a8fecf8e70a4"
+  },
+  {
+    "path": "mark 2/tests/test_candidates.py",
+    "after": "61e77331d4dbd8fb98b17a2ebafba59fa25050577e671e5b8af1dc5884ee6841"
+  },
+  {
+    "path": "mark 2/tests/test_codex_transport.py",
+    "after": "6f848dc3a1d8c54fd116a50ff7c8257051cc0af511c8fe5c2864341eca39a989"
+  },
+  {
+    "path": "mark 2/tests/test_docker_acceptance.py",
+    "after": "1a5631f1436b977a7fc20d88d2f0345442c5add037f4ecbb550960f2dd5b27e0"
+  },
+  {
+    "path": "mark 2/tests/test_probes.py",
+    "after": "4ad5689cc972c4cc433879c2efe9fb555f005197fbf5de98260d7bd50df0996f"
+  },
+  {
+    "path": "mark 2/tests/test_readiness_fixture_v2.py",
+    "after": "f7801887d38db676ca9418174f42fb910922deb675c42a7596652ce727901a64"
+  },
+  {
+    "path": "mark 2/tests/test_readiness_fixture_v3.py",
+    "after": "2117aef5923535ad46faf72b5b126f5089030533ac2f2bb525d4433f09d66467"
+  },
+  {
+    "path": "mark 2/tests/test_readiness_fixture_v4.py",
+    "after": "7f99dd96242d7b7fadcb1abd1a2b64f62f47f2cc374f00ee019032e0454d8c25"
+  },
+  {
+    "path": "mark 2/tests/test_review_provenance.py",
+    "after": "e33847c903e6345b1cad7cffad6ca6dc291bc4577e9f9e419611826805488e60"
+  },
+  {
+    "path": "mark 2/tests/test_risk_classification.py",
+    "after": "477dc4bb2d55365231b504bae2ec3acd4e4b3ab55c70b023f5c66a88f9d02cbc"
+  },
+  {
+    "path": "mark 2/tests/test_selected_evidence_propagation.py",
+    "after": "c1dfd754021db37eeec114288429ca5591bb32588cc2da320d1565aa275c92db"
+  },
+  {
+    "path": "mark 2/tests/test_selected_propagation.py",
+    "after": "1f7d1d3ebc71f7398ec4572b6c00950bc09a2d30042d98cf1058686499d97d7e"
+  },
+  {
+    "path": "mark 2/tests/test_submission_provenance.py",
+    "after": "17cacc0dd8307159169eda6503217b3ae7ee8964ef88abb8340cfa6c9c2ef8c7"
+  },
+  {
+    "path": "mark 2/tests/test_test_lanes.py",
+    "after": "96d33f99baec039a9ecef3497feeb87d568c60897854fda23c1ebb98f56c36d2"
+  },
+  {
+    "path": "mark 2/tests/test_usage_accounting.py",
+    "after": "791949660ed8a19b78fd93bebb673ddf1906d87187b81a09af36ffbe50d2d1d9"
+  },
+  {
+    "path": "mark 2/tests/test_verification_handoff.py",
+    "after": "fefdb3f096c13de53eaf660a77c93bd84ffaf9297e9e0be324137fe59e54cfee"
+  }
+]

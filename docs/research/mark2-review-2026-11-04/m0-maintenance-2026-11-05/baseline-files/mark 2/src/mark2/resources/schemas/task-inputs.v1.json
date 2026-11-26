@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/task-inputs/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "task-inputs/v1"
+    },
+    "mode": {
+      "const": "selected_exact_paths"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "root_binding_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "original_request_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "steering_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "resource_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "project_policy_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "capture_generation": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "captured_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "previous_manifest_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "input_selection_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "baseline_observations_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "input_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "outside_paths": {
+      "const": "unobserved_and_not_gateway_accessible"
+    }
+  },
+  "required": [
+    "schema",
+    "mode",
+    "project_id",
+    "task_id",
+    "root_binding_hash",
+    "original_request_hash",
+    "steering_version",
+    "resource_hash",
+    "project_policy_hash",
+    "capture_generation",
+    "captured_at",
+    "previous_manifest_ref",
+    "input_selection_ref",
+    "baseline_observations_ref",
+    "input_count",
+    "outside_paths"
+  ],
+  "additionalProperties": false
+}

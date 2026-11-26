@@ -1,0 +1,334 @@
+Implement the two daily-use blockers as ordinary Codex repository maintenance, then test them. Do not invoke /use-master. If this chat is running as the restricted use-master role, stop and say that a normal Codex coding chat is required. Do not set IDE_BRIDGE_ACTIVE, edit hooks, or bypass a role restriction.
+
+Repository: /Users/shurley/Documents/AgentNexus
+Mark 2 root: /Users/shurley/Documents/AgentNexus/mark 2
+Runtime root: /Users/shurley/Documents/AgentNexus/mark 2/src/mark2
+
+This message is the authority for this maintenance. It replaces the earlier stop that treated an expired route as a reason not to edit source. The expired route is the defect. Repair it in source and tests first. Spend subscription inference only after those tests pass, and only inside the live section below.
+
+Read before editing:
+- /Users/shurley/Documents/AgentNexus/AGENTS.md
+- /Users/shurley/Documents/AgentNexus/mark 2/src/mark2/candidates.py
+- /Users/shurley/Documents/AgentNexus/mark 2/src/mark2/routing.py
+- /Users/shurley/Documents/AgentNexus/mark 2/src/mark2/dispatch.py
+- /Users/shurley/Documents/AgentNexus/mark 2/src/mark2/cli.py
+- /Users/shurley/Documents/AgentNexus/mark 2/src/mark2/resources/schemas/candidate-evaluation.v1.json
+- /Users/shurley/Documents/AgentNexus/mark 2/tests/test_candidates.py
+- /Users/shurley/Documents/AgentNexus/mark 2/docs/candidate-qualification.md
+- /Users/shurley/Documents/AgentNexus/mark 2/handoff/qualification/codex-0.164-route.json
+- /Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/CLOSEOUT.md
+- /Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/QUALIFICATION_PROPOSAL.md
+
+Verify the current functions before changing them. The line-level facts below were true on November 5, 2026, after the external M0 maintenance. If the source differs, follow the current source and record the difference.
+
+BLOCKER A — qualification dies with the two-hour evaluation
+
+candidates.authorize requires candidate-evaluation/v1 expires_at to be timezone-aware and no more than 7200 seconds ahead. That check is correct and stays.
+candidates.frozen rejects dispatch after that timestamp with CANDIDATE_EXPIRED. That check is correct and stays.
+candidates.report, when called with a promotion source, copies value["expires_at"] into qualification.expires_at.
+routing.select_route then treats qualification.expires_at as production eligibility. An exported route therefore becomes ineligible at the same instant the evaluation permission ends.
+Account observations are a third clock. providers/account_status.py sets auth-observation/v1 expires_at to observed_at plus 120 seconds. Do not lengthen that observation.
+
+BLOCKER B — no usable live route
+
+mark 2/handoff/qualification/codex-0.164-route.json is the retained production route. It is gpt-5.6-sol, effort low, role implementer, size S, risk low, expires_at 2026-10-29T18:00:00+00:00. select_route rejects it as expired. It has no code_reviewer coverage.
+The M0 candidate at mark 2/dist/m0-external-maintenance-20261105/candidate-2 is externally tested. It has no live qualification export and is not selected for new tasks.
+A successful report export does not install a route into a project. Production dispatch receives routes from the caller-supplied routes file. Selecting an installation is a separate upgrade of a project binding. Historical task installation pins stay on their original installations.
+
+WHAT THIS MISSION FIXES
+
+1. Split evaluation permission from qualification-evidence validity.
+2. Prove the split with deterministic tests, including the historical expired route.
+3. Build a new side-by-side candidate.
+4. Run one bounded live subscription evaluation for the daily small-fix class.
+5. Promote that class only if the live evidence passes.
+6. Prove the exported route is selectable after the evaluation window has expired and is rejected when the evidence window, pins, or revocation say so.
+7. If, and only if, that promotion succeeded, run one second bounded live evaluation for medium, low-risk work.
+
+WHAT THIS MISSION DOES NOT DO
+
+Do not edit, rewrite, or redate mark 2/handoff/qualification/codex-0.164-route.json or any other historical qualification file.
+Do not treat a source string, a copied timestamp, or a test double as live qualification.
+Do not start an AgentNexus production task, initialize its repository task store, or upgrade its installation.
+Do not implement M1: R06, R07, R08, R09, the controller, adaptive routing, or a Mark 3 rename.
+Do not add API billing, credit purchase, a second paid provider, or a local model server.
+Do not weaken risk classification, usage accounting, status diagnostics, plan approval, Docker checks, or independent review.
+Do not merge untested sizes or roles into an exported route.
+
+FROZEN POLICY
+
+Evaluation permission remains at most 7200 seconds, set only by candidate-evaluation/v1 expires_at, checked by authorize and frozen. No command, test hook, or promotion path may extend it.
+
+Qualification evidence validity is a new field, evidence_expires_at, created only inside candidates.report during a successful promotion. The operator sets this policy now:
+
+EVIDENCE_TTL_SECONDS = 604800
+
+evidence_expires_at = promotion_time + 604800 seconds, timezone-aware UTC. Promotion time is the clock used by report at the promotion call. It is not the evaluation expires_at. The candidate JSON cannot supply this value. There is no CLI flag to choose a longer lifetime.
+
+Legacy qualification objects that contain expires_at and do not contain schema qualification-evidence/v1 keep today's selector behavior. The October 29 route therefore stays expired.
+
+New qualification objects use schema qualification-evidence/v1. select_route uses evidence_expires_at for those objects and ignores expires_at for eligibility. Keep expires_at on the exported object as evaluation_expires_at so the audit trail still shows the short evaluation window.
+
+These clocks stay distinct:
+
+- evaluation permission: <= 7200 seconds, blocks candidate dispatch and promotion after expiry
+- qualification evidence: 604800 seconds from successful promotion, blocks production selection after expiry
+- auth observation: existing 120-second observation lifetime, unchanged
+- task authorization and leases: unchanged
+- active-task installation pins: unchanged
+
+A future evidence_expires_at does not make a route eligible when any required pin differs, critical_failures is not 0, or revoked is true. There is no renewal function.
+
+MODEL AND ROLE ASSIGNMENT
+
+Use an available host Sol model for the contract change, integration, and independent review. Use Luna only for a bounded search or for encoding a test whose expected inputs and assertions are already frozen. Deterministic commands do inventories, hashes, schema checks, and pytest. Astra is not required.
+
+The live route under test is the provider route being qualified. Preferred requested model is gpt-6.1-sol at the effort the fixture actually requires. Host availability does not qualify it. If the current account cannot use that model, record the entitled low-effort Sol model that the supported metadata read reports, label identity requested_only unless the provider confirms it, and qualify that exact model. Do not substitute a mock provider for the live section. Do not qualify Astra, Terra, or a high-effort reviewer in this mission.
+
+EXECUTION ORDER
+
+Work serially. One writer. After each slice, run the focused tests named for that slice before editing the next slice. Preserve the dirty checkout. Record hashes of these paths before the first write and confirm they are unchanged at the end:
+
+- mark 2/handoff/qualification/codex-0.164-route.json
+- mark 2/dist/implementation-provenance-repair-20261102/final-verified/
+- mark 2/dist/m0-external-maintenance-20261105/candidate-2/
+- every existing state.sqlite3 under the repository
+
+Do not git reset, stash, or commit.
+
+SLICE 1 — QUALIFICATION EVIDENCE CONTRACT
+
+Edit mark 2/src/mark2/candidates.py report().
+
+In the promotion branch, stop copying value["expires_at"] into the field that production selection will trust. For each tested route, build qualification with this exact meaning:
+
+- schema: qualification-evidence/v1
+- roles, sizes, risks: only the slices actually tested for that route, same derivation as today
+- evaluation_expires_at: the candidate value expires_at, unchanged
+- evidence_issued_at: current timezone-aware UTC timestamp
+- evidence_expires_at: evidence_issued_at plus 604800 seconds
+- critical_failures: 0
+- revoked: false
+- candidate_evidence_ref and authority_source: keep the current promotion evidence
+- runtime_hash: current runtime hash from the existing installation/resource identity already used by this runtime
+- resource_hash: resource_hash()
+- configuration_hash: digest of the frozen provider configuration for that route
+- transport_hash: the existing transport pin for that configuration when the provider API exposes it; if the offline promotion test has no transport pin, record null and require select_route to treat null as "not a live pin" while dispatch against a real provider rejects null
+- model and efforts: copied from the tested route, not widened
+
+Add a clock seam used only by report, defaulting to datetime.now(timezone.utc). Tests may replace it. Do not accept a caller-supplied expiry. Do not add a CLI argument for it.
+
+Promotion still requires the existing success, source, and no-failed-attempt checks. An expired evaluation still cannot reach promotion: frozen() is called with allow_expired only when source is None. Keep that. A report without source remains ineligible and must not mint evidence_expires_at.
+
+Add mark 2/src/mark2/resources/schemas/qualification-evidence.v1.json. Required fields are the fields above. additionalProperties false. Validate the object in report() before returning a promoted route. Keep candidate-evaluation.v1 unchanged, including its two-hour field. authorize() must still reject expires_at more than 7200 seconds ahead and must still reject a route that already contains qualification.
+
+Regenerate projections with mark 2/scripts/generate_projections.py. Do not hand-edit generated manifests.
+
+SLICE 2 — PRODUCTION SELECTION
+
+Edit routing.select_route.
+
+If qualification.schema is qualification-evidence/v1:
+
+- invalid or missing schema fields produce reason invalid_qualification
+- revoked is true, or critical_failures is not 0, produces expired_or_failed_qualification
+- evidence_expires_at <= observed_at produces expired_or_failed_qualification
+- evaluation_expires_at is not consulted
+- resource_hash must equal the current resource_hash(); a mismatch produces qualification_pin
+- do not call a provider
+
+If qualification has no qualification-evidence/v1 schema:
+
+- keep the current expires_at, role, size, risk, effort, billing, and critical_failures behavior exactly
+
+Add the pin check at the production dispatch boundary in dispatch._invoke_role, after the existing route-id and model/effort checks and beside require_provider. When the chosen route has qualification.schema qualification-evidence/v1 and the task is not a candidate evaluation:
+
+- digest(provider.configuration()) must equal qualification.configuration_hash
+- provider model and reasoning effort must equal the route
+- resource_hash() must equal qualification.resource_hash
+- if qualification.transport_hash is not null, it must equal the provider transport pin
+- failure code QUALIFICATION_PIN_MISMATCH
+- this check performs no inference and does not change leases or invocation state
+
+Candidate tasks keep candidates.select and candidates.frozen. Do not let a long evidence_expires_at authorize candidate dispatch after evaluation expiry.
+
+SLICE 3 — DOCUMENTATION
+
+Update mark 2/docs/candidate-qualification.md where it says the export expires with the bounded candidate authority. State the two clocks, the 604800-second evidence TTL, the legacy expires_at behavior, and that one fixture qualifies only its tested role, size, risk, and effort. State that auth observations remain 120 seconds. Do not document a command that extends either clock.
+
+SLICE 4 — DETERMINISTIC TESTS
+
+Add mark 2/tests/test_qualification_lifetime.py. Use the existing candidate_task helper pattern in test_candidates.py. Simulated providers remain offline evidence. Every test that freezes time must pass observed_at or the report clock seam. No test sleeps for hours.
+
+Required cases:
+
+1. test_authorize_still_rejects_evaluation_beyond_two_hours
+   expires_at = now + 7201 seconds. authorize raises CANDIDATE_EXPIRY. Task row unchanged.
+
+2. test_authorize_still_rejects_expired_evaluation
+   expires_at in the past. Same code and unchanged task. Existing parametrized case in test_candidates.py must keep passing.
+
+3. test_evaluation_expiry_still_blocks_candidate_dispatch
+   Authorize a one-hour evaluation, move the report/frozen clock past expires_at, and assert frozen or select_task_route raises CANDIDATE_EXPIRED. No evidence_expires_at exists on that candidate.
+
+4. test_promotion_evidence_outlives_evaluation_window
+   Complete the existing simulated accept path used by test_candidates.py. Promote with an explicit source. Assert production_eligible is true. Assert evaluation_expires_at equals the candidate expires_at. Assert evidence_expires_at equals evidence_issued_at plus 604800 seconds. Assert evidence_expires_at is later than evaluation_expires_at. Assert schema is qualification-evidence/v1 and revoked is false.
+
+5. test_promoted_route_selects_after_evaluation_expiry
+   Using that exported route, call select_route with observed_at one second after evaluation_expires_at and one second before evidence_expires_at, for the exact tested role, size, risk, and effort. Assert the route is chosen. Repeat one second before evaluation_expires_at and assert it is also chosen. Candidate dispatch at those later times must still be impossible.
+
+6. test_promoted_route_rejects_after_evidence_expiry
+   observed_at at evidence_expires_at and one second later. select_route raises NO_QUALIFIED_ROUTE and the excluded reason is expired_or_failed_qualification.
+
+7. test_legacy_october_route_stays_expired
+   Build the selector input from the exact qualification in mark 2/handoff/qualification/codex-0.164-route.json: model gpt-5.6-sol, effort low, role implementer, size S, risk low, expires_at 2026-10-29T18:00:00+00:00, no qualification-evidence schema. select_route at 2026-11-05 raises NO_QUALIFIED_ROUTE. The test reads the file only to compare bytes before and after the test; it must not write the file. Also assert a code_reviewer request against that same route is unqualified.
+
+8. test_pin_mismatch_and_revocation_beat_a_future_evidence_date
+   Resource hash mismatch, configuration hash mismatch at the dispatch boundary, revoked true, and critical_failures 1 each reject the route while evidence_expires_at is still in the future. Assert no invocation row is created by the pin failure.
+
+9. test_candidate_json_cannot_supply_evidence_expiry
+   Adding evidence_expires_at or qualification to the candidate proposal fails authorize. A long expires_at is not reinterpreted as evidence lifetime.
+
+10. test_account_observation_lifetime_remains_120_seconds
+    Existing account-status observation expiry stays 120 seconds. Do not import the 604800-second constant into that observation.
+
+11. test_restart_uses_persisted_evidence
+    Write the promoted route through the normal artifact/report result, reload it from the store, and select it with an injected clock. Eligibility follows the persisted timestamps, not an in-memory cache.
+
+12. test_untested_size_role_and_risk_are_not_added
+    An S/low promotion does not select for XS, M, high risk, documenter, or medium effort.
+
+Keep the current test_candidates.py promotion assertions that implementer and code_reviewer coverage follow the tested slices. Update them only where they would otherwise require the old copied expires_at.
+
+Run:
+
+.venv/bin/python -m pytest -q mark\ 2/tests/test_qualification_lifetime.py mark\ 2/tests/test_candidates.py mark\ 2/tests/test_runtime.py
+
+Then run the offline lane:
+
+.venv/bin/python -m pytest -q --lane offline mark\ 2/tests
+
+If Docker and the digest-pinned image python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 are available, run --lane docker as well. A missing image is a blocked lane, not a pass. Do not start the live provider lane here.
+
+SLICE 5 — REVIEW THE CONTRACT DIFF
+
+Before any live call, have a separate read-only Sol review of the actual diff. The reviewer checks that evaluation authority is still capped at 7200 seconds, legacy routes still expire on expires_at, new evidence cannot be caller-supplied, pin failure does not invoke the provider, and the historical route file is untouched. Apply one correction wave if the reviewer names a defect in this slice. Re-run the focused tests. Do not open a second review cycle.
+
+SLICE 6 — INSTALL THE CANDIDATE
+
+Build a new internal candidate beside the retained installations:
+
+mark 2/dist/daily-blocker-repair-20261105/candidate-1/
+
+Use mark 2/scripts/build_release.py --internal. Install that wheel into a new virtual environment under that directory. Do not modify final-verified or candidate-2. Run the new lifetime tests from the installed package, with the source checkout removed from the import path. Record wheel, runtime, and resource hashes. If source changes after this build, build candidate-2 and discard the stale install for live use.
+
+SLICE 7 — LIVE QUALIFICATION FOR THE SMALL DAILY CLASS
+
+This is the only inference authorized by this message before the optional medium evaluation.
+
+Daily class to qualify:
+
+- size S
+- risk low
+- uncertainty low
+- roles actually consumed: implementer and code_reviewer
+- effort: low for both, because effort_for uses low for a non-high-risk implementer and the route effort_intent is low for size S
+- one route, because both roles require the same effort and candidate coverage allows exactly one route per effort
+- subscription billing, additional API cash allowance 0
+- context ceiling at most 40000 estimated tokens
+- Docker checks with the existing digest-pinned image
+
+The fixture is a new empty disposable Python project created with candidate-init. Do not point it at AgentNexus or at an existing task store. The task is one small bugfix with a protected oracle and one deliberate failing baseline check if the current negative-control contract requires it. Freeze the oracle before execution. The implementer must not be able to edit the protected expected result.
+
+Prepare every input before candidate-authorize. That command starts the 7200-second evaluation clock. The live attempt must finish inside 5400 seconds of that clock. Limits for this attempt:
+
+- one fixture
+- one evaluation attempt
+- no automatic repair or retry
+- at most 8 provider invocations
+- at most 80 gateway operations, with at least 20 reserved for checks, review, alignment, and closeout
+- stop on uncertain provider outcome, quota ambiguity, identity drift, expiry, invalid authority, or budget exhaustion
+- preserve failed attempts; do not delete them to obtain a clean report
+
+Before authorize, run qualify-context with the installed candidate launcher. It is metadata only. Package a new context witness if the current Codex binary, catalog path, model, or account source differs from the packaged codex-0.164 witness. Do not copy the old witness forward. If sign-in is required, stop once and ask for the supported ChatGPT sign-in. Do not request an API key.
+
+Then use the installed launcher, not the editable checkout:
+
+- candidate-init on the empty fixture
+- submit the frozen plan
+- candidate-authorize with expires_at inside two hours and no qualification field
+- authorize with execution-mode docker
+- execute, check, review, and alignment through the supported commands
+- candidate-report
+
+Promote with candidate-promote only when report shows accepted_fixture true, every frozen slice tested, no failed or unknown attempts, and no unexpected failed checks. The promotion source for this message is:
+
+human: daily-blocker mission 2026-11-05 authorizes promotion of this exact accepted S/low/low fixture only
+
+If the report is not acceptable, do not promote, do not start the medium fixture, and write the retained evidence plus the exact blocker.
+
+After a successful promotion, run a no-inference selector probe against the exported route JSON:
+
+- chosen for implementer, S, low, low, inside the evidence window and after the evaluation timestamp
+- chosen for code_reviewer, S, low, low, on that same route
+- rejected for M, XS, high risk, medium effort, and documenter
+- rejected at evidence_expires_at
+- rejected when the resource hash is altered in a temporary copy
+- the original handoff route file still hashes the same and still rejects
+
+Do not launch a second live task to prove the selector.
+
+SLICE 8 — OPTIONAL MEDIUM CLASS
+
+Start this only after Slice 7 promotion and its selector probe have passed, and only if the same subscription allowance is still available. This qualifies contained low-risk medium work. It does not extend the S route.
+
+Class:
+
+- size M
+- risk low
+- implementer effort low
+- code_reviewer effort medium, because effort_intent is medium for size M
+- exactly two routes, low and medium, both the same requested Sol model family, each pinned to its own effort
+- same cash, time, invocation, and no-retry limits as Slice 7
+- a second empty disposable fixture
+
+Do not reuse the S fixture or its candidate authority. Promote only if that separate report is accepted. Its low route must qualify size M implementer only. Its medium route must qualify size M code_reviewer only. Neither route gains size S or high risk by editing the JSON.
+
+If Slice 8 is skipped or fails, Slice 7 remains valid for its exact S/low/low coverage. Record the skip or failure. Do not delete Slice 7.
+
+SLICE 9 — WHERE THE ROUTE MAY BE SELECTED
+
+Write the exported route files under:
+
+mark 2/dist/daily-blocker-repair-20261105/routes/
+
+Do not replace the historical handoff route.
+
+Create one new empty pilot project outside the AgentNexus repository, for example under /tmp, with the installed candidate. If upgrade is the supported way to bind a new installation, run upgrade preview and apply only on that new pilot project. Do not upgrade /Users/shurley/Documents/AgentNexus. Prove with installation and a no-inference route selection that a new S/low task on the pilot project can see the exported route. Stop before provider dispatch on that pilot task unless Slice 7 already consumed the only authorized attempt. The pilot check is a selector and installation check, not another model call.
+
+ACCEPTANCE
+
+The mission is complete only when all of these are true:
+
+- authorize rejects an evaluation longer than 7200 seconds
+- candidate dispatch still fails after evaluation expiry
+- a promoted qualification-evidence/v1 route remains selectable after evaluation expiry and fails at evidence_expires_at
+- the October 29 route file is byte-identical and still rejected
+- pin mismatch and revocation reject a route whose evidence date is still in the future
+- auth observation expiry is still 120 seconds
+- offline tests for the new file and candidate file pass, and the offline lane has zero failures
+- the installed candidate, not the checkout, produced the live report
+- live identity, usage, and unknown fields are reported without invented token totals
+- any promoted route covers only tested role, size, risk, and effort
+- final-verified, candidate-2, and historical databases are unchanged
+- no AgentNexus production task was started
+
+CLOSEOUT
+
+Write the report to:
+
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/daily-blocker-repair-2026-11-05/CLOSEOUT.md
+
+Include exact files and functions, the frozen TTL, source and package hashes, commands, pass and fail counts, the live report paths, promotion decision, selector probe results, unchanged historical route hash, and every class that remains NO_QUALIFIED_ROUTE. Those remaining classes include at least high risk, L, XL, XS unless explicitly tested, and any medium coverage that was not promoted.
+
+Label the result externally maintained and tested. Call a route live-qualified only for the slice whose candidate report was accepted and promoted. Do not call the repository Mark 2 ACCEPTED. Do not begin M1.

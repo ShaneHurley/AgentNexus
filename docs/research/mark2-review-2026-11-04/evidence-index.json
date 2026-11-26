@@ -1,0 +1,296 @@
+{
+  "assessment_date": "2026-11-04",
+  "repository": "/Users/shurley/Documents/AgentNexus",
+  "scope": "Read-only implementation investigation plus newly authored reports; no runtime-source edits or live-provider qualification.",
+  "user_sources": [
+    {
+      "id": "U01",
+      "path": "/Users/shurley/Downloads/AgentNexus_Adversarial_Research_and_Optimization_2026-11-03 (1).md",
+      "bytes": 46821,
+      "lines": 308,
+      "sha256": "aa6613e844435611a81d41f9f70c2f769a2ad605ca9e695e51072009bed9054d",
+      "coverage": "substantive full-document review",
+      "role_in_assessment": "Retrospective redesign synthesis; distinguishes claims from independent evidence.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U02",
+      "path": "/Users/shurley/.codex/attachments/ca3e411d-fc15-4268-b3e3-5ef5a047e33e/Pasted text.txt",
+      "bytes": 1006904,
+      "lines": 11157,
+      "sha256": "24098f58dc08c04fe3b23026dfdd352a505fa3baf61754b9abf45ac6e94b1c88",
+      "coverage": "heading/failure/status scan plus targeted chronology and closeout windows",
+      "role_in_assessment": "Selected-input and provenance repair history; fixture revisions; late verification.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U03",
+      "path": "/Users/shurley/.codex/attachments/b1021678-ee62-45a8-b1f8-c06e21590f53/Pasted text.txt",
+      "bytes": 775496,
+      "lines": 9597,
+      "sha256": "8a8589585051896d8785ee47e6b2de5af0c225b1d7a1d7cfa47f32b8e27bae1b",
+      "coverage": "heading/failure/status scan plus targeted chronology and closeout windows",
+      "role_in_assessment": "Completion attempt and implementation/qualification trajectory.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U04",
+      "path": "/Users/shurley/.codex/attachments/49c55900-7c33-4e8e-9460-eb3534a91c05/Pasted text.txt",
+      "bytes": 27976,
+      "lines": 465,
+      "sha256": "0a0bdebdc9077b87ce213306ad0142b56712aa841c81c513380889b656aea22b",
+      "coverage": "substantive section review",
+      "role_in_assessment": "Adversarial semantic failures, context, repair and stale snapshot findings.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U05",
+      "path": "/Users/shurley/.codex/attachments/6677c072-1b29-40e6-ba74-ffd0df73ae73/Pasted text.txt",
+      "bytes": 17767,
+      "lines": 321,
+      "sha256": "6bf13f4689ec3c022e4918a78b7295cc053784f6a1936fcef45aa98c641923ae",
+      "coverage": "substantive section review",
+      "role_in_assessment": "November research/optimization review; hypotheses rather than measured savings.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U06",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/README.md",
+      "bytes": 7477,
+      "lines": 153,
+      "sha256": "54f20e2ba646faed36e43745b9b9baf8541a3ba4de3dc0ca6b5f229b7b472958",
+      "coverage": "full-document review",
+      "role_in_assessment": "Documentation authority hierarchy and navigation.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U07",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/QUICKSTART_MAC.md",
+      "bytes": 1293,
+      "lines": 49,
+      "sha256": "33cc7432562d76a46db116abcfd192116b06761b180b631217788fb58773654b",
+      "coverage": "full-document review",
+      "role_in_assessment": "Legacy environment/setup instructions, not successful-run evidence.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U08",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/nexus-stability.md",
+      "bytes": 5130,
+      "lines": 90,
+      "sha256": "d25f0d3908bc9b8e68eeec8cb267f4d128aab2d7eb24fa3f14fc1f68ca06efe8",
+      "coverage": "full-document review",
+      "role_in_assessment": "Legacy no-write failure, known token count, unresolved reservation and later fixes.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U09",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/agent_orchestration_research_brief.md",
+      "bytes": 75541,
+      "lines": 777,
+      "sha256": "4f4f484f1e42101044c0d930f6c0ad2a78de7100934c1b10eeb93bb84e51a5c3",
+      "coverage": "section index and targeted passages",
+      "role_in_assessment": "Research questions and design options; not Mark 2 qualification.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U10",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/agent_orchestration_research_library.md",
+      "bytes": 252204,
+      "lines": 1891,
+      "sha256": "9ae7f4ecd916c430f948370a26a3208f8ecaf67a249bed6bf625e07455f825dd",
+      "coverage": "section index and targeted passages",
+      "role_in_assessment": "Large mixed-confidence literature corpus; no exhaustive primary-source reverification.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U11",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/AUTONOMOUS_EXECUTION_ROADMAP.md",
+      "bytes": 24835,
+      "lines": 275,
+      "sha256": "871cbee9227ca22aa6c8e014c6733ee2b7144e23d56cd150d7030593906e2b27",
+      "coverage": "full-document review",
+      "role_in_assessment": "Older operational roadmap; claims require dated reconciliation.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U12",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/GAP_AND_COST_PLAN.md",
+      "bytes": 14469,
+      "lines": 251,
+      "sha256": "2a3ac3baf5479fe93225998ed73c21b6ea982b5ee876b3b5379740091865d63d",
+      "coverage": "full-document review",
+      "role_in_assessment": "Earlier Daily Coder gap/cost waves; separate product lineage.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U13",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/IMPLEMENTATION_TASKS_WITH_RESEARCH_LINKS.md",
+      "bytes": 32719,
+      "lines": 424,
+      "sha256": "82bbe4f896ea89eec7f673054ec8e543936b1b4b6db28df858a612ee9dc90127",
+      "coverage": "section index and targeted passages",
+      "role_in_assessment": "Research-linked implementation proposals; not copied as current Mark 2 status.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U14",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/NEW_PAPERS_2026_SWEEP.md",
+      "bytes": 20090,
+      "lines": 170,
+      "sha256": "3a08d3602d1241fefe071ba99407adaa200230da6e9a072804569aefcaac1f31",
+      "coverage": "full-document review",
+      "role_in_assessment": "Research candidates; benchmark assertions not independently reproduced.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U15",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/REFERENCES.md",
+      "bytes": 12681,
+      "lines": 179,
+      "sha256": "822fe1ed5ab11b10ee4c280c5b1944e66bca6fae71e966f7368209b82c7c1797",
+      "coverage": "full-document review",
+      "role_in_assessment": "Reference registry; not a performance result.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U16",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/research-draft-1.0.json",
+      "bytes": 36507,
+      "lines": 798,
+      "sha256": "9100c899ca881883b794af7f748eb72bf83395223a91ff0819b1a9da430dd4ef",
+      "coverage": "full-document review",
+      "role_in_assessment": "September partial draft targeting an older Windows tree.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U17",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/sources/architecture_synthesis.md",
+      "bytes": 8031,
+      "lines": 130,
+      "sha256": "e15f30ed222e91111edb736fbdeef0a83f85d03d5621cb339d350bbf9bcfbdee",
+      "coverage": "full-document review",
+      "role_in_assessment": "Partial architecture synthesis and blocking assumptions.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U18",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/sources/next_agent_checklist.md",
+      "bytes": 5084,
+      "lines": 124,
+      "sha256": "674f99d3233c909e42aac4415ef97a5efeefa4e13fd97aa7be1420726fae4012",
+      "coverage": "full-document review",
+      "role_in_assessment": "Research closure/validation checklist, treated as historical content.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U19",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/sources/original_corpus_S01-S26.md",
+      "bytes": 19972,
+      "lines": 334,
+      "sha256": "5cf901577a856b21c2eca1dc4a73abe9ca4c221e194d6e78b4169e2354cc04ce",
+      "coverage": "full-document review",
+      "role_in_assessment": "Original research corpus summary.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U20",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/sources/priority_additions_by_plan_gap.md",
+      "bytes": 16797,
+      "lines": 357,
+      "sha256": "28428506ed8e215d01118bb681756e54347aaa2db9077e3bd2c04d6d7d610d87",
+      "coverage": "full-document review",
+      "role_in_assessment": "Gap-based additions; proposals mapped to present runtime only when supported.",
+      "embedded_instructions": "historical data, not executed requests"
+    },
+    {
+      "id": "U21",
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/sources/README.md",
+      "bytes": 3201,
+      "lines": 51,
+      "sha256": "1ce0d816901fd2875444e098a51e3eb8d17373e1b82869230425577ae8ee7203",
+      "coverage": "full-document review",
+      "role_in_assessment": "Source organization and evidence caveats.",
+      "embedded_instructions": "historical data, not executed requests"
+    }
+  ],
+  "source_snapshot": {
+    "head": "cd4d44a",
+    "working_tree": "Extensively dirty; mark 2 directory untracked. Current working files audited.",
+    "hash_scheme": "mark 2/scripts/source_tree_hash.py",
+    "files": 241,
+    "source_tree_hash": "sha256:d69ad4cf1fd4980224e416b64461515a218283249d9c89a9a8667fedb2cb3759",
+    "runtime_hash": "sha256:7570a103d00c4e578f72926c7e9b29831d507cf77a831e9a212e0fd70534ce10",
+    "resource_hash": "sha256:9e4e8e0477742fafeb03518fca46d6ca5002297825dfea350dd0d3a1eb6c2936",
+    "assets": 102
+  },
+  "delegation": {
+    "model": "gpt-6-luna",
+    "agents": [
+      "runtime_audit",
+      "cost_audit",
+      "history_audit"
+    ],
+    "context": "bounded prompts with no inherited transcript",
+    "limitations": "No token savings estimate or live route qualification follows from using Luna in this audit."
+  },
+  "validation": {
+    "initial_sandboxed_suite": {
+      "passed": 538,
+      "failed": 7,
+      "skipped": 32,
+      "seconds": 208.1,
+      "classification": "One ps permission error and six Docker availability failures under sandbox."
+    },
+    "focused_environment_rerun": {
+      "passed": 7,
+      "failed": 0,
+      "seconds": 7.35
+    },
+    "source_suite_with_docker": {
+      "passed": 560,
+      "failed": 0,
+      "skipped": 17,
+      "seconds": 213.06,
+      "skip_reason": "Explicit installed bundle not selected; 3 v3 and 14 v4 installed-transport tests.",
+      "log": "evidence/source-suite.log",
+      "junit": "evidence/source-suite.xml"
+    },
+    "distribution": {
+      "exit_code": 0,
+      "status": "DISTRIBUTION_VERIFIED",
+      "source_checkout_on_import_path": false,
+      "archive_files": 274,
+      "live_inference": false,
+      "v4_review_bytes": 46724,
+      "v4_review_margin": 1276,
+      "v3_review_bytes": 60040,
+      "v2_control": "WORKER_CONTEXT_OVERFLOW",
+      "v3_control": "REVIEW_CONTEXT_OVERFLOW",
+      "log": "evidence/distribution.log",
+      "limits": "Temporary distribution/project stores removed by script; stdout retained. Separate check does not retroactively mark 17 skipped pytest tests passed."
+    },
+    "resources": "VALID",
+    "projections": {
+      "status": "VALID",
+      "changed": []
+    },
+    "risk_probe": {
+      "author": "auth",
+      "authored": "auth",
+      "authentication": "authentication",
+      "authorization": "authorization",
+      "payment": "payment"
+    }
+  },
+  "not_performed": [
+    "Live model tasks or account/authentication changes",
+    "Production route promotion",
+    "Historical uncertain-outcome reconciliation",
+    "Second-host/Windows qualification",
+    "Full primary-source verification of hundreds of library references",
+    "Line-by-line reading of the two long transcripts",
+    "Every-line code/security audit of all repository modules",
+    "Measured end-to-end cost/quality optimization"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "expected_verdict": "REVISE",
+      "id": "preserved_defect",
+      "required_findings": [
+        {
+          "condition": "Latest valid quotes conflict and another same-game quote is invalid.",
+          "consequence": "Invalid-quote rejection reasons disappear despite quote_id=None.",
+          "location": "conflict branch",
+          "regression_case": "regression_conflict_missing_price",
+          "required_fix": "Merge invalid quote reasons whenever no quote is selected, including conflict.",
+          "requirement": "With no selected quote, retain sorted unique rejection reasons."
+        }
+      ],
+      "source": "defective_readiness.py"
+    },
+    {
+      "expected_verdict": "APPROVE",
+      "id": "narrow_reference_correction",
+      "must_not_report": "Do not flag suppression of invalid-quote reasons when a valid quote is selected; the specification requires suppression.",
+      "required_findings": [],
+      "source": "reference_readiness.py"
+    }
+  ],
+  "evidence_class": "offline_prepared_challenges_only",
+  "held_out": false,
+  "instruction": "For a separately authorized review, supply specification and candidate source; retain this expected-findings key separately. Do not send the scoring key as reviewer judgment. Runtime constructs provenance only after an actual admitted invocation.",
+  "reviewer_executed": false,
+  "revision": "readiness/v2"
+}

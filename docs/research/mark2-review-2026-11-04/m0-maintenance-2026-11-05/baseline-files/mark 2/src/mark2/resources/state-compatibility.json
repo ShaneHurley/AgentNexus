@@ -1,0 +1,6 @@
+{
+  "schema": "state-compatibility/v1",
+  "read_versions": [1],
+  "write_version": 1,
+  "migrations": ["identity-v1"]
+}

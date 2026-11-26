@@ -1,0 +1,177 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "tool-receipt/v3"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "work_item_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "operation_key": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "tool": {
+      "enum": [
+        "patch.apply",
+        "tests.run",
+        "filesystem.read"
+      ]
+    },
+    "arguments_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "argv": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 0,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": false
+    },
+    "cwd": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "base_snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "result_snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "started_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "ended_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "exit_code": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "truncated": {
+      "type": "boolean"
+    },
+    "output_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 128,
+      "uniqueItems": false
+    },
+    "outcome": {
+      "enum": [
+        "final",
+        "uncertain",
+        "cancelled",
+        "partial"
+      ]
+    },
+    "tool_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "simulated": {
+      "type": "boolean"
+    },
+    "details_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "input_manifest_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "input_coverage": {
+      "const": "selected_exact_paths"
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "run_id",
+    "work_item_id",
+    "plan_hash",
+    "authorization_ref",
+    "role",
+    "operation_key",
+    "tool",
+    "arguments_hash",
+    "argv",
+    "cwd",
+    "environment",
+    "base_snapshot",
+    "result_snapshot",
+    "started_at",
+    "ended_at",
+    "exit_code",
+    "truncated",
+    "output_refs",
+    "outcome",
+    "tool_version",
+    "simulated",
+    "details_ref",
+    "input_manifest_ref",
+    "input_coverage"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/tool-receipt/v3"
+}

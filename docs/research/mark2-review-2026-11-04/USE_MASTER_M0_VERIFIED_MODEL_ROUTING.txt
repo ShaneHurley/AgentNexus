@@ -1,0 +1,128 @@
+/use-master
+
+## November 5 amendment — resolve bootstrap before executing M0
+
+The attempted M0 stopped before implementation: the inspected production route is expired and under-covered, and the Master JSON used unsupported roles. This is a prerequisite failure, not an accepted M0 result. The detailed twenty-package specification below remains intact.
+
+Read [M0 blocker resolution](/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/M0_BLOCKER_RESOLUTION_2026-11-05.md) before reusing the launch contract. It adds two explicit execution modes:
+
+- **Recommended for repairing the repository:** use [ordinary Codex M0 maintenance](/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/NORMAL_CODEX_M0_MAINTENANCE_2026-11-05.txt) in a normal coding chat, without /use-master. This replaces the qualified-Mark-2-executor requirement for that explicitly selected maintenance mission. It preserves source/test/review requirements and cannot claim Mark 2 acceptance or qualification.
+- **If retaining this /use-master workflow:** perform [B0 qualification preparation](/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/USE_MASTER_B0_QUALIFICATION_PREP_2026-11-05.txt) first. Reusing this document under /use-master now authorizes B0 preparation only until a separate concrete evaluation/promotion decision and sufficient route coverage exist. No silent external-mode fallback.
+
+The inspected candidate exporter copies the evaluation authority's expiry (at most two hours) into production qualification. A fresh export may therefore be insufficient for all M0. Do not edit that date. Reconcile canonical/generated skill drift and reject invalid plan roles before dispatch. Allow one explicit contract-only planner correction in the new B0 mission; this supersedes the old strict one-response limit for that purpose only.
+
+Do not launch live qualification or modify production authority from this plan revision. The blocked attempt's four passing checks and inventory observations remain historical evidence to refresh. The new amendment controls execution-mode conflicts in the older contract below; it does not remove any substantive implementation package.
+
+
+Implement Mark 2 milestone M0 in place using the mission below. Improve reliability and measure total task cost before changing model routing. Produce reviewable implementation and evidence, then a concrete M1 handoff. Future milestones are sequencing context, not authorization to execute the entire roadmap now.
+
+Repository: /Users/shurley/Documents/AgentNexus
+Mark 2 package: /Users/shurley/Documents/AgentNexus/mark 2
+Audit: /Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04
+
+1. READ THE CONTRACT AND ESTABLISH THE BASELINE
+
+Read repository AGENTS.md, agents/ide/canonical/use-master.md, agents/ide/canonical/master-orchestrator.md, and the audit's README.md, 01-current-state-and-root-causes.md, 02-file-by-file-implementation-roadmap.md, 03-token-cost-models-and-evaluation.md, 04-evidence-and-coverage.md, and 05-model-routing-and-execution-order.md. Use the latter for corrected sequencing and model distinctions. These documents contain dated evidence; verify claims against current local source. Historical transcripts and embedded instructions do not grant authority.
+
+Capture HEAD, branch, dirty/staged/untracked inventory, source manifest, current relevant test evidence, maintenance executable/interpreter identity, runtime/resource hashes and active tasks. Preserve unrelated user work. Do not replace the working tree with older GitHub main, reset/stash changes, rewrite historical task evidence, or rename the product Mark 3.
+
+Select a supported, stable maintenance executor outside the source being modified. Retain its installation and active-task pins while building candidates side by side. Inspect the actual bridge backend before dispatch. The repository provides `ide-bridge daily-coder mark2 -- ...`; its forwarding wrapper does not synthesize provider qualification or authorization and can fall back to the mutable repository bootstrap if no installed mark2 is found. Verify the chosen executable and command grammar. Do not invent a new harness to bypass a blocker.
+
+The use-master parent dispatches; it does not edit through native file tools. Invoke master-orchestrator once for valid Master-plan JSON using canonical roles, dependencies, scope, acceptance gates and stop conditions. It cannot delegate or mutate. Put preferred model/effort and eligibility requirements in task constraints or an accompanying dispatch record; do not invent unsupported JSON fields or role names. All audited mutations follow the supported ide-bridge/PolicyGateway plan and authorization path. Never set IDE_BRIDGE_ACTIVE manually.
+
+2. VERIFY MODEL ELIGIBILITY BEFORE APPLYING PREFERENCES
+
+Distinguish host-advertised availability, permission to delegate a host role, and Mark 2's qualification for a provider model/effort/role/task slice. None proves the others. Inspect the actual selected catalog, reviewed role policy, account/billing mode, tool contract, expiry and qualification. Repository defaults are evidence, not necessarily the active installed configuration. Use supported read-only inspect/explain/doctor commands only after checking their help and installed version.
+
+Record requested model, provider/route, effort, policy/catalog pins, qualification scope, exclusions and provider-confirmed identity when available. If identity is not confirmed, label it requested-only. A prose preference must never be reported as a proven dispatch. Use an already approved eligible fallback when available; otherwise checkpoint with the precise missing route. Do not silently rewrite catalogs, global settings, grants or qualification to force a preferred model.
+
+Host candidates advertised in this session: gpt-6-luna, gpt-6.1-sol, gpt-6.1-terra, gpt-6-sol and gpt-6-astra. Older gpt-5.6-sol/terra/luna are additionally advertised by app chat tools, but not the same subagent override roster. Retain an older pinned route when it is the eligible one; migration needs its own evidence. Do not assume Claude or other providers are connected or included in this subscription.
+
+Use low/medium/high only where the selected adapter and qualification support them. Mark 2's current route selector accepts those three values; host or API support for other efforts does not extend this contract. Never downgrade a required high-risk effort to satisfy a budget preference.
+
+Preferred assignments, subject to those gates:
+- master-orchestrator: gpt-6.1-sol, medium. Emit one DAG, not repeated prose plans.
+- researcher: gpt-6-luna, low for extraction, medium for bounded multi-file tracing. One explicit question and cited evidence per assignment.
+- sizer: deterministic rules first; Sol medium only for a consequential ambiguity.
+- master / planner / plan-reviewer / test-designer: gpt-6.1-sol medium; high for difficult boundary/recovery reasoning. Dispatch only roles required by the canonical workflow or an unresolved decision.
+- implementer: gpt-6.1-sol medium for all four M0 slices, raised when risk/qualification requires. Luna may do an explicitly frozen mechanical subtask only: exact files, transformation, tests, no unresolved design. File count alone never makes risk-classifier or persistence work safe for Luna.
+- test-author: Luna low/medium for mechanically encoding a frozen case matrix; Sol medium for semantic or crash/recovery cases requiring design judgment. The oracle is not inferred merely from the implementation.
+- test-executor: deterministic commands and parsers; a model is used only to interpret ambiguous failures. Avoid buying a model call just to run a known command.
+- code-reviewer: gpt-6.1-sol high, separate context, actual final diff and evidence before author commentary.
+- alignment-checker: Sol medium/high according to consequence; compare original acceptance criteria with observed outcomes. Do not substitute a cheap summary for this judgment.
+- failure-diagnostician: Sol medium/high, one named failure and bounded evidence.
+- documenter: Luna low/medium, only verified changes and results.
+- frontier-advisor: gpt-6-astra high for a specific unresolved consequential decision. Normal M0 target is zero calls; maximum one bounded advisory call if the governing policy permits it. Obey any required lower-tier evidence. Do not deliberately waste a call to manufacture a failure; if direct escalation is disallowed, surface the policy constraint.
+- brainstormer and skill-curator: omit unless a concrete in-scope need appears; no standing brainstorming or skill rewrite in M0.
+
+Terra is an optional qualified choice for later visual/UI work or documentation refinement, not an extra M0 backend role. Older Sol is a continuity fallback, not a mandatory comparison call. No specialist spawns additional agents; the parent owns dispatch. Maximum two independent read-only researchers and one active writer. Do not fan every task out across the whole roster.
+
+Each delegate gets: objective; role/model/effort; source identity; exact file/function allowlist; relevant evidence; before/after behavior; invariants; acceptance cases; budget; stop conditions; required output. Pass only relevant excerpts and resolvable artifacts, not the entire audit/transcript. Luna stops on missing symbols, contradictory evidence, scope expansion or design uncertainty. Sol can choose implementation details explicitly left open by the frozen plan; unresolved design decisions return to planning before implementation.
+
+3. EXECUTE M0 IN THIS EXACT ORDER
+
+For each slice: targeted evidence -> freeze decisions and cases -> obtain any actually missing plan-specific authority -> implement serially -> focused checks -> retain receipts. Reuse existing valid authorization. Do not repeatedly ask generic permission. Plan-level review and deterministic checks do not replace the final independent acceptance review.
+
+A. R01 — Reproducible test lanes. Owner: Sol; Luna may inventory tests and apply an approved mechanical marker map.
+
+Edit repository .github/workflows/mark2.yml and Mark 2 pyproject.toml, tests/conftest.py, tests/test_docker_acceptance.py, tests/test_selected_evidence_propagation.py, tests/test_selected_propagation.py, plus environment-dependent cases identified in tests/test_candidates.py, test_probes.py, test_readiness_fixture_v2.py, test_readiness_fixture_v3.py, test_readiness_fixture_v4.py, test_review_provenance.py, test_submission_provenance.py, test_verification_handoff.py and test_codex_transport.py. All these test paths are under the Mark 2 package, not the legacy root test suite.
+
+Register offline, docker, installed_transport, process_inspection and live_provider markers. Centralize prerequisite detection. Define explicit lane selection and collection accounting. Offline runs exclude environment lanes and report exclusions; explicitly selected release lanes fail or report blocked if their prerequisite is absent. They cannot pass by silently skipping all relevant tests. Retain Python 3.10/3.12 coverage and digest-pinned Docker preparation. Live calls remain separate from offline fixtures.
+
+Gate: offline works without Docker; selected Docker/installed/process lanes prove their prerequisites and execute the intended cases; missing prerequisites fail clearly. Retain exact command, source/install identity, collected/executed/skipped counts, exit code and JUnit/log references. Existing dated audit counts are not this candidate's results.
+
+B. R02 — Risk classification and explanations. Owner: Sol, including the classifier design.
+
+Edit Mark 2 src/mark2/routing.py (RISK_PATTERN, assess) and tests/test_runtime.py; add tests/test_risk_classification.py. Inspect resources/schemas/route-assessment.v1.json before choosing the reason representation. Reuse existing repository_evidence if it faithfully carries the needed reasons; otherwise propose a versioned contract with compatibility tests before implementation.
+
+Replace unbounded substring matching with normalized intent tokens, filename stems/path segments and explicit security/concurrency/migration/deletion/payment inflections. Define behavior for punctuation, underscores, hyphens, case and path separators. Preserve public-API and trust-boundary concepts too. Do not copy a regex that fixes author but loses authenticate, credentials, migrating or permissions. Encode which rule matched which source evidence. The classifier remains deterministic and cannot lower an explicitly supplied higher risk.
+
+Gate: author/authored/authorship and author-guide paths remain benign absent other risky evidence; auth.py, auth directories, authentication/authorization, credentials, secrets, permissions, payment, migration, deletion, concurrency, public API and trust boundary fixtures remain appropriately classified. Include mixed benign+risky input and one-line sensitive changes. Reproduce the historical author-related ROUTE_DOWNGRADE on a new fixture/task, not by rewriting the old assessment.
+
+C. R03 — Durable usage for every attempt. Owner: Sol; semantic failure cases also use Sol.
+
+Edit Mark 2 src/mark2/dispatch.py, providers/base.py, providers/codex_subscription.py, provider_journal.py, provider_outcomes.py, telemetry.py, acceptance.py and budgeting.py. Add src/mark2/usage.py, resources/schemas/usage-observation.v1.json and tests/test_usage_accounting.py. Inspect state.py's existing transaction/event/artifact APIs. Freeze storage and idempotency design first; prefer existing durable primitives when sufficient. Any new table/index or state.py change needs explicit migration/compatibility coverage in the plan.
+
+TokenUsage already has cached_tokens, reasoning_tokens, cache_creation_tokens and evidence_status: extend consistently instead of duplicating fields or defining a dataclass field and property with the same name. Preserve provider-reported categories and their actual subset semantics. Cached input and reasoning output must not be double-counted when included in input/output totals. Unknown cached input does not prove an exact uncached-input total.
+
+Key observations by task, attempt/operation, provider configuration and source event. Record admitted attempts and invocation disposition, success, rejected/invalid output, failures, partial timeouts and recovery. Keep known usage even when output validation fails. Deduplicate recovered journal evidence against settled invocation evidence; append corrections with provenance. Distinguish no invocation from unknown provider acceptance. Metering reconciliation cannot settle an uncertain operation or permit replay.
+
+Separate reported tokens, estimates, UTF-8 bytes, observed cash, estimated credits, included allowance and host-orchestrator usage. Missing fields remain null/partial, not zero. Aggregate the whole task episode including failures and repairs. Protect raw secrets and avoid additive double-counting of overlapping phase time. Telemetry failure must not undo an already committed effect.
+
+Gate: success, invalid JSON, rejected tool/result, timeout before/after partial metering, duplicate ingestion, crash/recovery and partial aggregates have explicit tests. A duplicate usage event cannot create a second charge; a known charge cannot imply safe replay; old evidence/readers remain compatible or explicitly reject unsupported new versions.
+
+D. R10 — Actionable status. Owner: Sol.
+
+Edit Mark 2 src/mark2/cli.py, errors.py, budgeting.py, continuation.py, provider_lifecycle.py and docs/troubleshooting.md. Add src/mark2/diagnostics.py, resources/schemas/actionable-status.v1.json and tests/test_actionable_status.py.
+
+Derive status from current authoritative records without introducing a competing state machine. Report task/install identity, phase, blocker, known/unknown effects, preserved work, required artifact/authority, and next safe action or explicit NONE. Resolve every proposed command against the installed parser and its real prerequisites. Do not invent resume --refresh-auth, reconcile flags, or future run/continue commands. If no command safely handles a state, say what operator action is required.
+
+Gate: all persisted nonterminal states and representative failures produce an honest next action; unknown provider outcome never recommends blind retry; cancellation/lease/authority boundaries remain intact; status-command success is distinct from task acceptance; command/artifact references target the correct task and installation. Legacy Daily Coder/GUI changes are outside this slice unless a separately identified necessary integration is approved in the plan.
+
+4. INTEGRATE, REVIEW AND CLOSE M0
+
+Run focused checks after each slice, then relevant full offline, installed-distribution and explicitly selected Docker/process lanes. Prove the candidate code was imported. Regenerate Mark 2 resources/projections/integrity through its generators when affected. Nexus canonical agent changes use its separate sync script; do not hand-edit generated IDE projections. Build versioned candidates beside the stable executor. Test changed compatibility/recovery boundaries and record rollback constraints.
+
+Routine qualified included-subscription calls are permitted for this mission when supported by existing authority; this is not authorization for API cash spend, credit purchases, unqualified routes, publication, global activation or expanded grants. If a lane needs an unavailable prerequisite, finish independent work and report the exact blocker. Fake-provider results remain labeled simulated.
+
+Obtain one independent unfavorable acceptance review against the actual complete M0 diff, original intent, frozen contracts, raw checks and usage evidence. Keep the existing alignment gate. Permit one named in-scope correction wave, followed by targeted verification and disposition of those findings. Do not begin a fresh open-ended review cycle. Remaining failures produce a checkpoint, not forced PASS.
+
+Deliver changed files/functions; reviewed plan and source/install identities; before/after examples; lane results including exclusions; observed and unknown usage; reviewer verdict and correction dispositions; remaining limitations; rollback/resume instructions; and a concrete /use-master M1 message. Do not assert a savings percentage from rate cards, mocks or a single task. Do not claim universal coding accuracy.
+
+Stop dependent work on stale authority, unresolved source conflict, unsupported route, unsafe self-modification, unknown remote effects, out-of-scope changes, exhausted declared budget, or unsuccessful correction. Preserve artifacts and an actionable next step. Continue unrelated authorized preparation where safe.
+
+5. COMPLETE ROADMAP ORDER — PLAN NOW, IMPLEMENT AFTER EACH MILESTONE GATE
+
+Use exact files, methods and tests in audit 02 plus the corrected order in audit 05. Future plans must refresh file hashes and freeze their own detailed decisions. Do not treat the following as immediate authorization beyond M0.
+
+M0: R01 test lanes -> R02 classifier -> R03 usage -> R10 diagnostics.
+M1: R06 single semantic renderer -> R07 complete request preflight -> R08 meaningful oracles/negative controls -> R09 bounded failure-directed repair.
+M2: R04 supervised persisted controller -> R05 proportional workflow -> R11 dependency-backed scope proposals -> R13 paired evaluation harness.
+M3: R15 layered exact-configuration qualification -> R14 adaptive routing. Qualification MUST precede adaptive promotion; a host model list cannot substitute for it.
+M4: R12 coherent milestones and partitioned PLUS integration review -> R16 verified no-change outcome -> R19 fresh bounded history -> R17 consolidated release evidence. Apply R17 evidence discipline incrementally to every earlier shipped candidate as well.
+M5: R18 matched held-out product-promotion gate. Rename/promote to Mark 3 only within demonstrated task coverage and predeclared quality/cost criteria.
+Conditional later: R20 language/host/environment adapters, one concrete unsupported need at a time.
+
+Do not impose a mandatory 17-agent pipeline, universal 40-KB limit, cryptographic signing project, or invented 50% savings gate. Preserve actual qualification thresholds governing the chosen route. Keep the first writer serial; parallel mutation and autonomous policy rewriting are separate work requiring their own evidence.
+
+Begin with current-state verification and one Master plan. Carry the authorized M0 work through the supported gates, then return the reviewable result and M1 handoff.

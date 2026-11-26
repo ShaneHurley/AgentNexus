@@ -1,0 +1,128 @@
+{
+  "purpose": "Document consolidation provenance only; not runtime test or qualification evidence",
+  "date": "2026-11-04",
+  "sources": [
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/01-current-state-and-root-causes.md",
+      "sha256": "30b981c9add93a74e89952c03c3543850333b4129c1b409360412df00794a5e6",
+      "bytes": 19132
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/02-file-by-file-implementation-roadmap.md",
+      "sha256": "69df5bdd71103d2e81564ee8a03761653c87f519862c62a7b334b71c9709c457",
+      "bytes": 34193
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/03-token-cost-models-and-evaluation.md",
+      "sha256": "65abfd0612cc8d9bafa261a8bbeb37abf456f214fe5f8dd7a9151bdd3f6e5caa",
+      "bytes": 15395
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/05-model-routing-and-execution-order.md",
+      "sha256": "3cf3601aa06487e1af2c238089b335c661f07dc77d4b95cba7ebcf25d09b6ca5",
+      "bytes": 21379
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/USE_MASTER_M0_VERIFIED_MODEL_ROUTING.txt",
+      "sha256": "45d21ab1ae454a1a218699e1a1ead7a60f2ee5cbcb7d8b82e66f36e070722218",
+      "bytes": 18370
+    },
+    {
+      "path": "/Users/shurley/Downloads/USE_MASTER_M0_MODEL_AWARE_REVISED_2026-11-04.txt",
+      "sha256": "79b4ebca00f2916f549a8a8fbc6802ca38c09304575576cbb8960c0c3c76500b",
+      "bytes": 17268
+    },
+    {
+      "path": "/Users/shurley/Downloads/AgentNexus_Mark2_to_Mark3_Model_Routing_and_Implementation_Review_2026-11-04.md",
+      "sha256": "2611b4f8458a857a97f4fff00579564a7506a5ecd007bb535e719f51fe779790",
+      "bytes": 30356
+    },
+    {
+      "path": "/Users/shurley/Downloads/AgentNexus_Adversarial_Research_and_Optimization_2026-11-03 (1).md",
+      "sha256": "aa6613e844435611a81d41f9f70c2f769a2ad605ca9e695e51072009bed9054d",
+      "bytes": 46821
+    },
+    {
+      "path": "/Users/shurley/.codex/attachments/dc2e429a-8349-4a73-a106-59f5dc838723/Pasted text.txt",
+      "sha256": "92f0bfde75b3fe2cbb937e96e1314daed4fecbdb3677801b7e6b80be76734abc",
+      "bytes": 30907
+    },
+    {
+      "path": "/Users/shurley/.codex/attachments/f6836530-3cd3-4e10-bc20-b057c3e5588a/Pasted text.txt",
+      "sha256": "735da4e67f02ec404a735837f3f3fb6f1ffc2c7a09e660a883da2fe28c74005d",
+      "bytes": 11438
+    },
+    {
+      "path": "/Users/shurley/.codex/attachments/28ba373b-555e-4659-b825-4dbfb46fc93f/Pasted text.txt",
+      "sha256": "b7d166176ee75ff75e22cbffa74939314c28f7b2341761d601019d4decc14bd6",
+      "bytes": 12936
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/MARK2_TO_MARK3_COMPLETE_MASTER_MISSION_2026-11-04.md",
+      "sha256": "da6c4d56bf4d2dfab35bffb1106e06bf9912df942d8839b7fb87fb548ca87644",
+      "words": 14891
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/MARK2_TO_MARK3_COMPLETE_MASTER_MISSION_2026-11-04.txt",
+      "sha256": "da6c4d56bf4d2dfab35bffb1106e06bf9912df942d8839b7fb87fb548ca87644",
+      "words": 14891
+    }
+  ],
+  "execution_order": [
+    "R01",
+    "R02",
+    "R03",
+    "R10",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R04",
+    "R05",
+    "R11",
+    "R13",
+    "R15",
+    "R14",
+    "R12",
+    "R16",
+    "R19",
+    "R17",
+    "R18",
+    "R20"
+  ],
+  "validation": {
+    "all_original_package_methods_and_verification_preserved": true,
+    "all_twenty_packages_in_corrected_order": true,
+    "markdown_and_text_identical": true,
+    "runtime_tests_rerun": false,
+    "implementation_launched": false
+  },
+  "amendment_date": "2026-11-05",
+  "amendment": "Bootstrap route and plan-contract blockers; explicit maintenance vs audited preparation modes",
+  "amendment_artifacts": [
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/M0_BLOCKER_RESOLUTION_2026-11-05.md",
+      "sha256": "3852af5ee32c4e253adbb561d5ae0834cace76c6d749d1660aa8e2b7c2a282a3"
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/NORMAL_CODEX_M0_MAINTENANCE_2026-11-05.txt",
+      "sha256": "6b3c0ab0659e75202d0facfa6bfe5a78621fb0e229cad92139383a86e1fe7fec"
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/USE_MASTER_B0_QUALIFICATION_PREP_2026-11-05.txt",
+      "sha256": "d13542852c533e5b48891a21300feeb9feff54c8012a05bc9356c780169098a6"
+    }
+  ],
+  "post_amendment_source_observations": [
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/02-file-by-file-implementation-roadmap.md",
+      "sha256": "69665231b4a02ebc56149216256292f6c56b681d9a5cf2042645771db127645b"
+    },
+    {
+      "path": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/USE_MASTER_M0_VERIFIED_MODEL_ROUTING.txt",
+      "sha256": "e0def10102db52f51de3f761ff68f82353a1a1dd7e7171f9933094920827a927"
+    }
+  ]
+}

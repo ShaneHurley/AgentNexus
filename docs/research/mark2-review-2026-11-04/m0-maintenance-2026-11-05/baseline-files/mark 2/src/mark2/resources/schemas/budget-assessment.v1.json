@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/budget-assessment/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "budget-assessment/v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "plan_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "remaining_operations": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "known_gateway_operation_floor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "configured_check_timeout_sum_seconds": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "remaining_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "elapsed_estimate_seconds": {
+      "type": "object",
+      "properties": {
+        "low": {
+          "type": "null"
+        },
+        "likely": {
+          "type": "null"
+        },
+        "high": {
+          "type": "null"
+        }
+      },
+      "required": [
+        "low",
+        "likely",
+        "high"
+      ],
+      "additionalProperties": false
+    },
+    "estimate_status": {
+      "const": "unknown"
+    },
+    "operation_fit": {
+      "enum": [
+        "insufficient",
+        "unknown"
+      ]
+    },
+    "time_fit": {
+      "enum": [
+        "exhausted",
+        "unknown"
+      ]
+    },
+    "reference_remaining_timeboxes_seconds": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "investigation_decision": {
+              "type": "number",
+              "minimum": 0
+            },
+            "planning_contracts": {
+              "type": "number",
+              "minimum": 0
+            },
+            "implementation": {
+              "type": "number",
+              "minimum": 0
+            },
+            "integration_verification": {
+              "type": "number",
+              "minimum": 0
+            },
+            "contingency_closeout": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "investigation_decision",
+            "planning_contracts",
+            "implementation",
+            "integration_verification",
+            "contingency_closeout"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "timebox_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "timing_aggregation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "authority": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "observed_phase_totals_seconds": {
+      "type": "object",
+      "properties": {
+        "intake_preparation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "plan_validation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "context_preparation": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "worker_execution": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "integration_verification": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "independent_review": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "checkpoint": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "acceptance_closeout": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "intake_preparation",
+        "plan_validation",
+        "context_preparation",
+        "worker_execution",
+        "integration_verification",
+        "independent_review",
+        "checkpoint",
+        "acceptance_closeout"
+      ],
+      "additionalProperties": false
+    },
+    "observation_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 256,
+      "uniqueItems": true
+    },
+    "unknown_phases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "unfinished_observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "phase": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "id",
+          "phase",
+          "meaning"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 256
+    },
+    "candidate_checked_boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "work_item_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "maxItems": 128
+          },
+          "criterion_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "maxItems": 128
+          },
+          "meaning": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "estimated_elapsed_seconds": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "work_item_id",
+          "checks",
+          "criterion_ids",
+          "meaning",
+          "estimated_elapsed_seconds"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 128
+    },
+    "granularity": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "plan_hash": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "work_items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "maxItems": 128
+                  },
+                  "role": {
+                    "enum": [
+                      "implementer",
+                      "test_author",
+                      "documenter"
+                    ]
+                  },
+                  "ownership": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    },
+                    "maxItems": 128
+                  },
+                  "handoffs_current": {
+                    "type": "integer",
+                    "minimum": 2
+                  },
+                  "handoffs_if_combined": {
+                    "const": 1
+                  },
+                  "expected_savings_seconds": {
+                    "type": "null"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  },
+                  "authority": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                },
+                "required": [
+                  "work_items",
+                  "role",
+                  "ownership",
+                  "handoffs_current",
+                  "handoffs_if_combined",
+                  "expected_savings_seconds",
+                  "reason",
+                  "authority"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "measured_overhead": {
+              "type": "null"
+            },
+            "automatic_ownership_change": {
+              "const": false
+            }
+          },
+          "required": [
+            "plan_hash",
+            "candidates",
+            "measured_overhead",
+            "automatic_ownership_change"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "workspace_current": {
+      "type": "boolean"
+    },
+    "observation_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "omitted_observation_references": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fresh_worker_protocol_minimum": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fresh_serial_protocol_minimum": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fresh_protocol_capacity": {
+      "enum": [
+        "below_fresh_minimum",
+        "unknown"
+      ]
+    },
+    "protocol_basis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "scope_status": {
+      "enum": [
+        "unplanned",
+        "proposed_plan",
+        "authorized_plan"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "plan_hash",
+    "snapshot",
+    "remaining_operations",
+    "known_gateway_operation_floor",
+    "configured_check_timeout_sum_seconds",
+    "remaining_seconds",
+    "elapsed_estimate_seconds",
+    "estimate_status",
+    "operation_fit",
+    "time_fit",
+    "reference_remaining_timeboxes_seconds",
+    "timebox_basis",
+    "timing_aggregation",
+    "authority",
+    "observed_phase_totals_seconds",
+    "observation_refs",
+    "unknown_phases",
+    "unfinished_observations",
+    "candidate_checked_boundaries",
+    "granularity",
+    "workspace_current",
+    "observation_count",
+    "omitted_observation_references",
+    "fresh_worker_protocol_minimum",
+    "fresh_serial_protocol_minimum",
+    "fresh_protocol_capacity",
+    "protocol_basis",
+    "scope_status"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "resource_hash": "sha256:f684014e32dfeba2ac4dbe5541bcf3711ddbbda4a5dce8f335381f74f1fc98c1",
+    "runtime_hash": "sha256:c73acb36ea16032aeefe3ce53997dd2045c8839392a8150ab16a2ce7f596467d",
+    "assets": 111,
+    "installation_path": "/Users/shurley/Documents/AgentNexus/mark2test",
+    "source_root": "/Users/shurley/Documents/AgentNexus/mark2test/src"
+  },
+  "installed_launcher": "/Users/shurley/Documents/AgentNexus/mark2test/dist/g07-g09-v2-20261109/venv/bin/mark2",
+  "direct_api": {
+    "status": "BLOCKED",
+    "stage": "PREFLIGHT_BLOCKED",
+    "error_code": "PREFLIGHT_FAILED",
+    "tasks_before": 0,
+    "tasks_after": 0
+  },
+  "installed_cli": {
+    "returncode": 0,
+    "status": "AWAITING_AUTHORIZATION",
+    "stage": "WAITING_APPROVAL",
+    "error_code": null,
+    "task_id": "e13aab3c-d4ec-4cf5-b5f3-266660b5a720",
+    "tasks_before": 0,
+    "tasks_after": 1
+  }
+}

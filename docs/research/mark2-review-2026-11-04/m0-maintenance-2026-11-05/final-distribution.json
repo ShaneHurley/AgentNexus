@@ -1,0 +1,18 @@
+{
+  "command_argv": [
+    ".venv/bin/python",
+    "mark 2/scripts/verify_distribution.py"
+  ],
+  "cwd": "/Users/shurley/Documents/AgentNexus",
+  "environment": {
+    "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+    "MARK2_TRANSPORT_BUNDLE": null
+  },
+  "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "started_at": "2026-11-05T18:58:23.238962+00:00",
+  "timeout_seconds": 1200,
+  "exit_code": 0,
+  "elapsed_seconds": 94.6702957500238,
+  "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-distribution.log"
+}

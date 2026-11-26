@@ -1,0 +1,26 @@
+=== Gap 4 Reproduction Evidence ===
+
+1. Candidate-5 launcher script head:
+'''exec' "/Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/candidate-5/venv/bin/python" "$0" "$@"
+
+2. Candidate-5 direct_url.json:
+{"archive_info": {}, "url": "file:///Users/shurley/Documents/AgentNexus/mark%202/dist/daily-blocker-repair-20261105/candidate-5/artifacts/mark2_coder-0.1.0-py3-none-any.whl"}
+
+3. Candidate-5 installation.json package and launch_argv:
+  package: /Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/candidate-5/venv/lib/python3.10/site-packages/mark2
+  launch_argv: ['/Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/candidate-5/venv/bin/python', '-I', '-c', 'import sys;sys.path.insert(0,sys.argv.pop(1));from mark2.cli import main;raise SystemExit(main())', '/Users/shurley/Documents/AgentNexus/mark 2/dist/daily-blocker-repair-20261105/candidate-5/venv/lib/python3.10/site-packages']
+  runtime_hash: sha256:c3a6173807fb49e0644facc5c83c40fd958f85ff752010271dac08232f1053f9
+  assets: 106
+
+4. Candidate-5 mark2 doctor output:
+  assets: 106
+  runtime_hash: sha256:c3a6173807fb49e0644facc5c83c40fd958f85ff752010271dac08232f1053f9
+
+5. ide_bridge/mark2.py lines 36-41:
+        from agent_core.runtime_authority import repository_root
+        entry = repository_root() / "mark 2/bootstrap.py"
+        if not entry.is_file():
+            raise ValueError("Mark 2 is not installed and no repository kit is available")
+        prefix = [sys.executable, str(entry)]
+
+    # No environment flag, provider route or approval is synthesized here.

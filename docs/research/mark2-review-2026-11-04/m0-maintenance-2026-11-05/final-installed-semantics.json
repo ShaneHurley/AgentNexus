@@ -1,0 +1,19 @@
+{
+  "command_argv": [
+    ".venv/bin/python",
+    "-I",
+    "/tmp/m0_installed_semantics.py"
+  ],
+  "cwd": "/Users/shurley/Documents/AgentNexus",
+  "environment": {
+    "MARK2_DOCKER_IMAGE": null,
+    "MARK2_TRANSPORT_BUNDLE": null
+  },
+  "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "started_at": "2026-11-05T18:58:43.597551+00:00",
+  "timeout_seconds": 1200,
+  "exit_code": 0,
+  "elapsed_seconds": 30.442818959010765,
+  "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-semantics.log"
+}

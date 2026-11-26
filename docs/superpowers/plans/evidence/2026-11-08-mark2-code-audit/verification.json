@@ -1,0 +1,18 @@
+{
+  "scope": "Targeted offline code audit; no runtime fixes or live inference",
+  "cwd": "/Users/shurley/Documents/AgentNexus/mark2test",
+  "command": "env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src /Users/shurley/Documents/AgentNexus/.venv/bin/python -m pytest -q -p no:cacheprovider --lane offline --tb=short tests/test_completion_claims.py tests/test_completion_cli.py tests/test_alignment_evidence.py tests/test_compact_verification.py tests/test_verification_strength.py tests/test_prompt_rendering.py tests/test_context_admission.py tests/test_controller_continue.py tests/test_installation_identity.py tests/test_compact_controller.py tests/test_orchestration.py tests/test_actionable_status.py tests/test_risk_classification.py tests/test_budgeting.py tests/test_usage_accounting.py tests/test_symbol_cache.py",
+  "execution_access": "Approved out-of-sandbox execution for private fake-provider dispatch-lock access",
+  "exit_code": 0,
+  "collected": 286,
+  "passed": 286,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "deselected": 0,
+  "elapsed_seconds": 88.28,
+  "full_offline_suite_rerun": false,
+  "installed_validate": "VALID: 111 assets, runtime and resource hashes match the source identity in probe-results.json",
+  "projection_check": {"status": "VALID", "changed": []},
+  "limits": ["No remote GitHub Actions run", "No Docker or installed transport qualification lane", "No live-provider qualification", "No paired savings measurement"]
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/probe-repair/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "probe-repair/v1"
+    },
+    "prior_result_ref": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "observed_defect": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "repair_action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "scope_limits": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "authority_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "schema",
+    "prior_result_ref",
+    "observed_defect",
+    "repair_action",
+    "scope_limits",
+    "authority_source"
+  ],
+  "additionalProperties": false
+}

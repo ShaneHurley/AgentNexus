@@ -1,0 +1,12 @@
+{
+  "schema": "project-profile/v1",
+  "purpose": "Repository-specific coding",
+  "languages": [],
+  "conventions": [],
+  "roots": [],
+  "command_refs": [],
+  "restrictions": [
+    ".git",
+    ".mark2"
+  ]
+}

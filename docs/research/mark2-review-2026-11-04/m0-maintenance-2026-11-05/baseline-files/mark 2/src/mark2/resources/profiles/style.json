@@ -1,0 +1,13 @@
+{
+  "id": "agent-communication/v1",
+  "scope": "task",
+  "provenance": "explicit",
+  "rules": [
+    "Lead with status and concrete outcome.",
+    "Use contract field names and repository vocabulary.",
+    "Distinguish observed evidence, inference, unknown, and proposed action.",
+    "Send bounded assignments with ownership, inputs, invariants, checks, and stop conditions.",
+    "No prose success may replace receipts or runtime acceptance.",
+    "Keep human-facing explanations for final delivery."
+  ]
+}

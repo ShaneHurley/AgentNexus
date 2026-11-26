@@ -1,0 +1,632 @@
+{
+  "scope": "Read-only local checkout inventory; historical fixture tasks remain historical, no task initialized or resumed",
+  "databases": [
+    {
+      "path": "mark 2/dist/candidate-closeout-20261102-6a13c86a/project/.mark2/state.sqlite3",
+      "sha256": "23a19e5edb66d9cfa6bb8363c1bff7d15a05183193f4ec816206815e5b160684",
+      "tasks": [
+        {
+          "id": "820d1ba7-e04d-4061-965f-790722970437",
+          "status": "ACCEPTED",
+          "revision": 13,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793611452.950669,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "dc20d803-685e-45de-aec2-d0127a03ca9f",
+          "status": "CHECKPOINTED",
+          "revision": 57,
+          "epoch": 0,
+          "remaining": 52,
+          "deadline": 1793611452.483469,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/candidate-readiness-v4-20261102-9b2814fe/evaluation/project/.mark2/state.sqlite3",
+      "sha256": "5c8427165beb6b2fc2a89cd22c7418b66bdf644b91cc4a17750caec4bd99cf24",
+      "tasks": [
+        {
+          "id": "9b0ecf4f-5306-4e16-a0bf-38544f915fd4",
+          "status": "ACCEPTED",
+          "revision": 19,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793662106.553192,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "54d17fe9-1bb8-47b3-abe0-d577c4bffe80",
+          "status": "CHECKPOINTED",
+          "revision": 46,
+          "epoch": 0,
+          "remaining": 54,
+          "deadline": 1793662105.728433,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-final/v2/.mark2/state.sqlite3",
+      "sha256": "57474bb570de775c656854cebb2ec3f1375a8ef258d5b2fafcf5f185089b108e",
+      "tasks": [
+        {
+          "id": "d17ad497-967b-42b2-80af-fac1cf7dacb3",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659829.130765,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "62341cfe-7db9-46e2-9fef-6753ea6cfe52",
+          "status": "CHECKPOINTED",
+          "revision": 15,
+          "epoch": 0,
+          "remaining": 67,
+          "deadline": 1793659830.0658472,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-final/v4/.mark2/state.sqlite3",
+      "sha256": "fbc4defcf65c3aa4c63d85976bb9aa2472daf4d6dd57e916adcb716f05026e93",
+      "tasks": [
+        {
+          "id": "2d668dcd-50a2-41bc-a03e-be1862bd35cc",
+          "status": "CHECKPOINTED",
+          "revision": 19,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659835.779685,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "73d726f0-804f-4afc-b61c-2f62067626a3",
+          "status": "CHECKPOINTED",
+          "revision": 36,
+          "epoch": 0,
+          "remaining": 55,
+          "deadline": 1793659836.56494,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-final/v3/.mark2/state.sqlite3",
+      "sha256": "98fb9953f7caf9a0cac8b3960eeba3ca3c0df969d737f107945d866d83f704fc",
+      "tasks": [
+        {
+          "id": "6b2e62a2-1508-478b-9877-20ad59eb4779",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659831.654109,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "fb406bde-7c11-4ce3-bde3-eb8ba2d667d7",
+          "status": "CHECKPOINTED",
+          "revision": 33,
+          "epoch": 0,
+          "remaining": 58,
+          "deadline": 1793659832.464517,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-initial/v2/.mark2/state.sqlite3",
+      "sha256": "ea1c261718538614095e9f95681c921b9ec8b0b7ae5eba814903b993a3c2d828",
+      "tasks": [
+        {
+          "id": "1bed3c08-a5a1-4b33-840d-12bf02ed6880",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659541.1907651,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "76907c13-f55c-4e8b-87c7-c471e00f0808",
+          "status": "CHECKPOINTED",
+          "revision": 15,
+          "epoch": 0,
+          "remaining": 67,
+          "deadline": 1793659542.1501591,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-initial/v4/.mark2/state.sqlite3",
+      "sha256": "9f7fbb4775aabb8e0eea9b10db2fd1c8bee4b78509c3e1ee851554cffcf10b77",
+      "tasks": [
+        {
+          "id": "d686a08a-b98f-4ba8-a92c-e95a291fac52",
+          "status": "CHECKPOINTED",
+          "revision": 19,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659547.1199338,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "305d8cf2-d09c-40a9-b8dc-56573de11179",
+          "status": "CHECKPOINTED",
+          "revision": 35,
+          "epoch": 0,
+          "remaining": 56,
+          "deadline": 1793659547.85654,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-initial/v3/.mark2/state.sqlite3",
+      "sha256": "24fd5a755e2fc88f8358b6e3fa5e7d88b2017090eab9f0f2be3765b94bb93bb5",
+      "tasks": [
+        {
+          "id": "fe7872f8-dfa7-4b58-ba79-c1814034fed1",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659543.501431,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "b40d1343-d7e9-4a8c-b8c1-6c8a4dcdddbe",
+          "status": "CHECKPOINTED",
+          "revision": 33,
+          "epoch": 0,
+          "remaining": 58,
+          "deadline": 1793659544.202831,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-second/v2/.mark2/state.sqlite3",
+      "sha256": "2ad2c82ef2d504dc52937e7096fe837d0c1edecd7e9c51e517a167865e3e9fd6",
+      "tasks": [
+        {
+          "id": "28c4821d-8829-47fa-b3ba-e4aea94ea02b",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659570.3464231,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "6088564e-6d38-4e06-b128-2103d77f4691",
+          "status": "CHECKPOINTED",
+          "revision": 15,
+          "epoch": 0,
+          "remaining": 67,
+          "deadline": 1793659571.074665,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-second/v4/.mark2/state.sqlite3",
+      "sha256": "2173e840505541333c0714869585a96b8e06468dfa0b2ccfab048f4aaad9389b",
+      "tasks": [
+        {
+          "id": "3be55605-f3bb-4840-845e-eb5c3bc450a6",
+          "status": "CHECKPOINTED",
+          "revision": 19,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659575.963478,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "76f44afa-b678-425c-a1b7-4dc874eb5937",
+          "status": "CHECKPOINTED",
+          "revision": 36,
+          "epoch": 0,
+          "remaining": 55,
+          "deadline": 1793659576.6496909,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v4-20261102/transport-workspaces-second/v3/.mark2/state.sqlite3",
+      "sha256": "d2520e01a06d4c53064973c10f9f75e9ebc415d86a6bf3fe378107b937a44e90",
+      "tasks": [
+        {
+          "id": "a403e7e3-0655-4637-a2c3-a62c787151d1",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793659572.4463968,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "5d76ddfb-0846-4a68-b4ce-7ee6524a4033",
+          "status": "CHECKPOINTED",
+          "revision": 33,
+          "epoch": 0,
+          "remaining": 58,
+          "deadline": 1793659573.114004,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v3-20261102/transport-workspace-final/v2/.mark2/state.sqlite3",
+      "sha256": "21afc8d94b4d6328350faafbb6e1395c09affe4ff2b4a535d42cc6b76c5cff46",
+      "tasks": [
+        {
+          "id": "7bc7d383-adb9-4c1a-a1e3-60be86c1f964",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793643841.113759,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "b6410698-1e1f-4433-b0b1-a3d0b6892b24",
+          "status": "CHECKPOINTED",
+          "revision": 15,
+          "epoch": 0,
+          "remaining": 67,
+          "deadline": 1793643841.9342852,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v3-20261102/transport-workspace-final/v3/.mark2/state.sqlite3",
+      "sha256": "9adcaafcc771026212f2306c123dba7fa0278a656ffe0136a80c2f93fe4f7a03",
+      "tasks": [
+        {
+          "id": "917861d5-3632-4448-9c24-039386028ef9",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793643843.3683321,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "3698eb04-4184-46d3-851a-826c1ce960a3",
+          "status": "CHECKPOINTED",
+          "revision": 33,
+          "epoch": 0,
+          "remaining": 58,
+          "deadline": 1793643844.0882308,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v3-20261102/transport-workspace-initial/v2/.mark2/state.sqlite3",
+      "sha256": "8318de1b2a09b20b05216652f2077805357f1a8b1682f1a04f59c53fcef937c3",
+      "tasks": [
+        {
+          "id": "7de6b062-f092-44bf-9018-d05b0d78b91a",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793643354.5753899,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "b10a3455-573f-4d21-9203-29fe6c5fe7b6",
+          "status": "CHECKPOINTED",
+          "revision": 15,
+          "epoch": 0,
+          "remaining": 67,
+          "deadline": 1793643355.41302,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/readiness-fixture-v3-20261102/transport-workspace-initial/v3/.mark2/state.sqlite3",
+      "sha256": "93539498cd08593a8f2bf347ce5f3a4e5c9eed8afc175081e00e48a4c2efdf35",
+      "tasks": [
+        {
+          "id": "719a0444-a448-46a8-a099-1f34769c7d35",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793643356.844851,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "7f534ac3-e5b6-4301-a7d1-922e3867e2a6",
+          "status": "CHECKPOINTED",
+          "revision": 33,
+          "epoch": 0,
+          "remaining": 58,
+          "deadline": 1793643357.538315,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/candidate-handoff-20261030-de6399f1/project/.mark2/state.sqlite3",
+      "sha256": "e452771c14a434513b251086928ef06d76fd662311197f02ea00fd4b9bcb7cef",
+      "tasks": [
+        {
+          "id": "bae9a056-9239-45b0-9a85-e434c23d148c",
+          "status": "ACCEPTED",
+          "revision": 13,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793387340.281009,
+          "installation_ref": "sha256:97dc01f6f50b47257ea8bc5134851a4884c5518b84e1f91cc295525bf225bfb8",
+          "cancel_requested": false
+        },
+        {
+          "id": "293c9966-ec03-459c-8eef-890540db7ab4",
+          "status": "UNCERTAIN",
+          "revision": 49,
+          "epoch": 0,
+          "remaining": 56,
+          "deadline": 1793387339.784278,
+          "installation_ref": "sha256:97dc01f6f50b47257ea8bc5134851a4884c5518b84e1f91cc295525bf225bfb8",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/candidate-evaluation-20261030-9a3e9bb3/project/.mark2/state.sqlite3",
+      "sha256": "64e9c87b3bb8ab80f389a4ea80b89805029e1ead2aaa16f351730395537d983b",
+      "tasks": [
+        {
+          "id": "e8340204-1a59-4af5-86fc-501b0a8fba5c",
+          "status": "ACCEPTED",
+          "revision": 13,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793364234.727703,
+          "installation_ref": "sha256:2e1c78deaac4e71e4926a9d8cd87356605524841bd95a86291484f70c3b7f1dc",
+          "cancel_requested": false
+        },
+        {
+          "id": "4c1a0d8b-f00d-47b1-95cb-ba6f30c1cced",
+          "status": "CHECKPOINTED",
+          "revision": 40,
+          "epoch": 0,
+          "remaining": 60,
+          "deadline": 1793364234.2177238,
+          "installation_ref": "sha256:2e1c78deaac4e71e4926a9d8cd87356605524841bd95a86291484f70c3b7f1dc",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/candidate-readiness-v2-20261102-1915ff73/evaluation/project/.mark2/state.sqlite3",
+      "sha256": "455ae90665c3e19aae88e085b197638719eb0a251211d540150bc9826b64c2a6",
+      "tasks": [
+        {
+          "id": "67a97012-f885-432a-a30c-62df9752cf48",
+          "status": "ACCEPTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793642341.84244,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "86eda354-b981-41c9-8e52-6722cd1aded1",
+          "status": "CHECKPOINTED",
+          "revision": 20,
+          "epoch": 0,
+          "remaining": 66,
+          "deadline": 1793642341.711215,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/m2-readiness-20261028/evidence/live-attempt-002/project/.mark2/state.sqlite3",
+      "sha256": "4bb5d83ed153dab3b16c29fcb2ceb63641f6016ad34e1bc73f488967664209ad",
+      "tasks": [
+        {
+          "id": "5b28a67a-f86c-41ee-876b-67d572712a6d",
+          "status": "UNCERTAIN",
+          "revision": 8,
+          "epoch": 0,
+          "remaining": 78,
+          "deadline": 1793273299.15226,
+          "installation_ref": "sha256:17ce387c7cf04f4289743e099051340b3e3d9e5eb744fe5c45bd4562ec17aad9",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/m2-readiness-20261028/evidence/context-project/.mark2/state.sqlite3",
+      "sha256": "86b05df0527d81c147379931f44ebdb74f4621331af368c9ea79995cb4d55843",
+      "tasks": []
+    },
+    {
+      "path": "mark 2/dist/m2-readiness-20261028/evidence/live-attempt-001/project/.mark2/state.sqlite3",
+      "sha256": "b21f814aae5fb0adee20e0b3525a812eb5d5449248e60ae6469afd9d2e9995f0",
+      "tasks": [
+        {
+          "id": "16977361-45d0-4b25-9d6e-60f066029d6d",
+          "status": "READY",
+          "revision": 0,
+          "epoch": 0,
+          "remaining": 80,
+          "deadline": 1793271337.7754722,
+          "installation_ref": "sha256:17ce387c7cf04f4289743e099051340b3e3d9e5eb744fe5c45bd4562ec17aad9",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/candidate-review-20261030-9bbc8767/project/.mark2/state.sqlite3",
+      "sha256": "50dd93a9336a9eb1ef6351d9e24ef73d61d007f77bc151c3dd544ef96764ddb7",
+      "tasks": [
+        {
+          "id": "8037809c-639f-42e0-b119-c5c71fb70da0",
+          "status": "ACCEPTED",
+          "revision": 13,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793394354.465538,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        },
+        {
+          "id": "902da9b1-6b13-4565-985b-57ec9db0410d",
+          "status": "EXECUTING",
+          "revision": 51,
+          "epoch": 0,
+          "remaining": 54,
+          "deadline": 1793394353.6582148,
+          "installation_ref": "sha256:cad56090e5b6979f4f764c840d8aaf2b40ba2ddbe6afac06cb368cbd03ccf21e",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/implementation-provenance-repair-20261102/transport-workspace-20261102194030/v2/.mark2/state.sqlite3",
+      "sha256": "dd3c7f1c6648bd87e403ee0bb1daad086c2a441dcb25ea8833efe98d22cf03a9",
+      "tasks": [
+        {
+          "id": "6e2c7b5d-8f50-4f1c-9e58-b41cfebb5095",
+          "status": "UNCERTAIN",
+          "revision": 16,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793668231.981259,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/implementation-provenance-repair-20261102/transport-workspaces-verified/v2/.mark2/state.sqlite3",
+      "sha256": "5b39bb598e840dc3d25ab0fcb4004441c03a8b08b8cc255f6427878e7956cdc5",
+      "tasks": [
+        {
+          "id": "356ecd39-0e65-42cd-919f-a435323fd3f1",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793683620.682924,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        },
+        {
+          "id": "628fa2de-49b0-4da5-9d3b-c23a6dd3f9be",
+          "status": "CHECKPOINTED",
+          "revision": 15,
+          "epoch": 0,
+          "remaining": 67,
+          "deadline": 1793683622.388785,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/implementation-provenance-repair-20261102/transport-workspaces-verified/v4/.mark2/state.sqlite3",
+      "sha256": "0278aea290b8a28ae6a66609b4673797c0e02a9e752177bd9dea744eb54051f3",
+      "tasks": [
+        {
+          "id": "4ab39211-816d-4f53-8ea1-ce87a5110cea",
+          "status": "CHECKPOINTED",
+          "revision": 19,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793683629.5043268,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        },
+        {
+          "id": "235d7fc6-344c-47c6-b6bf-6f775609dcca",
+          "status": "CHECKPOINTED",
+          "revision": 36,
+          "epoch": 0,
+          "remaining": 55,
+          "deadline": 1793683630.206903,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        }
+      ]
+    },
+    {
+      "path": "mark 2/dist/implementation-provenance-repair-20261102/transport-workspaces-verified/v3/.mark2/state.sqlite3",
+      "sha256": "c69b4a707749f7e0ec72d225438f1ed67d1353756dbddd77d4e268d7ba02c557",
+      "tasks": [
+        {
+          "id": "0a9229f9-3bd6-4411-8301-d36b40395125",
+          "status": "CHECKPOINTED",
+          "revision": 17,
+          "epoch": 0,
+          "remaining": 0,
+          "deadline": 1793683624.353185,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        },
+        {
+          "id": "0826e3a2-100a-46ca-9ca0-f6b0ea80aa23",
+          "status": "CHECKPOINTED",
+          "revision": 33,
+          "epoch": 0,
+          "remaining": 58,
+          "deadline": 1793683625.367842,
+          "installation_ref": "sha256:fcd4b23b45ef5e9019c76a8f694dbaf61f701644fc15babf8f3fa8882fc6df91",
+          "cancel_requested": false
+        }
+      ]
+    }
+  ],
+  "staged_diff_stat": "",
+  "executable": "/opt/homebrew/Cellar/python@3.10/3.10.8/Frameworks/Python.framework/Versions/3.10/bin/python3.10"
+}

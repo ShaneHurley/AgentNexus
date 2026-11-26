@@ -1,0 +1,66 @@
+{
+  "schema": "account-source-equivalence/v1",
+  "status": "verified",
+  "recorded_at": "2026-10-28T14:58:45.789980+00:00",
+  "transport": {
+    "executable": "/Applications/Codex.app/Contents/Resources/codex-cli/bin/codex",
+    "expected_version": "codex-cli 0.164.0-alpha.11.1",
+    "executable_sha256": "50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8",
+    "catalog_path": "/Users/shurley/Documents/AgentNexus/mark 2/handoff/qualification/codex-0.164-catalog.json",
+    "catalog_sha256": "90e5564467317b431e207374132556548f8c4e734b0bccdee70b96a6d0021800",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "low"
+  },
+  "hashes": {
+    "transport_hash": "sha256:a8f4c62d53d745cf7ded18bb33b82f6c35c269fc1105456a786db8d17d75f7f3",
+    "security_config_sha256": "92d133d9d87e0dbe0ad831fce1e00aba6b2f2da6432d07590f2e0ffcb22f0cf2",
+    "metadata_startup_hash": "sha256:0d907b698c53253f380fffe751f50c64a41d1b48eab430bd33822bcdea7d789c",
+    "source_context": "sha256:a21c37968817ef6e5737e68ac71260bf52e68ad8d1c28ecbdd1cb2af0121917b"
+  },
+  "env_filter": [
+    "HOME",
+    "CODEX_HOME",
+    "USER",
+    "LOGNAME",
+    "PATH",
+    "TMPDIR",
+    "LANG"
+  ],
+  "proof": {
+    "same_env_filter": true,
+    "metadata_inherits_user_config": true,
+    "metadata_forced_login_method": null,
+    "metadata_authentication_method": "chatgpt",
+    "metadata_billing_route": "subscription",
+    "diagnostics_login_status": "Logged in using ChatGPT",
+    "inference_ignores_user_config": true,
+    "inference_forced_login_method": "chatgpt",
+    "credential_contents_inspected": false,
+    "raw_account_payload_retained": false
+  },
+  "protocol": {
+    "app_server_schema_bundle_sha256": "bba14643885c64e81190be8a1dd153be3656b292834e0bb4e8d858145a2290e3",
+    "account_read_present": true,
+    "rate_limits_read_present": true,
+    "exec_flags_present": [
+      "--ignore-user-config",
+      "--ignore-rules",
+      "--strict-config",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--sandbox",
+      "--json",
+      "--output-schema"
+    ],
+    "catalog_native_tools": "disabled",
+    "jsonl_native_events": "fail_closed",
+    "catalog_requires_display_name": true,
+    "chatgpt_model_slug": "gpt-5.6-sol",
+    "rejected_chatgpt_slug": "gpt-5.6",
+    "rejected_chatgpt_slug_error": "model_not_found"
+  },
+  "limits": [
+    "This case is exact-pin and exact-source-context. A different executable, catalog, model, effort, HOME, or CODEX_HOME remains unqualified.",
+    "Source equivalence does not by itself certify a live accepted task; provider_live_certified remains a separate acceptance predicate."
+  ]
+}

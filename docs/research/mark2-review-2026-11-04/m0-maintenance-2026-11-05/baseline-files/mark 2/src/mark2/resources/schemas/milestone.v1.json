@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/milestone/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "milestone/v1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "state_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cancellation_epoch": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "CHECKED_WORK_ITEM_BOUNDARY",
+        "PRESERVED_PARTIAL"
+      ]
+    },
+    "selected_work_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "checked_work_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "unchecked_work_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "remaining_work_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "required_final_gates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "criterion_evidence": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "receipt_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[a-f0-9]{64}$"
+            },
+            "uniqueItems": true,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "criterion_id",
+          "receipt_refs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "overall_accepted": {
+      "const": false
+    },
+    "evidence_scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "pending_final_criterion_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "plan_hash",
+    "snapshot",
+    "state_revision",
+    "cancellation_epoch",
+    "status",
+    "selected_work_items",
+    "checked_work_items",
+    "unchecked_work_items",
+    "remaining_work_items",
+    "required_final_gates",
+    "criterion_evidence",
+    "overall_accepted",
+    "evidence_scope",
+    "pending_final_criterion_ids"
+  ],
+  "additionalProperties": false
+}

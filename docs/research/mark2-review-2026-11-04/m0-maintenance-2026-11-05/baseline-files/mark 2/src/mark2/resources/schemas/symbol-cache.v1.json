@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/symbol-cache/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "symbol-cache/v1"
+    },
+    "source_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "source_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200000
+    },
+    "parser_spec": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "python-ast/v2"
+        },
+        "python": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "encoding": {
+          "const": "utf-8-strict"
+        },
+        "maximum_source_bytes": {
+          "const": 200000
+        },
+        "maximum_symbols": {
+          "const": 80
+        },
+        "maximum_name_characters": {
+          "const": 200
+        },
+        "traversal": {
+          "const": "ast.walk-breadth-first"
+        }
+      },
+      "required": [
+        "version",
+        "python",
+        "encoding",
+        "maximum_source_bytes",
+        "maximum_symbols",
+        "maximum_name_characters",
+        "traversal"
+      ],
+      "additionalProperties": false
+    },
+    "parser_spec_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "parsed",
+        "unparsed"
+      ]
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200001
+          },
+          "kind": {
+            "enum": [
+              "FunctionDef",
+              "AsyncFunctionDef",
+              "ClassDef"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "line",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 80
+    },
+    "omitted_symbols": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200001
+    }
+  },
+  "required": [
+    "schema",
+    "source_hash",
+    "source_bytes",
+    "parser_spec",
+    "parser_spec_hash",
+    "status",
+    "symbols",
+    "omitted_symbols"
+  ],
+  "additionalProperties": false
+}

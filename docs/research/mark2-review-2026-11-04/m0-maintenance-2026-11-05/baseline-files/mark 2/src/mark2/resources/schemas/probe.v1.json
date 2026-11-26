@@ -1,0 +1,117 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "probe/v1"
+    },
+    "probe_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "comparison": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "fixture": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "maximum_duration_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1800
+    },
+    "maximum_model_calls": {
+      "const": 0
+    },
+    "permitted_effects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "measurement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "success_threshold": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "failure_threshold": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "inconclusive_rule": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "cleanup": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "decision_if_pass": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "decision_if_fail": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "can_change_decision": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "probe_id",
+    "question",
+    "hypothesis",
+    "comparison",
+    "fixture",
+    "maximum_duration_seconds",
+    "maximum_model_calls",
+    "permitted_effects",
+    "measurement",
+    "success_threshold",
+    "failure_threshold",
+    "inconclusive_rule",
+    "cleanup",
+    "decision_if_pass",
+    "decision_if_fail",
+    "can_change_decision"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/probe/v1"
+}

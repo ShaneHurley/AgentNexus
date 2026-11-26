@@ -1,0 +1,519 @@
+[
+  {
+    "path": "mark 2/src/mark2/acceptance.py",
+    "symbols": [
+      {
+        "name": "_accept",
+        "line": 40
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/budgeting.py",
+    "symbols": [
+      {
+        "name": "usage_assessment",
+        "line": 78
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/cli.py",
+    "symbols": [
+      {
+        "name": "parser",
+        "line": 19
+      },
+      {
+        "name": "execute",
+        "line": 173
+      },
+      {
+        "name": "_actionable_error",
+        "line": 374
+      },
+      {
+        "name": "main",
+        "line": 384
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/diagnostics.py",
+    "symbols": [
+      {
+        "name": "actionable_status",
+        "line": 31
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/dispatch.py",
+    "symbols": [
+      {
+        "name": "_invoke_role",
+        "line": 69
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/provider_journal.py",
+    "symbols": [
+      {
+        "name": "InvocationJournal",
+        "line": 43
+      },
+      {
+        "name": "InvocationJournal.line",
+        "line": 111
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/provider_outcomes.py",
+    "symbols": [
+      {
+        "name": "reject_completed_response",
+        "line": 62
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/providers/base.py",
+    "symbols": [
+      {
+        "name": "TokenUsage",
+        "line": 50
+      },
+      {
+        "name": "TokenUsage.__post_init__",
+        "line": 63
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/providers/codex_subscription.py",
+    "symbols": [
+      {
+        "name": "parse_codex_jsonl",
+        "line": 185
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/routing.py",
+    "symbols": [
+      {
+        "name": "risk_evidence",
+        "line": 24
+      },
+      {
+        "name": "assess",
+        "line": 53
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/telemetry.py",
+    "symbols": [
+      {
+        "name": "usage_observations",
+        "line": 107
+      }
+    ]
+  },
+  {
+    "path": "mark 2/src/mark2/usage.py",
+    "symbols": [
+      {
+        "name": "_usage",
+        "line": 13
+      },
+      {
+        "name": "record",
+        "line": 27
+      },
+      {
+        "name": "best_effort",
+        "line": 43
+      },
+      {
+        "name": "_journal_values",
+        "line": 51
+      },
+      {
+        "name": "journal_usage",
+        "line": 62
+      },
+      {
+        "name": "observations",
+        "line": 65
+      },
+      {
+        "name": "aggregate",
+        "line": 78
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/conftest.py",
+    "symbols": [
+      {
+        "name": "prepared",
+        "line": 20
+      },
+      {
+        "name": "pytest_addoption",
+        "line": 53
+      },
+      {
+        "name": "lane_prerequisite",
+        "line": 56
+      },
+      {
+        "name": "pytest_collection_modifyitems",
+        "line": 75
+      },
+      {
+        "name": "pytest_terminal_summary",
+        "line": 89
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_actionable_status.py",
+    "symbols": [
+      {
+        "name": "state",
+        "line": 9
+      },
+      {
+        "name": "snapshot",
+        "line": 13
+      },
+      {
+        "name": "test_nonterminal_has_explicit_safe_action_without_state_change",
+        "line": 19
+      },
+      {
+        "name": "test_unknown_effect_always_prevents_retry_or_resume",
+        "line": 27
+      },
+      {
+        "name": "test_terminal_none_and_acceptance_distinct",
+        "line": 38
+      },
+      {
+        "name": "test_failures_name_precise_operator_requirement",
+        "line": 45
+      },
+      {
+        "name": "test_pinned_readonly_command_resolves_parser",
+        "line": 51
+      },
+      {
+        "name": "test_active_owner_requires_wait",
+        "line": 58
+      },
+      {
+        "name": "test_exhausted_budget_requires_finite_authority",
+        "line": 64
+      },
+      {
+        "name": "test_plan_and_approval_artifacts",
+        "line": 70
+      },
+      {
+        "name": "test_checkpoint_preserves_work_without_runnable_resume",
+        "line": 76
+      },
+      {
+        "name": "test_status_cli_legacy_compatibility",
+        "line": 84
+      },
+      {
+        "name": "test_semantic_readiness_blockers",
+        "line": 92
+      },
+      {
+        "name": "test_missing_installation_does_not_invent_command",
+        "line": 97
+      },
+      {
+        "name": "test_changed_source_is_reported_separately_from_saved_inventory",
+        "line": 105
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_candidates.py",
+    "symbols": [
+      {
+        "name": "test_candidate_acceptance_stays_separate_until_explicit_evidence_promotion",
+        "line": 177
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_codex_transport.py",
+    "symbols": [
+      {
+        "name": "test_probe_timeout_kills_descendant",
+        "line": 76
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_docker_acceptance.py",
+    "symbols": [
+      {
+        "name": "test_real_isolated_change_acceptance",
+        "line": 9
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_probes.py",
+    "symbols": [
+      {
+        "name": "docker_available",
+        "line": 31
+      },
+      {
+        "name": "test_frozen_measurements_run_through_gateway",
+        "line": 37
+      },
+      {
+        "name": "test_readonly_inputs_and_exact_disposable_output_mount",
+        "line": 73
+      },
+      {
+        "name": "test_only_one_evidenced_repair_of_inconclusive_measurement",
+        "line": 83
+      },
+      {
+        "name": "test_completed_measurement_recovers_after_deadline_without_reexecution",
+        "line": 117
+      },
+      {
+        "name": "test_valid_inconclusive_gap_is_not_a_measurement_defect",
+        "line": 136
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_readiness_fixture_v2.py",
+    "symbols": [
+      {
+        "name": "test_future_driver_gateway_provisions_and_assigns_both_checks_without_inference",
+        "line": 143
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_readiness_fixture_v3.py",
+    "symbols": [
+      {
+        "name": "installed_transport",
+        "line": 62
+      },
+      {
+        "name": "test_actual_installed_worker_receives_full_accumulated_context",
+        "line": 73
+      },
+      {
+        "name": "test_actual_reviewer_overflow_is_not_hidden_by_worker_success",
+        "line": 89
+      },
+      {
+        "name": "test_top_level_pass_flag_cannot_hide_reviewer_failure",
+        "line": 102
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_readiness_fixture_v4.py",
+    "symbols": [
+      {
+        "name": "installed_v4",
+        "line": 96
+      },
+      {
+        "name": "test_complete_installed_v4_gate_and_negative_controls",
+        "line": 105
+      },
+      {
+        "name": "test_live_gate_rejects_incomplete_or_tampered_details",
+        "line": 122
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_review_provenance.py",
+    "symbols": [
+      {
+        "name": "test_rejected_approve_cannot_establish_candidate_coverage",
+        "line": 212
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_risk_classification.py",
+    "symbols": [
+      {
+        "name": "classify",
+        "line": 8
+      },
+      {
+        "name": "test_benign_author_words",
+        "line": 12
+      },
+      {
+        "name": "test_explicit_risk_inflections",
+        "line": 17
+      },
+      {
+        "name": "test_sensitive_paths",
+        "line": 23
+      },
+      {
+        "name": "test_mixed_and_explicit_risk_never_downgrades",
+        "line": 27
+      },
+      {
+        "name": "test_fresh_author_fixture_no_longer_hits_historical_route_downgrade",
+        "line": 32
+      },
+      {
+        "name": "test_long_encoded_explanation_retains_match_and_source_identity",
+        "line": 50
+      },
+      {
+        "name": "test_long_unicode_sensitive_path_explanation_is_bounded",
+        "line": 59
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_runtime.py",
+    "symbols": [
+      {
+        "name": "test_one_line_sensitive_task_cannot_weaken_intake_risk",
+        "line": 495
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_selected_evidence_propagation.py",
+    "symbols": []
+  },
+  {
+    "path": "mark 2/tests/test_selected_propagation.py",
+    "symbols": [
+      {
+        "name": "test_expansion_propagates_new_manifest_to_packets_receipts_and_checkpoints",
+        "line": 47
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_submission_provenance.py",
+    "symbols": [
+      {
+        "name": "test_new_judgment_real_docker_then_independent_review_and_separate_alignment",
+        "line": 160
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_test_lanes.py",
+    "symbols": [
+      {
+        "name": "test_offline_needs_no_environment",
+        "line": 5
+      },
+      {
+        "name": "test_missing_image_and_daemon_are_distinct",
+        "line": 12
+      },
+      {
+        "name": "test_selected_empty_lane_is_error",
+        "line": 20
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_usage_accounting.py",
+    "symbols": [
+      {
+        "name": "setup",
+        "line": 12
+      },
+      {
+        "name": "put",
+        "line": 16
+      },
+      {
+        "name": "test_idempotent_duplicates_and_append_correction",
+        "line": 19
+      },
+      {
+        "name": "test_subsets_unknown_categories_and_cash_not_invented",
+        "line": 28
+      },
+      {
+        "name": "test_subset_semantics_are_explicit_and_validated",
+        "line": 41
+      },
+      {
+        "name": "test_host_attribution_is_separate_and_overlap_visible",
+        "line": 44
+      },
+      {
+        "name": "test_every_admitted_dispatch_attempt_retains_metering_and_disposition",
+        "line": 53
+      },
+      {
+        "name": "test_journal_capture_crash_fallback_and_duplicate_ingestion_do_not_settle",
+        "line": 74
+      },
+      {
+        "name": "test_legacy_invocations_remain_readable_and_unknown_attempts_count",
+        "line": 87
+      },
+      {
+        "name": "test_observation_failure_cannot_undo_effect",
+        "line": 95
+      },
+      {
+        "name": "test_invalid_or_timed_out_jsonl_keeps_known_terminal_metering",
+        "line": 103
+      },
+      {
+        "name": "test_timeout_without_metering_remains_unknown",
+        "line": 120
+      },
+      {
+        "name": "test_estimates_remain_separate_from_provider_report",
+        "line": 127
+      },
+      {
+        "name": "test_metering_setup_failure_releases_workspace_without_admission",
+        "line": 136
+      },
+      {
+        "name": "test_timing_failure_after_committed_patch_preserves_receipt_and_no_replay",
+        "line": 155
+      }
+    ]
+  },
+  {
+    "path": "mark 2/tests/test_verification_handoff.py",
+    "symbols": [
+      {
+        "name": "test_offline_candidate_handoff_real_docker_review_and_alignment",
+        "line": 162
+      }
+    ]
+  }
+]

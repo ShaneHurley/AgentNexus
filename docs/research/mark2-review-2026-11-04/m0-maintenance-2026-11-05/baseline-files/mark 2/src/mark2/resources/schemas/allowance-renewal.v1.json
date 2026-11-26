@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/allowance-renewal/v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "allowance-renewal/v1"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "plan_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "previous_authorization": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "new_authorization": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "previous_deadline": {
+      "type": "number",
+      "minimum": 0
+    },
+    "new_deadline": {
+      "type": "number",
+      "minimum": 0
+    },
+    "previous_remaining": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "additional_operations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "new_remaining": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "workspace_snapshot": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema",
+    "task_id",
+    "project_id",
+    "plan_hash",
+    "previous_authorization",
+    "new_authorization",
+    "previous_deadline",
+    "new_deadline",
+    "previous_remaining",
+    "additional_operations",
+    "new_remaining",
+    "source",
+    "workspace_snapshot"
+  ],
+  "additionalProperties": false
+}

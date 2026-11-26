@@ -1,0 +1,25 @@
+Implement M0 as ordinary Codex repository maintenance, not as a /use-master mission or a Mark 2 production task.
+
+Repository: /Users/shurley/Documents/AgentNexus
+
+Read the complete implementation specification:
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/MARK2_TO_MARK3_COMPLETE_MASTER_MISSION_2026-11-04.md
+
+Apply this execution-mode amendment:
+/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/M0_BLOCKER_RESOLUTION_2026-11-05.md
+
+I explicitly authorize normal repository source/test/documentation maintenance for R01 -> R02 -> R03 -> R10 and the required validation. For this selected maintenance mode, the earlier mission's requirement to execute M0 through a qualified Mark 2 route is replaced by ordinary authorized Codex repository tools. The substantive file scopes, behavior, compatibility, tests, preservation and review requirements remain.
+
+Follow AGENTS.md's repository-maintenance permission. Do not impersonate use-master, edit hooks, set IDE_BRIDGE_ACTIVE or bypass an active role restriction. If this chat is running as the restricted use-master role, stop and identify that a normal maintenance chat is required.
+
+Preserve the dirty/untracked baseline, rejected plan, previous attempts, active installation and all production qualification records. Do not renew the expired route, relabel an old candidate, edit authorization state or initialize a production Mark 2 task merely to perform these repairs.
+
+Use an available host Sol model for substantive planning/implementation; Luna may gather bounded evidence or perform frozen mechanical work if the host permits delegation. Do not require new Mark 2 provider qualification to use ordinary host maintenance tools. Do not force an older model pin into the host or invent dispatch proof.
+
+Make a concrete file-level plan; implement one slice at a time; run focused checks and appropriate final offline/installed/Docker/process verification; obtain independent review of the actual diff and original-intent alignment. Preserve one bounded correction wave. If an evidence lane or independent review cannot be completed, report it explicitly rather than claiming it passed.
+
+Build any candidate beside the retained installation. Do not change production role policies, grants, route qualification, model catalogs, expiry rules or global activation. Those remain separate work. No API spending, credit purchase, live Mark 2 candidate inference or route promotion is authorized by this message.
+
+Return exact files/functions, observed checks, source/package/runtime/resource identities, review results, known/unknown usage and remaining gaps. Label the result externally maintained/tested; do not claim Mark 2 ACCEPTED, Gateway receipts or live qualification for native changes.
+
+Prepare a separate bounded qualification proposal for the resulting candidate. Do not execute it or begin M1. Proceed with the authorized M0 maintenance; ask only for an actual missing environment or authority action after concrete preparation.

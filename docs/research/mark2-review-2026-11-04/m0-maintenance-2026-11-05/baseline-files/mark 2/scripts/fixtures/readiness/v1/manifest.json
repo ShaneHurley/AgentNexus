@@ -1,0 +1,8 @@
+{
+  "classification": "historical_unchanged",
+  "files": {
+    "oracle_test.py": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+    "specification.txt": "sha256:9f1f702315d0ab0607817c6957f93d4989861b6d50ff344c5965fda924959b0a"
+  },
+  "revision": "readiness/v1"
+}

@@ -1,0 +1,58 @@
+{
+  "resources": {
+    "resource_hash": "sha256:9873eb23313305101977e38767c2670907a1fdbe47505721aa7f790dd0993732",
+    "runtime_hash": "sha256:7bf692e468ad490d3eaaeb951bd17a4516797923f4668fe18dcbd78b46e851a9",
+    "assets": 109
+  },
+  "manual_cases": [
+    {
+      "case": "value.txt",
+      "criterion": "value.txt contains exactly new newline",
+      "actual": "WRONG\n",
+      "argv": [
+        "/Users/shurley/Documents/AgentNexus/.venv/bin/python",
+        "-c",
+        "print('OK')"
+      ],
+      "check_passed": true,
+      "status": "ACCEPTED",
+      "accepted": true,
+      "provider_live_certified": false,
+      "project": "/private/tmp/gap1-project-dc8nfmqt"
+    },
+    {
+      "case": "calc.py",
+      "criterion": "calc.add(2, 3) equals 5",
+      "actual": "def add(a, b):\n    return 999\n",
+      "argv": [
+        "/Users/shurley/Documents/AgentNexus/.venv/bin/python",
+        "-m",
+        "py_compile",
+        "calc.py"
+      ],
+      "check_passed": true,
+      "status": "ACCEPTED",
+      "accepted": true,
+      "provider_live_certified": false,
+      "project": "/private/tmp/gap1-project-905jdonu"
+    }
+  ],
+  "controller_auto_align_True": {
+    "actual": "WRONG\n",
+    "status": "SIMULATED",
+    "accepted": true,
+    "stage": "TERMINAL",
+    "next_action": "Task complete and certified; inspect acceptance report",
+    "provider_calls": 2,
+    "project": "/private/tmp/gap1-project-kevqjvj1"
+  },
+  "controller_auto_align_False": {
+    "actual": "WRONG\n",
+    "status": "EXECUTING",
+    "accepted": false,
+    "stage": "AWAITING_ALIGNMENT",
+    "next_action": "supply a separate original/steered-intent alignment judgment using the actual criterion receipts",
+    "provider_calls": 2,
+    "project": "/private/tmp/gap1-project-btqmdy47"
+  }
+}

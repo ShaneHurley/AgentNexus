@@ -1,0 +1,580 @@
+{
+  "actual_diff": "actual-m0.diff",
+  "artifacts": {
+    "mark 2/dist/m0-external-maintenance-20261105/candidate-2/artifacts/mark2-coder-0.1.0-internal.zip": {
+      "bytes": 563695,
+      "sha256": "968fa8fca6970c450e6cb063f0119ad9b27e7a2bffd329b741f2eabc0cb8bc99"
+    },
+    "mark 2/dist/m0-external-maintenance-20261105/candidate-2/artifacts/mark2_coder-0.1.0-py3-none-any.whl": {
+      "bytes": 291371,
+      "sha256": "e6a1351c2ef72f6243eda41ff77b41127e923419cdba5cb35bd29812000c356e"
+    }
+  },
+  "assurance": "externally maintained/tested",
+  "baseline": {
+    "branch": "main",
+    "head": "cd4d44a9e22d863e1ddae4e756f28142b6b019cd",
+    "manifest": "baseline.json",
+    "preserved_bytes": "baseline-files/"
+  },
+  "changed_files": "changed-files.json",
+  "changed_functions": "changed-functions.json",
+  "checks": [
+    {
+      "command_argv": [
+        ".venv/bin/python",
+        "mark 2/scripts/build_release.py",
+        "--internal",
+        "--output",
+        "mark 2/dist/m0-external-maintenance-20261105/candidate-2/artifacts"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 4.438402666943148,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "label": "final-build",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-build.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-build.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:57:23.798985+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 1,
+        "excluded": 0,
+        "lane": "offline",
+        "selected": 1
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "mark 2/scripts/verify_distribution.py"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 94.6702957500238,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "label": "final-distribution",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-distribution.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-distribution.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:58:23.238962+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 673,
+        "lane": "docker",
+        "selected": 21
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "docker",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-docker.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 25.6274779579835,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-docker.xml",
+        "skipped": 0,
+        "tests": 21
+      },
+      "label": "final-docker",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-docker.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-docker.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:57:40.220507+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "command_argv": [
+        ".venv/bin/python",
+        "/tmp/m0_install_candidate2.py"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 1.4804772499483079,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "label": "final-install",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-install.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-install.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:57:54.561763+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 113,
+        "excluded": 0,
+        "lane": "offline",
+        "selected": 113
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "-I",
+        "/tmp/m0_installed_semantics.py"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 30.442818959010765,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-semantics.xml",
+        "skipped": 0,
+        "tests": 113
+      },
+      "label": "final-installed-semantics",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-semantics.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-semantics.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:58:43.597551+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 677,
+        "lane": "installed_transport",
+        "selected": 17
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "installed_transport",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-transport.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 15.743297334061936,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+        "MARK2_TRANSPORT_BUNDLE": "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2"
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-transport.xml",
+        "skipped": 0,
+        "tests": 17
+      },
+      "label": "final-installed-transport",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-transport.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-installed-transport.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:58:18.366218+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 677,
+        "lane": "installed_transport",
+        "selected": 17
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "installed_transport",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-bundle.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 0.6641146250767633,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+        "MARK2_TRANSPORT_BUNDLE": "/tmp/m0-deliberately-missing-bundle"
+      },
+      "exit_code": 4,
+      "expected_blocked_negative_control": true,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-bundle.xml",
+        "skipped": 0,
+        "tests": 0
+      },
+      "label": "final-missing-bundle",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-bundle.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-bundle.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:59:12.198321+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 673,
+        "lane": "docker",
+        "selected": 21
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "docker",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-image.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 1.5787804999854416,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 4,
+      "expected_blocked_negative_control": true,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-image.xml",
+        "skipped": 0,
+        "tests": 0
+      },
+      "label": "final-missing-image",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-image.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-missing-image.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:59:09.126901+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 39,
+        "lane": "offline",
+        "selected": 655
+      },
+      "command_argv": [
+        "/Users/shurley/Documents/AgentNexus/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "offline",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline310.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 253.74763224995695,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline310.xml",
+        "skipped": 0,
+        "tests": 655
+      },
+      "label": "final-offline310",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline310.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline310.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:57:36.187318+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 39,
+        "lane": "offline",
+        "selected": 655
+      },
+      "command_argv": [
+        "/tmp/agentnexus-m0-python312/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "offline",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline312.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 260.9374071250204,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline312.xml",
+        "skipped": 0,
+        "tests": 655
+      },
+      "label": "final-offline312",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline312.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-offline312.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:57:36.187289+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "collection": {
+        "collected": 694,
+        "excluded": 693,
+        "lane": "process_inspection",
+        "selected": 1
+      },
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--lane",
+        "process_inspection",
+        "mark 2/tests",
+        "--junitxml=docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-process.xml"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 2.4709182910155505,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "path": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-process.xml",
+        "skipped": 0,
+        "tests": 1
+      },
+      "label": "final-process",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-process.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-process.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:57:53.349543+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "command_argv": [
+        ".venv/bin/python",
+        "mark 2/scripts/generate_projections.py",
+        "--check"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 0.07607524993363768,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "label": "final-projections",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-projections.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-projections.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:58:45.527934+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "command_argv": [
+        ".venv/bin/python",
+        "mark 2/scripts/validate_resources.py"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 0.6735835410654545,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": null,
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "label": "final-resources",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-resources.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-resources.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T18:58:44.740024+00:00",
+      "timeout_seconds": 1200
+    },
+    {
+      "command_argv": [
+        "mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/bin/python",
+        "-I",
+        "-B",
+        "mark 2/scripts/check_readiness_transport.py",
+        "--fixture-revision",
+        "readiness/v4",
+        "--bundle",
+        "mark 2/dist/m0-external-maintenance-20261105/candidate-2",
+        "--workspace",
+        "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/transport-workspaces",
+        "--output",
+        "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/retained-transport-report.json"
+      ],
+      "cwd": "/Users/shurley/Documents/AgentNexus",
+      "elapsed_seconds": 12.016261583077721,
+      "environment": {
+        "MARK2_DOCKER_IMAGE": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+        "MARK2_TRANSPORT_BUNDLE": null
+      },
+      "exit_code": 0,
+      "expected_blocked_negative_control": false,
+      "label": "final-retained-transport",
+      "log": "/Users/shurley/Documents/AgentNexus/docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-retained-transport.log",
+      "metadata_file": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/final-retained-transport.json",
+      "source_after": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "source_before": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+      "started_at": "2026-11-05T19:00:51.251820+00:00",
+      "timeout_seconds": 1200
+    }
+  ],
+  "created_at": "2026-11-05T19:05:37.730217+00:00",
+  "environment": "environment.json",
+  "independent_alignment": {
+    "identity_status": "requested_only",
+    "record": "ALIGNMENT.md",
+    "requested_model": "gpt-6.1-sol",
+    "scope": "evidence-only original-intent alignment; not acceptance/live qualification or post-correction code-review PASS",
+    "verdict": "ALIGNED"
+  },
+  "independent_alignment_record": "ALIGNMENT.md",
+  "independent_review": {
+    "correction_waves": 1,
+    "disposition": "Named defects corrected and targeted/final checks passed; original verdict retained; no invented second PASS",
+    "effort": "high",
+    "identity_status": "requested_only",
+    "record": "REVIEW.md",
+    "requested_model": "gpt-6.1-sol",
+    "verdict": "REVISE"
+  },
+  "installation": {
+    "assurance": "externally maintained/tested; qualification pending",
+    "dependencies": {
+      "attrs": "26.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "0.30.0",
+      "typing_extensions": "4.16.0"
+    },
+    "installation": {
+      "launch_argv": [
+        "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/bin/python",
+        "-I",
+        "-c",
+        "import sys;sys.path.insert(0,sys.argv.pop(1));from mark2.cli import main;raise SystemExit(main())",
+        "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/lib/python3.10/site-packages"
+      ],
+      "package": "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/lib/python3.10/site-packages/mark2",
+      "package_version": "0.1.0",
+      "resource_hash": "sha256:e101826905bea08adf21e75a285fd7f7f9e418101494422ab91d956e383466f4",
+      "runtime_hash": "sha256:1a48d4b535672b0a33aa2bc962c9b460691e03b38cf2fea26a7266ab22140228",
+      "schema": "installation/v1",
+      "state_compatibility": {
+        "migrations": [
+          "identity-v1"
+        ],
+        "read_versions": [
+          1
+        ],
+        "schema": "state-compatibility/v1",
+        "write_version": 1
+      }
+    },
+    "live_inference": false,
+    "python": "3.10.8 (main, Oct 13 2022, 09:48:40) [Clang 14.0.0 (clang-1400.0.29.102)]",
+    "resources": {
+      "assets": 104,
+      "resource_hash": "sha256:e101826905bea08adf21e75a285fd7f7f9e418101494422ab91d956e383466f4",
+      "runtime_hash": "sha256:1a48d4b535672b0a33aa2bc962c9b460691e03b38cf2fea26a7266ab22140228"
+    },
+    "wheel": "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/artifacts/mark2_coder-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "e6a1351c2ef72f6243eda41ff77b41127e923419cdba5cb35bd29812000c356e"
+  },
+  "live_qualification_claim": false,
+  "m1_handoff_preparation": "M1_HANDOFF.md",
+  "mark2_acceptance_claim": false,
+  "native_gateway_receipts_claim": false,
+  "plan_sha256": "f00d8776cf87f8aba1c572e6e0d78b72cba5b81792327b70740dbd4969aa78f4",
+  "preservation": "preservation-final.json",
+  "qualification_proposal": "QUALIFICATION_PROPOSAL.md",
+  "remaining_gates": [
+    "separate current-configuration transport/context/account evidence and bounded live quality evaluation",
+    "separate production promotion decision",
+    "remote CI execution",
+    "public-release licensing",
+    "held-out general coding/product evidence",
+    "host usage measurement unavailable"
+  ],
+  "source_file_manifest": "final-source-files.json",
+  "source_tree_hash": "sha256:1ba070e34b6492c443a6460b8153363fcbd10b894d7728d5c5ef33c17afeee69",
+  "specifications": {
+    "AGENTS.md": "137f20f6253d84619691d4dcd93d20d8cb7bcf20e73d69460f856bc4b1fccc86",
+    "docs/research/mark2-review-2026-11-04/M0_BLOCKER_RESOLUTION_2026-11-05.md": "3852af5ee32c4e253adbb561d5ae0834cace76c6d749d1660aa8e2b7c2a282a3",
+    "docs/research/mark2-review-2026-11-04/MARK2_TO_MARK3_COMPLETE_MASTER_MISSION_2026-11-04.md": "da6c4d56bf4d2dfab35bffb1106e06bf9912df942d8839b7fb87fb548ca87644"
+  },
+  "usage": {
+    "api_inference_calls": 0,
+    "cash_policy_is_invoice": false,
+    "credit_purchases": 0,
+    "host_credits": null,
+    "host_tokens": null,
+    "included_allowance_consumption": null,
+    "live_mark2_candidate_inference_calls": 0,
+    "runtime_tests": "simulated provider usage; actual Docker/process effects"
+  }
+}

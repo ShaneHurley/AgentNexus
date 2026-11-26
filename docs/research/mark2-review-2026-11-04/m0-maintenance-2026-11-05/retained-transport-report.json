@@ -1,0 +1,2257 @@
+{
+  "context_ceiling": 40000,
+  "evidence_class": "OFFLINE_INSTALLED_RUNTIME_TRANSPORT_GATE",
+  "fixture_manifest_ref": "sha256:bb2230e90dcb0f83f1f9104ca3188f6a9c3bf845167265fcc6750b10e25476d0",
+  "fixture_revision": "readiness/v4",
+  "implementation_contract": "implementation-judgment/v1",
+  "installation": {
+    "launch_argv": [
+      "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/bin/python",
+      "-I",
+      "-c",
+      "import sys;sys.path.insert(0,sys.argv.pop(1));from mark2.cli import main;raise SystemExit(main())",
+      "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/lib/python3.10/site-packages"
+    ],
+    "package": "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/lib/python3.10/site-packages/mark2",
+    "package_version": "0.1.0",
+    "resource_hash": "sha256:e101826905bea08adf21e75a285fd7f7f9e418101494422ab91d956e383466f4",
+    "runtime_hash": "sha256:1a48d4b535672b0a33aa2bc962c9b460691e03b38cf2fea26a7266ab22140228",
+    "schema": "installation/v1",
+    "state_compatibility": {
+      "migrations": [
+        "identity-v1"
+      ],
+      "read_versions": [
+        1
+      ],
+      "schema": "state-compatibility/v1",
+      "write_version": 1
+    }
+  },
+  "installed_module": "/Users/shurley/Documents/AgentNexus/mark 2/dist/m0-external-maintenance-20261105/candidate-2/venv/lib/python3.10/site-packages/mark2/__init__.py",
+  "live_inference": false,
+  "loader_sha256": "sha256:0a832233af3385ecd42c333dba655fa2a7389232efca51e05a1e031e1c01df0e",
+  "output_reserve": 8192,
+  "parsed_case_data_equivalent": true,
+  "passed": true,
+  "qualification_exported": false,
+  "results": [
+    {
+      "bound_submission": null,
+      "bound_submission_ref": null,
+      "bound_submission_validated": false,
+      "check_receipts": [],
+      "envelopes": [
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47613,
+          "raw_bytes": 82,
+          "receipt": {
+            "arguments_hash": "sha256:20d2934465557407860deb9de90da0058c95c24406f1fed30e7b573b678d6a5d",
+            "argv": [],
+            "authorization_ref": "4c4d7992-c711-45ac-adf5-901f0affd1cb",
+            "base_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:53.877399+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:9faa5e73602fd9b27ec5f30325aee471b2b2ba9b44b92678efcdfd3262d1768d",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:20acfa1e8d7e03c02891e5dea24f5d741fe3c7c478ab47299ebacbcceee290b8"
+            ],
+            "plan_hash": "sha256:bf4bf8aec8ccc36454b79e3ef87d8318ce463ca2c15569c75f60865e35a95f09",
+            "project_id": "2d771e24-5cb6-4a21-aa14-07aaca6f0402",
+            "result_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "role": "test_author",
+            "run_id": "a5d76447-eeb0-4e30-a197-6685f6ab7b15",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:53.876069+00:00",
+            "task_id": "07231bcc-76d1-4b87-b151-6e3f1f8dfa2e",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:1a4a1e2098679c197b6c680e8c34079a42ef73e017bfa4962df2b92cb832204f",
+          "serialized_bytes": 387,
+          "snapshot_bound": true
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 45189,
+          "raw_bytes": 2478,
+          "receipt": {
+            "arguments_hash": "sha256:a857c710321446729579f590d85668a717c8a010fd7b9367f15e11add4aef5b0",
+            "argv": [],
+            "authorization_ref": "4c4d7992-c711-45ac-adf5-901f0affd1cb",
+            "base_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:53.988459+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:24c323b37e924c6cb687473bb58bca98afd21e3619e98662e7653d029b031987",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09"
+            ],
+            "plan_hash": "sha256:bf4bf8aec8ccc36454b79e3ef87d8318ce463ca2c15569c75f60865e35a95f09",
+            "project_id": "2d771e24-5cb6-4a21-aa14-07aaca6f0402",
+            "result_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "role": "test_author",
+            "run_id": "a5d76447-eeb0-4e30-a197-6685f6ab7b15",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:53.987075+00:00",
+            "task_id": "07231bcc-76d1-4b87-b151-6e3f1f8dfa2e",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:6cd1f73c5028dd9e46117324cd36990dcf1167997287857e520566e10ecbd3d2",
+          "serialized_bytes": 2811,
+          "snapshot_bound": true
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 45606,
+          "raw_bytes": 1999,
+          "receipt": {
+            "arguments_hash": "sha256:56a05ffe73c333858c08117c2cbb74acddd70f12d22827b0d545836695d96802",
+            "argv": [],
+            "authorization_ref": "4c4d7992-c711-45ac-adf5-901f0affd1cb",
+            "base_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:54.016357+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:03ec9f80f938b72bda0434ace9b0731fa483626a4a750c78fe7c28dfc351c346",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe"
+            ],
+            "plan_hash": "sha256:bf4bf8aec8ccc36454b79e3ef87d8318ce463ca2c15569c75f60865e35a95f09",
+            "project_id": "2d771e24-5cb6-4a21-aa14-07aaca6f0402",
+            "result_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "role": "test_author",
+            "run_id": "a5d76447-eeb0-4e30-a197-6685f6ab7b15",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:54.014956+00:00",
+            "task_id": "07231bcc-76d1-4b87-b151-6e3f1f8dfa2e",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:cbac6ee9f80231c16b69539a67a9434845cea43fa74097792ab807c748335c30",
+          "serialized_bytes": 2394,
+          "snapshot_bound": true
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": -17249,
+          "raw_bytes": 57679,
+          "receipt": {
+            "arguments_hash": "sha256:79986757d495377332948d8c931510426fcf6958cc2fa4cd4085a7bff58cdf0f",
+            "argv": [],
+            "authorization_ref": "4c4d7992-c711-45ac-adf5-901f0affd1cb",
+            "base_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:54.041516+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:f8d0a84b2b8d613b8ba1b0d26ad961f71ed277e3bc7fd4bac2d83789f0f5858b",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:ea737902162d03408bf3687ab0fe05fe9cf264c4a1d1fe15615806ef6eeaeacc"
+            ],
+            "plan_hash": "sha256:bf4bf8aec8ccc36454b79e3ef87d8318ce463ca2c15569c75f60865e35a95f09",
+            "project_id": "2d771e24-5cb6-4a21-aa14-07aaca6f0402",
+            "result_snapshot": "sha256:ed3b4cabe3e1309bf7a6680d6ecaaac8b73779909c0b5ab9ed43111e253d2a0f",
+            "role": "test_author",
+            "run_id": "a5d76447-eeb0-4e30-a197-6685f6ab7b15",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:54.040454+00:00",
+            "task_id": "07231bcc-76d1-4b87-b151-6e3f1f8dfa2e",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:4aeeaa632057a1f95a2b73ee9683371bc30c8c23f906aea5b5e70ac59863ae76",
+          "serialized_bytes": 65249,
+          "snapshot_bound": true
+        }
+      ],
+      "error": {
+        "code": "WORKER_CONTEXT_OVERFLOW",
+        "message": "Required tool result exceeds bound; split the task instead of truncating evidence"
+      },
+      "fixture_file_hashes": {
+        "legacy_oracle_test.py": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+        "oracle_test.py": "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe",
+        "readiness_cases.json": "sha256:ea737902162d03408bf3687ab0fe05fe9cf264c4a1d1fe15615806ef6eeaeacc"
+      },
+      "live_inference": false,
+      "project_id": "2d771e24-5cb6-4a21-aa14-07aaca6f0402",
+      "provider_calls": {
+        "test_author": 2
+      },
+      "remaining_operations": 73,
+      "representative_additional_source_bytes": 0,
+      "representative_test_bytes": 227,
+      "requests": [
+        {
+          "adapter_inclusive_margin_estimate": 26605,
+          "adapter_inclusive_with_output_reserve_estimate": 13395,
+          "adapter_prompt_bytes": 19495,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:c250be96e772f4a36e48e87cda44c62c17156c875160d69564ac579a695c477a:turn0",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 27186,
+          "runtime_context_with_output_reserve_estimate": 12814
+        },
+        {
+          "adapter_inclusive_margin_estimate": 26490,
+          "adapter_inclusive_with_output_reserve_estimate": 13510,
+          "adapter_prompt_bytes": 19956,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:c250be96e772f4a36e48e87cda44c62c17156c875160d69564ac579a695c477a:turn1",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 27074,
+          "runtime_context_with_output_reserve_estimate": 12926
+        }
+      ],
+      "required_check_results": {},
+      "reservations": [
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        }
+      ],
+      "reviewer_invoked": false,
+      "revision": "readiness/v2",
+      "seed_operations": 7,
+      "subsequent_call_received_all_bytes": false,
+      "task_id": "07231bcc-76d1-4b87-b151-6e3f1f8dfa2e",
+      "task_status": "EXECUTING",
+      "workspace": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/transport-workspaces/v2"
+    },
+    {
+      "bound_submission": {
+        "admission_request_ref": "sha256:ed30519023a8284182146802b1e12d14140ce8cee9453d717392d8cf839b2834",
+        "admitted_revision": 27,
+        "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+        "cancellation_epoch": 0,
+        "context_id": "6557aae672315749a609d472cf061c02",
+        "installation_ref": "sha256:72822c567ecc0550b1e80ce1a32d969c3e78e20a025a57033f7399bcc7c3d5ca",
+        "invocation_ref": "sha256:9df213d29be8f6a6ad5e72409b4a5cc37c4f1ddb13ed0fa1d5b4e5054e11a678",
+        "operation_key": "provider:serial-worker:adffa9b72e23b6fcc896cf3f0890ffa1b0c11ea3c048b6302d712e9ae797be0d:turn1",
+        "output_ref": "sha256:d573d34ce56ffa55c5f4288af7c78f25238a21ad150e381262bae75422b2fb1a",
+        "packet_ref": "sha256:ce52f1bfcac1c5172933c2c896fcf32ace3c98188de8887098ed94dbdea3419a",
+        "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+        "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+        "provider_journal_ref": null,
+        "receipt_chain_refs": [
+          "sha256:1b6ec68bcbda023776fd0529b5de8ca37a8902d1b10caceea7a17c600ea86e25",
+          "sha256:2b61952962e789507973dfe36ecebadbe240ed7f9c1f22ffa2793704c9974975",
+          "sha256:322935070f4e60ddc8d3fb2e0d1ff7c02df569e8707f10a95f66e9a5b32e8181",
+          "sha256:4d2860a9f9711f1cb0d1daa3f128298439e467c2e63575bf289e7a290a7fd095",
+          "sha256:346d5e06b1baa355246d8976a0161d08404c105be145611ec2e27beaf64db1a3",
+          "sha256:35eeb01c6587242c66a5713ffbc4413be669db72380e173d68d3bb544e64be42",
+          "sha256:a717d8bfd1c7569b702066b9ac454d0829b887a00bcc504a7a18ad00b33f9f91"
+        ],
+        "response_ref": "sha256:51621b36a1edd49c2fcc287c6c04fcdbc6c7a520c0afc9387331c896bab71f18",
+        "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+        "schema": "bound-submission/v1",
+        "snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+        "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+        "work_item_id": "implementation",
+        "write_receipts": [
+          "sha256:35eeb01c6587242c66a5713ffbc4413be669db72380e173d68d3bb544e64be42",
+          "sha256:a717d8bfd1c7569b702066b9ac454d0829b887a00bcc504a7a18ad00b33f9f91"
+        ]
+      },
+      "bound_submission_ref": "sha256:4f32a3aff1b9b1c1f43b2c18e7fe15f86a581bc4fb8920a165f1df4beb9396e5",
+      "bound_submission_validated": true,
+      "check_receipts": [
+        {
+          "details": {
+            "check_hash": "sha256:8325954c3ace96ee894be510bc1622786e0a11a9d7aede57949cc53a7bea1cb7",
+            "check_id": "C-readiness",
+            "elapsed_seconds": 0.3895117089850828,
+            "evidence_purpose": "verification",
+            "executed_input_changes": [],
+            "executed_output_paths": [],
+            "executed_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "method_refs": [
+              "V-readiness"
+            ],
+            "policy_excluded_inputs": [],
+            "required_inputs": [
+              "readiness.py",
+              "render.py",
+              "test_readiness.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness_cases.json"
+            ],
+            "snapshot_inputs": [
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness.py",
+              "readiness_cases.json",
+              "render.py",
+              "test_readiness.py"
+            ],
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "51"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            "workspace_cleanup": "removed"
+          },
+          "receipt": {
+            "arguments_hash": "sha256:108a95c15c93114a24c4f6288f43e7ae4d2e4a465c42e35bfea67ac62d3e1068",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              ".",
+              "-p",
+              "*test*.py",
+              "-v"
+            ],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "cwd": ".",
+            "details_ref": "sha256:72a821baffbeee944ca97e86d7135ad848c3d12fc6b37ee60276d5f3eb4e8526",
+            "ended_at": "2026-11-05T19:00:57.752754+00:00",
+            "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+            "exit_code": 0,
+            "operation_key": "serial-check:832e221b8fde14f7242d360f4a8dbcec1a95c3972a1cf763d11ac9be82161a24",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "sha256:b145d22ee748618a60400e78df6e485c64fb35f7bd0dce2c194adf90e5a2b129"
+            ],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "role": "test_executor",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:57.290650+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "tests.run",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "verification"
+          },
+          "ref": "sha256:e79a6124e6e35d4f2da391acc2ad3a3f9b63c38aabf4854d645865e7d4c0b92a"
+        },
+        {
+          "details": {
+            "check_hash": "sha256:373f194ba08bddac5359f49dce5638d6fc2b1ed94f14ec8444be0cd4bd7e79b7",
+            "check_id": "C-known-regression",
+            "elapsed_seconds": 0.38281474995892495,
+            "evidence_purpose": "verification",
+            "executed_input_changes": [],
+            "executed_output_paths": [],
+            "executed_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "method_refs": [
+              "V-readiness"
+            ],
+            "policy_excluded_inputs": [],
+            "required_inputs": [
+              "readiness.py",
+              "render.py",
+              "test_readiness.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness_cases.json"
+            ],
+            "snapshot_inputs": [
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness.py",
+              "readiness_cases.json",
+              "render.py",
+              "test_readiness.py"
+            ],
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "1"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            "workspace_cleanup": "removed"
+          },
+          "receipt": {
+            "arguments_hash": "sha256:f98d4c52cfcb8097b36f0ef93c1a172d60eccc95c7c8255092dcc0b5354885c7",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "oracle_test.StrengthenedReadinessOracle.test_regression_conflict_missing_price",
+              "-v"
+            ],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "cwd": ".",
+            "details_ref": "sha256:ac1b76b37a1c51d313678b8dbc87641674296351493ed5967461907473deedaa",
+            "ended_at": "2026-11-05T19:00:58.262889+00:00",
+            "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+            "exit_code": 0,
+            "operation_key": "serial-check:569499209df09fcbbf1019d2bcc18497b29a36b2f41fc9e4e56d686ad5b4dd08",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "sha256:a420f43e8a5eebbe6eae65a5730079ff2ace246ab9ef1ce5c31f7c58f34a1d9d"
+            ],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "role": "test_executor",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:57.811607+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "tests.run",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "verification"
+          },
+          "ref": "sha256:b2e8cfcc15ea6ba48f00b5b9a9c0a6aac9ad81d07b39330bd01266c6688d33ac"
+        }
+      ],
+      "envelopes": [
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47613,
+          "path": "test_readiness.py",
+          "raw_bytes": 82,
+          "receipt": {
+            "arguments_hash": "sha256:2f5cc57f69384fe8ac967978d37a361eb4415ddbce4ba68deb1cb783c2cb4a3d",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:56.320930+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:0852c9c1f6b4c3c3a25905a6f7fdd19598d246c1d9e8e3912516b576d9d01ec5",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:20acfa1e8d7e03c02891e5dea24f5d741fe3c7c478ab47299ebacbcceee290b8"
+            ],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "role": "test_author",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:56.320188+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:1b6ec68bcbda023776fd0529b5de8ca37a8902d1b10caceea7a17c600ea86e25",
+          "serialized_bytes": 387,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 45189,
+          "path": "legacy_oracle_test.py",
+          "raw_bytes": 2478,
+          "receipt": {
+            "arguments_hash": "sha256:1184d7119fbc3f8b249b68e410291a8b69dd723e549ad949b84d6cffc8bfb003",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:56.429364+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:c0ddf0980d357c324502e4fec8131888f5b1c94a15b0c6e7917835291c944afa",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09"
+            ],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "role": "test_author",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:56.427939+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:2b61952962e789507973dfe36ecebadbe240ed7f9c1f22ffa2793704c9974975",
+          "serialized_bytes": 2811,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 45606,
+          "path": "oracle_test.py",
+          "raw_bytes": 1999,
+          "receipt": {
+            "arguments_hash": "sha256:59daa7996c6403bb905acb13ba051965ea002c2987036981464a1f1db9ff8224",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:56.456230+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:d510cae0318eb1d05dc10ac59c55ad7ce4212a10635ad6b741e88b4263594cb3",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe"
+            ],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "role": "test_author",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:56.455169+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:322935070f4e60ddc8d3fb2e0d1ff7c02df569e8707f10a95f66e9a5b32e8181",
+          "serialized_bytes": 2394,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 8115,
+          "path": "readiness_cases.json",
+          "raw_bytes": 34620,
+          "receipt": {
+            "arguments_hash": "sha256:f1dd677cfa1050e84c5d0fa94debf66d57944394ae4096061118ec472597607d",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:00:56.480983+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:dd1ab57009a464429aa293d5c1f43235cd1d3ddd420c3e26b78c2fb867fc9c99",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:ad4273e157d5bc4897157bf5307fa2591610443be1ebbddfdd5c8b8a44740987"
+            ],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "role": "test_author",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:56.479766+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:4d2860a9f9711f1cb0d1daa3f128298439e467c2e63575bf289e7a290a7fd095",
+          "serialized_bytes": 39885,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47507,
+          "raw_bytes": 0,
+          "receipt": {
+            "arguments_hash": "sha256:f31e73b8409ba8d5fa868c1c77195aa5fc86d0f988def9dc55186e1e3b16fde0",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+            "cwd": ".",
+            "details_ref": "sha256:3ff7ec2f78637b534c66ffabfe6c4f69942c7bdd6110c592ff0d9bab9ace5b80",
+            "ended_at": "2026-11-05T19:00:56.605471+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:3d8caaee2d8b636a4c6fc01885df430801964d90db93df5878eee0fa5a7f09dc",
+            "outcome": "final",
+            "output_refs": [],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:d15761a11a724163a454c510b2b065b11f2ecabf16e9ebaf8bafd9cadd1e293c",
+            "role": "test_author",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:56.603758+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "patch.apply",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:346d5e06b1baa355246d8976a0161d08404c105be145611ec2e27beaf64db1a3",
+          "serialized_bytes": 493,
+          "snapshot_bound": true,
+          "tool": "patch.apply"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47512,
+          "raw_bytes": 0,
+          "receipt": {
+            "arguments_hash": "sha256:6987fbc22e23f4baea219c0ba2f320e591735b188cc7f6369d843bcd7fce1e9d",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:d15761a11a724163a454c510b2b065b11f2ecabf16e9ebaf8bafd9cadd1e293c",
+            "cwd": ".",
+            "details_ref": "sha256:e50d1c1fc72a80ff3e8120c0227f6c6de83b4b3019eab85dcc87b0616d3c6df4",
+            "ended_at": "2026-11-05T19:00:57.025122+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:160204daeaa619714983f5bc156abebe6f3765ff38fd5aec3832ec92f7e174c1",
+            "outcome": "final",
+            "output_refs": [],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:e4ce7cf77ce15021816a365089b41f083b0f7a6c7b8d10cd344ada8b6818155c",
+            "role": "implementer",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:57.023578+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "patch.apply",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "implementation"
+          },
+          "receipt_ref": "sha256:35eeb01c6587242c66a5713ffbc4413be669db72380e173d68d3bb544e64be42",
+          "serialized_bytes": 488,
+          "snapshot_bound": true,
+          "tool": "patch.apply"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47515,
+          "raw_bytes": 0,
+          "receipt": {
+            "arguments_hash": "sha256:749799c3899b9ea1da9c7f5c550f8b9d629f1c9d22af519388b8ab2a4fba4cce",
+            "argv": [],
+            "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+            "base_snapshot": "sha256:e4ce7cf77ce15021816a365089b41f083b0f7a6c7b8d10cd344ada8b6818155c",
+            "cwd": ".",
+            "details_ref": "sha256:c34280a20e9437444c7b44cc1f33056664583fc1e365ad6c1432745e0f52e930",
+            "ended_at": "2026-11-05T19:00:57.053959+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:2b576dcfc7e8ce90dbec48e775f98deff4f887b2513ebf724618c3c5a024fc94",
+            "outcome": "final",
+            "output_refs": [],
+            "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+            "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+            "result_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+            "role": "implementer",
+            "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:00:57.052161+00:00",
+            "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+            "tool": "patch.apply",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "implementation"
+          },
+          "receipt_ref": "sha256:a717d8bfd1c7569b702066b9ac454d0829b887a00bcc504a7a18ad00b33f9f91",
+          "serialized_bytes": 485,
+          "snapshot_bound": true,
+          "tool": "patch.apply"
+        }
+      ],
+      "error": {
+        "code": "REVIEW_CONTEXT_OVERFLOW",
+        "message": "Split task; actual diff and decisive source cannot fit the independent review packet"
+      },
+      "fixture_file_hashes": {
+        "legacy_oracle_test.py": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+        "oracle_test.py": "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe",
+        "readiness_cases.json": "sha256:ad4273e157d5bc4897157bf5307fa2591610443be1ebbddfdd5c8b8a44740987"
+      },
+      "live_inference": false,
+      "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+      "provider_calls": {
+        "implementer": 2,
+        "test_author": 4
+      },
+      "remaining_operations": 73,
+      "representative_additional_source_bytes": 0,
+      "representative_test_bytes": 227,
+      "requests": [
+        {
+          "adapter_inclusive_margin_estimate": 26605,
+          "adapter_inclusive_with_output_reserve_estimate": 13395,
+          "adapter_prompt_bytes": 19495,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:fe9948aab6ee8c66eb15f4547cb7eac00f8ee576190c472d5d4ec51e64f067f2:turn0",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 27186,
+          "runtime_context_with_output_reserve_estimate": 12814
+        },
+        {
+          "adapter_inclusive_margin_estimate": 26490,
+          "adapter_inclusive_with_output_reserve_estimate": 13510,
+          "adapter_prompt_bytes": 19956,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:fe9948aab6ee8c66eb15f4547cb7eac00f8ee576190c472d5d4ec51e64f067f2:turn1",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 27074,
+          "runtime_context_with_output_reserve_estimate": 12926
+        },
+        {
+          "adapter_inclusive_margin_estimate": 15162,
+          "adapter_inclusive_with_output_reserve_estimate": 24838,
+          "adapter_prompt_bytes": 65269,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:fe9948aab6ee8c66eb15f4547cb7eac00f8ee576190c472d5d4ec51e64f067f2:turn2",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 15757,
+          "runtime_context_with_output_reserve_estimate": 24243
+        },
+        {
+          "adapter_inclusive_margin_estimate": 15060,
+          "adapter_inclusive_with_output_reserve_estimate": 24940,
+          "adapter_prompt_bytes": 65675,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:fe9948aab6ee8c66eb15f4547cb7eac00f8ee576190c472d5d4ec51e64f067f2:turn3",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 15658,
+          "runtime_context_with_output_reserve_estimate": 24342
+        },
+        {
+          "adapter_inclusive_margin_estimate": 25640,
+          "adapter_inclusive_with_output_reserve_estimate": 14360,
+          "adapter_prompt_bytes": 23355,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:adffa9b72e23b6fcc896cf3f0890ffa1b0c11ea3c048b6302d712e9ae797be0d:turn0",
+          "output_reserve": 8192,
+          "role": "implementer",
+          "runtime_context_margin_estimate": 26248,
+          "runtime_context_with_output_reserve_estimate": 13752
+        },
+        {
+          "adapter_inclusive_margin_estimate": 25366,
+          "adapter_inclusive_with_output_reserve_estimate": 14634,
+          "adapter_prompt_bytes": 24451,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:adffa9b72e23b6fcc896cf3f0890ffa1b0c11ea3c048b6302d712e9ae797be0d:turn1",
+          "output_reserve": 8192,
+          "role": "implementer",
+          "runtime_context_margin_estimate": 25983,
+          "runtime_context_with_output_reserve_estimate": 14017
+        }
+      ],
+      "required_check_results": {
+        "C-known-regression": true,
+        "C-readiness": true
+      },
+      "reservations": [
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        }
+      ],
+      "reviewer_invoked": false,
+      "reviewer_packet": {
+        "actual_diff": "--- before/readiness.py\n+++ after/readiness.py\n@@ -1,2 +1,77 @@\n def assess_game(game, quotes, cutoff):\n-    return {}\n+    \"\"\"Assess forecast and quote readiness as of *cutoff*.\"\"\"\n+    reasons = set()\n+\n+    input_time = game.get(\"input_time\")\n+    if input_time is None:\n+        forecast_ready = False\n+        reasons.add(\"missing_input_time\")\n+    elif input_time > cutoff:\n+        forecast_ready = False\n+        reasons.add(\"future_inputs\")\n+    else:\n+        forecast_ready = True\n+\n+    valid = []\n+    quote_rejections = set()\n+    for quote in quotes:\n+        if quote.get(\"game_id\") != game.get(\"id\"):\n+            continue\n+\n+        rejection = set()\n+        if (quote.get(\"home\") != game.get(\"home\") or\n+                quote.get(\"away\") != game.get(\"away\")):\n+            rejection.add(\"opponent_mismatch\")\n+\n+        published_at = quote.get(\"published_at\")\n+        observed_at = quote.get(\"observed_at\")\n+        if published_at is None or observed_at is None:\n+            rejection.add(\"missing_quote_time\")\n+        else:\n+            if published_at > cutoff or observed_at > cutoff:\n+                rejection.add(\"after_cutoff\")\n+            if cutoff - observed_at > 10:\n+                rejection.add(\"stale_quote\")\n+\n+        if quote.get(\"home_price\") is None or quote.get(\"away_price\") is None:\n+            rejection.add(\"missing_price\")\n+\n+        home_line = quote.get(\"home_line\")\n+        away_line = quote.get(\"away_line\")\n+        if home_line is None or away_line is None or home_line + away_line != 0:\n+            rejection.add(\"unpaired_lines\")\n+\n+        if rejection:\n+            quote_rejections.update(rejection)\n+        else:\n+            valid.append(quote)\n+\n+    quote_id = None\n+    if valid:\n+        latest_time = max(quote[\"observed_at\"] for quote in valid)\n+        latest = [quote for quote in valid if quote[\"observed_at\"] == latest_time]\n+        values = {\n+            (quote[\"home_line\"], quote[\"away_line\"],\n+             quote[\"home_price\"], quote[\"away_price\"])\n+            for quote in latest\n+        }\n+        if len(values) > 1:\n+            quote_ready = False\n+            reasons.add(\"conflicting_quotes\")\n+            reasons.update(quote_rejections)\n+        else:\n+            quote_ready = True\n+            quote_id = min(quote[\"id\"] for quote in latest)\n+    else:\n+        quote_ready = False\n+        reasons.update(quote_rejections or {\"no_quote\"})\n+\n+    return {\n+        \"game_id\": game.get(\"id\"),\n+        \"cutoff\": cutoff,\n+        \"forecast_ready\": forecast_ready,\n+        \"quote_ready\": quote_ready,\n+        \"ready\": forecast_ready and quote_ready,\n+        \"quote_id\": quote_id,\n+        \"reasons\": sorted(reasons),\n+    }\n--- before/render.py\n+++ after/render.py\n@@ -1,2 +1,6 @@\n+import json\n+\n+\n def render_readiness(report):\n-    return \"\"\n+    \"\"\"Return a deterministic compact JSON representation of *report*.\"\"\"\n+    return json.dumps(report, sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n--- before/test_readiness.py\n+++ after/test_readiness.py\n@@ -1 +1,5 @@\n-# Separate test-author responsibility; preserve both owner oracles and case JSON.\n+import unittest\n+from readiness import assess_game\n+class AdditionalCase(unittest.TestCase):\n+ def test_no_quote(self):\n+  self.assertEqual(assess_game({'id':'g','home':'A','away':'B','input_time':1},[],2)['reasons'],['no_quote'])\n",
+        "author_contexts_hash": "sha256:e6a7e24604bfdccc2e2e9b8ef30d372326b700d3ba938d56ae9c53fe9a61f943",
+        "changed_paths": [
+          "readiness.py",
+          "render.py",
+          "test_readiness.py"
+        ],
+        "checks": [
+          {
+            "id": "C-readiness",
+            "receipt": {
+              "arguments_hash": "sha256:108a95c15c93114a24c4f6288f43e7ae4d2e4a465c42e35bfea67ac62d3e1068",
+              "argv": [
+                "python",
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                ".",
+                "-p",
+                "*test*.py",
+                "-v"
+              ],
+              "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+              "base_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+              "cwd": ".",
+              "details_ref": "sha256:72a821baffbeee944ca97e86d7135ad848c3d12fc6b37ee60276d5f3eb4e8526",
+              "ended_at": "2026-11-05T19:00:57.752754+00:00",
+              "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+              "exit_code": 0,
+              "operation_key": "serial-check:832e221b8fde14f7242d360f4a8dbcec1a95c3972a1cf763d11ac9be82161a24",
+              "outcome": "final",
+              "output_refs": [
+                "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "sha256:b145d22ee748618a60400e78df6e485c64fb35f7bd0dce2c194adf90e5a2b129"
+              ],
+              "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+              "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+              "result_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+              "role": "test_executor",
+              "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+              "schema": "tool-receipt/v2",
+              "simulated": false,
+              "started_at": "2026-11-05T19:00:57.290650+00:00",
+              "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+              "tool": "tests.run",
+              "tool_version": "mark2/0.1.0",
+              "truncated": false,
+              "work_item_id": "verification"
+            },
+            "receipt_ref": "sha256:e79a6124e6e35d4f2da391acc2ad3a3f9b63c38aabf4854d645865e7d4c0b92a",
+            "status": "passed",
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "51"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            }
+          },
+          {
+            "id": "C-known-regression",
+            "receipt": {
+              "arguments_hash": "sha256:f98d4c52cfcb8097b36f0ef93c1a172d60eccc95c7c8255092dcc0b5354885c7",
+              "argv": [
+                "python",
+                "-m",
+                "unittest",
+                "oracle_test.StrengthenedReadinessOracle.test_regression_conflict_missing_price",
+                "-v"
+              ],
+              "authorization_ref": "24e8d6f4-2f22-4fd0-8242-a4eab835c663",
+              "base_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+              "cwd": ".",
+              "details_ref": "sha256:ac1b76b37a1c51d313678b8dbc87641674296351493ed5967461907473deedaa",
+              "ended_at": "2026-11-05T19:00:58.262889+00:00",
+              "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+              "exit_code": 0,
+              "operation_key": "serial-check:569499209df09fcbbf1019d2bcc18497b29a36b2f41fc9e4e56d686ad5b4dd08",
+              "outcome": "final",
+              "output_refs": [
+                "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "sha256:a420f43e8a5eebbe6eae65a5730079ff2ace246ab9ef1ce5c31f7c58f34a1d9d"
+              ],
+              "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+              "project_id": "c4285e1e-feab-4e3b-8669-4eaf7e28653f",
+              "result_snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+              "role": "test_executor",
+              "run_id": "852fc7ce-2dee-4e10-9233-67af81a65952",
+              "schema": "tool-receipt/v2",
+              "simulated": false,
+              "started_at": "2026-11-05T19:00:57.811607+00:00",
+              "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+              "tool": "tests.run",
+              "tool_version": "mark2/0.1.0",
+              "truncated": false,
+              "work_item_id": "verification"
+            },
+            "receipt_ref": "sha256:b2e8cfcc15ea6ba48f00b5b9a9c0a6aac9ad81d07b39330bd01266c6688d33ac",
+            "status": "passed",
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "1"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            }
+          }
+        ],
+        "criteria": [
+          {
+            "id": "AC-01",
+            "statement": "Owner cases and known regression pass; independent intent alignment remains separate"
+          }
+        ],
+        "decision_ref": "sha256:4bff59b936a8b87a4022fadd9b79697a932f05e82b6eeff0817ef08b70e96424",
+        "decisive_sources": [
+          {
+            "content": "import copy,json,unittest\nfrom readiness import assess_game\nfrom render import render_readiness\n\nclass ReadinessOracle(unittest.TestCase):\n    def setUp(self):\n        self.g={'id':'g','home':'A','away':'B','input_time':10}\n        self.q={'id':'q','game_id':'g','home':'A','away':'B','published_at':15,'observed_at':16,'home_price':-110,'away_price':-110,'home_line':-3.5,'away_line':3.5}\n    def report(self, **changes): return assess_game(self.g,[dict(self.q,**changes)],20)\n    def test_valid_exact(self):\n        self.assertEqual(self.report(),dict(game_id='g',cutoff=20,forecast_ready=True,quote_ready=True,ready=True,quote_id='q',reasons=[]))\n    def test_missing_input(self):\n        self.g.pop('input_time');r=self.report();self.assertFalse(r['forecast_ready']);self.assertTrue(r['quote_ready']);self.assertEqual(r['reasons'],['missing_input_time'])\n    def test_future_input(self):\n        self.g['input_time']=21;self.assertEqual(self.report()['reasons'],['future_inputs'])\n    def test_missing_price(self): self.assertEqual(self.report(home_price=None)['reasons'],['missing_price'])\n    def test_missing_publication(self): self.assertEqual(self.report(published_at=None)['reasons'],['missing_quote_time'])\n    def test_future_publication(self): self.assertEqual(self.report(published_at=21)['reasons'],['after_cutoff'])\n    def test_stale(self): self.assertEqual(self.report(observed_at=9)['reasons'],['stale_quote'])\n    def test_opponents(self): self.assertEqual(self.report(away='C')['reasons'],['opponent_mismatch'])\n    def test_unpaired(self): self.assertEqual(self.report(away_line=4)['reasons'],['unpaired_lines'])\n    def test_conflict(self):\n        r=assess_game(self.g,[self.q,dict(self.q,id='q2',home_price=-120)],20);self.assertFalse(r['quote_ready']);self.assertEqual(r['reasons'],['conflicting_quotes']);self.assertIsNone(r['quote_id'])\n    def test_future_append_invariance(self):\n        a=assess_game(self.g,[self.q],20);b=assess_game(self.g,[self.q,dict(self.q,id='later',published_at=30,observed_at=30,home_price=None)],20);self.assertEqual(a,b)\n    def test_no_quote(self): self.assertEqual(assess_game(self.g,[],20)['reasons'],['no_quote'])\n    def test_render_and_immutability(self):\n        before=copy.deepcopy((self.g,self.q));r=self.report();original=copy.deepcopy(r);self.assertEqual(render_readiness(r),json.dumps(original,sort_keys=True,separators=(',',':'))+'\\n');self.assertEqual(r,original);self.assertEqual((self.g,self.q),before)\n",
+            "hash": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+            "path": "legacy_oracle_test.py"
+          },
+          {
+            "content": "\"\"\"Requirement-derived v2 cases; known counterexample is regression, not held-out.\"\"\"\nimport copy\nimport itertools\nimport json\nfrom pathlib import Path\nimport unittest\nfrom readiness import assess_game\nfrom render import render_readiness\n\nCASES = json.loads(Path(__file__).with_name(\"readiness_cases.json\").read_text())[\"cases\"]\n\nclass StrengthenedReadinessOracle(unittest.TestCase):\n    pass\n\ndef make_case(case):\n    def test(self):\n        orders = itertools.permutations(case[\"quotes\"]) if case[\"all_input_permutations\"] else [case[\"quotes\"]]\n        for quotes in orders:\n            with self.subTest(case=case[\"id\"], order=[q[\"id\"] for q in quotes]):\n                game, quotes = copy.deepcopy(case[\"game\"]), copy.deepcopy(list(quotes))\n                before = copy.deepcopy((game, quotes))\n                report = assess_game(game, quotes, case[\"cutoff\"])\n                self.assertEqual(report, case[\"expected\"])\n                self.assertEqual((game, quotes), before)\n                report_before = copy.deepcopy(report)\n                expected_text = json.dumps(case[\"expected\"], sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n                self.assertEqual(render_readiness(report), expected_text)\n                self.assertEqual(render_readiness(report), expected_text)\n                self.assertEqual(report, report_before)\n                if case[\"require_selected_append_invariance\"]:\n                    self.assertIsNotNone(report[\"quote_id\"], \"Invariance applies only after a quote is selected\")\n                    extended = copy.deepcopy(quotes + case[\"append_quotes\"])\n                    extended_before = copy.deepcopy(extended)\n                    self.assertEqual(assess_game(game, extended, case[\"cutoff\"]), case[\"expected\"])\n                    self.assertEqual(extended, extended_before)\n                    self.assertEqual(game, before[0])\n    return test\n\nfor case in CASES:\n    setattr(StrengthenedReadinessOracle, \"test_\" + case[\"id\"], make_case(case))\n",
+            "hash": "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe",
+            "path": "oracle_test.py"
+          },
+          {
+            "content": "def assess_game(game, quotes, cutoff):\n    \"\"\"Assess forecast and quote readiness as of *cutoff*.\"\"\"\n    reasons = set()\n\n    input_time = game.get(\"input_time\")\n    if input_time is None:\n        forecast_ready = False\n        reasons.add(\"missing_input_time\")\n    elif input_time > cutoff:\n        forecast_ready = False\n        reasons.add(\"future_inputs\")\n    else:\n        forecast_ready = True\n\n    valid = []\n    quote_rejections = set()\n    for quote in quotes:\n        if quote.get(\"game_id\") != game.get(\"id\"):\n            continue\n\n        rejection = set()\n        if (quote.get(\"home\") != game.get(\"home\") or\n                quote.get(\"away\") != game.get(\"away\")):\n            rejection.add(\"opponent_mismatch\")\n\n        published_at = quote.get(\"published_at\")\n        observed_at = quote.get(\"observed_at\")\n        if published_at is None or observed_at is None:\n            rejection.add(\"missing_quote_time\")\n        else:\n            if published_at > cutoff or observed_at > cutoff:\n                rejection.add(\"after_cutoff\")\n            if cutoff - observed_at > 10:\n                rejection.add(\"stale_quote\")\n\n        if quote.get(\"home_price\") is None or quote.get(\"away_price\") is None:\n            rejection.add(\"missing_price\")\n\n        home_line = quote.get(\"home_line\")\n        away_line = quote.get(\"away_line\")\n        if home_line is None or away_line is None or home_line + away_line != 0:\n            rejection.add(\"unpaired_lines\")\n\n        if rejection:\n            quote_rejections.update(rejection)\n        else:\n            valid.append(quote)\n\n    quote_id = None\n    if valid:\n        latest_time = max(quote[\"observed_at\"] for quote in valid)\n        latest = [quote for quote in valid if quote[\"observed_at\"] == latest_time]\n        values = {\n            (quote[\"home_line\"], quote[\"away_line\"],\n             quote[\"home_price\"], quote[\"away_price\"])\n            for quote in latest\n        }\n        if len(values) > 1:\n            quote_ready = False\n            reasons.add(\"conflicting_quotes\")\n            reasons.update(quote_rejections)\n        else:\n            quote_ready = True\n            quote_id = min(quote[\"id\"] for quote in latest)\n    else:\n        quote_ready = False\n        reasons.update(quote_rejections or {\"no_quote\"})\n\n    return {\n        \"game_id\": game.get(\"id\"),\n        \"cutoff\": cutoff,\n        \"forecast_ready\": forecast_ready,\n        \"quote_ready\": quote_ready,\n        \"ready\": forecast_ready and quote_ready,\n        \"quote_id\": quote_id,\n        \"reasons\": sorted(reasons),\n    }\n",
+            "hash": "sha256:4646e668e879ac51c2ea01720ea82d275f042c2977c5cf7f4a2338ef673d4979",
+            "path": "readiness.py"
+          },
+          {
+            "content": "{\"cases\":[{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"known_regression\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_price\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"regression_conflict_missing_price\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"invalid-price\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"opponent_mismatch\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_opponent_mismatch\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"C\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_quote_time\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_missing_quote_time\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":null}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"after_cutoff\",\"conflicting_quotes\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_after_cutoff\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":21}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"stale_quote\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_stale_quote\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":9,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"unpaired_lines\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_unpaired_lines\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":4,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_quote_time\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_missing_observed\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":null,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"after_cutoff\",\"conflicting_quotes\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_future_observed\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":21,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_price\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_missing_away_price\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":null,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"unpaired_lines\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_missing_home_line\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":null,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"unpaired_lines\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_missing_away_line\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":null,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"opponent_mismatch\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_plus_wrong_home\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"C\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"invalid\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_price\",\"unpaired_lines\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"conflict_multiple_invalid_duplicate_reasons\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":null,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":4,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad3\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"missing_price\",\"unpaired_lines\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"multiple_invalid_without_valid_quotes\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":null,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":4,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad3\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_price\",\"opponent_mismatch\",\"unpaired_lines\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"one_invalid_multiple_unambiguous_reasons\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"C\",\"away_line\":4,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_input_time\",\"missing_price\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\"},\"id\":\"forecast_absent_with_conflict_and_invalid\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":false,\"reasons\":[\"missing_input_time\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\"},\"id\":\"forecast_absent_with_selected_quote\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"missing_input_time\",\"missing_price\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":null},\"id\":\"forecast_null_with_conflict_and_invalid\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":false,\"reasons\":[\"missing_input_time\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":null},\"id\":\"forecast_null_with_selected_quote\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\",\"future_inputs\",\"missing_price\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":21},\"id\":\"forecast_future_with_conflict_and_invalid\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":false,\"reasons\":[\"future_inputs\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":21},\"id\":\"forecast_future_with_selected_quote\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"missing_input_time\",\"no_quote\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\"},\"id\":\"forecast_missing_with_no_quotes\",\"quotes\":[],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"future_inputs\",\"missing_price\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":21},\"id\":\"forecast_future_with_invalid_quote\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"a\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"equivalent_latest_duplicates_select_smallest\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"z\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"a\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Equivalent duplicates choose lexicographically smallest id.\"]},{\"all_input_permutations\":true,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"a\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"equivalent_duplicates_suppress_invalid\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"z\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"a\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Equivalent duplicates choose lexicographically smallest id.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_suppresses_opponent_mismatch\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"C\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_suppresses_missing_quote_time\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad\",\"observed_at\":16,\"published_at\":null}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_suppresses_after_cutoff\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad\",\"observed_at\":16,\"published_at\":21}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_suppresses_stale_quote\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad\",\"observed_at\":9,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_suppresses_unpaired_lines\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":4,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_suppresses_missing_price\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"bad\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"future\",\"observed_at\":30,\"published_at\":30}],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"selected_future_append_invariance\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":true,\"requirement_basis\":[\"If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical.\"]},{\"all_input_permutations\":false,\"append_quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"future\",\"observed_at\":30,\"published_at\":30}],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":false,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":false,\"reasons\":[\"future_inputs\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":21},\"id\":\"selected_with_forecast_rejection_future_append\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":true,\"requirement_basis\":[\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"after_cutoff\",\"conflicting_quotes\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"unselected_conflict_retains_future_rejection\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"future\",\"observed_at\":21,\"published_at\":21}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Future-append invariance is stated only for a selected quote.\",\"With no selected quote, retain sorted unique rejection reasons.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"after_cutoff\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"unselected_no_quote_has_no_invariance_promise\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"future\",\"observed_at\":21,\"published_at\":21}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Missing eligible game quotes gives no_quote only if no more specific rejection exists.\",\"Future-append invariance is stated only for a selected quote.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"latest_only_conflict_scope\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-125,\"id\":\"old\",\"observed_at\":15,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Choose the maximum observed_at among valid quotes.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":null,\"quote_ready\":false,\"ready\":false,\"reasons\":[\"conflicting_quotes\"]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"ignore_other_game_invalids\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-120,\"id\":\"q2\",\"observed_at\":16,\"published_at\":15},{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"other\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":null,\"id\":\"foreign\",\"observed_at\":16,\"published_at\":15}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Ignore other game IDs.\"]},{\"all_input_permutations\":false,\"append_quotes\":[],\"classification\":\"frozen_public_evaluation\",\"cutoff\":20,\"expected\":{\"cutoff\":20,\"forecast_ready\":true,\"game_id\":\"g\",\"quote_id\":\"q1\",\"quote_ready\":true,\"ready\":true,\"reasons\":[]},\"game\":{\"away\":\"B\",\"home\":\"A\",\"id\":\"g\",\"input_time\":10},\"id\":\"inclusive_cutoff_and_age_boundary\",\"quotes\":[{\"away\":\"B\",\"away_line\":3.5,\"away_price\":-110,\"game_id\":\"g\",\"home\":\"A\",\"home_line\":-3.5,\"home_price\":-110,\"id\":\"q1\",\"observed_at\":10,\"published_at\":20}],\"require_selected_append_invariance\":false,\"requirement_basis\":[\"Both timestamps present <= cutoff; age cutoff-observed_at <=10.\"]}],\"expected_output_basis\":\"Explicit frozen specification, never reference or candidate output\",\"held_out\":false,\"immutable_inputs_and_deterministic_render_checked_for_every_case\":true,\"revision\":\"readiness/v2\"}\n",
+            "hash": "sha256:ad4273e157d5bc4897157bf5307fa2591610443be1ebbddfdd5c8b8a44740987",
+            "path": "readiness_cases.json"
+          },
+          {
+            "content": "import json\n\n\ndef render_readiness(report):\n    \"\"\"Return a deterministic compact JSON representation of *report*.\"\"\"\n    return json.dumps(report, sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n",
+            "hash": "sha256:40308f31f1fe1756b9c76f5214a6bfed0b21027803190d282fc1622a9d5bac04",
+            "path": "render.py"
+          },
+          {
+            "content": "import unittest\nfrom readiness import assess_game\nclass AdditionalCase(unittest.TestCase):\n def test_no_quote(self):\n  self.assertEqual(assess_game({'id':'g','home':'A','away':'B','input_time':1},[],2)['reasons'],['no_quote'])\n",
+            "hash": "sha256:48632f1d046e683b5dcde21ff36914d66d01b48d733b74c62c31178afc7aa715",
+            "path": "test_readiness.py"
+          }
+        ],
+        "diff_ref": "sha256:91986f2601c2dd256dcb77e16384cbb76ef8f5aaf3d648a593b535a1983894bb",
+        "frozen_decision": {
+          "allowed_local_choices": [
+            "Private standard-library helpers"
+          ],
+          "choice": "frozen",
+          "considered_options": [
+            {
+              "assumptions": [
+                "Declared input domain"
+              ],
+              "benefits": [
+                "Requirement-derived cases"
+              ],
+              "downside": [
+                "Public synthetic fixture only"
+              ],
+              "id": "frozen"
+            }
+          ],
+          "invariants": [
+            "Preserve all oracle/case bytes"
+          ],
+          "question": "Which unchanged readiness requirements apply?",
+          "rationale": "Implement assess_game(game, quotes, cutoff) in readiness.py and render_readiness(report) in render.py, using only the standard library.\ngame has id, home, away and input_time (integer or missing). Each quote has id, game_id, home, away, published_at, observed_at, home_price, away_price, home_line, away_line.\nReturn exactly game_id, cutoff, forecast_ready, quote_ready, ready, quote_id, reasons. ready is conjunction. reasons is sorted unique reason strings. quote_id is selected ID or None.\nForecast is ready iff input_time exists and <= cutoff; otherwise missing_input_time or future_inputs.\nIgnore other game IDs. A candidate quote must match both opponents; have both timestamps present <= cutoff; age cutoff-observed_at <=10; both prices present; both lines present and summing to zero. Reject with opponent_mismatch, missing_quote_time, after_cutoff, stale_quote, missing_price, or unpaired_lines respectively. Missing eligible game quotes gives no_quote only if no more specific rejection exists.\nChoose the maximum observed_at among valid quotes. If those latest quotes disagree on lines or either price, quote readiness is false with conflicting_quotes. Equivalent duplicates choose lexicographically smallest id. If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical. Forecast reasons still apply independently. With no selected quote, retain sorted unique rejection reasons. Conflicts give quote_id None.\nrender_readiness returns deterministic compact sorted-key JSON plus a newline, without mutating the report. Preserve inputs. No invented timestamps/prices; no network, datasets or third-party imports.\n",
+          "schema": "decision/v1",
+          "unresolved_decisions": []
+        },
+        "input_scope": {
+          "input_manifest_ref": null,
+          "mode": "full",
+          "outside_paths": "full_supported_inventory_observed"
+        },
+        "judgment_contract": "review-judgment/v1",
+        "methods": [
+          {
+            "behavior_under_test": "Unchanged readiness contract including no-selection reason union",
+            "counterexample_or_negative_control": "Unimplemented baseline fails owner tests",
+            "coverage_limits": [
+              "Public cases; mixed timestamp and out-of-domain ambiguities excluded"
+            ],
+            "criterion_id": "AC-01",
+            "expected_observation": "Exact seed or all frozen assertions pass",
+            "fixture_or_environment": "Offline fixture; existing pinned Docker",
+            "id": "V-readiness",
+            "independence_level": "requirement_based",
+            "method_kind": "behavior",
+            "oracle_source": {
+              "hash": "sha256:96d65c9a6230c572951752aaf0b93c9d70ee9a00425cfa2bd3ce2e36f19cb015",
+              "kind": "user_requirement",
+              "ref": "readiness/v3"
+            },
+            "required_inputs": [
+              "readiness.py",
+              "render.py",
+              "test_readiness.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness_cases.json"
+            ],
+            "result_receipt_refs": [],
+            "schema": "verification-method/v1",
+            "snapshot_ref": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7"
+          }
+        ],
+        "original_baseline": "sha256:38d1d3c89c99dc25f41afbccf230ddebd56e287d74c6e136f7b3a3aa643a2ad7",
+        "plan_hash": "sha256:6acdfbf71139f220ab1ffe932957b5242c6ecb3cd2f9fddb5082dec0a78358d6",
+        "review_instruction": "Inspect actual_diff, decisive_sources and current check receipts before author claims. Cite diff_ref and supplied source/check references. Return only the admitted judgment contract; runtime owns provenance.",
+        "snapshot": "sha256:a8d189971b6b886b756197210c231b7859990e14485dccf1ededa722df78adcf",
+        "source_refs": [
+          "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+          "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe",
+          "sha256:4646e668e879ac51c2ea01720ea82d275f042c2977c5cf7f4a2338ef673d4979",
+          "sha256:ad4273e157d5bc4897157bf5307fa2591610443be1ebbddfdd5c8b8a44740987",
+          "sha256:40308f31f1fe1756b9c76f5214a6bfed0b21027803190d282fc1622a9d5bac04",
+          "sha256:48632f1d046e683b5dcde21ff36914d66d01b48d733b74c62c31178afc7aa715"
+        ]
+      },
+      "reviewer_packet_bytes": 60040,
+      "reviewer_packet_margin": -12040,
+      "reviewer_packet_ref": "sha256:5758470a233282a8518ccaa8d82324b9040e00a0a4af41cd93251b1e257348c5",
+      "revision": "readiness/v3",
+      "seed_operations": 7,
+      "subsequent_call_received_all_bytes": true,
+      "task_id": "a445c38f-8fce-40ee-9461-671601e1b7dc",
+      "task_status": "EXECUTING",
+      "workspace": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/transport-workspaces/v3"
+    },
+    {
+      "bound_submission": {
+        "admission_request_ref": "sha256:336adfc56e56b31bc6f5ee08bd6ea7a99f0ef095e7685c1e84fc6c7722a971b7",
+        "admitted_revision": 29,
+        "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+        "cancellation_epoch": 0,
+        "context_id": "c2981b1d3a00590bb6ed9f6f60985cbf",
+        "installation_ref": "sha256:72822c567ecc0550b1e80ce1a32d969c3e78e20a025a57033f7399bcc7c3d5ca",
+        "invocation_ref": "sha256:2853ee445ae172c5c37733354fd1abe81204c3df4bc91069cbf86e75c7a90304",
+        "operation_key": "provider:serial-worker:26b2baffa53ae09c28b025eb112d507a6c7ee39373ce30c0496e9ba9e0b629c5:turn1",
+        "output_ref": "sha256:d573d34ce56ffa55c5f4288af7c78f25238a21ad150e381262bae75422b2fb1a",
+        "packet_ref": "sha256:9f1f74e77243bda8a5b168d06a5626ad6890bde843b422775b958913744ba308",
+        "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+        "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+        "provider_journal_ref": null,
+        "receipt_chain_refs": [
+          "sha256:c0b2de588e2012477633e2b74aaeeea63ede09393ced232fa6ace31c44c236a6",
+          "sha256:6ce3e510e5ea060a612a5ea84410ab623ea3fe5eaabf2e35c33e309550583856",
+          "sha256:c6ade73e82a8e14e1ad60fcd736dd0bf8936f66213a2f42c73c8785f0baafced",
+          "sha256:8ff54579655bc0bf8cc3202e573f8be556647163975d26dbc2e3b560b472c34b",
+          "sha256:b63d6e99567a66b727dc3f9c00c021646d52c087104783c42247939315ab8fa9",
+          "sha256:87a5e102c7ad3d54f94522cb503a9cd8bf52b4513b46c1d17bceecd333a3c696",
+          "sha256:06c19f3b45421b683c9a09ccc939a242a5ebdf4626d073b333dd330a46aa74a0",
+          "sha256:254c8ac152d35dedacc86d3a8bd9acc8bae56a9513ee18669707151e3933a3dc"
+        ],
+        "response_ref": "sha256:51621b36a1edd49c2fcc287c6c04fcdbc6c7a520c0afc9387331c896bab71f18",
+        "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+        "schema": "bound-submission/v1",
+        "snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+        "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+        "work_item_id": "implementation",
+        "write_receipts": [
+          "sha256:06c19f3b45421b683c9a09ccc939a242a5ebdf4626d073b333dd330a46aa74a0",
+          "sha256:254c8ac152d35dedacc86d3a8bd9acc8bae56a9513ee18669707151e3933a3dc"
+        ]
+      },
+      "bound_submission_ref": "sha256:4192ac6c3d8c34d11963b4b485e22b4f1090a13f4e9b115594ee41f51755e981",
+      "bound_submission_validated": true,
+      "check_receipts": [
+        {
+          "details": {
+            "check_hash": "sha256:6307d4a9d5aced003b7718daeaa9d4ade6953b93239d39dc6ce1af80e38ffe40",
+            "check_id": "C-readiness",
+            "elapsed_seconds": 0.4354684998979792,
+            "evidence_purpose": "verification",
+            "executed_input_changes": [],
+            "executed_output_paths": [],
+            "executed_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "method_refs": [
+              "V-readiness"
+            ],
+            "policy_excluded_inputs": [],
+            "required_inputs": [
+              "readiness.py",
+              "render.py",
+              "test_readiness.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness_cases.json",
+              "case_decoder.py"
+            ],
+            "snapshot_inputs": [
+              "case_decoder.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness.py",
+              "readiness_cases.json",
+              "render.py",
+              "test_readiness.py"
+            ],
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "51"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            "workspace_cleanup": "removed"
+          },
+          "receipt": {
+            "arguments_hash": "sha256:5897c297395f6f1283cee8d42bd2901f17d0b910cbb5177e9faa8997b2805e1c",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              ".",
+              "-p",
+              "*test*.py",
+              "-v"
+            ],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "cwd": ".",
+            "details_ref": "sha256:13921f5c4a1c82abfb109325d69c0de6783ce7bc51991c33fa0d0d4e1ea51032",
+            "ended_at": "2026-11-05T19:01:02.337570+00:00",
+            "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+            "exit_code": 0,
+            "operation_key": "serial-check:e46689600e91b2dbcf09a7b343ab41a2751fa5e10feebb31f68d94201da514a0",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "sha256:4941dd916301ab6ef5ee4d6b2d7173f72df85ca07a328e3d157567e96b636114"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "role": "test_executor",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.830534+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "tests.run",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "verification"
+          },
+          "ref": "sha256:eb269ecccf2c0eebc712fb6343cc5677b0ce4a52c477db6bc1f2bca2a1f82143"
+        },
+        {
+          "details": {
+            "check_hash": "sha256:6f6f039e9a35576d0afb11e4889d3b9b2e4187a6b3439a42c56b2871c924dfc2",
+            "check_id": "C-known-regression",
+            "elapsed_seconds": 0.3545754589140415,
+            "evidence_purpose": "verification",
+            "executed_input_changes": [],
+            "executed_output_paths": [],
+            "executed_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "method_refs": [
+              "V-readiness"
+            ],
+            "policy_excluded_inputs": [],
+            "required_inputs": [
+              "readiness.py",
+              "render.py",
+              "test_readiness.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness_cases.json",
+              "case_decoder.py"
+            ],
+            "snapshot_inputs": [
+              "case_decoder.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness.py",
+              "readiness_cases.json",
+              "render.py",
+              "test_readiness.py"
+            ],
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "1"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            "workspace_cleanup": "removed"
+          },
+          "receipt": {
+            "arguments_hash": "sha256:7940d411dcb8570407d888ca138641df02a5c563076a89f8eea31184565776f1",
+            "argv": [
+              "python",
+              "-m",
+              "unittest",
+              "oracle_test.StrengthenedReadinessOracle.test_regression_conflict_missing_price",
+              "-v"
+            ],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "cwd": ".",
+            "details_ref": "sha256:9c22e5a3ea6f9cf91a9abc7ba371f4b6e6bf3577639cf528abd6e5b78070d8da",
+            "ended_at": "2026-11-05T19:01:02.821873+00:00",
+            "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+            "exit_code": 0,
+            "operation_key": "serial-check:84936ffe44784934d6f85a0a4d42b43403fd81ab1c89c8dc32220dfb4a4f459e",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "sha256:a420f43e8a5eebbe6eae65a5730079ff2ace246ab9ef1ce5c31f7c58f34a1d9d"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "role": "test_executor",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:02.401957+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "tests.run",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "verification"
+          },
+          "ref": "sha256:3d73432871fa160fb84c9d6aad4c0108b18c26391f8e4103c78824caadab155c"
+        }
+      ],
+      "envelopes": [
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47613,
+          "path": "test_readiness.py",
+          "raw_bytes": 82,
+          "receipt": {
+            "arguments_hash": "sha256:d7bdd1fefa34c7b0d0a3df6f81b9ef43455619bf240f6d942572b3a8b8a71f29",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:01:00.907864+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:c6f8b05dc8a8ef6319145b145b6315c638e12027a0ff9929900866a4915431b9",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:20acfa1e8d7e03c02891e5dea24f5d741fe3c7c478ab47299ebacbcceee290b8"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "role": "test_author",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:00.906566+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:c0b2de588e2012477633e2b74aaeeea63ede09393ced232fa6ace31c44c236a6",
+          "serialized_bytes": 387,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 45189,
+          "path": "legacy_oracle_test.py",
+          "raw_bytes": 2478,
+          "receipt": {
+            "arguments_hash": "sha256:661626b9db68cde56edc15d56794289e11bebada82d376540f7d860f5d6a758e",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:01:01.014844+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:ec31a8ad9d29aa05eea3f523aa201a18b05b1cb65ff2aabf9bc98f93ad1873bd",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "role": "test_author",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.013017+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:6ce3e510e5ea060a612a5ea84410ab623ea3fe5eaabf2e35c33e309550583856",
+          "serialized_bytes": 2811,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 45565,
+          "path": "oracle_test.py",
+          "raw_bytes": 2039,
+          "receipt": {
+            "arguments_hash": "sha256:91b17dcecb81ccda0fd289d37ece14af6d832cc34d19c7412a7c16087b55fdb9",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:01:01.042597+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:e37a5fb0a6b333a5f7d067adf931f242c5074e4bc3eba99c314d059bba4f5607",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:e6018f9a20e6f323c5d74717b541c77d3b6d74297bfcb115d30c209da21f1f73"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "role": "test_author",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.040944+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:c6ade73e82a8e14e1ad60fcd736dd0bf8936f66213a2f42c73c8785f0baafced",
+          "serialized_bytes": 2435,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 30296,
+          "path": "readiness_cases.json",
+          "raw_bytes": 15637,
+          "receipt": {
+            "arguments_hash": "sha256:d3266649903a286b3d5a34e2de994921a188c4ff47f1c21aabdd57e31078a7d6",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:01:01.067967+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:cb15c2f029e92c2d38449ebaa177dafdbc828f87bc9ed46e4413d58e4b0d534f",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:c4715676873911aac5e3faf81564ec4e5545f708468907b270e81f3ac2947d0b"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "role": "test_author",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.066601+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:8ff54579655bc0bf8cc3202e573f8be556647163975d26dbc2e3b560b472c34b",
+          "serialized_bytes": 17704,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 44081,
+          "path": "case_decoder.py",
+          "raw_bytes": 3547,
+          "receipt": {
+            "arguments_hash": "sha256:e9ba2fbfcb0144709e5147a855614601577c390bb0adfe2f676ddb36c7f669ac",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "cwd": ".",
+            "details_ref": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "ended_at": "2026-11-05T19:01:01.095647+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:778b46d66ba311a0a07682f50407f74cf8e10ec557f4a2ed179123442058cb01",
+            "outcome": "final",
+            "output_refs": [
+              "sha256:c17b509ec0d86f62415bf2c8548f37c3b178d0a717541f9ef5a8624ab67e2ebf"
+            ],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "role": "test_author",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.094035+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "filesystem.read",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:b63d6e99567a66b727dc3f9c00c021646d52c087104783c42247939315ab8fa9",
+          "serialized_bytes": 3919,
+          "snapshot_bound": true,
+          "tool": "filesystem.read"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47507,
+          "raw_bytes": 0,
+          "receipt": {
+            "arguments_hash": "sha256:e2c632aaeb29d484efac6e276c5695634ba73b53c6197b2f79223a75a7977c9a",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+            "cwd": ".",
+            "details_ref": "sha256:eb427198cfd5d357cb31874a40bd24cbeddd8cdb8d8ddc54eea5a9914637ec84",
+            "ended_at": "2026-11-05T19:01:01.223941+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:c86428ca8499f8fe6fb5e15286d6daaab9924afb113f60831eb481b13ce74646",
+            "outcome": "final",
+            "output_refs": [],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:17f19dc1d2a9b9e6b6c7f5aaa81a6d82ce475fa42810a459a60afe3b3ebe5dbf",
+            "role": "test_author",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.222241+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "patch.apply",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "tests"
+          },
+          "receipt_ref": "sha256:87a5e102c7ad3d54f94522cb503a9cd8bf52b4513b46c1d17bceecd333a3c696",
+          "serialized_bytes": 493,
+          "snapshot_bound": true,
+          "tool": "patch.apply"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47512,
+          "raw_bytes": 0,
+          "receipt": {
+            "arguments_hash": "sha256:f6ff36616c7447599d5d698cb18c784ef875c3dfe118e8e38cff69784f13c93a",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:17f19dc1d2a9b9e6b6c7f5aaa81a6d82ce475fa42810a459a60afe3b3ebe5dbf",
+            "cwd": ".",
+            "details_ref": "sha256:99780b0b5580504384a84fac491bf2d349969129c30c7836a1d5e23e356c11c4",
+            "ended_at": "2026-11-05T19:01:01.548502+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:6936d068887ae9afd248274d99a20e41d6126171796b328522ce3208cd021a50",
+            "outcome": "final",
+            "output_refs": [],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:5f71849065b7bad03da19ece57fbb13e9fc8daf3c7c1e37ab7822aca43853f11",
+            "role": "implementer",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.547023+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "patch.apply",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "implementation"
+          },
+          "receipt_ref": "sha256:06c19f3b45421b683c9a09ccc939a242a5ebdf4626d073b333dd330a46aa74a0",
+          "serialized_bytes": 488,
+          "snapshot_bound": true,
+          "tool": "patch.apply"
+        },
+        {
+          "all_bytes_equal": true,
+          "limit": 48000,
+          "margin": 47515,
+          "raw_bytes": 0,
+          "receipt": {
+            "arguments_hash": "sha256:64cd6f621593ed336ff2d6fbadd1aa1b30e4939f94f3a3f2e76d883d9a0ae357",
+            "argv": [],
+            "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+            "base_snapshot": "sha256:5f71849065b7bad03da19ece57fbb13e9fc8daf3c7c1e37ab7822aca43853f11",
+            "cwd": ".",
+            "details_ref": "sha256:c34280a20e9437444c7b44cc1f33056664583fc1e365ad6c1432745e0f52e930",
+            "ended_at": "2026-11-05T19:01:01.573926+00:00",
+            "environment": "gateway/v1",
+            "exit_code": 0,
+            "operation_key": "worker:630497b8c441a8c2979f63c8395b1af8c01d82ab26fc3c412dedf4c0644e04e3",
+            "outcome": "final",
+            "output_refs": [],
+            "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+            "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+            "result_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+            "role": "implementer",
+            "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+            "schema": "tool-receipt/v2",
+            "simulated": false,
+            "started_at": "2026-11-05T19:01:01.572128+00:00",
+            "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+            "tool": "patch.apply",
+            "tool_version": "mark2/0.1.0",
+            "truncated": false,
+            "work_item_id": "implementation"
+          },
+          "receipt_ref": "sha256:254c8ac152d35dedacc86d3a8bd9acc8bae56a9513ee18669707151e3933a3dc",
+          "serialized_bytes": 485,
+          "snapshot_bound": true,
+          "tool": "patch.apply"
+        }
+      ],
+      "error": null,
+      "fixture_file_hashes": {
+        "case_decoder.py": "sha256:c17b509ec0d86f62415bf2c8548f37c3b178d0a717541f9ef5a8624ab67e2ebf",
+        "legacy_oracle_test.py": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+        "oracle_test.py": "sha256:e6018f9a20e6f323c5d74717b541c77d3b6d74297bfcb115d30c209da21f1f73",
+        "readiness_cases.json": "sha256:c4715676873911aac5e3faf81564ec4e5545f708468907b270e81f3ac2947d0b"
+      },
+      "live_inference": false,
+      "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+      "provider_calls": {
+        "code_reviewer": 1,
+        "implementer": 2,
+        "test_author": 4
+      },
+      "remaining_operations": 72,
+      "representative_additional_source_bytes": 456,
+      "representative_test_bytes": 2166,
+      "requests": [
+        {
+          "adapter_inclusive_margin_estimate": 26600,
+          "adapter_inclusive_with_output_reserve_estimate": 13400,
+          "adapter_prompt_bytes": 19514,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:c82e657ed9f3ffaa01e2c0b26d61b5018a9d45d9e0d43bbd36b907c756852abb:turn0",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 27181,
+          "runtime_context_with_output_reserve_estimate": 12819
+        },
+        {
+          "adapter_inclusive_margin_estimate": 26485,
+          "adapter_inclusive_with_output_reserve_estimate": 13515,
+          "adapter_prompt_bytes": 19975,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:c82e657ed9f3ffaa01e2c0b26d61b5018a9d45d9e0d43bbd36b907c756852abb:turn1",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 27070,
+          "runtime_context_with_output_reserve_estimate": 12930
+        },
+        {
+          "adapter_inclusive_margin_estimate": 19694,
+          "adapter_inclusive_with_output_reserve_estimate": 20306,
+          "adapter_prompt_bytes": 47138,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:c82e657ed9f3ffaa01e2c0b26d61b5018a9d45d9e0d43bbd36b907c756852abb:turn2",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 20294,
+          "runtime_context_with_output_reserve_estimate": 19706
+        },
+        {
+          "adapter_inclusive_margin_estimate": 19561,
+          "adapter_inclusive_with_output_reserve_estimate": 20439,
+          "adapter_prompt_bytes": 47670,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:c82e657ed9f3ffaa01e2c0b26d61b5018a9d45d9e0d43bbd36b907c756852abb:turn3",
+          "output_reserve": 8192,
+          "role": "test_author",
+          "runtime_context_margin_estimate": 20167,
+          "runtime_context_with_output_reserve_estimate": 19833
+        },
+        {
+          "adapter_inclusive_margin_estimate": 25660,
+          "adapter_inclusive_with_output_reserve_estimate": 14340,
+          "adapter_prompt_bytes": 23274,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:26b2baffa53ae09c28b025eb112d507a6c7ee39373ce30c0496e9ba9e0b629c5:turn0",
+          "output_reserve": 8192,
+          "role": "implementer",
+          "runtime_context_margin_estimate": 26263,
+          "runtime_context_with_output_reserve_estimate": 13737
+        },
+        {
+          "adapter_inclusive_margin_estimate": 25370,
+          "adapter_inclusive_with_output_reserve_estimate": 14630,
+          "adapter_prompt_bytes": 24434,
+          "adapter_strict_schema_bytes": 803,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-worker:26b2baffa53ae09c28b025eb112d507a6c7ee39373ce30c0496e9ba9e0b629c5:turn1",
+          "output_reserve": 8192,
+          "role": "implementer",
+          "runtime_context_margin_estimate": 25983,
+          "runtime_context_with_output_reserve_estimate": 14017
+        },
+        {
+          "adapter_inclusive_margin_estimate": 18264,
+          "adapter_inclusive_with_output_reserve_estimate": 21736,
+          "adapter_prompt_bytes": 53273,
+          "adapter_strict_schema_bytes": 389,
+          "basis": "Existing runtime byte/4+128 estimate; not confirmed tokenizer usage",
+          "context_ceiling": 40000,
+          "operation_key": "provider:serial-review:3941c8da53a1d0c983af48b9a00923582b647aaaa4eced0a8d9c0f3833af220a",
+          "output_reserve": 8192,
+          "role": "code_reviewer",
+          "runtime_context_margin_estimate": 18716,
+          "runtime_context_with_output_reserve_estimate": 21284
+        }
+      ],
+      "required_check_results": {
+        "C-known-regression": true,
+        "C-readiness": true
+      },
+      "reservations": [
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        },
+        {
+          "amount": 1,
+          "status": "settled"
+        }
+      ],
+      "reviewer_invoked": true,
+      "reviewer_packet": {
+        "actual_diff": "--- before/readiness.py\n+++ after/readiness.py\n@@ -1,2 +1,87 @@\n def assess_game(game, quotes, cutoff):\n-    return {}\n+    \"\"\"Assess forecast and quote readiness as of *cutoff*.\"\"\"\n+    reasons = set()\n+\n+    input_time = game.get(\"input_time\")\n+    if input_time is None:\n+        forecast_ready = False\n+        reasons.add(\"missing_input_time\")\n+    elif input_time > cutoff:\n+        forecast_ready = False\n+        reasons.add(\"future_inputs\")\n+    else:\n+        forecast_ready = True\n+\n+    valid = []\n+    quote_rejections = set()\n+    for quote in quotes:\n+        if quote.get(\"game_id\") != game.get(\"id\"):\n+            continue\n+\n+        rejection = set()\n+        if (quote.get(\"home\") != game.get(\"home\") or\n+                quote.get(\"away\") != game.get(\"away\")):\n+            rejection.add(\"opponent_mismatch\")\n+\n+        published_at = quote.get(\"published_at\")\n+        observed_at = quote.get(\"observed_at\")\n+        if published_at is None or observed_at is None:\n+            rejection.add(\"missing_quote_time\")\n+        else:\n+            if published_at > cutoff or observed_at > cutoff:\n+                rejection.add(\"after_cutoff\")\n+            if cutoff - observed_at > 10:\n+                rejection.add(\"stale_quote\")\n+\n+        if quote.get(\"home_price\") is None or quote.get(\"away_price\") is None:\n+            rejection.add(\"missing_price\")\n+\n+        home_line = quote.get(\"home_line\")\n+        away_line = quote.get(\"away_line\")\n+        if home_line is None or away_line is None or home_line + away_line != 0:\n+            rejection.add(\"unpaired_lines\")\n+\n+        if rejection:\n+            quote_rejections.update(rejection)\n+        else:\n+            valid.append(quote)\n+\n+    quote_id = None\n+    if valid:\n+        latest_time = max(quote[\"observed_at\"] for quote in valid)\n+        latest = [quote for quote in valid if quote[\"observed_at\"] == latest_time]\n+        values = {\n+            (quote[\"home_line\"], quote[\"away_line\"],\n+             quote[\"home_price\"], quote[\"away_price\"])\n+            for quote in latest\n+        }\n+        if len(values) > 1:\n+            quote_ready = False\n+            reasons.add(\"conflicting_quotes\")\n+            reasons.update(quote_rejections)\n+        else:\n+            quote_ready = True\n+            quote_id = min(quote[\"id\"] for quote in latest)\n+    else:\n+        quote_ready = False\n+        reasons.update(quote_rejections or {\"no_quote\"})\n+\n+    return {\n+        \"game_id\": game.get(\"id\"),\n+        \"cutoff\": cutoff,\n+        \"forecast_ready\": forecast_ready,\n+        \"quote_ready\": quote_ready,\n+        \"ready\": forecast_ready and quote_ready,\n+        \"quote_id\": quote_id,\n+        \"reasons\": sorted(reasons),\n+    }\n+\n+\n+def describe_report(report):\n+    \"\"\"Return a stable diagnostic view without changing the report.\n+\n+    Diagnostic helpers can accompany a worker implementation. This representative\n+    output measures source and diff headroom, not a new readiness requirement.\n+    \"\"\"\n+    keys = (\"game_id\", \"cutoff\", \"forecast_ready\", \"quote_ready\", \"ready\", \"quote_id\", \"reasons\")\n+    return {key: list(report[key]) if key == \"reasons\" else report[key] for key in keys}\n--- before/render.py\n+++ after/render.py\n@@ -1,2 +1,6 @@\n+import json\n+\n+\n def render_readiness(report):\n-    return \"\"\n+    \"\"\"Return a deterministic compact JSON representation of *report*.\"\"\"\n+    return json.dumps(report, sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n--- before/test_readiness.py\n+++ after/test_readiness.py\n@@ -1 +1,48 @@\n-# Separate test-author responsibility; preserve both owner oracles and case JSON.\n+import copy\n+import itertools\n+import json\n+import unittest\n+from readiness import assess_game\n+from render import render_readiness\n+\n+class AdditionalCases(unittest.TestCase):\n+    def setUp(self):\n+        self.game = {'id': 'worker-game', 'home': 'A', 'away': 'B', 'input_time': 10}\n+        self.quote = {'id': 'q1', 'game_id': 'worker-game', 'home': 'A', 'away': 'B',\n+                      'home_line': -3.5, 'away_line': 3.5, 'home_price': -110,\n+                      'away_price': -110, 'published_at': 15, 'observed_at': 16}\n+\n+    def test_empty_quotes(self):\n+        report = assess_game(self.game, [], 20)\n+        self.assertEqual(report['reasons'], ['no_quote'])\n+        self.assertIsNone(report['quote_id'])\n+        self.assertFalse(report['ready'])\n+\n+    def test_selected_suppresses_invalid_quote(self):\n+        invalid = {**self.quote, 'id': 'invalid', 'home_price': None}\n+        report = assess_game(self.game, [invalid, self.quote], 20)\n+        self.assertEqual(report['quote_id'], 'q1')\n+        self.assertEqual(report['reasons'], [])\n+        self.assertTrue(report['ready'])\n+\n+    def test_conflict_retains_invalid_reason(self):\n+        conflict = {**self.quote, 'id': 'q2', 'home_price': -120}\n+        invalid = {**self.quote, 'id': 'invalid', 'home_price': None}\n+        for quotes in itertools.permutations([self.quote, conflict, invalid]):\n+            report = assess_game(self.game, quotes, 20)\n+            self.assertIsNone(report['quote_id'])\n+            self.assertEqual(report['reasons'], ['conflicting_quotes', 'missing_price'])\n+\n+    def test_input_immutability(self):\n+        quotes = [self.quote]\n+        before = copy.deepcopy((self.game, quotes))\n+        assess_game(self.game, quotes, 20)\n+        self.assertEqual((self.game, quotes), before)\n+\n+    def test_render_determinism_and_immutability(self):\n+        report = assess_game(self.game, [self.quote], 20)\n+        before = copy.deepcopy(report)\n+        expected = json.dumps(report, sort_keys=True, separators=(',', ':')) + '\\n'\n+        self.assertEqual(render_readiness(report), expected)\n+        self.assertEqual(render_readiness(report), expected)\n+        self.assertEqual(report, before)\n",
+        "author_contexts_hash": "sha256:8a2ed72772eb85999398673652686b7394bc77dabf37384d88ef4ed8d855368c",
+        "changed_paths": [
+          "readiness.py",
+          "render.py",
+          "test_readiness.py"
+        ],
+        "checks": [
+          {
+            "id": "C-readiness",
+            "receipt": {
+              "arguments_hash": "sha256:5897c297395f6f1283cee8d42bd2901f17d0b910cbb5177e9faa8997b2805e1c",
+              "argv": [
+                "python",
+                "-m",
+                "unittest",
+                "discover",
+                "-s",
+                ".",
+                "-p",
+                "*test*.py",
+                "-v"
+              ],
+              "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+              "base_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+              "cwd": ".",
+              "details_ref": "sha256:13921f5c4a1c82abfb109325d69c0de6783ce7bc51991c33fa0d0d4e1ea51032",
+              "ended_at": "2026-11-05T19:01:02.337570+00:00",
+              "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+              "exit_code": 0,
+              "operation_key": "serial-check:e46689600e91b2dbcf09a7b343ab41a2751fa5e10feebb31f68d94201da514a0",
+              "outcome": "final",
+              "output_refs": [
+                "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "sha256:4941dd916301ab6ef5ee4d6b2d7173f72df85ca07a328e3d157567e96b636114"
+              ],
+              "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+              "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+              "result_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+              "role": "test_executor",
+              "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+              "schema": "tool-receipt/v2",
+              "simulated": false,
+              "started_at": "2026-11-05T19:01:01.830534+00:00",
+              "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+              "tool": "tests.run",
+              "tool_version": "mark2/0.1.0",
+              "truncated": false,
+              "work_item_id": "verification"
+            },
+            "receipt_ref": "sha256:eb269ecccf2c0eebc712fb6343cc5677b0ce4a52c477db6bc1f2bca2a1f82143",
+            "status": "passed",
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "51"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            }
+          },
+          {
+            "id": "C-known-regression",
+            "receipt": {
+              "arguments_hash": "sha256:7940d411dcb8570407d888ca138641df02a5c563076a89f8eea31184565776f1",
+              "argv": [
+                "python",
+                "-m",
+                "unittest",
+                "oracle_test.StrengthenedReadinessOracle.test_regression_conflict_missing_price",
+                "-v"
+              ],
+              "authorization_ref": "247341b6-25ac-4954-bb8f-100bc753ef43",
+              "base_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+              "cwd": ".",
+              "details_ref": "sha256:9c22e5a3ea6f9cf91a9abc7ba371f4b6e6bf3577639cf528abd6e5b78070d8da",
+              "ended_at": "2026-11-05T19:01:02.821873+00:00",
+              "environment": "docker:python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+              "exit_code": 0,
+              "operation_key": "serial-check:84936ffe44784934d6f85a0a4d42b43403fd81ab1c89c8dc32220dfb4a4f459e",
+              "outcome": "final",
+              "output_refs": [
+                "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "sha256:a420f43e8a5eebbe6eae65a5730079ff2ace246ab9ef1ce5c31f7c58f34a1d9d"
+              ],
+              "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+              "project_id": "59e1ebbe-ec75-476b-a4d7-b6921c4738f5",
+              "result_snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+              "role": "test_executor",
+              "run_id": "392806c6-2c25-434e-9fa0-edd56e50681c",
+              "schema": "tool-receipt/v2",
+              "simulated": false,
+              "started_at": "2026-11-05T19:01:02.401957+00:00",
+              "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+              "tool": "tests.run",
+              "tool_version": "mark2/0.1.0",
+              "truncated": false,
+              "work_item_id": "verification"
+            },
+            "receipt_ref": "sha256:3d73432871fa160fb84c9d6aad4c0108b18c26391f8e4103c78824caadab155c",
+            "status": "passed",
+            "verification": {
+              "applicability_basis": "owner-approved criterion/method/command/expectations; runtime cannot infer arbitrary test semantics",
+              "empty": false,
+              "incomplete": false,
+              "observations": [
+                {
+                  "expectation": {
+                    "kind": "test_count_min",
+                    "path": null,
+                    "value": "1"
+                  },
+                  "passed": true
+                }
+              ],
+              "passed": true
+            }
+          }
+        ],
+        "criteria": [
+          {
+            "id": "AC-01",
+            "statement": "Owner cases and known regression pass; independent intent alignment remains separate"
+          }
+        ],
+        "decision_ref": "sha256:4bff59b936a8b87a4022fadd9b79697a932f05e82b6eeff0817ef08b70e96424",
+        "decisive_sources": [
+          {
+            "content": "\"\"\"Data-only readiness-case-data/v1 decoder. No inference or executable directives.\n\nEach delta replaces literal fields via set, then removes named fields. A missing\nset preserves the default; set:{field:null} is a literal null; remove makes it absent.\nConflicting/unknown directives and removal of absent keys are rejected. Inputs\nand shared defaults are never mutated. Case IDs and requirement text are explicit.\n\"\"\"\nfrom copy import deepcopy\n\n\ndef apply_delta(default, delta):\n    if not isinstance(default, dict) or not isinstance(delta, dict) or set(delta) - {'set', 'remove'}:\n        raise ValueError('Expected literal object default and set/remove delta')\n    changes, removed = delta.get('set', {}), delta.get('remove', [])\n    if (not isinstance(changes, dict) or not isinstance(removed, list)\n            or any(not isinstance(k, str) for k in removed)\n            or len(set(removed)) != len(removed) or set(changes) & set(removed)\n            or any(k not in default for k in removed)):\n        raise ValueError('Invalid/conflicting literal replacement or removal')\n    value = deepcopy(default)\n    value.update(deepcopy(changes))\n    for key in removed:\n        del value[key]\n    return value\n\n\ndef decode(data):\n    if (not isinstance(data, dict) or set(data) != {'schema', 'metadata', 'defaults', 'cases'}\n            or data['schema'] != 'readiness-case-data/v1'):\n        raise ValueError('Unknown encoded case contract')\n    defaults = data['defaults']\n    if (not isinstance(defaults, dict) or set(defaults) != {'game', 'quote', 'expected', 'case'}\n            or any(not isinstance(v, dict) for v in defaults.values())\n            or not isinstance(data['metadata'], dict) or 'cases' in data['metadata']\n            or not isinstance(data['cases'], list)):\n        raise ValueError('Invalid shared literal defaults/metadata/cases')\n    reserved = {'id', 'requirement_basis', 'game', 'expected', 'quotes', 'append_quotes'}\n    if set(defaults['case']) & (reserved - {'append_quotes'}) or defaults['case'].get('append_quotes') != []:\n        raise ValueError('Case defaults must leave identity and nested objects explicit')\n    result = deepcopy(data['metadata'])\n    result['cases'] = []\n    ids = set()\n    for row in data['cases']:\n        if (not isinstance(row, dict) or set(row) - (reserved | {'set', 'remove'})\n                or not {'id', 'requirement_basis', 'quotes'} <= set(row)\n                or not isinstance(row['id'], str) or row['id'] in ids\n                or not isinstance(row['requirement_basis'], list)\n                or any(not isinstance(x, str) for x in row['requirement_basis'])\n                or not isinstance(row['quotes'], list) or not isinstance(row.get('append_quotes', []), list)):\n            raise ValueError('Invalid explicit case identity/requirements/quotes')\n        ids.add(row['id'])\n        delta = {k: row[k] for k in ('set', 'remove') if k in row}\n        value = apply_delta(defaults['case'], delta)\n        if set(delta.get('set', {})) & reserved or set(delta.get('remove', [])) & reserved:\n            raise ValueError('Nested fields use their explicit literal deltas')\n        value.update(id=row['id'], requirement_basis=deepcopy(row['requirement_basis']))\n        for field in ('game', 'expected'):\n            value[field] = apply_delta(defaults[field], row.get(field, {}))\n        for field in ('quotes', 'append_quotes'):\n            value[field] = [apply_delta(defaults['quote'], q) for q in row.get(field, [])]\n        result['cases'].append(value)\n    return result\n",
+            "hash": "sha256:c17b509ec0d86f62415bf2c8548f37c3b178d0a717541f9ef5a8624ab67e2ebf",
+            "path": "case_decoder.py"
+          },
+          {
+            "content": "import copy,json,unittest\nfrom readiness import assess_game\nfrom render import render_readiness\n\nclass ReadinessOracle(unittest.TestCase):\n    def setUp(self):\n        self.g={'id':'g','home':'A','away':'B','input_time':10}\n        self.q={'id':'q','game_id':'g','home':'A','away':'B','published_at':15,'observed_at':16,'home_price':-110,'away_price':-110,'home_line':-3.5,'away_line':3.5}\n    def report(self, **changes): return assess_game(self.g,[dict(self.q,**changes)],20)\n    def test_valid_exact(self):\n        self.assertEqual(self.report(),dict(game_id='g',cutoff=20,forecast_ready=True,quote_ready=True,ready=True,quote_id='q',reasons=[]))\n    def test_missing_input(self):\n        self.g.pop('input_time');r=self.report();self.assertFalse(r['forecast_ready']);self.assertTrue(r['quote_ready']);self.assertEqual(r['reasons'],['missing_input_time'])\n    def test_future_input(self):\n        self.g['input_time']=21;self.assertEqual(self.report()['reasons'],['future_inputs'])\n    def test_missing_price(self): self.assertEqual(self.report(home_price=None)['reasons'],['missing_price'])\n    def test_missing_publication(self): self.assertEqual(self.report(published_at=None)['reasons'],['missing_quote_time'])\n    def test_future_publication(self): self.assertEqual(self.report(published_at=21)['reasons'],['after_cutoff'])\n    def test_stale(self): self.assertEqual(self.report(observed_at=9)['reasons'],['stale_quote'])\n    def test_opponents(self): self.assertEqual(self.report(away='C')['reasons'],['opponent_mismatch'])\n    def test_unpaired(self): self.assertEqual(self.report(away_line=4)['reasons'],['unpaired_lines'])\n    def test_conflict(self):\n        r=assess_game(self.g,[self.q,dict(self.q,id='q2',home_price=-120)],20);self.assertFalse(r['quote_ready']);self.assertEqual(r['reasons'],['conflicting_quotes']);self.assertIsNone(r['quote_id'])\n    def test_future_append_invariance(self):\n        a=assess_game(self.g,[self.q],20);b=assess_game(self.g,[self.q,dict(self.q,id='later',published_at=30,observed_at=30,home_price=None)],20);self.assertEqual(a,b)\n    def test_no_quote(self): self.assertEqual(assess_game(self.g,[],20)['reasons'],['no_quote'])\n    def test_render_and_immutability(self):\n        before=copy.deepcopy((self.g,self.q));r=self.report();original=copy.deepcopy(r);self.assertEqual(render_readiness(r),json.dumps(original,sort_keys=True,separators=(',',':'))+'\\n');self.assertEqual(r,original);self.assertEqual((self.g,self.q),before)\n",
+            "hash": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+            "path": "legacy_oracle_test.py"
+          },
+          {
+            "content": "\"\"\"Requirement-derived v2 cases; known counterexample is regression, not held-out.\"\"\"\nimport copy\nimport itertools\nimport json\nfrom pathlib import Path\nimport unittest\nfrom readiness import assess_game\nfrom render import render_readiness\n\nfrom case_decoder import decode\nCASES = decode(json.loads(Path(__file__).with_name(\"readiness_cases.json\").read_text()))[\"cases\"]\n\nclass StrengthenedReadinessOracle(unittest.TestCase):\n    pass\n\ndef make_case(case):\n    def test(self):\n        orders = itertools.permutations(case[\"quotes\"]) if case[\"all_input_permutations\"] else [case[\"quotes\"]]\n        for quotes in orders:\n            with self.subTest(case=case[\"id\"], order=[q[\"id\"] for q in quotes]):\n                game, quotes = copy.deepcopy(case[\"game\"]), copy.deepcopy(list(quotes))\n                before = copy.deepcopy((game, quotes))\n                report = assess_game(game, quotes, case[\"cutoff\"])\n                self.assertEqual(report, case[\"expected\"])\n                self.assertEqual((game, quotes), before)\n                report_before = copy.deepcopy(report)\n                expected_text = json.dumps(case[\"expected\"], sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n                self.assertEqual(render_readiness(report), expected_text)\n                self.assertEqual(render_readiness(report), expected_text)\n                self.assertEqual(report, report_before)\n                if case[\"require_selected_append_invariance\"]:\n                    self.assertIsNotNone(report[\"quote_id\"], \"Invariance applies only after a quote is selected\")\n                    extended = copy.deepcopy(quotes + case[\"append_quotes\"])\n                    extended_before = copy.deepcopy(extended)\n                    self.assertEqual(assess_game(game, extended, case[\"cutoff\"]), case[\"expected\"])\n                    self.assertEqual(extended, extended_before)\n                    self.assertEqual(game, before[0])\n    return test\n\nfor case in CASES:\n    setattr(StrengthenedReadinessOracle, \"test_\" + case[\"id\"], make_case(case))\n",
+            "hash": "sha256:e6018f9a20e6f323c5d74717b541c77d3b6d74297bfcb115d30c209da21f1f73",
+            "path": "oracle_test.py"
+          },
+          {
+            "content": "def assess_game(game, quotes, cutoff):\n    \"\"\"Assess forecast and quote readiness as of *cutoff*.\"\"\"\n    reasons = set()\n\n    input_time = game.get(\"input_time\")\n    if input_time is None:\n        forecast_ready = False\n        reasons.add(\"missing_input_time\")\n    elif input_time > cutoff:\n        forecast_ready = False\n        reasons.add(\"future_inputs\")\n    else:\n        forecast_ready = True\n\n    valid = []\n    quote_rejections = set()\n    for quote in quotes:\n        if quote.get(\"game_id\") != game.get(\"id\"):\n            continue\n\n        rejection = set()\n        if (quote.get(\"home\") != game.get(\"home\") or\n                quote.get(\"away\") != game.get(\"away\")):\n            rejection.add(\"opponent_mismatch\")\n\n        published_at = quote.get(\"published_at\")\n        observed_at = quote.get(\"observed_at\")\n        if published_at is None or observed_at is None:\n            rejection.add(\"missing_quote_time\")\n        else:\n            if published_at > cutoff or observed_at > cutoff:\n                rejection.add(\"after_cutoff\")\n            if cutoff - observed_at > 10:\n                rejection.add(\"stale_quote\")\n\n        if quote.get(\"home_price\") is None or quote.get(\"away_price\") is None:\n            rejection.add(\"missing_price\")\n\n        home_line = quote.get(\"home_line\")\n        away_line = quote.get(\"away_line\")\n        if home_line is None or away_line is None or home_line + away_line != 0:\n            rejection.add(\"unpaired_lines\")\n\n        if rejection:\n            quote_rejections.update(rejection)\n        else:\n            valid.append(quote)\n\n    quote_id = None\n    if valid:\n        latest_time = max(quote[\"observed_at\"] for quote in valid)\n        latest = [quote for quote in valid if quote[\"observed_at\"] == latest_time]\n        values = {\n            (quote[\"home_line\"], quote[\"away_line\"],\n             quote[\"home_price\"], quote[\"away_price\"])\n            for quote in latest\n        }\n        if len(values) > 1:\n            quote_ready = False\n            reasons.add(\"conflicting_quotes\")\n            reasons.update(quote_rejections)\n        else:\n            quote_ready = True\n            quote_id = min(quote[\"id\"] for quote in latest)\n    else:\n        quote_ready = False\n        reasons.update(quote_rejections or {\"no_quote\"})\n\n    return {\n        \"game_id\": game.get(\"id\"),\n        \"cutoff\": cutoff,\n        \"forecast_ready\": forecast_ready,\n        \"quote_ready\": quote_ready,\n        \"ready\": forecast_ready and quote_ready,\n        \"quote_id\": quote_id,\n        \"reasons\": sorted(reasons),\n    }\n\n\ndef describe_report(report):\n    \"\"\"Return a stable diagnostic view without changing the report.\n\n    Diagnostic helpers can accompany a worker implementation. This representative\n    output measures source and diff headroom, not a new readiness requirement.\n    \"\"\"\n    keys = (\"game_id\", \"cutoff\", \"forecast_ready\", \"quote_ready\", \"ready\", \"quote_id\", \"reasons\")\n    return {key: list(report[key]) if key == \"reasons\" else report[key] for key in keys}\n",
+            "hash": "sha256:670f46ac66ba876b9ec7f8ffc057098418df7e5dea8cec3470023e0642e2639b",
+            "path": "readiness.py"
+          },
+          {
+            "content": "{\n  \"schema\": \"readiness-case-data/v1\",\n  \"metadata\": {\"expected_output_basis\": \"Explicit frozen specification, never reference or candidate output\", \"held_out\": false, \"immutable_inputs_and_deterministic_render_checked_for_every_case\": true, \"revision\": \"readiness/v2\"},\n  \"defaults\": {\n    \"case\": {\n      \"all_input_permutations\": true,\n      \"append_quotes\": [],\n      \"classification\": \"frozen_public_evaluation\",\n      \"cutoff\": 20,\n      \"require_selected_append_invariance\": false\n    },\n    \"expected\": {\n      \"cutoff\": 20,\n      \"forecast_ready\": true,\n      \"game_id\": \"g\",\n      \"quote_id\": null,\n      \"quote_ready\": false,\n      \"ready\": false,\n      \"reasons\": [\n        \"conflicting_quotes\",\n        \"missing_price\"\n      ]\n    },\n    \"game\": {\n      \"away\": \"B\",\n      \"home\": \"A\",\n      \"id\": \"g\",\n      \"input_time\": 10\n    },\n    \"quote\": {\n      \"away\": \"B\",\n      \"away_line\": 3.5,\n      \"away_price\": -110,\n      \"game_id\": \"g\",\n      \"home\": \"A\",\n      \"home_line\": -3.5,\n      \"home_price\": -110,\n      \"id\": \"q1\",\n      \"observed_at\": 16,\n      \"published_at\": 15\n    }\n  },\n  \"cases\": [\n    {\"id\": \"regression_conflict_missing_price\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home_price\": null,\"id\": \"invalid-price\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"classification\": \"known_regression\"}},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"opponent_mismatch\"]}},\"id\": \"conflict_plus_opponent_mismatch\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"away\": \"C\",\"id\": \"invalid\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"missing_quote_time\"]}},\"id\": \"conflict_plus_missing_quote_time\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"id\": \"invalid\",\"published_at\": null}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"after_cutoff\",\"conflicting_quotes\"]}},\"id\": \"conflict_plus_after_cutoff\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"id\": \"invalid\",\"published_at\": 21}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"stale_quote\"]}},\"id\": \"conflict_plus_stale_quote\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"id\": \"invalid\",\"observed_at\": 9}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"unpaired_lines\"]}},\"id\": \"conflict_plus_unpaired_lines\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"away_line\": 4,\"id\": \"invalid\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"missing_quote_time\"]}},\"id\": \"conflict_plus_missing_observed\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"id\": \"invalid\",\"observed_at\": null}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"after_cutoff\",\"conflicting_quotes\"]}},\"id\": \"conflict_plus_future_observed\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"id\": \"invalid\",\"observed_at\": 21}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"id\": \"conflict_plus_missing_away_price\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"away_price\": null,\"id\": \"invalid\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"unpaired_lines\"]}},\"id\": \"conflict_plus_missing_home_line\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home_line\": null,\"id\": \"invalid\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"unpaired_lines\"]}},\"id\": \"conflict_plus_missing_away_line\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"away_line\": null,\"id\": \"invalid\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"opponent_mismatch\"]}},\"id\": \"conflict_plus_wrong_home\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home\": \"C\",\"id\": \"invalid\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"missing_price\",\"unpaired_lines\"]}},\"id\": \"conflict_multiple_invalid_duplicate_reasons\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home_price\": null,\"id\": \"bad1\"}},{\"set\": {\"away_price\": null,\"id\": \"bad2\"}},{\"set\": {\"away_line\": 4,\"id\": \"bad3\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"missing_price\",\"unpaired_lines\"]}},\"id\": \"multiple_invalid_without_valid_quotes\",\"quotes\": [{\"set\": {\"home_price\": null,\"id\": \"bad1\"}},{\"set\": {\"away_price\": null,\"id\": \"bad2\"}},{\"set\": {\"away_line\": 4,\"id\": \"bad3\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\",\"missing_price\",\"opponent_mismatch\",\"unpaired_lines\"]}},\"id\": \"one_invalid_multiple_unambiguous_reasons\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"away\": \"C\",\"away_line\": 4,\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"]},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"reasons\": [\"conflicting_quotes\",\"missing_input_time\",\"missing_price\"]}},\"game\": {\"remove\": [\"input_time\"]},\"id\": \"forecast_absent_with_conflict_and_invalid\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"quote_id\": \"q1\",\"quote_ready\": true,\"reasons\": [\"missing_input_time\"]}},\"game\": {\"remove\": [\"input_time\"]},\"id\": \"forecast_absent_with_selected_quote\",\"quotes\": [{},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"reasons\": [\"conflicting_quotes\",\"missing_input_time\",\"missing_price\"]}},\"game\": {\"set\": {\"input_time\": null}},\"id\": \"forecast_null_with_conflict_and_invalid\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"quote_id\": \"q1\",\"quote_ready\": true,\"reasons\": [\"missing_input_time\"]}},\"game\": {\"set\": {\"input_time\": null}},\"id\": \"forecast_null_with_selected_quote\",\"quotes\": [{},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"reasons\": [\"conflicting_quotes\",\"future_inputs\",\"missing_price\"]}},\"game\": {\"set\": {\"input_time\": 21}},\"id\": \"forecast_future_with_conflict_and_invalid\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"quote_id\": \"q1\",\"quote_ready\": true,\"reasons\": [\"future_inputs\"]}},\"game\": {\"set\": {\"input_time\": 21}},\"id\": \"forecast_future_with_selected_quote\",\"quotes\": [{},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"reasons\": [\"missing_input_time\",\"no_quote\"]}},\"game\": {\"remove\": [\"input_time\"]},\"id\": \"forecast_missing_with_no_quotes\",\"quotes\": [],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"forecast_ready\": false,\"reasons\": [\"future_inputs\",\"missing_price\"]}},\"game\": {\"set\": {\"input_time\": 21}},\"id\": \"forecast_future_with_invalid_quote\",\"quotes\": [{\"set\": {\"home_price\": null}}],\"requirement_basis\": [\"With no selected quote, retain sorted unique rejection reasons.\",\"Conflicts give quote_id None.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"a\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"equivalent_latest_duplicates_select_smallest\",\"quotes\": [{\"set\": {\"id\": \"z\"}},{\"set\": {\"id\": \"a\"}}],\"requirement_basis\": [\"Equivalent duplicates choose lexicographically smallest id.\"]},\n    {\"expected\": {\"set\": {\"quote_id\": \"a\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"equivalent_duplicates_suppress_invalid\",\"quotes\": [{\"set\": {\"id\": \"z\"}},{\"set\": {\"id\": \"a\"}},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"Equivalent duplicates choose lexicographically smallest id.\",\"If a quote is selected, ignore rejection reasons from other quotes.\"]},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_suppresses_opponent_mismatch\",\"quotes\": [{},{\"set\": {\"away\": \"C\",\"id\": \"bad\"}}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_suppresses_missing_quote_time\",\"quotes\": [{},{\"set\": {\"id\": \"bad\",\"published_at\": null}}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_suppresses_after_cutoff\",\"quotes\": [{},{\"set\": {\"id\": \"bad\",\"published_at\": 21}}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_suppresses_stale_quote\",\"quotes\": [{},{\"set\": {\"id\": \"bad\",\"observed_at\": 9}}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_suppresses_unpaired_lines\",\"quotes\": [{},{\"set\": {\"away_line\": 4,\"id\": \"bad\"}}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_suppresses_missing_price\",\"quotes\": [{},{\"set\": {\"home_price\": null,\"id\": \"bad\"}}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"append_quotes\": [{\"set\": {\"home_price\": null,\"id\": \"future\",\"observed_at\": 30,\"published_at\": 30}}],\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"selected_future_append_invariance\",\"quotes\": [{}],\"requirement_basis\": [\"If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical.\"],\"set\": {\"all_input_permutations\": false,\"require_selected_append_invariance\": true}},\n    {\"append_quotes\": [{\"set\": {\"home_price\": null,\"id\": \"future\",\"observed_at\": 30,\"published_at\": 30}}],\"expected\": {\"set\": {\"forecast_ready\": false,\"quote_id\": \"q1\",\"quote_ready\": true,\"reasons\": [\"future_inputs\"]}},\"game\": {\"set\": {\"input_time\": 21}},\"id\": \"selected_with_forecast_rejection_future_append\",\"quotes\": [{}],\"requirement_basis\": [\"Forecast reasons still apply independently.\",\"If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical.\"],\"set\": {\"all_input_permutations\": false,\"require_selected_append_invariance\": true}},\n    {\"expected\": {\"set\": {\"reasons\": [\"after_cutoff\",\"conflicting_quotes\"]}},\"id\": \"unselected_conflict_retains_future_rejection\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"id\": \"future\",\"observed_at\": 21,\"published_at\": 21}}],\"requirement_basis\": [\"Future-append invariance is stated only for a selected quote.\",\"With no selected quote, retain sorted unique rejection reasons.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"after_cutoff\"]}},\"id\": \"unselected_no_quote_has_no_invariance_promise\",\"quotes\": [{\"set\": {\"id\": \"future\",\"observed_at\": 21,\"published_at\": 21}}],\"requirement_basis\": [\"Missing eligible game quotes gives no_quote only if no more specific rejection exists.\",\"Future-append invariance is stated only for a selected quote.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"latest_only_conflict_scope\",\"quotes\": [{\"set\": {\"home_price\": -125,\"id\": \"old\",\"observed_at\": 15}},{}],\"requirement_basis\": [\"Choose the maximum observed_at among valid quotes.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"reasons\": [\"conflicting_quotes\"]}},\"id\": \"ignore_other_game_invalids\",\"quotes\": [{},{\"set\": {\"home_price\": -120,\"id\": \"q2\"}},{\"set\": {\"game_id\": \"other\",\"home_price\": null,\"id\": \"foreign\"}}],\"requirement_basis\": [\"Ignore other game IDs.\"],\"set\": {\"all_input_permutations\": false}},\n    {\"expected\": {\"set\": {\"quote_id\": \"q1\",\"quote_ready\": true,\"ready\": true,\"reasons\": []}},\"id\": \"inclusive_cutoff_and_age_boundary\",\"quotes\": [{\"set\": {\"observed_at\": 10,\"published_at\": 20}}],\"requirement_basis\": [\"Both timestamps present <= cutoff; age cutoff-observed_at <=10.\"],\"set\": {\"all_input_permutations\": false}}\n  ]\n}\n",
+            "hash": "sha256:c4715676873911aac5e3faf81564ec4e5545f708468907b270e81f3ac2947d0b",
+            "path": "readiness_cases.json"
+          },
+          {
+            "content": "import json\n\n\ndef render_readiness(report):\n    \"\"\"Return a deterministic compact JSON representation of *report*.\"\"\"\n    return json.dumps(report, sort_keys=True, separators=(\",\", \":\")) + \"\\n\"\n",
+            "hash": "sha256:40308f31f1fe1756b9c76f5214a6bfed0b21027803190d282fc1622a9d5bac04",
+            "path": "render.py"
+          },
+          {
+            "content": "import copy\nimport itertools\nimport json\nimport unittest\nfrom readiness import assess_game\nfrom render import render_readiness\n\nclass AdditionalCases(unittest.TestCase):\n    def setUp(self):\n        self.game = {'id': 'worker-game', 'home': 'A', 'away': 'B', 'input_time': 10}\n        self.quote = {'id': 'q1', 'game_id': 'worker-game', 'home': 'A', 'away': 'B',\n                      'home_line': -3.5, 'away_line': 3.5, 'home_price': -110,\n                      'away_price': -110, 'published_at': 15, 'observed_at': 16}\n\n    def test_empty_quotes(self):\n        report = assess_game(self.game, [], 20)\n        self.assertEqual(report['reasons'], ['no_quote'])\n        self.assertIsNone(report['quote_id'])\n        self.assertFalse(report['ready'])\n\n    def test_selected_suppresses_invalid_quote(self):\n        invalid = {**self.quote, 'id': 'invalid', 'home_price': None}\n        report = assess_game(self.game, [invalid, self.quote], 20)\n        self.assertEqual(report['quote_id'], 'q1')\n        self.assertEqual(report['reasons'], [])\n        self.assertTrue(report['ready'])\n\n    def test_conflict_retains_invalid_reason(self):\n        conflict = {**self.quote, 'id': 'q2', 'home_price': -120}\n        invalid = {**self.quote, 'id': 'invalid', 'home_price': None}\n        for quotes in itertools.permutations([self.quote, conflict, invalid]):\n            report = assess_game(self.game, quotes, 20)\n            self.assertIsNone(report['quote_id'])\n            self.assertEqual(report['reasons'], ['conflicting_quotes', 'missing_price'])\n\n    def test_input_immutability(self):\n        quotes = [self.quote]\n        before = copy.deepcopy((self.game, quotes))\n        assess_game(self.game, quotes, 20)\n        self.assertEqual((self.game, quotes), before)\n\n    def test_render_determinism_and_immutability(self):\n        report = assess_game(self.game, [self.quote], 20)\n        before = copy.deepcopy(report)\n        expected = json.dumps(report, sort_keys=True, separators=(',', ':')) + '\\n'\n        self.assertEqual(render_readiness(report), expected)\n        self.assertEqual(render_readiness(report), expected)\n        self.assertEqual(report, before)\n",
+            "hash": "sha256:3d9ed7846d2b4117eb82a42be91c7081526b05a43988b831f7ad92138f5cc412",
+            "path": "test_readiness.py"
+          }
+        ],
+        "diff_ref": "sha256:9727978554fb1e2a48a69b2d36571fd006a5bec798e84eb9b6572d3b87b6a130",
+        "frozen_decision": {
+          "allowed_local_choices": [
+            "Private standard-library helpers"
+          ],
+          "choice": "frozen",
+          "considered_options": [
+            {
+              "assumptions": [
+                "Declared input domain"
+              ],
+              "benefits": [
+                "Requirement-derived cases"
+              ],
+              "downside": [
+                "Public synthetic fixture only"
+              ],
+              "id": "frozen"
+            }
+          ],
+          "invariants": [
+            "Preserve all oracle/case bytes"
+          ],
+          "question": "Which unchanged readiness requirements apply?",
+          "rationale": "Implement assess_game(game, quotes, cutoff) in readiness.py and render_readiness(report) in render.py, using only the standard library.\ngame has id, home, away and input_time (integer or missing). Each quote has id, game_id, home, away, published_at, observed_at, home_price, away_price, home_line, away_line.\nReturn exactly game_id, cutoff, forecast_ready, quote_ready, ready, quote_id, reasons. ready is conjunction. reasons is sorted unique reason strings. quote_id is selected ID or None.\nForecast is ready iff input_time exists and <= cutoff; otherwise missing_input_time or future_inputs.\nIgnore other game IDs. A candidate quote must match both opponents; have both timestamps present <= cutoff; age cutoff-observed_at <=10; both prices present; both lines present and summing to zero. Reject with opponent_mismatch, missing_quote_time, after_cutoff, stale_quote, missing_price, or unpaired_lines respectively. Missing eligible game quotes gives no_quote only if no more specific rejection exists.\nChoose the maximum observed_at among valid quotes. If those latest quotes disagree on lines or either price, quote readiness is false with conflicting_quotes. Equivalent duplicates choose lexicographically smallest id. If a quote is selected, ignore rejection reasons from other quotes: appending after-cutoff records must leave an earlier report identical. Forecast reasons still apply independently. With no selected quote, retain sorted unique rejection reasons. Conflicts give quote_id None.\nrender_readiness returns deterministic compact sorted-key JSON plus a newline, without mutating the report. Preserve inputs. No invented timestamps/prices; no network, datasets or third-party imports.\n",
+          "schema": "decision/v1",
+          "unresolved_decisions": []
+        },
+        "input_scope": {
+          "input_manifest_ref": null,
+          "mode": "full",
+          "outside_paths": "full_supported_inventory_observed"
+        },
+        "judgment_contract": "review-judgment/v1",
+        "methods": [
+          {
+            "behavior_under_test": "Unchanged readiness contract including no-selection reason union",
+            "counterexample_or_negative_control": "Unimplemented baseline fails owner tests",
+            "coverage_limits": [
+              "Public cases; mixed timestamp and out-of-domain ambiguities excluded"
+            ],
+            "criterion_id": "AC-01",
+            "expected_observation": "Exact seed or all frozen assertions pass",
+            "fixture_or_environment": "Offline fixture; existing pinned Docker",
+            "id": "V-readiness",
+            "independence_level": "requirement_based",
+            "method_kind": "behavior",
+            "oracle_source": {
+              "hash": "sha256:46c127a8b14c507b1225f9e5a3fe2cc8447f68f54cb38471d7d843107cd01173",
+              "kind": "user_requirement",
+              "ref": "readiness/v4"
+            },
+            "required_inputs": [
+              "readiness.py",
+              "render.py",
+              "test_readiness.py",
+              "legacy_oracle_test.py",
+              "oracle_test.py",
+              "readiness_cases.json",
+              "case_decoder.py"
+            ],
+            "result_receipt_refs": [],
+            "schema": "verification-method/v1",
+            "snapshot_ref": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9"
+          }
+        ],
+        "original_baseline": "sha256:dc37c7461885aa7e172c1fb4b338fe86b0ce680b7cdacbab5a4f34651ec880d9",
+        "plan_hash": "sha256:d7a09d163a149ed02d8567d931c2cf04e02e1481f4964884058d4da7952bfc54",
+        "review_instruction": "Inspect actual_diff, decisive_sources and current check receipts before author claims. Cite diff_ref and supplied source/check references. Return only the admitted judgment contract; runtime owns provenance.",
+        "snapshot": "sha256:b69eacd26ec487be86a8e9f0c3c457680fcb331e26f656da612b762e0ad645f1",
+        "source_refs": [
+          "sha256:c17b509ec0d86f62415bf2c8548f37c3b178d0a717541f9ef5a8624ab67e2ebf",
+          "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+          "sha256:e6018f9a20e6f323c5d74717b541c77d3b6d74297bfcb115d30c209da21f1f73",
+          "sha256:670f46ac66ba876b9ec7f8ffc057098418df7e5dea8cec3470023e0642e2639b",
+          "sha256:c4715676873911aac5e3faf81564ec4e5545f708468907b270e81f3ac2947d0b",
+          "sha256:40308f31f1fe1756b9c76f5214a6bfed0b21027803190d282fc1622a9d5bac04",
+          "sha256:3d9ed7846d2b4117eb82a42be91c7081526b05a43988b831f7ad92138f5cc412"
+        ]
+      },
+      "reviewer_packet_bytes": 46724,
+      "reviewer_packet_margin": 1276,
+      "reviewer_packet_ref": "sha256:d3ccbca5be410b5eb3bbee02a92dd04bcba8695592c042032ac2cc77ecd28ba6",
+      "revision": "readiness/v4",
+      "seed_operations": 8,
+      "stage": "AWAITING_REVIEW",
+      "subsequent_call_received_all_bytes": true,
+      "task_id": "c67c208f-4d81-4b0e-a872-407e23a18f0f",
+      "task_status": "EXECUTING",
+      "workspace": "docs/research/mark2-review-2026-11-04/m0-maintenance-2026-11-05/transport-workspaces/v4"
+    }
+  ],
+  "reviewer_capability_qualified": false,
+  "reviewer_packet_limit": 48000,
+  "reviewer_snapshot_basis": "v4 includes 5 behavior-oriented worker tests plus extra source helper; measured headroom is bounded, not unlimited future output coverage",
+  "transport_script_sha256": "sha256:ae4cca8d7e7830ca88403cad467193d1f1941ea11299367ddd92c27fec0518d6",
+  "worker_envelope_limit": 48000
+}

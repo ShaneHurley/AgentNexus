@@ -1,0 +1,14 @@
+{
+  "gap": 3,
+  "boundary_test": "tests/test_context_admission.py::test_boundary_4096_fits_but_8192_overflows_blocks_before_invoke",
+  "companion_test": "tests/test_context_admission.py::test_oversize_request_rejected_before_provider_call",
+  "result": "passed",
+  "verification": {
+    "boundary_verified": "Input fits within old 4096 reserve (input_est + 6000 >= input_est + 4096) but overflows unified 8192 reserve (input_est + 6000 < input_est + 8192)",
+    "preflight_rejection": true,
+    "error_code": "ROUTE_CONTEXT",
+    "provider_calls_before_rejection": 0,
+    "deterministic_mode": "Deterministic preflight Mark2Error('ROUTE_CONTEXT') raised before provider.invoke()",
+    "invocation_state": "None or incomplete in database"
+  }
+}

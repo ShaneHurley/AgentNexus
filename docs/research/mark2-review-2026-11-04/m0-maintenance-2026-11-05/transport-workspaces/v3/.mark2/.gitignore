@@ -1,0 +1,5 @@
+/local.json
+/state.sqlite3*
+/artifacts/
+/cache/
+/exports/

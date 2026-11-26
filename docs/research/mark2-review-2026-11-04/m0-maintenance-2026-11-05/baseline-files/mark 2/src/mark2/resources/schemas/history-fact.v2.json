@@ -1,0 +1,156 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "history-fact/v2"
+    },
+    "fact_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "kind": {
+      "enum": [
+        "convention",
+        "decision",
+        "accepted_summary",
+        "blocker",
+        "lesson",
+        "answer_summary"
+      ]
+    },
+    "source_hashes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxProperties": 128
+    },
+    "evidence_status": {
+      "enum": [
+        "observed",
+        "offline_verified",
+        "live_verified",
+        "unknown"
+      ]
+    },
+    "approved_source_independent": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "last_validated_at": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "superseded_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "absent_paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)(?![A-Za-z]:)[^\\u0000]+$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "task_pin": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "task_id",
+            "revision",
+            "epoch",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sha256:[a-f0-9]{64}$"
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "fact_id",
+    "project_id",
+    "statement",
+    "kind",
+    "source_hashes",
+    "evidence_status",
+    "approved_source_independent",
+    "created_at",
+    "last_validated_at",
+    "superseded_by",
+    "absent_paths",
+    "task_pin",
+    "evidence_refs"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/history-fact/v2"
+}

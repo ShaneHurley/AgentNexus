@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "route-assessment/v1"
+    },
+    "size": {
+      "enum": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "uncertainty": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "request_type": {
+      "enum": [
+        "question",
+        "diagnosis",
+        "change",
+        "review"
+      ]
+    },
+    "repository_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "blast_radius": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "selected_workflow": {
+      "enum": [
+        "direct",
+        "compact",
+        "decomposed",
+        "investigation"
+      ]
+    },
+    "effort_intent": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "critical_unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "reassessment_triggers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "estimate_status": {
+      "const": "uncalibrated"
+    },
+    "eligible_routes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    },
+    "excluded_routes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000
+      },
+      "maxItems": 128,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema",
+    "size",
+    "risk",
+    "uncertainty",
+    "request_type",
+    "repository_evidence",
+    "blast_radius",
+    "selected_workflow",
+    "effort_intent",
+    "critical_unknowns",
+    "reassessment_triggers",
+    "estimate_status",
+    "eligible_routes",
+    "excluded_routes"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mark2.local/contracts/route-assessment/v1"
+}

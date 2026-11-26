@@ -1,0 +1,22 @@
+{
+  "case_count": 38,
+  "exact_regression": "regression_conflict_missing_price",
+  "files": {
+    "ambiguities.json": "sha256:ab09020970d8a1ee2c2324fc744663919e67afff488265db67e095aa362194e1",
+    "defective_readiness.py": "sha256:4451327d1d882f7daeb5d573b4b5c13051fb7e33e0a425a9d76224d7507e36da",
+    "evaluation_cases.json": "sha256:ea737902162d03408bf3687ab0fe05fe9cf264c4a1d1fe15615806ef6eeaeacc",
+    "oracle_test.py": "sha256:d04c8e55f56f569d3e10cf71071e8b192235622f51ac7258e5f192ee6738b0fe",
+    "reference_readiness.py": "sha256:4646e668e879ac51c2ea01720ea82d275f042c2977c5cf7f4a2338ef673d4979",
+    "reference_render.py": "sha256:40308f31f1fe1756b9c76f5214a6bfed0b21027803190d282fc1622a9d5bac04",
+    "reviewer_challenges.json": "sha256:68f78e1ef3572836b80fb74fc87c3b0fadf9146789bad2d1b0469fad3eb1c113"
+  },
+  "frozen_at": "2026-11-02T16:58:55.826566+00:00",
+  "held_out": false,
+  "image": "python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1",
+  "legacy_oracle": "../v1/oracle_test.py",
+  "legacy_oracle_sha256": "sha256:2fb0f96edee96fb4753f66c53633c6bd2c33bd2ac1f6133be3c608a36889db09",
+  "minimum_test_count": 51,
+  "revision": "readiness/v2",
+  "specification": "../v1/specification.txt",
+  "specification_sha256": "sha256:9f1f702315d0ab0607817c6957f93d4989861b6d50ff344c5965fda924959b0a"
+}

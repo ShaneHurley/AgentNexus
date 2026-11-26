@@ -1,0 +1,32 @@
+{
+  "scope": "evaluation and implementation handoff only; no runtime implementation",
+  "baseline": {
+    "tests": [
+      "tests/test_compact_controller.py",
+      "tests/test_runtime.py"
+    ],
+    "collected": 71,
+    "passed": 70,
+    "failed": 1,
+    "failure": "ProviderError: Codex private dispatch state unavailable (sandbox)"
+  },
+  "targeted_rerun": {
+    "test": "tests/test_compact_controller.py::test_e2e_high_risk_requires_independent_review",
+    "passed": 1,
+    "failed": 0,
+    "environment": "required escalated access; offline fake reviewer"
+  },
+  "reproduction": "reproduction-results.json",
+  "source_identity": "audit-snapshot.json",
+  "handoff": {
+    "tasks": 26,
+    "checkbox_actions": 122,
+    "markdown_links_and_fences": "validated",
+    "runtime_fix_implemented": false
+  },
+  "concurrent_changes": [
+    "src/mark2/providers/codex_subscription.py",
+    "src/mark2/resources/manifest.json",
+    "src/mark2/resources/runtime-integrity.json"
+  ]
+}

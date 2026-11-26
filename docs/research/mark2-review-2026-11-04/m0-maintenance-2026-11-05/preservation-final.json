@@ -1,0 +1,15 @@
+{
+  "baseline_head": "cd4d44a9e22d863e1ddae4e756f28142b6b019cd",
+  "current_head": "cd4d44a9e22d863e1ddae4e756f28142b6b019cd",
+  "baseline_branch": "main",
+  "current_branch": "main",
+  "staged_diff": "",
+  "baseline_paths": 2290,
+  "unexpected_modified": [],
+  "missing_baseline_paths": [],
+  "protected_installation_handoff_files": 1102,
+  "protected_mismatches": [],
+  "historical_state_databases": 26,
+  "state_database_mismatches": [],
+  "timing_note": "Baseline source inventory before source edits; detailed local task/staged inventory later during maintenance. No production task initialized/resumed."
+}

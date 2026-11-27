@@ -1,6 +1,6 @@
 """Check inline Python without evaluating the supplied program."""
 from __future__ import annotations
-import logging, re, subprocess
+import logging, re, shutil, subprocess
 from pathlib import Path
 _PY = re.compile(r"^python(\d+(\.\d+)*)?$|^py$")
 
@@ -33,9 +33,15 @@ def _shell_issue(prog, base, rest, runner):
             src = a if want else None
             break
     if src is None: return "missing source argument for -c" if want else None
-    probe = [prog, "-n", "-c", src]
-    res = (runner.run(probe, timeout=10) if runner is not None
-           else subprocess.run(probe, capture_output=True, text=True, timeout=10))
+    exe = prog if runner is not None else shutil.which(base)
+    if not exe:
+        logging.getLogger(__name__).warning("shell %s unavailable on host: syntax not checked", base)
+        return None
+    try:
+        res = (runner.run([exe, "-n", "-c", src], timeout=10) if runner is not None
+               else subprocess.run([exe, "-n", "-c", src], capture_output=True, text=True, timeout=10))
+    except subprocess.TimeoutExpired:
+        return "shell syntax check timed out"
     rc = res.get("returncode") if runner is not None else res.returncode
     if rc == 127:
         logging.getLogger(__name__).warning("shell %s unavailable in worker: syntax not checked", base)

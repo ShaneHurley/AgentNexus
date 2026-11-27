@@ -1,8 +1,11 @@
-"""Tests (a)-(o) for daily_coder.verification_preflight and _worker_plan_issue."""
+"""Tests (a)-(q) for daily_coder.verification_preflight and _worker_plan_issue."""
 import copy
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import unittest
+from unittest import mock
 
 from daily_coder.orchestrator import Orchestrator
 from daily_coder.verification_preflight import python_syntax_issue
@@ -92,6 +95,25 @@ class VerificationPreflightTests(unittest.TestCase):
             res = python_syntax_issue(["zsh", "-c", "true"], runner=runner)
         self.assertIsNone(res)
         self.assertTrue(any("shell zsh unavailable in worker: syntax not checked" in line for line in cm.output))
+
+    def test_p_host_shell_uses_trusted_system_lookup_not_candidate_path(self):
+        fake = "/nonexistent/evil/sh"
+        with mock.patch("daily_coder.verification_preflight.subprocess.run", wraps=subprocess.run) as mrun:
+            self.assertIsNone(python_syntax_issue([fake, "-c", "true"]))
+        self.assertEqual(mrun.call_args[0][0], [shutil.which("sh"), "-n", "-c", "true"])
+        bad = python_syntax_issue([fake, "-c", 'echo "unterminated'])
+        self.assertIsNotNone(bad)
+        self.assertIn("shell syntax", bad)
+
+    def test_q_host_shell_timeout_returns_diagnostic(self):
+        exc = subprocess.TimeoutExpired(["sh", "-n", "-c", "true"], 10)
+        with mock.patch("daily_coder.verification_preflight.subprocess.run", side_effect=exc):
+            res = python_syntax_issue(["sh", "-c", "true"])
+        self.assertEqual(res, "shell syntax check timed out")
+        with mock.patch("daily_coder.verification_preflight.shutil.which", return_value=None):
+            with self.assertLogs("daily_coder.verification_preflight", level="WARNING") as cm:
+                self.assertIsNone(python_syntax_issue(["zsh", "-c", "true"]))
+        self.assertTrue(any("shell zsh unavailable on host: syntax not checked" in line for line in cm.output))
 
 
 if __name__ == "__main__":

@@ -34,3 +34,27 @@ The official [Codex custom-agent documentation](https://learn.chatgpt.com/docs/a
 The official [hook documentation](https://learn.chatgpt.com/docs/hooks) describes project hook discovery, native trust review, and shared session/cwd/model fields. PreToolUse includes tool_use_id; the documented SubagentStart fields include agent_id/type but omit that tool-call join. SubagentStart context is advisory. Accordingly, the implementation retains unmatched observations and pending reservations instead of inventing joins. Shell and other function-tool hook coverage has documented exceptions. A configured file or direct fixture denial does not prove enforced guards.
 
 Finish primary-host qualification through its normal trust UI: observe native request/session capture; actual role and model; correlatable start/return or an explicitly documented limitation; resume and terminal outcome; and a harmless hook-denied operation. Do not bypass trust to manufacture success. Then repeat relevant checks on the other hosts. For now use the tested single-parent fallback and explicit bindings/outcomes. The real-task comparison and keep/port/retire decision remain pending actual tasks and user judgments.
+
+## Live qualification 28–30 Nov 2026 — Claude Code 2.1.330
+
+- **Version:** `2.1.330 (Claude Code)` ([host-version.txt](evidence/live-2026-11-claude/host-version.txt))
+- **Session:** `3c56366d-870f-4b23-9c1e-78ab129bca53` · **Capture cutoff:** `2026-11-28T04:23:14.120Z`
+- **Accepted local bundle manifest:** `06251ecea65a3579894bf62c72c3158ad9c72f609d4dcfaf65129ab59077054b` (22 files retained locally; full transcripts and full debug logs omitted from repository commit) · **Exporter SHA-256:** `1e80aff9c909cd37067461145bba1c545e130edbb991438eae6515133aef5abb`
+- **Repository evidence:** [report.md](evidence/live-2026-11-claude/report.md), [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt), [payloads-p25-56.jsonl](../tests/host_fixtures/claude-2.1.330/payloads-p25-56.jsonl) ([SOURCE.json](../tests/host_fixtures/claude-2.1.330/SOURCE.json))
+
+| Capability | Result | Evidence |
+|---|---|---|
+| Rule loaded | OBSERVED | [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L1-L14) (`transcripts/3c56366d-870f-4b23-9c1e-78ab129bca53.jsonl:44`) |
+| Request captured | OBSERVED | [project-db.jsonl](evidence/live-2026-11-claude/project-db.jsonl#L1) (`supporting-lines.txt:15`) |
+| Subagent launched | OBSERVED | [project-db.jsonl](evidence/live-2026-11-claude/project-db.jsonl#L2); [payloads-p25-56.jsonl](../tests/host_fixtures/claude-2.1.330/payloads-p25-56.jsonl#L5) (`payloads.jsonl:29`, call `…1w4yf22X` -> child `ad6a91e68d9fad1c4`) |
+| Requested model | UNKNOWN | no `model` in Agent input; `requested_model` empty in [project-db.jsonl](evidence/live-2026-11-claude/project-db.jsonl#L2) |
+| Observed model | OBSERVED `claude-sonnet-5-5` | [payloads-p25-56.jsonl](../tests/host_fixtures/claude-2.1.330/payloads-p25-56.jsonl#L5) (`tool_response.resolvedModel` at `payloads.jsonl:29`); [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L17) |
+| Brief guard | OBSERVED deny | [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L18) (`debug.txt:2495`) |
+| Shell guard | OBSERVED deny (call never ran) | [q8-denial.txt](evidence/live-2026-11-claude/q8-denial.txt#L1) (`debug.txt:2672`); [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L19) |
+| Stop warning | OBSERVED | `comp-probe` at [comp-probe-stop-excerpt.txt](evidence/live-2026-11-claude/comp-probe-stop-excerpt.txt#L2) (`debug.txt:4472`); `labels-normalize` at [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L20) (`debug.txt:3181`) |
+| Resume | OBSERVED (hook-level; context injection not shown in transcript) | [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L21-L22) (`debug-resume.txt:217`; `payloads.jsonl:182`) |
+| Usage | OBSERVED | [usage.txt](evidence/live-2026-11-claude/usage.txt#L4) (`Estimated cost: $2.52`), per-model tokens at [usage.txt](evidence/live-2026-11-claude/usage.txt#L9-L11) |
+| Host spawn <-> child correlation | OBSERVED via `tool_response.agentId` | [payloads-p25-56.jsonl](../tests/host_fixtures/claude-2.1.330/payloads-p25-56.jsonl) (`payloads.jsonl` pairs `29+52`, `30+49`, `28+44` = slice lines `5+28`, `6+25`, `4+20`); [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L24-L29) |
+| Compaction anchor | OBSERVED | [compaction.txt](evidence/live-2026-11-claude/compaction.txt#L1-L10); `PostCompact` at [supporting-lines.txt](evidence/live-2026-11-claude/supporting-lines.txt#L41) (`payloads.jsonl:172`) |
+| simpleIDE ledger correlation | **NOT MET** (known limitation; E3) | [project-db.jsonl](evidence/live-2026-11-claude/project-db.jsonl#L5-L14): 10 dispatch rows (5 `pending`, 5 `returned`, `model=''`, `return_status='missing block'`); 24 `hook_observation` rows (5 `uncorrelated-start`, 19 `unmatched-return`) |
+| G1 | **MET** | all five G1 requirements above (`Rule loaded`, `Subagent launched`, `Observed model`, `Brief/Shell guard`, `Resume`) |

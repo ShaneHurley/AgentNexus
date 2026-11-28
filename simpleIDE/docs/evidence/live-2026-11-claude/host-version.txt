@@ -1,0 +1,2 @@
+/Users/<USER>/Library/Application Support/Claude/claude-code/2.1.330/4262a1273231/claude.app/Contents/MacOS/claude
+2.1.330 (Claude Code)

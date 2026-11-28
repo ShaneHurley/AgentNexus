@@ -1,0 +1,16 @@
+{
+  "host": "claude",
+  "version": "2.1.330 (Claude Code)",
+  "session": "3c56366d-870f-4b23-9c1e-78ab129bca53",
+  "qualified": "2026-11-28",
+  "capture_cutoff": "2026-11-28T04:23:14.120Z",
+  "source_manifest_sha256": "06251ecea65a3579894bf62c72c3158ad9c72f609d4dcfaf65129ab59077054b",
+  "source_file": "evidence/preserved/payloads.jsonl",
+  "source_line_range": "25-56",
+  "record_count": 32,
+  "slice_sha256": "c38243ac107ca3ce473c08de3c045b1f631c1936980a5a0166acee09e166987d",
+  "exporter_sha256": "1e80aff9c909cd37067461145bba1c545e130edbb991438eae6515133aef5abb",
+  "correlation_field": "PostToolUse(Agent).tool_response.agentId",
+  "return_carrier": "SubagentHandback",
+  "subagent_stop_has_message": false
+}

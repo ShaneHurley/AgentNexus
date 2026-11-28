@@ -1,0 +1,48 @@
+Settings  Status   Config   Usage   Stats
+
+Session
+Estimated cost:         $2.52
+Total duration (API):   5m 36s
+Total duration (wall):  12h 20m 29s
+Total code changes:     0 lines added, 0 lines removed
+Usage by model:
+claude-haiku-5-5:       1.2k input, 28 output, 0 cache read, 0 cache write ($0.0001)
+claude-opus-5-5:        9.9k input, 21.4k output, 4.3m cache read, 98.6k cache write ($2.11)
+claude-sonnet-5-5:      28 input, 3.6k output, 228.7k cache read, 139.7k cache write ($0.4083)
+Prompt cache (main):    7 requests · 99% of input tokens from cache · no misses · warm (1h TTL, last activity 8s ago)
+
+Plugin skill-listing footprint
+What each plugin's skill descriptions add to the system prompt (cached input after the first turn). Agents and MCP tools not yet counted.
+
+agent-sdk-dev               1 skill · ~27 tok/turn
+
+Total                       ~27 tok/turn
+
+Current session
+███▌                                               7% used
+Resets 2:59am (America/Detroit)
+
+Current week (all models)
+███████████████████████████▌                       55% used
+Resets Nov 29 at 12:59pm (America/Detroit)
+
+What's contributing to your usage?
+Approximate · sessions on this computer only
+
+Last 24h · shares overlap
+
+12%  Run /simpleide on a cheaper model
+11%  Check which model "sx-worker" subagents use
+
+Skills                  % of usage
+/simpleide                     12%
+
+Subagents               % of usage
+sx-worker                      11%
+simpleide                       5%
+sx-reviewer                     1%
+
+Usage credits
+You're out of usage credits · /usage-credits to buy more
+
+←/→ to switch · f to fix both · d to show day · w to show week · Esc to close

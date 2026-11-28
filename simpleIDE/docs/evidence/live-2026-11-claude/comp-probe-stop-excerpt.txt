@@ -1,0 +1,2 @@
+3181: 2026-11-28T03:18:23.931Z [DEBUG] "Hook Stop (Stop) success:\n{\"decision\": \"block\", \"reason\": \"simpleIDE: open task labels-normalize requires explicit close; no checks configured.\"}"
+4472: 2026-11-28T03:27:09.718Z [DEBUG] "Hook Stop (Stop) success:\n{\"decision\": \"block\", \"reason\": \"simpleIDE: open task comp-probe requires explicit close; test: missing/unverified.\"}"

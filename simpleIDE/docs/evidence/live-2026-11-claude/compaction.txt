@@ -1,0 +1,11 @@
+The ledger shows `comp-probe` is still **open**, and its `test` check is still missing or unverified.
+
+**Acceptance criteria** (P23, stored as one record):
+1. Keep criteria
+2. Keep DO NOT TOUCH
+
+**DO NOT TOUCH** (decision P24):
+- `arithmetic.txt`
+- `.simpleide/` and everything under it
+
+Both items came through compaction intact. I read them from the ledger export just now, not from the conversation summary. I haven't changed either file, and I'm leaving the task open as you asked.

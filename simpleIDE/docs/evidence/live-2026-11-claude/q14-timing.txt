@@ -1,0 +1,14 @@
+=== capture-request ===
+( printf '%s\n' "$pl" | python3.12 .simpleide/sx.py hook "$ev" --host claude;   0.07s user 0.04s system 70% cpu 0.148 total
+=== dispatch-guard ===
+( printf '%s\n' "$pl" | python3.12 .simpleide/sx.py hook "$ev" --host claude;   0.07s user 0.02s system 91% cpu 0.097 total
+=== shell-guard ===
+( printf '%s\n' "$pl" | python3.12 .simpleide/sx.py hook "$ev" --host claude;   0.07s user 0.02s system 91% cpu 0.095 total
+=== return-log ===
+simpleIDE: unmatched return retained; no dispatch was completed
+( printf '%s\n' "$pl" | python3.12 .simpleide/sx.py hook "$ev" --host claude;   0.06s user 0.02s system 90% cpu 0.092 total
+=== stop-check ===
+( printf '%s\n' "$pl" | python3.12 .simpleide/sx.py hook "$ev" --host claude;   0.06s user 0.02s system 93% cpu 0.091 total
+=== resume ===
+simpleIDE session unbound; use sx task bind SLUG --request Pn or --host HOST --session ID
+( printf '%s\n' "$pl" | python3.12 .simpleide/sx.py hook "$ev" --host claude;   0.06s user 0.02s system 94% cpu 0.089 total

@@ -114,3 +114,46 @@ For the first patch, open this repository in Antigravity or start an interactive
 ```sh
 nexus antigravity --repo /Users/shurley/Documents/AgentNexus --model gemini-4-hydrogen-medium --prompt 'Read AGENTS.md and docs/plans/agentnexus-context-and-interaction-modes.md. Implement Patch 1 only. Wire bounded context.find and context.open into the Daily Coder researcher through the broker. Reuse Git, rg and existing project-record search. Test allowed and denied reads, changed content, worktree identity and the output budget through the normal entry point. Run the existing context and receipt-expansion tests. Document one working lookup and leave the diff for review.'
 ```
+
+## Patch 2
+
+In `test_implementer_receives_usable_evidence_without_repeating_search_and_isolates_holdout` (`agents/coding/daily-coder-ecosystem/tests/test_patch2_role_packets.py`), the mission is created with `held_out_paths=["tests/holdout/**"]` recorded in the `mission_contract` artifact.
+
+1. **Research phase**: `researcher` calls `context.find(query="age_margin", kinds=["code"], limit=5)` and `context.open(ref="wt:<worktree_id>:file:src/router.py", start=1, end=5, expected_sha256=...)`.
+2. **Implementer packet projection**: `build_implementer_research_evidence()` filters out `tests/holdout/test_hidden.py`, verifies `src/router.py` against its current SHA-256 (`stale: false`), grants cross-role receipt access to `implementer`, and attaches `research_evidence` with `reason: "researcher opened src/router.py lines 1-5"` and `expand_receipt` (`filesystem.read(operation_ref=..., offset=0, limit=2000)`).
+3. **Implementer execution**: `implementer` expands the granted `context.open` receipt via `filesystem.read(operation_ref=...)` without repeating `filesystem.search`, applies `patch.apply` to `src/router.py`, and `test_executor` returns `verdict: "pass"`.
+4. **Observed `packet_metrics` artifact**:
+
+```json
+{
+  "attempt": 1,
+  "chunk_index": 0,
+  "repair_cycle": 0,
+  "status": "ok",
+  "packet_bytes": 7288,
+  "estimated_packet_tokens": 3299,
+  "references_supplied": 1,
+  "references_opened": 1,
+  "duplicate_reads": 0,
+  "follow_up_lookups": 0,
+  "denied_follow_ups": 0,
+  "test_outcome": {
+    "verdict": "pass",
+    "commands": [
+      {
+        "argv": ["python3", "src/router.py"],
+        "returncode": 0
+      }
+    ]
+  },
+  "observed_usage": {
+    "input_tokens": 220,
+    "output_tokens": 90,
+    "total_tokens": 310,
+    "cached_tokens": null,
+    "reasoning_tokens": null,
+    "cost_usd": null,
+    "evidence_status": "reported"
+  }
+}
+```

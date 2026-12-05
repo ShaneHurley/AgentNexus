@@ -39,9 +39,10 @@ def file_sha(path:Path)->str:
     return h.hexdigest()
 
 class ToolBroker:
-    def __init__(self,repo,tool_config,policy_config,extra_tools=None, *, authority=None, isolated_runner=None):
+    def __init__(self,repo,tool_config,policy_config,extra_tools=None, *, authority=None, isolated_runner=None, held_out_paths=()):
         self.repo=Path(repo).resolve(); self.tools=tool_config; self.policy=policy_config; self._extra=dict(extra_tools or {})
         self.authority=authority or RuntimeAuthority("dc",self.repo)
+        self.held_out_paths=tuple(held_out_paths)
         configured=self.policy.get("execution_policy",{}).get("image")
         self.isolated_runner=isolated_runner or (DockerRunner(configured,self.repo,deny_paths=self.policy.get("path_policy",{}).get("deny",[])) if configured else None)
         if self.isolated_runner is not None and (type(self.isolated_runner) is not DockerRunner or self.isolated_runner.workspace != self.repo):
@@ -88,8 +89,20 @@ class ToolBroker:
             if self.isolated_runner is None:
                 raise ToolDenied(f"{tool} requires a configured isolated execution runner")
             argv=args.get("argv") or shlex.split(args.get("command", ""))
+            runner = self.isolated_runner
+            if tool == "tests.run" and role == "implementer" and self.held_out_paths:
+                extra_deny = []
+                for pat in self.held_out_paths:
+                    extra_deny.append(pat)
+                    if "*" not in pat and "?" not in pat:
+                        extra_deny.append(pat.rstrip("/") + "/**")
+                runner = DockerRunner(
+                    self.isolated_runner.image,
+                    self.isolated_runner.workspace,
+                    deny_paths=(*self.isolated_runner.deny_paths, *extra_deny),
+                )
             try:
-                return self.isolated_runner.run(argv,timeout=int(args.get("timeout",900)),cancel_check=cancel_check) if cancel_check is not None else self.isolated_runner.run(argv,timeout=int(args.get("timeout",900)))
+                return runner.run(argv,timeout=int(args.get("timeout",900)),cancel_check=cancel_check) if cancel_check is not None else runner.run(argv,timeout=int(args.get("timeout",900)))
             except (IsolationUnavailable,ValueError) as exc:
                 raise ToolDenied(str(exc)) from exc
         if tool.startswith(("filesystem.","patch.","repository.")):
@@ -146,11 +159,13 @@ class ToolBroker:
     def _t_filesystem_search(self,a,_allow=None):
         needle=a["query"].lower(); limit=min(int(a.get("max_results",50)),200)
         deny=self.policy.get("path_policy",{}).get("deny",[]); hits=[]
+        from .context_lookup import is_held_out_path
         for path in self.repo.glob(a.get("glob","**/*")):
             if len(hits)>=limit: break
             if not path.is_file(): continue
             rel=path.relative_to(self.repo).as_posix()
             if any(fnmatch.fnmatch(rel,g) for g in deny): continue
+            if self.held_out_paths and is_held_out_path(rel, self.held_out_paths): continue
             try:
                 safe=self.safe_path(rel)
                 for n,line in enumerate(safe.read_text(encoding="utf-8",errors="ignore").splitlines(),1):

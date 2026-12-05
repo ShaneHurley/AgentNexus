@@ -807,3 +807,336 @@ def _bounded_slice_response(
             hi = mid - 1
     return best_page
 
+
+def _strip_dot_slash(value: str) -> str:
+    s = value.replace("\\", "/")
+    while s.startswith("./"):
+        s = s[2:]
+    return s
+
+
+def is_held_out_path(rel_path: str, held_out_patterns: tuple[str, ...] | list[str] = ()) -> bool:
+    """Return True if rel_path matches any configured held-out pattern."""
+    import fnmatch
+
+    norm = _strip_dot_slash(rel_path)
+    if not held_out_patterns:
+        return False
+    for pat in held_out_patterns:
+        norm_pat = _strip_dot_slash(str(pat))
+        if fnmatch.fnmatch(norm, norm_pat):
+            return True
+        if norm_pat.endswith("/**") and norm.startswith(norm_pat[:-2]):
+            return True
+    return False
+
+
+def _record_current_sha(repo: Path, rec_token: str, expected_store_id: str | None) -> tuple[bool, str | None]:
+    if not re.fullmatch(r"P\d+", str(rec_token or "")):
+        return False, None
+    rec_id = int(str(rec_token)[1:])
+    _, con, store_info = _open_ro_project_db(repo)
+    if con is None:
+        return False, None
+    try:
+        if expected_store_id and store_info != expected_store_id:
+            return False, None
+        row = con.execute("SELECT title, body FROM rec WHERE id=?", (rec_id,)).fetchone()
+        if row is None:
+            return False, None
+        return True, sha256_text(f"{row['title']}\n{row['body']}")
+    finally:
+        con.close()
+
+
+def _git_revision_touched_paths(repo: Path, rev: str) -> list[str]:
+    if not re.fullmatch(r"[0-9a-fA-F]{4,40}", rev or ""):
+        return []
+    cp = _git_cmd(repo, ["diff-tree", "--no-commit-id", "--name-only", "-r", "--root", "-z", rev])
+    if not cp or cp.returncode != 0:
+        return []
+    return [p for p in cp.stdout.split("\0") if p]
+
+
+def build_implementer_research_evidence(
+    broker: Any,
+    state: Any,
+    run_id: str,
+    *,
+    held_out_paths: tuple[str, ...] | list[str] = (),
+) -> dict[str, Any] | None:
+    """Project researcher context.find/context.open receipts into bounded implementer references."""
+    wt = repo_identity(broker.repo)
+    rows = [
+        row
+        for row in state.completed_tool_operations(run_id)
+        if row["role"] == "researcher" and row["tool"] in {"context.find", "context.open"}
+    ]
+    if not rows:
+        return None
+
+    refs_by_key: dict[tuple[str, int], dict[str, Any]] = {}
+
+    def _can_implementer_read(rel_path: str) -> tuple[bool, Path | None]:
+        if is_held_out_path(rel_path, held_out_paths):
+            return False, None
+        try:
+            target = broker.safe_path(rel_path)
+            broker.authority.tool("implementer", "filesystem.read", target=target)
+        except (ToolDenied, ContractDenied):
+            return False, None
+        return True, target
+
+    def _can_implementer_read_git(rev: str) -> tuple[bool, list[str]]:
+        touched = _git_revision_touched_paths(broker.repo, rev)
+        if not touched:
+            try:
+                broker.authority.tool("implementer", "filesystem.read", target=broker.repo)
+                return True, []
+            except ContractDenied:
+                return False, []
+        if any(not _can_implementer_read(p)[0] for p in touched):
+            return False, []
+        return True, touched
+
+    def _add_ref(key: tuple[str, int], entry: dict[str, Any], *, prefer: bool = False) -> None:
+        if key not in refs_by_key or prefer:
+            refs_by_key[key] = entry
+
+    for row in rows:
+        try:
+            saved = json.loads(row["result"])
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(saved, dict) or saved.get("error"):
+            continue
+        if (saved.get("worktree") or {}).get("worktree_id") != wt["worktree_id"]:
+            continue
+
+        result_hash = sha256_text(row["result"])
+        op_id = row["operation_id"]
+
+        if row["tool"] == "context.open":
+            stype = saved.get("source_type")
+            if stype == "code" and isinstance(saved.get("path"), str):
+                rel = saved["path"]
+                ok, target = _can_implementer_read(rel)
+                if not ok or target is None:
+                    continue
+                stale = (not target.is_file()) or (file_sha(target) != saved.get("sha256"))
+                start_l = int(saved.get("start", 1))
+                end_l = int(saved.get("end", start_l))
+                if not stale:
+                    state.grant_receipt(run_id, "implementer", op_id, result_hash)
+                entry: dict[str, Any] = {
+                    "operation_ref": op_id,
+                    "tool": "context.open",
+                    "source_type": "code",
+                    "ref": saved.get("ref"),
+                    "path": rel,
+                    "range": {"start": start_l, "end": end_l},
+                    "sha256": saved.get("sha256"),
+                    "stale": stale,
+                    "requires_fresh_read": stale,
+                    "reason": (
+                        f"file changed since researcher read ({rel}); perform fresh read before editing"
+                        if stale
+                        else f"researcher opened {rel} lines {start_l}-{end_l}"
+                    ),
+                }
+                if stale:
+                    entry["fresh_read"] = {
+                        "tool": "filesystem.read",
+                        "arguments": {"path": rel, "start": start_l, "end": end_l},
+                    }
+                else:
+                    entry["expand_receipt"] = {
+                        "tool": "filesystem.read",
+                        "arguments": {"operation_ref": op_id, "offset": 0, "limit": 2000},
+                    }
+                _add_ref((str(saved.get("ref")), start_l), entry, prefer=True)
+            elif stype == "git":
+                auth_paths = saved.get("authorized_paths") or []
+                if not auth_paths or any(not _can_implementer_read(p)[0] for p in auth_paths):
+                    continue
+                state.grant_receipt(run_id, "implementer", op_id, result_hash)
+                _add_ref(
+                    (str(saved.get("ref")), 0),
+                    {
+                        "operation_ref": op_id,
+                        "tool": "context.open",
+                        "source_type": "git",
+                        "ref": saved.get("ref"),
+                        "revision": saved.get("revision"),
+                        "sha256": saved.get("sha256"),
+                        "stale": False,
+                        "requires_fresh_read": False,
+                        "reason": f"researcher opened git revision {saved.get('revision', '')[:12]}",
+                        "expand_receipt": {
+                            "tool": "filesystem.read",
+                            "arguments": {"operation_ref": op_id, "offset": 0, "limit": 2000},
+                        },
+                    },
+                    prefer=True,
+                )
+            elif stype == "record":
+                try:
+                    broker.authority.tool("implementer", "filesystem.read", target=broker.repo)
+                except ContractDenied:
+                    continue
+                rec_ok, actual_sha = _record_current_sha(
+                    broker.repo,
+                    str(saved.get("record_id") or ""),
+                    saved.get("store_id"),
+                )
+                stale = (not rec_ok) or (actual_sha != saved.get("sha256"))
+                if not stale:
+                    state.grant_receipt(run_id, "implementer", op_id, result_hash)
+                rec_entry: dict[str, Any] = {
+                    "operation_ref": op_id,
+                    "tool": "context.open",
+                    "source_type": "record",
+                    "ref": saved.get("ref"),
+                    "record_id": saved.get("record_id"),
+                    "store_id": saved.get("store_id"),
+                    "sha256": saved.get("sha256"),
+                    "stale": stale,
+                    "requires_fresh_read": stale,
+                    "reason": (
+                        f"project record {saved.get('record_id')} changed since researcher read"
+                        if stale
+                        else f"researcher opened project record {saved.get('record_id')}"
+                    ),
+                }
+                if not stale:
+                    rec_entry["expand_receipt"] = {
+                        "tool": "filesystem.read",
+                        "arguments": {"operation_ref": op_id, "offset": 0, "limit": 2000},
+                    }
+                _add_ref((str(saved.get("ref")), 0), rec_entry, prefer=True)
+        elif row["tool"] == "context.find":
+            hits = saved.get("hits")
+            if not isinstance(hits, list):
+                continue
+            all_hits_safe = True
+            for hit in hits:
+                if not isinstance(hit, dict):
+                    all_hits_safe = False
+                    break
+                stype = hit.get("source_type")
+                if stype == "code" and isinstance(hit.get("path"), str):
+                    if not _can_implementer_read(hit["path"])[0]:
+                        all_hits_safe = False
+                        break
+                elif stype == "git":
+                    if isinstance(hit.get("path"), str):
+                        if not _can_implementer_read(hit["path"])[0]:
+                            all_hits_safe = False
+                            break
+                    elif isinstance(hit.get("revision"), str):
+                        if not _can_implementer_read_git(hit["revision"])[0]:
+                            all_hits_safe = False
+                            break
+                    else:
+                        all_hits_safe = False
+                        break
+                elif stype == "record":
+                    try:
+                        broker.authority.tool("implementer", "filesystem.read", target=broker.repo)
+                    except ContractDenied:
+                        all_hits_safe = False
+                        break
+                    rec_ok, _ = _record_current_sha(broker.repo, str(hit.get("record_id") or ""), hit.get("store_id"))
+                    if not rec_ok:
+                        all_hits_safe = False
+                        break
+                else:
+                    all_hits_safe = False
+                    break
+
+            if all_hits_safe:
+                state.grant_receipt(run_id, "implementer", op_id, result_hash)
+
+            for hit in hits:
+                if not isinstance(hit, dict):
+                    continue
+                stype = hit.get("source_type")
+                if stype == "code" and isinstance(hit.get("path"), str):
+                    rel = hit["path"]
+                    ok, target = _can_implementer_read(rel)
+                    if not ok or target is None:
+                        continue
+                    stale = (not target.is_file()) or (file_sha(target) != hit.get("sha256"))
+                    rng = hit.get("range") or {"start": 1, "end": 40}
+                    start_l = int(rng.get("start", 1))
+                    end_l = int(rng.get("end", start_l))
+                    reason = str(hit.get("reason") or f"researcher matched {rel}")
+                    if stale:
+                        reason = f"file changed since researcher search ({rel}); perform fresh read before editing"
+                    entry = {
+                        "operation_ref": op_id,
+                        "tool": "context.find",
+                        "source_type": "code",
+                        "ref": hit.get("ref"),
+                        "path": rel,
+                        "range": {"start": start_l, "end": end_l},
+                        "sha256": hit.get("sha256"),
+                        "stale": stale,
+                        "requires_fresh_read": stale,
+                        "reason": reason,
+                        "fresh_read": {
+                            "tool": "filesystem.read",
+                            "arguments": {"path": rel, "start": start_l, "end": end_l},
+                        },
+                    }
+                    if all_hits_safe and not stale:
+                        entry["expand_receipt"] = {
+                            "tool": "filesystem.read",
+                            "arguments": {"operation_ref": op_id, "offset": 0, "limit": 2000},
+                        }
+                    _add_ref((str(hit.get("ref")), start_l), entry, prefer=False)
+                elif stype == "record":
+                    try:
+                        broker.authority.tool("implementer", "filesystem.read", target=broker.repo)
+                    except ContractDenied:
+                        continue
+                    rec_ok, actual_sha = _record_current_sha(broker.repo, str(hit.get("record_id") or ""), hit.get("store_id"))
+                    stale = (not rec_ok) or (actual_sha != hit.get("sha256"))
+                    rec_entry = {
+                        "operation_ref": op_id,
+                        "tool": "context.find",
+                        "source_type": "record",
+                        "ref": hit.get("ref"),
+                        "record_id": hit.get("record_id"),
+                        "store_id": hit.get("store_id"),
+                        "sha256": hit.get("sha256"),
+                        "stale": stale,
+                        "requires_fresh_read": stale,
+                        "reason": (
+                            f"project record {hit.get('record_id')} changed since researcher search"
+                            if stale
+                            else str(hit.get("reason") or f"researcher matched record {hit.get('record_id')}")
+                        ),
+                    }
+                    if all_hits_safe and not stale:
+                        rec_entry["expand_receipt"] = {
+                            "tool": "filesystem.read",
+                            "arguments": {"operation_ref": op_id, "offset": 0, "limit": 2000},
+                        }
+                    _add_ref((str(hit.get("ref")), 0), rec_entry, prefer=False)
+
+    refs = list(refs_by_key.values())[:12]
+    if not refs:
+        return None
+    return {
+        "worktree": wt,
+        "references": refs,
+        "follow_up_budget": {
+            "max_follow_ups": 1,
+            "instruction": (
+                "Reuse supplied references and expand_receipt without repeating researcher search. "
+                "When stale=true or requires_fresh_read=true, run fresh_read (filesystem.read) before editing. "
+                "Use at most one targeted follow-up lookup if a required definition or caller is missing."
+            ),
+        },
+    }

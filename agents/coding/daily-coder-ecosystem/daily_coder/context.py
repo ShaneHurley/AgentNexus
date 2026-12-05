@@ -17,7 +17,7 @@ ROLE_INPUTS: dict[str, tuple[str, ...]] = {
     "test_designer": ("decide",),
     "planner": ("decide", "test_design", "research_digest", "skills", "plan_review", "diagnosis", "repair_reason"),
     "plan_reviewer": ("decide", "plan", "test_design"),
-    "implementer": ("diagnosis", "repair_reason", "plan", "plan_slice", "plan_hash", "plan_review", "skills"),
+    "implementer": ("diagnosis", "repair_reason", "plan", "plan_slice", "plan_hash", "plan_review", "skills", "research_evidence"),
     "test_author": ("test_design", "decide", "implement_summary"),
     "test_executor": ("plan", "verification_commands", "test_author"),
     "code_reviewer": ("diff", "decide", "plan"),

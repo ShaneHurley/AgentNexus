@@ -92,12 +92,12 @@ class Orchestrator:
         return load_json(path) if path.exists() else default
 
     # --- lifecycle ----------------------------------------------------
-    def create(self, request, repo, *, run_id=None):
+    def create(self, request, repo, *, run_id=None, held_out_paths=()):
         run_id=str(uuid.UUID(run_id)) if run_id is not None else str(uuid.uuid4())
         with RunLock(self.state.path.parent/"run-locks",str(self.state.path.resolve())+":create:"+run_id):
-            return self._create(request,repo,run_id)
+            return self._create(request,repo,run_id,held_out_paths=held_out_paths)
 
-    def _create(self,request,repo,run_id):
+    def _create(self,request,repo,run_id, *, held_out_paths=()):
         self.budget.check_daily()
         repo_path = Path(repo).resolve()
         config_hash = self._execution_hash()
@@ -125,6 +125,8 @@ class Orchestrator:
                 inventory={"available":False,"reason":"cannot inventory repository; acceptance will remain blocked"}
             self.artifacts.put(run_id,"baseline_inventory","runtime",inventory)
         self.artifacts.put(run_id,"acceptance_policy","runtime",{"gate_version":GATE_VERSION})
+        resolved_held_out = list(held_out_paths) if held_out_paths else list(self.config.get("held_out_paths") or ())
+        self.artifacts.put(run_id, "mission_contract", "runtime", {"held_out_paths": resolved_held_out})
         self.checkpoint(run_id,"created")
         return run_id
 
@@ -253,9 +255,11 @@ class Orchestrator:
             raise ContractDenied("registry changed or legacy run is unpinned; start a new run")
         repo = Path(row["repo"])
         authority = RuntimeAuthority("dc",repo,snapshot=self.registry_snapshot,task_layers=self.config.get("task_grants"))
-        broker = ToolBroker(repo, self.tools_config, self.policies,authority=authority)
+        contract = self.artifacts.load(run_id, "mission_contract") or {}
+        held_out = tuple(contract.get("held_out_paths") or self.config.get("held_out_paths") or ())
+        broker = ToolBroker(repo, self.tools_config, self.policies, authority=authority, held_out_paths=held_out)
         self._register_network(broker)
-        gateway = PolicyGateway(broker, self.state, self.policies, self.approvals_required and self.live,deadline=self.resource_limits.get("deadline"))
+        gateway = PolicyGateway(broker, self.state, self.policies, self.approvals_required and self.live, deadline=self.resource_limits.get("deadline"), held_out_paths=held_out)
 
         if row["phase"] == Phase.NEW.value:
             self.state.transition(run_id, Phase.INTAKE.value, {"request_hash": sha256_text(row["request"])}, f"{run_id}:INTAKE")
@@ -381,6 +385,8 @@ class Orchestrator:
                          "limitations":[], "verdict":"pass" if passed else "fail"}
             self.artifacts.put(run_id, phase.lower(), "runtime", value)
             packet[phase.lower()] = value
+            if phase == "TEST_EXECUTE":
+                self._update_packet_metrics_test_outcome(run_id, value)
             gate = self._gate(run_id, phase, role, value, packet)
             if gate is not None:
                 return gate
@@ -406,6 +412,8 @@ class Orchestrator:
             value = self._invoke(run_id, role, phase, packet, 0, profile, gateway, extra)
             self.artifacts.put(run_id, phase.lower(), role, value)
             packet[phase.lower()] = value
+            if phase == "TEST_EXECUTE":
+                self._update_packet_metrics_test_outcome(run_id, value)
             gate = self._gate(run_id, phase, role, value, packet, broker)
             if gate is not None:
                 return gate
@@ -784,6 +792,118 @@ class Orchestrator:
         if observe(broker) != expected:
             raise ToolDenied("repository changed since planning observation; preserve edits and review a fresh plan")
 
+    def _record_implementer_packet_metrics(
+        self,
+        run_id,
+        sliced,
+        prompt,
+        tool_specs,
+        schema,
+        tool_results,
+        turn_usages,
+        *,
+        attempt_status="ok",
+        chunk_index=0,
+        repair_cycle=0,
+        denied_follow_ups=0,
+    ):
+        ev = sliced.get("research_evidence") or {}
+        refs = ev.get("references") or []
+        supplied_op_refs = {r.get("operation_ref") for r in refs if r.get("operation_ref")}
+        supplied_paths = {r.get("path") for r in refs if r.get("path")}
+        current_expandable_paths = {
+            r["path"] for r in refs if r.get("path") and not r.get("stale") and r.get("expand_receipt")
+        }
+
+        references_opened = 0
+        duplicate_reads = 0
+        follow_up_lookups = 0
+        seen_reads: set[tuple[str, str]] = set()
+        for item in tool_results:
+            if item.get("ok") is False and item.get("error") == "denied" and "follow-up" in str(item.get("message", "")).lower():
+                continue
+            tool = item.get("tool")
+            args = item.get("arguments") or {}
+            if tool in {"filesystem.read", "filesystem.search", "context.open", "context.find"}:
+                key = (str(tool), canonical_json(args))
+                if key in seen_reads:
+                    duplicate_reads += 1
+                seen_reads.add(key)
+            if tool == "filesystem.read":
+                op_ref = args.get("operation_ref")
+                path = args.get("path")
+                if not op_ref and path and path in current_expandable_paths:
+                    duplicate_reads += 1
+                if (op_ref and op_ref in supplied_op_refs) or (path and path in supplied_paths):
+                    references_opened += 1
+                else:
+                    follow_up_lookups += 1
+            elif tool in {"filesystem.search", "context.find"}:
+                follow_up_lookups += 1
+
+        def _sum_known(field: str):
+            vals = [getattr(u, field, None) for u in turn_usages if u is not None]
+            known = [v for v in vals if v is not None]
+            if not known or len(known) != len(turn_usages):
+                return None
+            return sum(known)
+
+        statuses = [getattr(u, "evidence_status", "unknown") for u in turn_usages if u is not None]
+        if not turn_usages or len(statuses) != len(turn_usages) or all(s == "unknown" for s in statuses):
+            ev_status = "unknown"
+        elif any(s == "unknown" for s in statuses):
+            ev_status = "partial"
+        else:
+            ev_status = statuses[-1]
+
+        observed_usage = {
+            "input_tokens": _sum_known("input_tokens"),
+            "output_tokens": _sum_known("output_tokens"),
+            "total_tokens": _sum_known("total_tokens"),
+            "cached_tokens": _sum_known("cached_tokens"),
+            "reasoning_tokens": _sum_known("reasoning_tokens"),
+            "cost_usd": _sum_known("cost_usd"),
+            "evidence_status": ev_status,
+        }
+        existing = self.artifacts.load(run_id, "packet_metrics")
+        attempts = list(existing.get("attempts") or []) if isinstance(existing, dict) else []
+        entry = {
+            "attempt": len(attempts) + 1,
+            "chunk_index": chunk_index,
+            "repair_cycle": repair_cycle,
+            "status": attempt_status,
+            "packet_bytes": len(json.dumps(sliced, ensure_ascii=False, sort_keys=True).encode("utf-8")),
+            "estimated_packet_tokens": ctx.estimate_tokens(prompt, sliced, 0, [], tools=tool_specs, output_schema=schema),
+            "references_supplied": len(refs),
+            "references_opened": references_opened,
+            "duplicate_reads": duplicate_reads,
+            "follow_up_lookups": follow_up_lookups,
+            "denied_follow_ups": denied_follow_ups,
+            "test_outcome": None,
+            "observed_usage": observed_usage,
+        }
+        attempts.append(entry)
+        self.artifacts.put(
+            run_id,
+            "packet_metrics",
+            "runtime",
+            {**entry, "attempts": attempts},
+        )
+
+    def _update_packet_metrics_test_outcome(self, run_id, test_result):
+        existing = self.artifacts.load(run_id, "packet_metrics")
+        if not isinstance(existing, dict):
+            return
+        outcome = {
+            "verdict": test_result.get("verdict"),
+            "commands": test_result.get("commands", []),
+        }
+        attempts = list(existing.get("attempts") or [])
+        if attempts:
+            attempts[-1] = {**attempts[-1], "test_outcome": outcome}
+        updated = {**existing, "test_outcome": outcome, "attempts": attempts}
+        self.artifacts.put(run_id, "packet_metrics", "runtime", updated)
+
     def _role_extra(self, run_id, role, packet, broker):
         self._dispatch_boundary(run_id)
         extra = {}
@@ -838,6 +958,12 @@ class Orchestrator:
             extra["job_evidence"] = packet["job_evidence"]
         if role == "implementer":
             extra["plan_slice"] = (packet.get("plan") or {}).get("change_units", [])
+            if self.live:
+                from .context_lookup import build_implementer_research_evidence
+                held_out = packet.get("held_out_paths") or self.config.get("held_out_paths") or ()
+                ev = build_implementer_research_evidence(broker, self.state, run_id, held_out_paths=held_out)
+                if ev is not None:
+                    extra["research_evidence"] = ev
         return extra
 
     def _supplied_documents(self,run_id,role,phase,gateway):
@@ -1047,139 +1173,199 @@ class Orchestrator:
         if wall_time <= 0: raise ContractDenied("invocation has no wall-time grant")
         invocation_started = time.monotonic()
         seen_tool_calls: dict[str, int] = {}
+        turn_usages: list[Any] = []
         watchdog = self.config.get("drift_watchdog", {})
         cycles = self.state.get(run_id).get("repair_cycles", 0)
-        for turn in range(max_turns + 1):
-            self._dispatch_boundary(run_id)
-            if self.live and sliced.get("approval_evidence"):
-                sliced["audited_execution_evidence"]=self._audited_execution_evidence(run_id,role)
-            if self.state.get(run_id)["status"] == RunStatus.RECONCILIATION_REQUIRED.value:
-                raise ReconciliationRequired("run dispatch blocked pending reconciliation")
-            if time.monotonic()-invocation_started >= wall_time:
-                raise ContractDenied("invocation wall-time grant exhausted")
-            if time.monotonic() - invocation_started >= int(watchdog.get("reanchor_after_s", 600)):
-                sliced["DRIFT_REMINDER"] = {
-                    "task_anchor": packet.get("ORIGINAL_REQUEST") or packet.get("task_anchor"),
-                    "current_subgoal": phase,
-                    "instruction": "Reconfirm scope and the next acceptance gate before continuing.",
-                }
-            turn_specs=tool_specs if turn<max_turns else []
-            sliced["TOOL_TURN_BUDGET"]={"turn":turn,"max_tool_rounds":max_turns,"remaining_tool_rounds":max(0,max_turns-turn),
-                                       "instruction":"Batch independent authorized reads. When remaining_tool_rounds is zero, return the role output schema with explicit unknowns; no further tool requests are available."}
-            sliced["permissions"]["allowed_tools"]=[tool["name"] for tool in turn_specs]
-            tool_context = ctx.project_tool_results(tool_results,max_chars=12000 if self.context_variant=="bounded-context-v1" else ctx.MAX_TOOL_CONTEXT_CHARS)
-            idem_key = f"{run_id}:{role}:{phase}:{lane}:{turn}:c{cycles}"
-            saved = self.state.provider_turn(idem_key)
-            if saved is not None:
-                receipt=self.state.invocation_receipt(idem_key)
-                if not receipt or receipt["status"]!="ok":
-                    raise ReconciliationRequired("saved provider turn has no successful invocation receipt")
-                result=self._response_from_record(saved)
-            else:
-                self._require_new_invocation(run_id,idem_key)
-                estimate = self._reserve_turn(run_id, profile, idem_key, role, model, prompt, sliced, cfg["max_output_tokens"], tool_context, turn_specs, schema)
-                request = Invocation(run_id, role, prompt, sliced, cfg["model_tier"], cfg["max_output_tokens"],
-                                     idem_key, model=model,
-                                     tools=tuple(turn_specs), tool_results=tuple(tool_context), turn=turn,
-                                     reasoning=bool(cfg.get("reasoning", False)), output_schema=schema,
-                                     deadline=min(self.resource_limits.get("deadline") or float("inf"),time.time()+max(0,wall_time-(time.monotonic()-invocation_started))),max_transport_retries=getattr(self.provider,"max_transport_retries",2))
-                started = time.time()
-                try:
-                    result = self._invoke_provider(request)
-                except Exception as exc:
-                    self._record_provider_failure(run_id,idem_key,exc)
-                    uncertain=self.live and getattr(exc,"remote_acceptance","unknown") != "rejected"
-                    if not uncertain:
-                        self.budget.release(run_id, estimate, idem_key)
-                    self.state.record_invocation(run_id, role, phase, lane, turn, cfg["model_tier"], model,
-                                                 0, 0, 0.0, int((time.time() - started) * 1000),
-                                                 "remote_outcome_unknown" if uncertain else "error",
-                                                 type(exc).__name__, f"{idem_key}:err")
-                    if uncertain:
-                        self.state.set_status(run_id, RunStatus.RECONCILIATION_REQUIRED)
-                        raise ReconciliationRequired("provider outcome unknown; reservation retained") from exc
-                    raise
-                usd = self._settle_response(run_id, estimate, result, idem_key)
-                self.state.record_invocation(run_id, role, phase, lane, turn, cfg["model_tier"], result.model,
-                                             result.input_tokens, result.output_tokens, usd,
-                                             int((time.time() - started) * 1000), "ok", None,
-                                             idem_key,response=self._response_record(result))
-            self._dispatch_boundary(run_id)
-            if time.monotonic()-invocation_started >= wall_time:
-                raise ContractDenied("invocation exceeded wall-time grant; usage recorded")
-            if result.tool_calls:
-                if turn >= max_turns:
-                    raise RuntimeError(f"{role} exceeded the tool turn limit")
-                for call_index,call in enumerate(result.tool_calls):
-                    fingerprint = sha256_text(canonical_json({"tool": call.name, "arguments": call.arguments}))
-                    seen_tool_calls[fingerprint] = seen_tool_calls.get(fingerprint, 0) + 1
-                    if seen_tool_calls[fingerprint] > int(watchdog.get("max_identical_tool_calls", 2)):
-                        raise RuntimeError(f"{role} repeated the same tool call without progress")
-                    outcome = gateway.safe_execute(run_id, role, phase, call.name, call.arguments,
-                                                   plan_allowlist=plan_allowlist, plan_hash=plan_hash,operation_id=f"{idem_key}:tool:{call_index}")
-                    tool_results.append({"call_id": call.call_id, "tool": call.name,
-                                         "arguments": call.arguments, "turn": turn,
-                                         "operation_ref": f"{idem_key}:tool:{call_index}", **outcome})
-                continue
-            max_retries = min(1,int(cfg.get("max_retries", 0)))
-            schema_attempts = 0
-            while True:
+        has_research_evidence = bool(sliced.get("research_evidence"))
+        ev_refs = (sliced.get("research_evidence") or {}).get("references") or []
+        plan_slice_files = {
+            u.get("file") for u in (sliced.get("plan_slice") or []) if isinstance(u, dict) and u.get("file")
+        } | set(plan_allowlist or ())
+        supplied_paths = {r.get("path") for r in ev_refs if r.get("path")} | plan_slice_files
+        max_follow_ups = int(((sliced.get("research_evidence") or {}).get("follow_up_budget") or {}).get("max_follow_ups", 1))
+        follow_ups_used = 0
+        denied_follow_ups = 0
+        final_attempt_recorded = False
+        try:
+            for turn in range(max_turns + 1):
+                self._dispatch_boundary(run_id)
+                if self.live and sliced.get("approval_evidence"):
+                    sliced["audited_execution_evidence"]=self._audited_execution_evidence(run_id,role)
+                if self.state.get(run_id)["status"] == RunStatus.RECONCILIATION_REQUIRED.value:
+                    raise ReconciliationRequired("run dispatch blocked pending reconciliation")
+                if time.monotonic()-invocation_started >= wall_time:
+                    raise ContractDenied("invocation wall-time grant exhausted")
+                if time.monotonic() - invocation_started >= int(watchdog.get("reanchor_after_s", 600)):
+                    sliced["DRIFT_REMINDER"] = {
+                        "task_anchor": packet.get("ORIGINAL_REQUEST") or packet.get("task_anchor"),
+                        "current_subgoal": phase,
+                        "instruction": "Reconfirm scope and the next acceptance gate before continuing.",
+                    }
+                turn_specs=tool_specs if turn<max_turns else []
+                sliced["TOOL_TURN_BUDGET"]={"turn":turn,"max_tool_rounds":max_turns,"remaining_tool_rounds":max(0,max_turns-turn),
+                                           "instruction":"Batch independent authorized reads. When remaining_tool_rounds is zero, return the role output schema with explicit unknowns; no further tool requests are available."}
+                sliced["permissions"]["allowed_tools"]=[tool["name"] for tool in turn_specs]
+                tool_context = ctx.project_tool_results(tool_results,max_chars=12000 if self.context_variant=="bounded-context-v1" else ctx.MAX_TOOL_CONTEXT_CHARS)
+                idem_key = f"{run_id}:{role}:{phase}:{lane}:{turn}:c{cycles}"
+                saved = self.state.provider_turn(idem_key)
+                if saved is not None:
+                    receipt=self.state.invocation_receipt(idem_key)
+                    if not receipt or receipt["status"]!="ok":
+                        raise ReconciliationRequired("saved provider turn has no successful invocation receipt")
+                    result=self._response_from_record(saved)
+                else:
+                    self._require_new_invocation(run_id,idem_key)
+                    estimate = self._reserve_turn(run_id, profile, idem_key, role, model, prompt, sliced, cfg["max_output_tokens"], tool_context, turn_specs, schema)
+                    request = Invocation(run_id, role, prompt, sliced, cfg["model_tier"], cfg["max_output_tokens"],
+                                         idem_key, model=model,
+                                         tools=tuple(turn_specs), tool_results=tuple(tool_context), turn=turn,
+                                         reasoning=bool(cfg.get("reasoning", False)), output_schema=schema,
+                                         deadline=min(self.resource_limits.get("deadline") or float("inf"),time.time()+max(0,wall_time-(time.monotonic()-invocation_started))),max_transport_retries=getattr(self.provider,"max_transport_retries",2))
+                    started = time.time()
+                    try:
+                        result = self._invoke_provider(request)
+                    except Exception as exc:
+                        self._record_provider_failure(run_id,idem_key,exc)
+                        uncertain=self.live and getattr(exc,"remote_acceptance","unknown") != "rejected"
+                        if not uncertain:
+                            self.budget.release(run_id, estimate, idem_key)
+                        self.state.record_invocation(run_id, role, phase, lane, turn, cfg["model_tier"], model,
+                                                     0, 0, 0.0, int((time.time() - started) * 1000),
+                                                     "remote_outcome_unknown" if uncertain else "error",
+                                                     type(exc).__name__, f"{idem_key}:err")
+                        if uncertain:
+                            self.state.set_status(run_id, RunStatus.RECONCILIATION_REQUIRED)
+                            raise ReconciliationRequired("provider outcome unknown; reservation retained") from exc
+                        raise
+                    usd = self._settle_response(run_id, estimate, result, idem_key)
+                    turn_usages.append(getattr(result, "usage", None))
+                    self.state.record_invocation(run_id, role, phase, lane, turn, cfg["model_tier"], result.model,
+                                                 result.input_tokens, result.output_tokens, usd,
+                                                 int((time.time() - started) * 1000), "ok", None,
+                                                 idem_key,response=self._response_record(result))
+                self._dispatch_boundary(run_id)
                 if time.monotonic()-invocation_started >= wall_time:
                     raise ContractDenied("invocation exceeded wall-time grant; usage recorded")
-                try:
-                    if result.output is None:
-                        raise SchemaError(f"{role} returned empty output")
-                    self.schema.validate(schema_name, result.output)
-                    return result.output
-                except SchemaError:
-                    schema_attempts += 1
-                    if schema_attempts > max_retries:
-                        raise
-                    repair_packet={**sliced,"OUTPUT_CORRECTION":"Previous completed response did not match the supplied role output schema. Return a valid role object; preserve observed facts and scope."}
-                    retry_key = f"{idem_key}:retry{schema_attempts}"
-                    self._dispatch_boundary(run_id)
-                    saved_retry=self.state.provider_turn(retry_key)
-                    if saved_retry is not None:
-                        receipt=self.state.invocation_receipt(retry_key)
-                        if not receipt or receipt["status"]!="ok":
-                            raise ReconciliationRequired("saved schema retry has no successful invocation receipt")
-                        result=self._response_from_record(saved_retry)
-                    else:
-                        self._require_new_invocation(run_id,retry_key)
-                        estimate = self._reserve_turn(run_id, profile, retry_key, role, model, prompt, repair_packet, cfg["max_output_tokens"], tool_context, turn_specs, schema)
-                        request = Invocation(
-                            run_id, role, prompt, repair_packet, cfg["model_tier"], cfg["max_output_tokens"],
-                            retry_key, model=model,
-                            tools=tuple(turn_specs), tool_results=tuple(tool_context), turn=turn,
-                            reasoning=bool(cfg.get("reasoning", False)), output_schema=schema,
-                                     deadline=min(self.resource_limits.get("deadline") or float("inf"),time.time()+max(0,wall_time-(time.monotonic()-invocation_started))),max_transport_retries=getattr(self.provider,"max_transport_retries",2))
-                        started = time.time()
-                        try:
-                            result = self._invoke_provider(request)
-                        except Exception as exc:
-                            self._record_provider_failure(run_id,retry_key,exc)
-                            uncertain=self.live and getattr(exc,"remote_acceptance","unknown") != "rejected"
-                            if not uncertain:
-                                self.budget.release(run_id, estimate, retry_key)
-                            self.state.record_invocation(
-                                run_id, role, phase, lane, turn, cfg["model_tier"], model,
-                                0, 0, 0.0, int((time.time() - started) * 1000),
-                                "remote_outcome_unknown" if uncertain else "error",
-                                type(exc).__name__, f"{retry_key}:err")
-                            if uncertain:
-                                self.state.set_status(run_id, RunStatus.RECONCILIATION_REQUIRED)
-                                raise ReconciliationRequired("provider retry outcome unknown; reservation retained") from exc
+                if result.tool_calls:
+                    if turn >= max_turns:
+                        raise RuntimeError(f"{role} exceeded the tool turn limit")
+                    for call_index,call in enumerate(result.tool_calls):
+                        fingerprint = sha256_text(canonical_json({"tool": call.name, "arguments": call.arguments}))
+                        seen_tool_calls[fingerprint] = seen_tool_calls.get(fingerprint, 0) + 1
+                        if seen_tool_calls[fingerprint] > int(watchdog.get("max_identical_tool_calls", 2)):
+                            raise RuntimeError(f"{role} repeated the same tool call without progress")
+                        if role == "implementer" and has_research_evidence:
+                            c_args = call.arguments or {}
+                            is_followup = (call.name in {"filesystem.search", "context.find"}) or (
+                                call.name in {"filesystem.read", "context.open"}
+                                and "operation_ref" not in c_args
+                                and c_args.get("path") not in supplied_paths
+                            )
+                            if is_followup:
+                                if follow_ups_used >= max_follow_ups:
+                                    denied_follow_ups += 1
+                                    deny_msg = f"follow-up lookup budget exhausted (max {max_follow_ups})"
+                                    self.state.record_tool_call(
+                                        run_id, role, phase, call.name, c_args, "deny", deny_msg, None, 0,
+                                    )
+                                    tool_results.append({
+                                        "call_id": call.call_id,
+                                        "tool": call.name,
+                                        "arguments": call.arguments,
+                                        "turn": turn,
+                                        "ok": False,
+                                        "error": "denied",
+                                        "message": deny_msg,
+                                    })
+                                    continue
+                                follow_ups_used += 1
+                        outcome = gateway.safe_execute(run_id, role, phase, call.name, call.arguments,
+                                                       plan_allowlist=plan_allowlist, plan_hash=plan_hash,operation_id=f"{idem_key}:tool:{call_index}")
+                        tool_results.append({"call_id": call.call_id, "tool": call.name,
+                                             "arguments": call.arguments, "turn": turn,
+                                             "operation_ref": f"{idem_key}:tool:{call_index}", **outcome})
+                    continue
+                max_retries = min(1,int(cfg.get("max_retries", 0)))
+                schema_attempts = 0
+                while True:
+                    if time.monotonic()-invocation_started >= wall_time:
+                        raise ContractDenied("invocation exceeded wall-time grant; usage recorded")
+                    try:
+                        if result.output is None:
+                            raise SchemaError(f"{role} returned empty output")
+                        self.schema.validate(schema_name, result.output)
+                        if role == "implementer":
+                            self._record_implementer_packet_metrics(
+                                run_id, sliced, prompt, tool_specs, schema, tool_results, turn_usages,
+                                attempt_status="ok", chunk_index=lane, repair_cycle=cycles,
+                                denied_follow_ups=denied_follow_ups,
+                            )
+                            final_attempt_recorded = True
+                        return result.output
+                    except SchemaError:
+                        if role == "implementer":
+                            self._record_implementer_packet_metrics(
+                                run_id, sliced, prompt, tool_specs, schema, tool_results, turn_usages,
+                                attempt_status="schema_error", chunk_index=lane, repair_cycle=cycles,
+                                denied_follow_ups=denied_follow_ups,
+                            )
+                        schema_attempts += 1
+                        if schema_attempts > max_retries:
+                            final_attempt_recorded = True
                             raise
-                        usd = self._settle_response(run_id, estimate, result, retry_key)
-                        self.state.record_invocation(
-                            run_id, role, phase, lane, turn, cfg["model_tier"], result.model,
-                            result.input_tokens, result.output_tokens, usd,
-                            int((time.time() - started) * 1000), "ok", None,
-                            retry_key,response=self._response_record(result))
-                    self._dispatch_boundary(run_id)
-                    if result.tool_calls:
-                        raise SchemaError(f"{role} returned tool calls during schema retry")
-        raise RuntimeError(f"{role} produced no final output")
+                        repair_packet={**sliced,"OUTPUT_CORRECTION":"Previous completed response did not match the supplied role output schema. Return a valid role object; preserve observed facts and scope."}
+                        retry_key = f"{idem_key}:retry{schema_attempts}"
+                        self._dispatch_boundary(run_id)
+                        saved_retry=self.state.provider_turn(retry_key)
+                        if saved_retry is not None:
+                            receipt=self.state.invocation_receipt(retry_key)
+                            if not receipt or receipt["status"]!="ok":
+                                raise ReconciliationRequired("saved schema retry has no successful invocation receipt")
+                            result=self._response_from_record(saved_retry)
+                        else:
+                            self._require_new_invocation(run_id,retry_key)
+                            estimate = self._reserve_turn(run_id, profile, retry_key, role, model, prompt, repair_packet, cfg["max_output_tokens"], tool_context, turn_specs, schema)
+                            request = Invocation(
+                                run_id, role, prompt, repair_packet, cfg["model_tier"], cfg["max_output_tokens"],
+                                retry_key, model=model,
+                                tools=tuple(turn_specs), tool_results=tuple(tool_context), turn=turn,
+                                reasoning=bool(cfg.get("reasoning", False)), output_schema=schema,
+                                         deadline=min(self.resource_limits.get("deadline") or float("inf"),time.time()+max(0,wall_time-(time.monotonic()-invocation_started))),max_transport_retries=getattr(self.provider,"max_transport_retries",2))
+                            started = time.time()
+                            try:
+                                result = self._invoke_provider(request)
+                            except Exception as exc:
+                                self._record_provider_failure(run_id,retry_key,exc)
+                                uncertain=self.live and getattr(exc,"remote_acceptance","unknown") != "rejected"
+                                if not uncertain:
+                                    self.budget.release(run_id, estimate, retry_key)
+                                self.state.record_invocation(
+                                    run_id, role, phase, lane, turn, cfg["model_tier"], model,
+                                    0, 0, 0.0, int((time.time() - started) * 1000),
+                                    "remote_outcome_unknown" if uncertain else "error",
+                                    type(exc).__name__, f"{retry_key}:err")
+                                if uncertain:
+                                    self.state.set_status(run_id, RunStatus.RECONCILIATION_REQUIRED)
+                                    raise ReconciliationRequired("provider retry outcome unknown; reservation retained") from exc
+                                raise
+                            usd = self._settle_response(run_id, estimate, result, retry_key)
+                            turn_usages.append(getattr(result, "usage", None))
+                            self.state.record_invocation(
+                                run_id, role, phase, lane, turn, cfg["model_tier"], result.model,
+                                result.input_tokens, result.output_tokens, usd,
+                                int((time.time() - started) * 1000), "ok", None,
+                                retry_key,response=self._response_record(result))
+                        self._dispatch_boundary(run_id)
+                        if result.tool_calls:
+                            raise SchemaError(f"{role} returned tool calls during schema retry")
+            raise RuntimeError(f"{role} produced no final output")
+        finally:
+            if role == "implementer" and not final_attempt_recorded:
+                self._record_implementer_packet_metrics(
+                    run_id, sliced, prompt, tool_specs, schema, tool_results, turn_usages,
+                    attempt_status="error", chunk_index=lane, repair_cycle=cycles,
+                    denied_follow_ups=denied_follow_ups,
+                )
 
     def _model_for(self, tier):
         if tier not in self.models.get("tiers", {}):
@@ -1501,6 +1687,10 @@ class Orchestrator:
             packet["acceptance_criteria"] = decide["acceptance_criteria"]
         if decide.get("invariants"):
             packet["constraints"] = decide["invariants"]
+        contract = stored.get("mission_contract") or {}
+        held_out = list(contract.get("held_out_paths") or self.config.get("held_out_paths") or ())
+        if held_out:
+            packet["held_out_paths"] = held_out
         return packet
 
 

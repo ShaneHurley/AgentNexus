@@ -1,6 +1,7 @@
 """Durable tool receipts and policy enforcement before every side effect."""
 from __future__ import annotations
-import hashlib,json,time,uuid
+import hashlib,json,shlex,time,uuid
+from pathlib import Path
 from agent_core.lifecycle import ReconciliationRequired
 from .tool_broker import ToolDenied,ToolExecutionError,file_sha
 from .util import canonical_json,sha256_text
@@ -13,8 +14,61 @@ class ApprovalRequired(RuntimeError):
 WRITE_TOOLS={"filesystem.write","patch.apply"}
 
 class PolicyGateway:
-    def __init__(self,broker,state,policies,approvals_required=True,deadline=None):
+    def __init__(self,broker,state,policies,approvals_required=True,deadline=None, *, held_out_paths=()):
         self.broker=broker; self.state=state; self.policies=policies; self.approvals_required=approvals_required; self.deadline=deadline
+        self.held_out_paths=tuple(held_out_paths)
+
+    def _guard_implementer_tests_run(self, arguments, strip_dot_slash, is_held_out):
+        raw_argv = arguments.get("argv")
+        argv = list(raw_argv) if isinstance(raw_argv, list) else shlex.split(str(arguments.get("command", "")))
+        if not argv or any(not isinstance(x, str) for x in argv):
+            raise ToolDenied("invalid test command")
+        norm_pats = [strip_dot_slash(str(p)) for p in self.held_out_paths]
+
+        def _hits_held_out(candidate: str) -> bool:
+            norm_tok = strip_dot_slash(candidate).rstrip("/")
+            if not norm_tok:
+                return False
+            if norm_tok == "." or is_held_out(norm_tok, self.held_out_paths) or any(
+                p.startswith(norm_tok + "/") for p in norm_pats
+            ):
+                return True
+            if "." in norm_tok and "/" not in norm_tok:
+                mod_path = norm_tok.replace(".", "/")
+                if (
+                    is_held_out(mod_path, self.held_out_paths)
+                    or is_held_out(mod_path + ".py", self.held_out_paths)
+                    or any(p.startswith(mod_path + "/") for p in norm_pats)
+                ):
+                    return True
+            return False
+
+        for tok in argv[1:]:
+            if tok.startswith("-"):
+                if "=" in tok:
+                    _, val = tok.split("=", 1)
+                    if _hits_held_out(val):
+                        raise ToolDenied("held-out path is isolated from implementer")
+                continue
+            if _hits_held_out(tok):
+                raise ToolDenied("held-out path is isolated from implementer")
+        exe = Path(argv[0]).name.lower()
+        if exe.endswith(".exe"):
+            exe = exe[:-4]
+        is_pytest = exe in {"pytest", "py.test"} or (
+            exe.startswith("python") and len(argv) >= 3 and argv[1:3] == ["-m", "pytest"]
+        )
+        if not is_pytest:
+            raise ToolDenied("cannot guarantee held-out isolation for this test command")
+        guarded = list(argv)
+        for pat in norm_pats:
+            flag = f"--ignore-glob={pat}"
+            if flag not in guarded:
+                guarded.append(flag)
+        updated = dict(arguments)
+        updated.pop("command", None)
+        updated["argv"] = guarded
+        return updated
 
     def _cancel_requested(self,run_id):
         if self.deadline is not None and time.time()>=self.deadline: self.state.request_cancel(run_id)
@@ -60,6 +114,10 @@ class PolicyGateway:
             raise ToolDenied("receipt source set cannot be verified")
 
         def _auth_path(rel_path):
+            if role == "implementer" and self.held_out_paths:
+                from .context_lookup import is_held_out_path
+                if is_held_out_path(rel_path, self.held_out_paths):
+                    raise ToolDenied("held-out path is isolated from implementer")
             target = self.broker.safe_path(rel_path)
             try:
                 self.broker.authority.tool(role, auth_tool, target=target)
@@ -169,6 +227,19 @@ class PolicyGateway:
             if self._cancel_requested(run_id) or self.state.get(run_id)["status"]=="RECONCILIATION_REQUIRED":
                 raise ReconciliationRequired("tool dispatch blocked by run status")
             self.broker.authorize(role,tool)
+            if role=="implementer" and self.held_out_paths and isinstance(arguments,dict):
+                from .context_lookup import _strip_dot_slash, is_held_out_path
+                if arguments.get("path"):
+                    rel_candidate = str(arguments["path"])
+                    try:
+                        resolved = self.broker.safe_path(rel_candidate)
+                        rel_norm = resolved.relative_to(self.broker.repo).as_posix() if resolved != self.broker.repo else "."
+                    except ToolDenied:
+                        rel_norm = rel_candidate
+                    if is_held_out_path(rel_norm, self.held_out_paths) or is_held_out_path(rel_candidate, self.held_out_paths):
+                        raise ToolDenied("held-out path is isolated from implementer")
+                if tool=="tests.run":
+                    arguments = self._guard_implementer_tests_run(arguments, _strip_dot_slash, is_held_out_path)
             if tool=="tests.run" and plan_hash is None:
                 plan_hash=self.state.get(run_id).get("plan_hash")
             self._approved(run_id,tool,plan_hash)

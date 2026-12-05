@@ -44,6 +44,95 @@ class PolicyGateway:
                 self.state.finish_tool_operation(op["operation_id"],result)
         return not self.state.pending_tool_operations(run_id)
 
+    def _reauthorize_context_receipt(self, role, auth_tool, operation, source):
+        from .context_lookup import (
+            _open_ro_project_db,
+            authorized_git_revision_paths,
+            parse_context_ref,
+            repo_identity,
+        )
+
+        try:
+            saved = json.loads(operation["result"])
+        except (TypeError, ValueError) as exc:
+            raise ToolDenied("receipt source set cannot be verified") from exc
+        if not isinstance(saved, dict):
+            raise ToolDenied("receipt source set cannot be verified")
+
+        def _auth_path(rel_path):
+            target = self.broker.safe_path(rel_path)
+            try:
+                self.broker.authority.tool(role, auth_tool, target=target)
+            except PermissionError as exc:
+                raise ToolDenied("receipt permission revoked") from exc
+
+        if saved.get("error") == "budget_too_small":
+            _auth_path(".")
+            return
+
+        if operation["tool"] == "context.open":
+            wt_id = repo_identity(self.broker.repo)["worktree_id"]
+            kind, spec = parse_context_ref(
+                source.get("ref", ""),
+                wt_id,
+                expected_worktree_id=source.get("expected_worktree_id"),
+            )
+            if kind == "file":
+                _auth_path(spec)
+                return
+            if kind == "git":
+                recorded = saved.get("authorized_paths")
+                if not isinstance(recorded, list) or not recorded or any(not isinstance(p, str) for p in recorded):
+                    raise ToolDenied("receipt source set cannot be verified")
+                current = set(authorized_git_revision_paths(self.broker, role, auth_tool, spec))
+                if not set(recorded).issubset(current):
+                    raise ToolDenied("receipt permission revoked")
+                for rel in recorded:
+                    _auth_path(rel)
+                return
+            if kind == "record":
+                _auth_path(".")
+                _, con, store_info = _open_ro_project_db(self.broker.repo)
+                if con is None:
+                    raise ToolDenied("receipt source set cannot be verified")
+                con.close()
+                if saved.get("store_id") != store_info:
+                    raise ToolDenied("receipt store identity mismatch")
+                return
+            raise ToolDenied("receipt source set cannot be verified")
+
+        # operation["tool"] == "context.find"
+        hits = saved.get("hits")
+        if not isinstance(hits, list):
+            raise ToolDenied("receipt source set cannot be verified")
+        _auth_path(".")
+        for hit in hits:
+            if not isinstance(hit, dict):
+                raise ToolDenied("receipt source set cannot be verified")
+            stype = hit.get("source_type")
+            if stype == "code":
+                rel = hit.get("path")
+                if not isinstance(rel, str) or not rel:
+                    raise ToolDenied("receipt source set cannot be verified")
+                _auth_path(rel)
+            elif stype == "git":
+                if isinstance(hit.get("path"), str) and hit["path"]:
+                    _auth_path(hit["path"])
+                elif isinstance(hit.get("revision"), str) and hit["revision"]:
+                    if not authorized_git_revision_paths(self.broker, role, auth_tool, hit["revision"]):
+                        raise ToolDenied("receipt permission revoked")
+                else:
+                    raise ToolDenied("receipt source set cannot be verified")
+            elif stype == "record":
+                _, con, store_info = _open_ro_project_db(self.broker.repo)
+                if con is None:
+                    raise ToolDenied("receipt source set cannot be verified")
+                con.close()
+                if hit.get("store_id") != store_info:
+                    raise ToolDenied("receipt store identity mismatch")
+            else:
+                raise ToolDenied("receipt source set cannot be verified")
+
     def _expand_receipt(self,run_id,role,arguments):
         from .tool_broker import redact
         if set(arguments)-{"operation_ref","offset","limit"}: raise ToolDenied("receipt expansion cannot mix file arguments")
@@ -53,15 +142,19 @@ class PolicyGateway:
         cross_role=operation["role"]!=role
         if cross_role and self.state.receipt_grant(run_id,role,operation["operation_id"])!=sha256_text(operation["result"]):
             raise ToolDenied("receipt has no valid runtime evidence grant")
-        if operation["tool"] not in {"filesystem.read","filesystem.list","filesystem.search","repository.status","repository.diff","repository.history","tests.run","shell.readonly","filesystem.write","patch.apply"}:
+        if operation["tool"] not in {"filesystem.read","filesystem.list","filesystem.search","repository.status","repository.diff","repository.history","tests.run","shell.readonly","filesystem.write","patch.apply","context.find","context.open"}:
             raise ToolDenied("receipt type is not eligible for saved-result expansion")
-        self.broker.authorize(role,"filesystem.read" if cross_role else operation["tool"])
+        auth_tool = "filesystem.read" if cross_role else operation["tool"]
+        self.broker.authorize(role, auth_tool)
         source=json.loads(operation["arguments"])
-        target=self.broker.safe_path(source.get("path","."))
-        try:
-            self.broker.authority.tool(role,"filesystem.read" if cross_role else operation["tool"],target=target)
-        except PermissionError as exc:
-            raise ToolDenied("receipt permission revoked") from exc
+        if operation["tool"] in {"context.open", "context.find"}:
+            self._reauthorize_context_receipt(role, auth_tool, operation, source)
+        else:
+            target=self.broker.safe_path(source.get("path","."))
+            try:
+                self.broker.authority.tool(role, auth_tool, target=target)
+            except PermissionError as exc:
+                raise ToolDenied("receipt permission revoked") from exc
         offset=arguments.get("offset",0); limit=arguments.get("limit",6000)
         if type(offset) is not int or offset<0 or type(limit) is not int or not 1<=limit<=6000:
             raise ToolDenied("invalid receipt expansion bounds")
@@ -85,7 +178,7 @@ class PolicyGateway:
             if old:
                 if (old["run_id"],old["role"],old["phase"],old["tool"],json.loads(old["arguments"]),old["plan_hash"]) != (run_id,role,phase,tool,arguments,plan_hash):
                     raise ReconciliationRequired("tool operation identity changed")
-                if old["state"]=="failed" and tool=="filesystem.read":
+                if old["state"]=="failed" and tool in {"filesystem.read","context.open"}:
                     failure=json.loads(old["result"])
                     raise ToolExecutionError(failure["error"],failure["message"],
                                              operation_id=operation,replayed=True)
@@ -135,7 +228,7 @@ class PolicyGateway:
                 raise ReconciliationRequired("cancellation requested; tool receipt recorded")
             return result
         except ToolExecutionError as exc:
-            if tool!="filesystem.read" or operation is None:
+            if tool not in {"filesystem.read","context.open"} or operation is None:
                 self.state.set_status(run_id,"RECONCILIATION_REQUIRED")
                 raise ReconciliationRequired("unexpected typed tool failure; receipt retained") from exc
             exc.operation_id=operation

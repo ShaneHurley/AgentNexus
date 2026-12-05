@@ -111,9 +111,15 @@ class ToolBroker:
                         "is_a_directory" if isinstance(exc,IsADirectoryError) else "permission_denied")
                 raise ToolExecutionError(code,"Built-in filesystem read failed: "+code) from exc
         if tool in self._extra:
-            if tool.startswith(("filesystem.","patch.","repository.")):
+            if tool.startswith(("filesystem.","patch.","repository.","context.")):
                 raise ToolDenied("typed built-in operations cannot be replaced by plugin callbacks")
             return self._extra[tool](args)
+        if tool == "context.find":
+            from .context_lookup import context_find
+            return context_find(self, role, args)
+        if tool == "context.open":
+            from .context_lookup import context_open
+            return context_open(self, role, args)
         handlers={
             "filesystem.read":self._t_filesystem_read,"filesystem.list":self._t_filesystem_list,
             "filesystem.search":self._t_filesystem_search,"filesystem.write":self._t_filesystem_write,

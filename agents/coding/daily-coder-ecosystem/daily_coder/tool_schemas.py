@@ -34,6 +34,10 @@ TOOL_SCHEMAS: dict[str, dict] = {
         "parameters": {"type": "object", "properties": {"owner": {"type": "string"}, "repo": {"type": "string"}, "url": {"type": "string"}}, "required": []}},
     "github.pull.list": {"name": "github.pull.list", "description": "List pull requests for a GitHub repository (read-only).",
         "parameters": {"type": "object", "properties": {"owner": {"type": "string"}, "repo": {"type": "string"}, "url": {"type": "string"}, "state": {"type": "string"}, "per_page": {"type": "integer"}}, "required": []}},
+    "context.find": {"name": "context.find", "description": "Bounded read-only search across the current worktree (rg), Git history/status, and SQLite project records. Returns ranked references with digests and byte-budgeted excerpts.",
+        "parameters": {"type": "object", "properties": {"query": {"type": "string"}, "task": {"type": "string"}, "kinds": {"type": "array", "items": {"type": "string", "enum": ["code", "git", "record"]}}, "limit": {"type": "integer", "minimum": 1, "maximum": 20}, "max_bytes": {"type": "integer", "minimum": 256, "maximum": 20000}, "budget": {"type": "integer", "minimum": 256, "maximum": 20000}, "cursor": {"type": "string"}}, "required": ["query"]}},
+    "context.open": {"name": "context.open", "description": "Reauthorize and open a bounded slice of a reference returned by context.find, verifying worktree identity and optional expected_sha256.",
+        "parameters": {"type": "object", "properties": {"ref": {"type": "string"}, "start": {"type": "integer", "minimum": 1}, "end": {"type": "integer", "minimum": 1}, "char_offset": {"type": "integer", "minimum": 0}, "range": {"type": "object", "properties": {"start": {"type": "integer", "minimum": 1}, "end": {"type": "integer", "minimum": 1}, "char_offset": {"type": "integer", "minimum": 0}}}, "expected_sha256": {"type": "string"}, "expected_worktree_id": {"type": "string"}, "max_bytes": {"type": "integer", "minimum": 256, "maximum": 20000}, "budget": {"type": "integer", "minimum": 256, "maximum": 20000}}, "required": ["ref"]}},
 }
 
 def schemas_for(tool_names):

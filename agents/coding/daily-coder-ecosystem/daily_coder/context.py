@@ -270,7 +270,8 @@ def project_tool_results(results, max_chars=MAX_TOOL_CONTEXT_CHARS, recent=RECEN
         if not failed and item.get("operation_ref") and item.get("tool") in {
                 "filesystem.read", "filesystem.list", "filesystem.search",
                 "repository.status", "repository.diff", "repository.history",
-                "tests.run", "shell.readonly", "filesystem.write", "patch.apply"}:
+                "tests.run", "shell.readonly", "filesystem.write", "patch.apply",
+                "context.find", "context.open"}:
             ref["expand_receipt"] = {
                 "tool": "filesystem.read",
                 "arguments": {"operation_ref": item["operation_ref"], "offset": 0, "limit": 2000},

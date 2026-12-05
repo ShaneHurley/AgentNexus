@@ -11,7 +11,9 @@
     "web.fetch",
     "web.search",
     "github.repo.metadata",
-    "github.pull.list"
+    "github.pull.list",
+    "context.find",
+    "context.open"
   ],
   "output_schema": "research_card",
   "max_output_tokens": 2200,

@@ -20,7 +20,9 @@
     "calendar.lookup",
     "external.write",
     "github.repo.metadata",
-    "github.pull.list"
+    "github.pull.list",
+    "context.find",
+    "context.open"
   ],
   "disabled_until_adapter_configured": [
     "docs.read",
@@ -41,7 +43,9 @@
       "web.fetch",
       "web.search",
       "github.repo.metadata",
-      "github.pull.list"
+      "github.pull.list",
+      "context.find",
+      "context.open"
     ],
     "master": [
       "filesystem.read",

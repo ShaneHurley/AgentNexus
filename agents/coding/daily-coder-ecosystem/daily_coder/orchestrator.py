@@ -36,7 +36,7 @@ logger = logging.getLogger("daily_coder")
 
 
 class Orchestrator:
-    def __init__(self, root, state, provider, *, live=False, secrets=None, approvals_required=None,resource_limits=None,context_variant="baseline",reference_documents=()):
+    def __init__(self, root, state, provider, *, live=False, secrets=None, approvals_required=None,resource_limits=None,context_variant="baseline",reference_documents=(), disabled_tools=None, model_override=None):
         self.root = Path(root)
         self.registry_snapshot = runtime_snapshot()
         self.state = state
@@ -63,6 +63,18 @@ class Orchestrator:
         self.budgets = load_json(self.root / 'config/budgets.json')
         self.models = load_json(self.root / 'config/models.json')
         self.tools_config = load_json(self.root / 'config/tools.json')
+        if disabled_tools:
+            allowlists = self.tools_config.get("role_allowlists", {})
+            if isinstance(disabled_tools, dict):
+                for r_name, blocked in disabled_tools.items():
+                    blocked_set = set(blocked)
+                    if r_name in allowlists:
+                        allowlists[r_name] = [t for t in allowlists[r_name] if t not in blocked_set]
+            else:
+                blocked_set = set(disabled_tools)
+                for r_name in list(allowlists):
+                    allowlists[r_name] = [t for t in allowlists[r_name] if t not in blocked_set]
+        self.model_override = model_override
         self.policies = load_json(self.root / 'config/policies.json')
         self.pricing = self._optional('config/pricing.json', {})
         self.schema = SchemaRegistry(self.root / 'schemas')
@@ -1368,6 +1380,8 @@ class Orchestrator:
                 )
 
     def _model_for(self, tier):
+        if self.model_override:
+            return self.model_override
         if tier not in self.models.get("tiers", {}):
             raise ValueError(f"unknown model tier: {tier}")
         provider_name = getattr(self.provider, "name", "")

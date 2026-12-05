@@ -121,3 +121,8 @@ def baseline_gate_failures(result, *, max_increase_percent=DEFAULT_GATE_MAX_INCR
 
 def exit_code_for_gate(result, **gate_kwargs):
     return 1 if baseline_gate_failures(result, **gate_kwargs) else 0
+
+
+def run_live_benchmark(*args, **kwargs):
+    from .live_benchmark import run_live_benchmark as _run_live_benchmark
+    return _run_live_benchmark(*args, **kwargs)

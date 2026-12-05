@@ -1,6 +1,16 @@
 import json, os, shlex, subprocess
 from .base import Provider
-from ..models import InvocationResult, ToolCall
+from ..models import InvocationResult, TokenUsage, ToolCall
+
+
+def _opt_int(value):
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"invalid integer token count: {value!r}")
+    return value
+
+
 class CommandProvider(Provider):
     """Launches a configured executable once per role attempt."""
     name="command"
@@ -16,6 +26,19 @@ class CommandProvider(Provider):
         if cp.returncode: raise RuntimeError(f"provider failed: {cp.stderr[-2000:]}")
         obj=json.loads(cp.stdout)
         calls=[ToolCall(name=c["name"],arguments=c.get("arguments") or {},call_id=c.get("call_id","")) for c in (obj.get("tool_calls") or [])]
+        usage_obj=obj.get("usage") if isinstance(obj.get("usage"), dict) else {}
+        in_tok=_opt_int(obj.get("input_tokens", usage_obj.get("input_tokens")))
+        out_tok=_opt_int(obj.get("output_tokens", usage_obj.get("output_tokens")))
+        tot_tok=_opt_int(obj.get("total_tokens", usage_obj.get("total_tokens")))
+        cached_tok=_opt_int(obj.get("cached_tokens", usage_obj.get("cached_tokens")))
+        reason_tok=_opt_int(obj.get("reasoning_tokens", usage_obj.get("reasoning_tokens")))
+        cost_usd=obj.get("cost_usd", usage_obj.get("cost_usd"))
+        ev_status=obj.get("evidence_status", usage_obj.get("evidence_status"))
+        if ev_status is None:
+            ev_status="reported" if (in_tok is not None and out_tok is not None) else "unknown"
+        usage=TokenUsage(input_tokens=in_tok,output_tokens=out_tok,total_tokens=tot_tok,
+                         cached_tokens=cached_tok,reasoning_tokens=reason_tok,
+                         cost_usd=cost_usd,evidence_status=ev_status)
         return InvocationResult(output=obj.get("output") if not calls else None,tool_calls=calls,
-                                input_tokens=int(obj.get("input_tokens",0)),output_tokens=int(obj.get("output_tokens",0)),
+                                input_tokens=in_tok,output_tokens=out_tok,usage=usage,
                                 model=obj.get("model","command-adapter"))

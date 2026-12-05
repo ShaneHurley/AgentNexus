@@ -62,10 +62,27 @@ def main(argv=None):
 
     spend=sub.add_parser('spend'); spend.add_argument('--run-id')
     benchmark=sub.add_parser('benchmark'); benchmark.add_argument('--output')
+    benchmark.add_argument('--mode',choices=['mock','live'],default='mock')
     benchmark.add_argument('--baseline')
     benchmark.add_argument('--repeats',type=int,default=1)
     benchmark.add_argument('--gate',action='store_true',
                            help='exit 1 when baseline compare fails routing or >10%% cost regression')
+    benchmark.add_argument('--task-dir',action='append',default=[],help='task directory for --mode live')
+    benchmark.add_argument('--repo',help='target git repository for --mode live')
+    benchmark.add_argument('--host',choices=['codex','agy'],default='codex')
+    benchmark.add_argument('--model',default=None)
+    benchmark.add_argument('--effort',default='medium')
+    benchmark.add_argument('--provider',choices=['mock','command','host'],default='host')
+    benchmark.add_argument('--provider-command')
+    benchmark.add_argument('--direct-cli-command')
+    benchmark.add_argument('--quota-command')
+    benchmark.add_argument('--output-dir')
+    benchmark.add_argument('--calibrate',action='store_true',help='make one minimal role call per host to record fixed launch tokens')
+    benchmark.add_argument('--calibration-file',help='path to calibration JSON file')
+    benchmark.add_argument('--max-tokens',type=int,help='abort live run if estimated max tokens exceed this limit')
+    benchmark.add_argument('--reserve-pct',type=float,default=20.0,help='minimum remaining quota window percentage to preserve (default: 20)')
+    benchmark.add_argument('--live',action='store_true',help='confirm live credit/quota-spending evaluation')
+    benchmark.add_argument('--keep-worktrees',action='store_true')
     sub.add_parser('skills')
 
     cands=sub.add_parser('candidates'); cands.add_argument('--state')
@@ -175,6 +192,30 @@ def main(argv=None):
                                                          'limits':config.get('limits',{})}
         print(json.dumps(report,indent=2,default=str)); return
     if a.cmd=='benchmark':
+        if a.calibrate:
+            if config.get("require_live_flag",True) and not a.live:
+                raise SystemExit("calibration makes one live minimal call per host; re-run with --live to confirm")
+            from .live_benchmark import calibrate_host, default_calibration_path
+            cal_path=a.calibration_file or str(default_calibration_path(root()))
+            result=calibrate_host(a.host,a.model,effort=a.effort,output_path=cal_path)
+            print(json.dumps(result,indent=2,default=str))
+            return
+        if a.mode=='live':
+            if not a.task_dir:
+                raise SystemExit("--mode live requires at least one --task-dir")
+            if a.provider!='mock' and config.get("require_live_flag",True) and not a.live:
+                raise SystemExit(f"live paired benchmark with provider '{a.provider}' spends real quota; re-run with --live to confirm")
+            from .live_benchmark import default_calibration_path, run_live_benchmark
+            cal_path=a.calibration_file or str(default_calibration_path(root()))
+            report=run_live_benchmark(
+                root(),a.task_dir,repo=a.repo,host=a.host,model=a.model,effort=a.effort,
+                provider_name=a.provider,provider_command=a.provider_command,
+                direct_cli_command=a.direct_cli_command,quota_command=a.quota_command,
+                output_dir=a.output_dir or a.output,live=a.live,keep_worktrees=a.keep_worktrees,
+                max_tokens=a.max_tokens,calibration_file=cal_path,reserve_pct=a.reserve_pct,
+            )
+            print(json.dumps(report,indent=2,default=str))
+            return
         from .benchmark import run_benchmark, baseline_gate_failures, exit_code_for_gate
         report=run_benchmark(root(),a.output,a.baseline,a.repeats)
         print(json.dumps(report,indent=2,default=str))

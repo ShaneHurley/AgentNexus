@@ -5,6 +5,7 @@
   mark3 continue                open the next available tool with .mark3/handoff.md
   mark3 status                  show quota left (read fresh, never guessed)
   mark3 log                     past sessions: quota used, minutes, kept or not
+  mark3 plan "goal"             suggest jobs and checks for a goal; you approve them
   mark3 add "task" --check "command", then: run, list, stop, diff N, keep N, drop N, retry N
                                 queue jobs that run without you, each in its own copy
   --codex / --claude / --agy    force a tool       --dry-run   print, start nothing

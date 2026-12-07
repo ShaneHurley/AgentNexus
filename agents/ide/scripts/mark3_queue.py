@@ -1,5 +1,6 @@
 """Mark 3 job queue. Plain Python runs the queue; a model runs only while it is writing code.
 
+  mark3 plan "goal"                    one model call suggests jobs and checks; you approve them
   mark3 add "task" --check "command"   queue a job (the check must fail now and pass later)
   mark3 run                            work through the queue; leave the window open
   mark3 list | stop                    see jobs | stop the runner, keep the queue
@@ -28,6 +29,25 @@ LOGIN = re.compile(r"not logged in|please run /login|login required|unauthentica
 SECRETS = (".ssh", ".aws", ".gnupg", ".codex", ".claude", ".claude.json", ".gemini", ".config/gh", ".config/gcloud", ".netrc",
            ".git-credentials", ".npmrc", ".pypirc", ".kube", ".docker", "Library/Keychains", "Library/Cookies")
 BORROW = (".venv", "node_modules")                       # ignored folders a check needs; linked in only while it runs
+
+
+TEXT = {"type": "string"}
+SHAPE = lambda **p: {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
+PLAN = SHAPE(question=TEXT, jobs={"type": "array", "items": SHAPE(task=TEXT, check=TEXT, files={"type": "array", "items": SHAPE(path=TEXT, content=TEXT)})})
+PLANNER = """PLAN ONLY. Do not edit anything. Read only what you need, then split this goal into jobs for a coding agent.
+
+GOAL
+%s
+
+RULES
+- Use as few jobs as possible. Starting a job costs about 50,000 tokens, so put small related edits in one job. Never more than 6.
+- Cover the whole goal. Jobs run in order and each starts from the one before.
+- task: what to change and where, so the agent needs little searching. Say what must not break.
+- check: one shell command, run from %s, that fails now and passes only when the job is right. It has no internet or Docker. Use this project's own test tools.
+- files: new test files the check needs, with full content. Paths start at the project root. They must not exist yet. Test real behavior and an edge case, not wording.
+- If no command can judge a job, leave check empty.
+- If the goal is unclear in a way that changes the result, return no jobs and put one short question in question. Otherwise leave question empty.
+"""
 
 
 class Stop(Exception):
@@ -114,6 +134,7 @@ class Queue:
                 raise Stop("the check sandbox does not work on this Mac: " + test.stderr.strip()[-300:])
             git(job["repo"], "worktree", "add", "--detach", "--quiet", str(copy), commit)
             try:
+                self.put(job, copy)
                 for name in BORROW:
                     if (Path(job["repo"]) / name).is_dir() and not os.path.lexists(copy / name):
                         (copy / name).symlink_to(Path(job["repo"]) / name)
@@ -144,7 +165,134 @@ class Queue:
         bad = code in ("timeout", 126, 127) or "pytest" in job["check"] and code in (3, 4, 5)
         return ("broken" if bad else "failed"), "%s\n(exit %s)" % (text, code)
 
+    @staticmethod
+    def put(job, folder):
+        """Write the approved test files, so a worker's edits to them never count."""
+        for f in job.get("files", []):
+            path = Path(folder) / f["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not (os.path.realpath(path.parent) + os.sep).startswith(os.path.realpath(folder) + os.sep) or path.is_symlink():
+                raise Stop("the worker replaced the folder of %s with a link" % f["path"])
+            path.write_text(f["content"])
+
+    def prove(self, job):
+        """The check must run and fail before any worker starts."""
+        for f in job.get("files", []):
+            parts = Path(f["path"]).parts
+            if not parts or os.path.isabs(f["path"]) or ".." in parts or ".git" in [x.lower() for x in parts]:
+                raise Stop("unsafe file path " + f["path"])
+            if git(job["repo"], "cat-file", "-e", "%s:%s" % (job["base"], f["path"]), ok=True) is not None:
+                raise Stop("%s already exists" % f["path"])
+        if job["check"]:
+            result, text = self.check(job, job["base"])
+            if result == "passed":
+                raise Stop("the check already passes, so either the job is done or the check doesn't test it")
+            if result == "broken":
+                raise Stop("the check itself doesn't run\n" + text[-1200:])
+
+    def new(self, **change):
+        repo = git(Path.cwd(), "rev-parse", "--show-toplevel", ok=True)
+        if not repo or not git(repo, "rev-parse", "HEAD", ok=True):
+            raise Stop("run this inside a Git project that has at least one commit")
+        return {"repo": repo, "base": git(repo, "rev-parse", "HEAD"), "sub": os.path.relpath(os.path.realpath(Path.cwd()), os.path.realpath(repo)),
+                "check": "", "files": [], "after": 0, "easy": False, "minutes": 30, "tries": 0, "launches": 0, "state": "waiting",
+                "note": "", "warn": "", "commit": "", "feedback": "", "added": int(time.time()), **change}
+
+    def store(self, job):
+        n = max([int(p.name) for p in self.jobs.iterdir() if p.name.isdigit()] or [0]) + 1
+        while True:
+            try:
+                (self.jobs / str(n)).mkdir(mode=0o700)
+                break
+            except FileExistsError:
+                n += 1
+        self.save(job, id=n)
+        return n
+
+    @staticmethod
+    def dirty(job):
+        if git(job["repo"], "status", "--porcelain", "--untracked-files=no"):
+            print("Note: jobs start from your last commit. Edits you haven't committed are not included.")
+
     # ---------- commands ----------
+    def plan(self, words, forced):
+        goal = " ".join(words)
+        base = self.new(task=goal)
+        tool, seen, why = self.pick([t for t in forced or ["codex", "claude"] if t != "antigravity"], {})
+        if not tool:
+            raise Stop("no tool can plan right now: " + (why or "use --codex or --claude"))
+        print("Planning with %s (one model call, nothing is edited)..." % tool, flush=True)
+        self.dirty(base)
+        binary, start = self.m.executable(tool), time.time()
+        with tempfile.TemporaryDirectory(dir=self.home, prefix="plan-") as d:
+            folder = Path(d)
+            copy = folder / "copy"
+            git(base["repo"], "worktree", "add", "--detach", "--quiet", str(copy), base["base"])
+            (folder / "shape.json").write_text(json.dumps(PLAN))
+            argv = [binary, "exec", "--json", "--ephemeral", "--ignore-user-config", "-c", 'forced_login_method="chatgpt"', "-c", 'approval_policy="never"',
+                    "-c", 'model_reasoning_effort="medium"', "-s", "read-only", "-C", str(copy), "--output-schema", str(folder / "shape.json"), "-o", str(folder / "last"), "-"]
+            if tool == "claude":
+                argv = [binary, "-p", "--restricted", "--strict-mcp-config", "--no-session-persistence", "--disable-slash-commands", "--permission-prompts", "none",
+                        "--tools", "Read,Grep,Glob", "--output-format", "json", "--json-schema", json.dumps(PLAN), "--model", "sonnet"]
+            try:
+                with open(folder / "stdout", "wb") as out, open(folder / "stderr", "wb") as err:
+                    p = subprocess.Popen(argv, cwd=copy, env=self.m.clean_env(), stdin=subprocess.PIPE, stdout=out, stderr=err, start_new_session=True)
+                    try:
+                        p.communicate((PLANNER % (goal, "the project root" if base["sub"] == "." else base["sub"])).encode(), timeout=900)
+                    except subprocess.TimeoutExpired:
+                        raise Stop("planning took over 15 minutes and was stopped")
+                    finally:
+                        end(p.pid)
+                        p.wait()
+                tokens = self.tokens(folder)
+                self.m.record(tool, "plan: " + goal, start, seen, job={**base, "id": None}, tokens=tokens)
+                found = self.answer_in(folder)
+                if not found:
+                    said = ((folder / "stdout").read_text(errors="replace")[-600:] + (folder / "stderr").read_text(errors="replace")[-600:]).strip()
+                    raise Stop("%s %s" % (tool, self.trouble(folder, p.returncode) or "gave no usable plan\n" + said))
+            finally:
+                git(base["repo"], "worktree", "remove", "--force", str(copy), ok=True)
+        print("Planning used " + self.m.amount(tokens))
+        if not found["jobs"]:
+            raise Stop("it needs an answer first: %s\nRun mark3 plan again with the answer in your goal." % (found["question"] or "no jobs were suggested"))
+        jobs = [{**base, "task": j["task"], "check": j["check"].strip(), "files": j["files"], "goal": goal} for j in found["jobs"][:6]]
+        paths = [os.path.normpath(f["path"]).lower() for j in jobs for f in j["files"]]
+        if len(paths) != len(set(paths)):
+            raise Stop("nothing added: two jobs use the same test file. Run mark3 plan again.")
+        print("Testing the checks (no model)...", flush=True)
+        for i, j in enumerate(jobs, 1):
+            print("\n%d. %s\n   check: %s" % (i, j["task"], j["check"] or "none, you judge it"))
+            for f in j["files"]:
+                print("   new test %s:\n      %s" % (f["path"], f["content"].strip().replace("\n", "\n      ")))
+            try:
+                self.prove(j)
+            except Stop as e:
+                raise Stop("nothing added. Job %d: %s" % (i, e))
+        try:
+            yes = input("\nAll checks fail now, as they should. Do these cover what you asked for? Add them? [y/N] ").strip().lower() == "y"
+        except EOFError:
+            yes = False
+        if not yes:
+            return print("Nothing added.")
+        last = 0
+        for j in jobs:
+            j["after"] = last
+            last = self.store(j)
+        print("Added %d job%s. Start the queue with: mark3 run" % (len(jobs), "s" * (len(jobs) > 1)))
+
+    @staticmethod
+    def answer_in(folder):
+        """The tool's final structured answer, or None."""
+        try:
+            row = json.loads((folder / "last").read_text()) if (folder / "last").exists() else json.loads((folder / "stdout").read_text())
+            row = row.get("structured_output") or row.get("result") or row
+            row = json.loads(row) if isinstance(row, str) else row
+            good = isinstance(row["question"], str) and all(isinstance(j["task"], str) and j["task"].strip() and isinstance(j["check"], str)
+                   and all(isinstance(f["path"], str) and isinstance(f["content"], str) for f in j["files"]) for j in row["jobs"])
+            return row if good else None
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            return None
+
     def add(self, words):
         check, easy, minutes, task = "", False, 30, []
         it = iter(words)
@@ -165,30 +313,15 @@ class Queue:
                 task.append(w)
         if not task:
             raise Stop("say what to do: mark3 add \"fix the export\" --check \"pytest tests/test_export.py\"")
-        repo = git(Path.cwd(), "rev-parse", "--show-toplevel", ok=True)
-        if not repo or not git(repo, "rev-parse", "HEAD", ok=True):
-            raise Stop("run this inside a Git project that has at least one commit")
-        job = {"repo": repo, "base": git(repo, "rev-parse", "HEAD"), "sub": os.path.relpath(os.path.realpath(Path.cwd()), os.path.realpath(repo)),
-               "task": " ".join(task), "check": check, "easy": easy, "minutes": minutes, "tries": 0, "launches": 0, "state": "waiting",
-               "note": "", "warn": "", "commit": "", "feedback": "", "added": int(time.time())}
+        job = self.new(task=" ".join(task), check=check, easy=easy, minutes=minutes)
         if check:
             print("Testing the check first (no model)...", flush=True)
-            result, text = self.check(job, job["base"])
-            if result == "passed":
-                raise Stop("not added: the check already passes, so either the job is done or the check doesn't test it")
-            if result == "broken":
-                raise Stop("not added: the check itself doesn't run\n" + text[-1200:])
-        n = max([int(p.name) for p in self.jobs.iterdir() if p.name.isdigit()] or [0]) + 1
-        while True:
             try:
-                (self.jobs / str(n)).mkdir(mode=0o700)
-                break
-            except FileExistsError:
-                n += 1
-        self.save(job, id=n)
-        print("Job %d added. %s\nStart the queue with: mark3 run" % (n, "The check fails now, as it should." if check else "It has no check, so you will have to judge the result."))
-        if git(repo, "status", "--porcelain", "--untracked-files=no"):
-            print("Note: it starts from your last commit. Edits you haven't committed are not included.")
+                self.prove(job)
+            except Stop as e:
+                raise Stop("not added: %s" % e)
+        print("Job %d added. %s\nStart the queue with: mark3 run" % (self.store(job), "The check fails now, as it should." if check else "It has no check, so you will have to judge the result."))
+        self.dirty(job)
 
     def list(self):
         for j in self.all():
@@ -226,11 +359,15 @@ class Queue:
         job = self.idle(n)
         if job["state"] != "done":
             raise Stop("job %d is not done" % job["id"])
+        if job.get("after") and self.load(job["after"])["state"] != "kept":
+            raise Stop("keep job %d first; this one builds on it" % job["after"])
         repo, git_dir = job["repo"], Path(git(job["repo"], "rev-parse", "--absolute-git-dir"))
         if any((git_dir / x).exists() for x in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")):
             raise Stop("finish the merge or rebase you have open first")
         head = git(repo, "rev-parse", "HEAD")
-        if head == job["base"]:
+        if job["commit"] == job["base"]:
+            pass
+        elif head == job["base"]:
             git(repo, "merge", "--ff-only", job["commit"])
         else:
             try:
@@ -252,9 +389,14 @@ class Queue:
         self.save(job, state="dropped", note="")
         self.answer(job, "n")
         print("Job %d dropped. Your branch was not touched." % job["id"])
+        for j in self.all():
+            if j.get("after") == job["id"] and j["state"] not in ("kept", "dropped"):
+                self.drop(j["id"])
 
     def retry(self, n):
         job = self.idle(n)
+        if any(j.get("after") == job["id"] and j["launches"] for j in self.all()):
+            raise Stop("a later job already builds on this one; drop that one first")
         self.save(job, state="waiting", tries=0, launches=0, note="you asked for another try")
         print("Job %d is waiting again. Start the queue with: mark3 run" % job["id"])
 
@@ -369,6 +511,7 @@ class Queue:
         if not work.is_dir():
             git(job["repo"], "worktree", "prune")
             git(job["repo"], "worktree", "add", "--detach", "--quiet", str(work), job["commit"] or job["base"])
+            self.put(job, work)
             self.save(job, gitdir=git(work, "rev-parse", "--absolute-git-dir"))
         return work
 
@@ -377,20 +520,24 @@ class Queue:
         env = {"GIT_DIR": job["gitdir"], "GIT_WORK_TREE": str(work)}
         if not git(job["repo"], "config", "user.email", ok=True):
             env.update(GIT_AUTHOR_NAME="Mark 3", GIT_AUTHOR_EMAIL="mark3@localhost", GIT_COMMITTER_NAME="Mark 3", GIT_COMMITTER_EMAIL="mark3@localhost")
+        self.put(job, work)
         git(work, "read-tree", job["base"], env=env)
         git(work, "add", "-A", ".", env=env)
         tree = git(work, "write-tree", env=env)
-        if tree == git(job["repo"], "rev-parse", job["base"] + "^{tree}"):
-            return ""
+        own = {f["path"] for f in job.get("files", [])}
+        if not [f for f in git(job["repo"], "-c", "core.quotePath=false", "diff", "--name-only", "--no-renames", job["base"], tree).splitlines() if f not in own]:
+            return ""                                    # nothing but the approved tests
         commit = git(work, "commit-tree", tree, "-p", job["base"], "-m", "%s\n\nMark 3 job %d" % (job["task"].splitlines()[0][:72], job["id"]), env=env)
         git(job["repo"], "update-ref", "refs/heads/" + self.branch(job), commit)
         changed = git(job["repo"], "-c", "core.quotePath=false", "diff", "--name-only", "--no-renames", job["base"], commit).splitlines()
         try:
-            named = [os.path.normpath(os.path.join(job["sub"], w.split("::")[0])) for w in shlex.split(job["check"])]
+            words = shlex.split(job["check"])            # a file the check runs, or a test; not a file it only inspects
+            runs = [w for i, w in enumerate(words) if i == 0 or re.search(r"(python[\d.]*|sh|bash|zsh|node|ruby)$", words[i - 1]) or re.search("test|spec|check", w, re.I)]
+            named = [os.path.normpath(os.path.join(job["sub"], w.split("::")[0])) for w in runs]
         except ValueError:
             named = []
-        odd = [f for f in changed if any(n != "." and (f == n or f.startswith(n + "/")) for n in named)
-               or os.path.basename(f) in ("conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "package.json", "Makefile")]
+        odd = [f for f in changed if f not in own and any(n != "." and (f == n or f.startswith(n + "/")) for n in named)
+               or f not in own and os.path.basename(f) in ("conftest.py", "pytest.ini", "tox.ini", "setup.cfg", "package.json", "Makefile")]
         self.save(job, commit=commit, warn="it changed files that affect the check: " + ", ".join(odd[:8]) if odd else "")
         return commit
 
@@ -429,14 +576,18 @@ class Queue:
             said = (folder / "stdout").read_text(errors="replace")[-600:] + (folder / "stderr").read_text(errors="replace")[-600:]
             self.save(job, state="needs you", note="%s changed nothing (exit %s)\n%s" % (tool, code, said.strip()))
             return rest
-        if not job["check"]:
+        if not job["check"] and not job.get("also"):
             done = not rest and code == 0
             self.save(job, state="done" if done else "waiting" if rest else "needs you",
                       note="finished with %s, not checked" % tool if done else "%s %s; its work is saved" % (tool, rest or "stopped early (exit %s)" % code))
             return rest
-        result, text = self.check(job, commit)
+        for command in [c for c in [job["check"], *job.get("also", [])] if c]:
+            result, text = self.check({**job, "check": command}, commit)
+            if result != "passed":
+                text = "This check must pass: %s\n%s" % (command, text)
+                break
         if result == "passed":
-            self.save(job, state="done", note="the check passes (%s)" % tool, feedback="")
+            self.save(job, state="done", note=("the check passes (%s)" if job["check"] else "earlier checks still pass (%s), but this job has no check of its own") % tool, feedback="")
         elif rest:
             self.save(job, state="waiting", note="%s %s; its work is saved" % (tool, rest), feedback=text)
         else:
@@ -463,9 +614,26 @@ class Queue:
             blocked, said, job = {}, "", None
             try:
                 while True:
-                    job = next((j for j in self.all() if j["state"] == "waiting"), None)
+                    jobs = {j["id"]: j for j in self.all()}
+                    ready = lambda j: not j.get("after") or jobs[j["after"]]["state"] in ("done", "kept")
+                    job = next((j for j in jobs.values() if j["state"] == "waiting" and ready(j)), None)
                     if not job:
+                        stuck = [str(j["id"]) for j in jobs.values() if j["state"] == "waiting"]
+                        if stuck:
+                            print("Jobs that wait for an earlier job to finish: " + ", ".join(stuck))
                         break
+                    if job.get("after") and not job["launches"] and jobs[job["after"]]["commit"]:
+                        try:
+                            before = jobs[job["after"]]
+                            mine = [f for f in job["files"] if f["path"] not in [x["path"] for x in before["files"]]]
+                            self.save(job, base=before["commit"], files=before["files"] + mine,        # earlier tests stay, and must still pass
+                                      also=list(dict.fromkeys(before.get("also", []) + [before["check"]] * bool(before["check"]))))
+                            if job["check"] and self.check(job, job["base"])[0] == "passed":
+                                self.save(job, state="done", commit=job["base"], note="the check already passes after the earlier job; no model was needed")
+                                continue
+                        except (Stop, OSError) as e:
+                            self.save(job, state="needs you", note=str(e))
+                            continue
                     if job["launches"] >= LAUNCHES:
                         self.save(job, state="needs you", note="stopped after %d starts" % LAUNCHES)
                         continue
@@ -504,7 +672,7 @@ class Queue:
 
 def wants(words):
     """Is this a queue command, or an ordinary task that starts with the same word?"""
-    return bool(words) and (words[0] == "add" or words in (["run"], ["list"], ["stop"])
+    return bool(words) and (words[0] == "add" or words[0] == "plan" and len(words) > 1 or words in (["run"], ["list"], ["stop"])
                             or len(words) == 2 and words[0] in ("diff", "keep", "drop", "retry") and words[1].isdigit())
 
 
@@ -513,6 +681,8 @@ def main(m, words, forced):
         q = Queue(m)
         if words[0] == "run":
             q.run(forced, float(os.environ.get("MARK3_WAIT", 300)))
+        elif words[0] == "plan":
+            q.plan(words[1:], forced)
         else:
             getattr(q, words[0])(*([words[1:]] if words[0] == "add" else words[1:]))
         return 0

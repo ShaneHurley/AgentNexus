@@ -304,3 +304,91 @@ def test_ctrl_c_while_reading_quota_is_clean(q):
     p.send_signal(signal.SIGINT)
     out = p.communicate(timeout=20)[0]
     assert "Traceback" not in out and p.returncode == 130
+
+
+TEST = "import calc\nassert calc.add(2, 2) == 4\n"
+
+
+def reply(q, jobs, question="", work=FIX):
+    plan = json.dumps({"type": "result", "structured_output": {"question": question, "jobs": jobs}, "usage": {"input_tokens": 5000, "output_tokens": 1000}})
+    q.left(5)                                              # Claude plans
+    q.act('if "PLAN ONLY" in brief:\n    print(%r)\nelse:\n    %s' % (plan, work.replace("\n", "\n    ")))
+
+
+def plan(q, *a, answer="y\n", ok=True):
+    r = subprocess.run([sys.executable, str(MARK3), "plan", *a], cwd=q.repo, env=q.env, input=answer, capture_output=True, text=True, timeout=60)
+    assert (r.returncode == 0) == ok, r.stdout + r.stderr
+    return r.stdout + r.stderr
+
+
+def J(task, check, **files):
+    return {"task": task, "check": check, "files": [{"path": k.replace("__", "/") + ".py", "content": v} for k, v in files.items()]}
+
+
+def test_plan_shows_jobs_adds_on_yes_and_runs_in_order(q):
+    reply(q, [J("fix add", "python3 t_add.py", t_add=TEST), J("add sub", "python3 t_sub.py", t_sub="import calc\nassert calc.sub(3, 1) == 2\n")],
+          work='s = open("calc.py").read()\nopen("calc.py","w").write(s.replace("a - b", "a + b") if "fix add" in brief else s + "def sub(a, b):\\n    return a - b\\n")\nopen("t_add.py","w").write("pass")')
+    out = plan(q, "fix the calculator")
+    assert "assert calc.add(2, 2) == 4" in out and "6.0k tokens" in out and q.git("status", "--porcelain") == ""
+    q("run")
+    assert [q.job(n)["state"] for n in (1, 2)] == ["done", "done"] and q.job(2)["base"] == q.job(1)["commit"]
+    assert q.git("show", q.job(1)["commit"] + ":t_add.py") + "\n" == TEST and q.git("show", q.job(2)["commit"] + ":t_add.py") + "\n" == TEST
+    assert "keep job 1 first" in q("keep", "2", ok=False)
+    q("keep", "1")
+    q("keep", "2")
+    assert "a + b" in (q.repo / "calc.py").read_text() and "def sub" in (q.repo / "calc.py").read_text() and len(q.calls()) == 3
+
+
+def test_plan_no_or_question_adds_nothing(q):
+    reply(q, [J("fix add", "python3 t.py", t=TEST)])
+    assert "Nothing added" in plan(q, "x", answer="n\n")
+    reply(q, [], question="Which calculator?")
+    assert "Which calculator?" in plan(q, "x", ok=False)
+    assert "no jobs waiting" in q("list")
+
+
+@pytest.mark.parametrize("job,why", [
+    (J("x", "python3 t.py", t="pass\n"), "already passes"), (J("x", "nope"), "doesn't run"), (J("x", "python3 x.py", **{"..__x": TEST}), "unsafe file"),
+    (J("x", "python3 calc.py", calc=TEST), "already exists"), (J("x", "python3 x.py", **{".git__x": TEST}), "unsafe file")])
+def test_plan_with_a_bad_check_is_refused(q, job, why):
+    reply(q, [job])
+    assert why in plan(q, "x", ok=False) and "no jobs waiting" in q("list") and len(q.calls()) == 1
+
+
+def test_later_jobs_wait_when_an_earlier_one_fails_or_is_dropped(q):
+    reply(q, [J("one", "python3 t.py", t=TEST), J("two", "python3 u.py", u="import calc\nassert calc.sub\n")], work='open("junk","a").write("x")')
+    plan(q, "x")
+    out = q("run")
+    assert q.job(1)["state"] == "needs you" and q.job(2)["launches"] == 0 and "wait for an earlier job" in out
+    q("drop", "1")
+    assert q.job(2)["state"] == "dropped"
+
+
+def test_job_already_done_by_an_earlier_one_starts_no_model(q):
+    reply(q, [J("one", "python3 t.py", t=TEST), J("two", "python3 u.py", u=TEST)])
+    plan(q, "x")
+    q("run")
+    assert q.job(2)["launches"] == 0 and "already passes" in q.job(2)["note"] and len(q.calls()) == 2
+    q("keep", "1")
+    q("keep", "2")
+
+
+def test_worker_link_cannot_redirect_the_saved_test(q):
+    reply(q, [J("one", "python3 sub/t.py", sub__t=TEST)], work='import shutil; shutil.rmtree("sub"); os.symlink(home, "sub")')
+    plan(q, "x")
+    q("run")
+    assert not (q.home / "t.py").exists() and q.job()["state"] == "needs you"
+
+
+def test_fixing_the_file_a_linter_names_is_not_flagged(q):
+    q("add", "fix", "--check", "grep -q 'a + b' calc.py")
+    q("run")
+    assert q.job()["state"] == "done" and q.job()["warn"] == ""
+
+
+def test_later_job_must_not_break_an_earlier_one(q):
+    reply(q, [J("fix add", "python3 t.py", t=TEST), J("add sub", "python3 u.py", u="import calc\nassert calc.sub\n")],
+          work='open("calc.py","w").write("def add(a, b):\\n    return a + b\\n" if "fix add" in brief else "def sub(a, b):\\n    return a - b\\n")')
+    plan(q, "x")
+    q("run")
+    assert q.job(1)["state"] == "done" and q.job(2)["state"] == "needs you" and "python3 t.py" in q.job(2)["feedback"]

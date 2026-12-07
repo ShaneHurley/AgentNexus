@@ -195,7 +195,7 @@ class Queue:
             if j["state"] in ("kept", "dropped"):
                 continue
             print("%3d  %-9s  %s: %s" % (j["id"], j["state"], Path(j["repo"]).name, j["task"][:70]))
-            for text in (j["note"], j["warn"]):
+            for text in (j["note"], j["warn"], "used: " + "; then ".join(j["cost"]) if j.get("cost") else ""):
                 if text:
                     print("     " + text.strip().replace("\n", "\n     ")[-700:])
             if j["state"] == "done":
@@ -314,6 +314,27 @@ class Queue:
             text.append("THE LAST TRY DID NOT PASS. Find out why before editing.\n" + job["feedback"][-3000:])
         return "\n\n".join(text) + "\n"
 
+    @staticmethod
+    def tokens(folder):
+        """Codex counts cached and reasoning tokens inside input and output. Claude counts cache tokens separately."""
+        out, total, cached = (folder / "stdout").read_text(errors="replace"), 0, 0
+        try:
+            rows = [json.loads(out)]
+        except ValueError:
+            rows = []
+            for line in out.splitlines():
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    continue
+        for row in rows:
+            u = row.get("usage") if isinstance(row, dict) else None
+            if isinstance(u, dict):
+                n = lambda *keys: sum(u[k] for k in keys if type(u.get(k)) is int)
+                total += n("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+                cached += n("cached_input_tokens", "cache_read_input_tokens")
+        return {"total": total, "cached": cached} if total else None
+
     def trouble(self, folder, code):
         """Account problems, which must not use up a try."""
         out, err = [(folder / n).read_text(errors="replace")[-200_000:] for n in ("stdout", "stderr")]
@@ -396,7 +417,9 @@ class Queue:
             finally:
                 end(p.pid)
                 p.wait()
-        self.m.record(tool, job["task"], start, seen, job=job)
+        tokens = self.tokens(folder)
+        self.save(job, cost=job.get("cost", []) + [self.m.amount(tokens)])
+        self.m.record(tool, job["task"], start, seen, job=job, tokens=tokens)
         rest = self.trouble(folder, code)
         commit = self.collect(job, work)
         if not commit and rest:

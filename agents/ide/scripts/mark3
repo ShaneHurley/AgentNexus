@@ -157,7 +157,7 @@ def command(tool, binary, prompt):
     return [binary, *extra.get(tool, ["--"]), prompt]
 
 
-def record(tool, task, start, before, job=None):
+def record(tool, task, start, before, job=None, tokens=None):
     """One line per session in ~/.mark3/log.jsonl. Never breaks the session."""
     minutes, (_, _, account, windows) = round((time.time() - start) / 60, 1), quota(tool)
     try:
@@ -166,13 +166,20 @@ def record(tool, task, start, before, job=None):
         kept = ""
     entry = {"at": int(start), "project": Path(job["repo"] if job else os.getcwd()).name, "job": job and job["id"], "tool": tool, "task": task[:80], "minutes": minutes,
              "before": before[3], "after": windows, "account_changed": bool(account and before[2] and account != before[2]),
-             "kept": kept if kept in ("y", "n") else ""}
+             "tokens": tokens, "kept": kept if kept in ("y", "n") else ""}
     try:
         LOG.parent.mkdir(mode=0o700, exist_ok=True)
         with os.fdopen(os.open(LOG, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a") as f:
             f.write(json.dumps(entry) + "\n")
     except OSError as error:
         print(f"mark3: could not save the log ({error})")
+
+
+def amount(tokens):
+    """Tokens the tool itself reported, never an estimate."""
+    if not tokens:
+        return "tokens unknown"
+    return f"{tokens['total'] / 1000:.1f}k tokens, {tokens['cached'] / 1000:.1f}k of them cached"
 
 
 def used(entry):
@@ -191,7 +198,7 @@ def show_log():
             e = json.loads(line)
             rows.append((e["kept"], f"{time.strftime('%d %b %H:%M', time.localtime(e['at']))}  {e['tool']:11} "
                          f"{e['minutes']:5} min  {({'y': 'kept', 'n': 'not kept'}).get(e['kept'], '?'):8}  "
-                         f"{used(e):32}  {e['project']}: {e['task']}"))
+                         f"{amount(e.get('tokens'))}; limits {used(e)}  {e['project']}: {e['task']}"))
         except (ValueError, KeyError, TypeError):
             continue
     print("\n".join(text for _, text in rows[-20:]) or "nothing logged yet")
@@ -257,4 +264,7 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except KeyboardInterrupt:
+        sys.exit(130)

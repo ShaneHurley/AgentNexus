@@ -281,3 +281,26 @@ def test_subfolder_and_borrowed_venv(q):
 def test_plain_tasks_starting_with_queue_words_still_open_a_session(q):
     assert "interactive sessions only" in q("run the tests", ok=False)
     assert "interactive sessions only" in q("list", "all", "bugs", ok=False)
+
+
+@pytest.mark.parametrize("tool,left,row,shown", [
+    ("codex", 90, {"type": "turn.completed", "usage": {"input_tokens": 10000, "cached_input_tokens": 8000, "output_tokens": 2000, "reasoning_output_tokens": 1500}}, "12.0k tokens, 8.0k of them cached"),
+    ("claude", 5, {"type": "result", "result": "ok", "usage": {"input_tokens": 100, "cache_read_input_tokens": 8000, "cache_creation_input_tokens": 1900, "output_tokens": 2000, "service_tier": "x"}}, "12.0k tokens, 8.0k of them cached"),
+    ("codex", 90, {"type": "other"}, "tokens unknown"),
+])
+def test_job_tokens_are_logged_once_and_never_guessed(q, tool, left, row, shown):
+    q.left(left)
+    q.act(FIX + "print(json.dumps(%r))" % row)
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    assert q.calls()[0]["tool"] == tool
+    assert shown in q("list") and shown in q("log")
+
+
+def test_ctrl_c_while_reading_quota_is_clean(q):
+    (Path(q.env["PATH"].split(":")[0]) / "agy").write_text("#!/bin/sh\ntouch $HOME/reading\nsleep 30\n")
+    p = subprocess.Popen([sys.executable, str(MARK3), "status"], cwd=q.repo, env=q.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    q.until(lambda: (q.home / "reading").exists())
+    p.send_signal(signal.SIGINT)
+    out = p.communicate(timeout=20)[0]
+    assert "Traceback" not in out and p.returncode == 130

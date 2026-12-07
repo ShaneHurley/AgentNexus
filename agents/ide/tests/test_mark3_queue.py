@@ -121,7 +121,7 @@ def test_second_try_gets_failure_and_stronger_model_then_stops(q):
     q("run")
     a, b = q.calls()
     assert a["argv"][-1] == "haiku" and b["argv"][-1] == "opus" and "--restricted" in a["argv"]
-    assert "DID NOT PASS" not in a["brief"] and "AssertionError" in b["brief"]
+    assert "NOT GOOD ENOUGH" not in a["brief"] and "AssertionError" in b["brief"]
     assert q.job()["state"] == "needs you"
     assert "not done" in q("keep", "1", ok=False)
     q.act(FIX)
@@ -217,7 +217,7 @@ def test_keep_after_branch_moved_and_conflict_leaves_branch_alone(q):
     q("run")
     (q.repo / "notes.txt").write_text("new\n")
     q.git("commit", "-qam", "moved")
-    assert "run the check again" in q("keep", "1")
+    assert "checks passed on your current branch" in q("keep", "1")
     (q.repo / "calc.py").write_text("def add(a, b):\n    return sum((a, b))\n")
     q.git("commit", "-qam", "different")
     head = q.git("rev-parse", "HEAD")
@@ -392,3 +392,92 @@ def test_later_job_must_not_break_an_earlier_one(q):
     plan(q, "x")
     q("run")
     assert q.job(1)["state"] == "done" and q.job(2)["state"] == "needs you" and "python3 t.py" in q.job(2)["feedback"]
+
+
+def test_keep_refuses_when_checks_fail_on_the_moved_branch(q):
+    q("add", "fix add", "--check", CHECK + " && grep -q old notes.txt")
+    q("run")
+    (q.repo / "notes.txt").write_text("new\n")
+    q.git("commit", "-qam", "moved")
+    head = q.git("rev-parse", "HEAD")
+    assert "branch is unchanged" in q("keep", "1", ok=False)
+    assert q.git("rev-parse", "HEAD") == head and q.job()["state"] == "done" and len(q.git("worktree", "list").splitlines()) == 2
+
+
+def test_undo_takes_a_kept_job_back_and_keeps_later_work(q):
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    q("keep", "1")
+    (q.repo / "later.txt").write_text("later\n")
+    q.git("add", "later.txt")
+    q.git("commit", "-qm", "later")
+    (q.repo / "notes.txt").write_text("unsaved\n")
+    assert "undone" in q("undo", "1")
+    assert "a - b" in (q.repo / "calc.py").read_text() and (q.repo / "later.txt").exists() and (q.repo / "notes.txt").read_text() == "unsaved\n"
+    assert "not kept" in q("undo", "1", ok=False)
+    assert "kept 0 of 1" in q("log")
+
+
+def test_undo_goes_newest_first_and_never_overwrites_edits(q):
+    reply(q, [J("one", "python3 t.py", t=TEST), J("two", "python3 u.py", u="import os\nassert os.path.exists('two')\n")],
+          work='open("calc.py","w").write("def add(a, b):\\n    return a + b\\n"); open("two","w").close() if os.path.exists("u.py") else None')
+    plan(q, "x")
+    q("run")
+    q("keep", "1")
+    q("keep", "2")
+    assert "undo job 2 first" in q("undo", "1", ok=False)
+    q("undo", "2")
+    (q.repo / "calc.py").write_text("mine\n")
+    q("undo", "1", ok=False)
+    assert (q.repo / "calc.py").read_text() == "mine\n" and q.job(1)["state"] == "kept"
+
+
+def test_review_uses_another_tool_changes_nothing_and_shows_problems(q):
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    assert q.calls()[0]["tool"] == "codex"
+    q.act('assert "REVIEW ONLY" in brief and "a + b" in brief\nprint(json.dumps({"type":"result","structured_output":{"problems":[{"serious":True,"where":"calc.py:2","problem":"breaks strings"}]}}))')
+    commit = q.job()["commit"]
+    out = q("review", "1")
+    assert q.calls()[1]["tool"] == "claude" and "SERIOUS  calc.py:2: breaks strings" in out and q.job()["commit"] == commit
+    assert "breaks strings" in q("list")
+    q.act('print("looks fine to me")')
+    assert "no usable review" in q("review", "1", ok=False)
+    q.act(FIX + 'open("x","w").close()')
+    q("retry", "1")
+    q("run")
+    assert "breaks strings" in q.calls()[-1]["brief"] and "breaks strings" not in q("list")
+
+
+def test_review_problem_free_is_not_called_proof(q):
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    q.act('print(json.dumps({"type":"result","structured_output":{"problems":[]}}))')
+    assert "found no problems" in q("review", "1")
+
+
+def test_doctor_finds_project_risks_without_changing_anything(q, tmp_path):
+    (q.repo / ".env").write_text("SECRET=hunter2\n")
+    q.git("add", "-f", ".env")
+    q.git("commit", "-qm", "oops")
+    (q.repo / "calc.py").write_text("x\n")
+    before = q.git("status", "--porcelain")
+    out = q("doctor", ok=False)
+    assert "FIX   private files are saved in Git: .env" in out and "hunter2" not in out
+    assert "LOOK  1 file has edits" in out and "LOOK  no online backup" in out
+    assert q.git("status", "--porcelain") == before and not launched(q)
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    assert "not a Git project" in q("doctor", ok=False, cwd=empty)
+
+
+def test_doctor_is_happy_with_a_backed_up_project(q, tmp_path):
+    subprocess.run(["git", "init", "-q", "--bare", str(tmp_path / "remote")], check=True)
+    q.git("remote", "add", "origin", str(tmp_path / "remote"))
+    q.git("push", "-q", "-u", "origin", "main")
+    out = q("doctor")
+    assert "FIX" not in out and "ok    your last commit is backed up" in out and "Ready" in out
+
+
+def launched(q):
+    return q.calls()

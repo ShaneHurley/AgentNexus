@@ -36,12 +36,13 @@ logger = logging.getLogger("daily_coder")
 
 
 class Orchestrator:
-    def __init__(self, root, state, provider, *, live=False, secrets=None, approvals_required=None,resource_limits=None,context_variant="baseline",reference_documents=(), disabled_tools=None, model_override=None):
+    def __init__(self, root, state, provider, *, live=False, secrets=None, approvals_required=None,resource_limits=None,context_variant="baseline",reference_documents=(), disabled_tools=None, model_override=None, strict_criteria=False):
         self.root = Path(root)
         self.registry_snapshot = runtime_snapshot()
         self.state = state
         self.provider = provider
         self.live = bool(live)
+        self.strict_criteria = bool(strict_criteria)
         limits=dict(resource_limits or {})
         if limits.get("deadline","absent") is None: limits.pop("deadline")
         for key,value in limits.items():
@@ -132,11 +133,17 @@ class Orchestrator:
         self.state.set_field(run_id,"registry_hash",pin)
         if self.live:
             try:
-                inventory={"available":True,"files":repository_inventory(repo_path)}
-            except (OSError,subprocess.CalledProcessError):
-                inventory={"available":False,"reason":"cannot inventory repository; acceptance will remain blocked"}
-            self.artifacts.put(run_id,"baseline_inventory","runtime",inventory)
-        self.artifacts.put(run_id,"acceptance_policy","runtime",{"gate_version":GATE_VERSION})
+                files = repository_inventory(repo_path)
+                inventory = {"available": True, "files": files, "inventory_hash": inventory_hash(files)}
+            except (OSError, subprocess.CalledProcessError):
+                inventory = {"available": False, "reason": "cannot inventory repository; acceptance will remain blocked"}
+            self.artifacts.put(run_id, "baseline_inventory", "runtime", inventory)
+        self.artifacts.put(
+            run_id,
+            "acceptance_policy",
+            "runtime",
+            {"gate_version": GATE_VERSION, "strict_criterion_binding": bool(self.strict_criteria)},
+        )
         resolved_held_out = list(held_out_paths) if held_out_paths else list(self.config.get("held_out_paths") or ())
         self.artifacts.put(run_id, "mission_contract", "runtime", {"held_out_paths": resolved_held_out})
         self.checkpoint(run_id,"created")
@@ -461,6 +468,12 @@ class Orchestrator:
         self.evolution.propose(candidate["kind"], candidate["target"], candidate["proposed_text"],
                                candidate["reason"], candidate.get("provenance") or [run_id])
 
+    def _is_strict_criteria(self, run_id):
+        policy = self.artifacts.load(run_id, "acceptance_policy") or {}
+        if "strict_criterion_binding" in policy:
+            return bool(policy["strict_criterion_binding"])
+        return bool(self.strict_criteria)
+
     def _gate(self, run_id, phase, role, value, packet, broker=None):
         if role == "planner":
             mode = str(packet.get("task_mode") or self.config.get("task_mode", "coding")).strip().lower()
@@ -470,6 +483,23 @@ class Orchestrator:
             if self.live:
                 issue=self._worker_plan_issue(value,self.state.get(run_id)["repo"], broker.isolated_runner if broker else None)
                 if issue:return ("invalid_plan_command",issue)
+            if self._is_strict_criteria(run_id) and mode != "research":
+                decide = packet.get("decide") or self.artifacts.load(run_id, "decide") or {}
+                criteria_items, c_errors = acceptance_gate.criterion_entries(decide)
+                if c_errors:
+                    return ("repair", c_errors)
+                ok_b, _has_b, b_errors = acceptance_gate.validate_plan_bindings(value, criteria_items)
+                if not ok_b:
+                    return ("repair", "; ".join(b_errors))
+                bound_ids = {
+                    cid
+                    for entry in (value.get("verification_commands") or [])
+                    if isinstance(entry, dict) and isinstance(entry.get("criteria"), list)
+                    for cid in entry["criteria"]
+                }
+                missing_ids = [c["id"] for c in criteria_items if c["id"] not in bound_ids]
+                if missing_ids:
+                    return ("repair", f"strict criterion binding requires linked checks for: {', '.join(missing_ids)}")
             packet["file_allowlist"] = value.get("file_allowlist", [])
         if role == "plan_reviewer" and value.get("verdict") != "pass":
             return ("repair", f"plan review verdict: {value.get('verdict')}")
@@ -512,6 +542,19 @@ class Orchestrator:
         plan = packet.get("plan") or {}
         plan_hash = sha256_text(canonical_json(plan))
         packet["plan_hash"] = plan_hash
+        decide = packet.get("decide") or self.artifacts.load(run_id, "decide") or {}
+        if decide:
+            criteria, _ = acceptance_gate.criterion_entries(decide)
+            self.artifacts.put(
+                run_id,
+                "approved_decision",
+                "runtime",
+                {
+                    "plan_hash": plan_hash,
+                    "decide_hash": sha256_text(canonical_json(decide)),
+                    "criteria": criteria,
+                },
+            )
         approval = self.state.prepare_plan_approval(run_id, plan_hash, note="approve plan before repository writes")
         state = approval["state"]
         if state != "approved":
@@ -531,24 +574,64 @@ class Orchestrator:
             self._halt(run_id, "acceptance", {"failures": ["no pinned plan hash"]})
             return "stop"
         approvals_ok = self.state.approval_state(run_id, "plan", row["plan_hash"]) == "approved"
-        operations=self.state.completed_tool_operations(run_id)
-        verification_results=[]
+        operations = self.state.completed_tool_operations(run_id)
+        writes = [operation for operation in operations if operation["tool"] in {"filesystem.write", "patch.apply"}]
+        write_epoch = sha256_text(canonical_json([op["operation_id"] for op in writes]))
+        raw_commands = (packet.get("plan") or {}).get("verification_commands")
+        plan_commands = raw_commands if isinstance(raw_commands, list) else []
+        expected_operation_ids = [
+            f"{run_id}:verify:{row['plan_hash']}:{write_epoch}:{idx}"
+            for idx in range(len(plan_commands))
+        ]
+        op_prefix = f"{run_id}:verify:{row['plan_hash']}:{write_epoch}:"
+        verification_results = []
         for operation in operations:
-            if operation["role"]=="test_executor" and operation["phase"]=="TEST_EXECUTE" and operation["tool"]=="tests.run":
-                value=json.loads(operation["result"])
-                verification_results.append({**value,"decision":"allow","run_id":operation["run_id"],
-                    "plan_hash":operation["plan_hash"],"operation_id":operation["operation_id"],
-                    "created":operation["created"],"arguments":json.loads(operation["arguments"])})
-        writes=[operation for operation in operations if operation["tool"] in {"filesystem.write","patch.apply"}]
-        baseline=self.artifacts.load(run_id,"baseline_inventory") or {}
-        evidence={"baseline_available":baseline.get("available",False),"writes":writes,"approval_decided":(self.state.approval_record(run_id,"plan",row["plan_hash"]) or {}).get("decided",0)}
+            if operation["role"] == "test_executor" and operation["phase"] == "TEST_EXECUTE" and operation["tool"] == "tests.run":
+                value = json.loads(operation["result"])
+                entry = {
+                    **value,
+                    "decision": "allow",
+                    "run_id": operation["run_id"],
+                    "plan_hash": operation["plan_hash"],
+                    "operation_id": operation["operation_id"],
+                    "created": operation["created"],
+                    "arguments": json.loads(operation["arguments"]),
+                }
+                op_id = operation.get("operation_id") or ""
+                if op_id.startswith(op_prefix):
+                    suffix = op_id[len(op_prefix):]
+                    if suffix.isascii() and suffix.isdigit():
+                        entry["command_index"] = int(suffix)
+                verification_results.append(entry)
+        baseline = self.artifacts.load(run_id, "baseline_inventory") or {}
+        acceptance_policy = self.artifacts.load(run_id, "acceptance_policy") or {}
+        approved_decision = self.artifacts.load(run_id, "approved_decision") or {}
+        baseline_files = baseline.get("files") if isinstance(baseline.get("files"), dict) else None
+        evidence = {
+            "baseline_available": baseline.get("available", False),
+            "baseline_inventory_hash": baseline.get("inventory_hash")
+            or (inventory_hash(baseline_files) if baseline.get("available") and baseline_files is not None else None),
+            "writes": writes,
+            "approval_decided": (self.state.approval_record(run_id, "plan", row["plan_hash"]) or {}).get("decided", 0),
+            "strict_criterion_binding": bool(acceptance_policy.get("strict_criterion_binding", False)),
+            "expected_operation_ids": expected_operation_ids,
+        }
+        if approved_decision:
+            evidence["approved_decision_plan_hash"] = approved_decision.get("plan_hash")
+            if approved_decision.get("plan_hash") == row["plan_hash"]:
+                evidence["pinned_decide_hash"] = approved_decision.get("decide_hash")
+                evidence["pinned_criteria"] = approved_decision.get("criteria")
+            else:
+                evidence["approved_decision_plan_mismatch"] = True
         if self.live:
-            authority=RuntimeAuthority("dc",row["repo"],snapshot=self.registry_snapshot)
-            broker=ToolBroker(row["repo"],self.tools_config,self.policies,authority=authority)
-            evidence["current_inventory"]=repository_inventory(row["repo"])
-            evidence["changed_paths"]=changed_paths(baseline.get("files",{}),evidence["current_inventory"])
-            evidence["workspace_snapshot"]=broker.isolated_runner.snapshot_identity() if broker.isolated_runner else None
-            evidence["worker_image"]=broker.isolated_runner.image if broker.isolated_runner else None
+            authority = RuntimeAuthority("dc", row["repo"], snapshot=self.registry_snapshot)
+            broker = ToolBroker(row["repo"], self.tools_config, self.policies, authority=authority)
+            current_inv = repository_inventory(row["repo"])
+            evidence["current_inventory"] = current_inv
+            evidence["inventory_hash"] = inventory_hash(current_inv)
+            evidence["changed_paths"] = changed_paths(baseline_files or {}, current_inv)
+            evidence["workspace_snapshot"] = broker.isolated_runner.snapshot_identity() if broker.isolated_runner else None
+            evidence["worker_image"] = broker.isolated_runner.image if broker.isolated_runner else None
         resolution=(packet.get("code_review") or {}).get("implementation_resolution")
         if resolution:
             refs={operation["operation_id"] for operation in operations}
@@ -947,6 +1030,15 @@ class Orchestrator:
                     extra["approval_time_targets"] = self.artifacts.load_verified(run_id, "planning_targets")
                 extra["repository_observation"] = {**observation, "observation_sha256": inventory_hash(observation),
                     "use": "Reuse these measured facts directly. Zero status entries means no staged, unstaged or nonignored untracked changes. Zero files means no tracked or nonignored untracked files. Request more evidence only for a missing fact."}
+        if role == "planner" and self._is_strict_criteria(run_id):
+            decide = packet.get("decide") or self.artifacts.load(run_id, "decide") or {}
+            criteria_items, _ = acceptance_gate.criterion_entries(decide)
+            if criteria_items:
+                packet = dict(packet)
+                packet["CRITERIA_BINDINGS"] = {
+                    "criteria": [f"{c['id']}: {c['text']}" for c in criteria_items],
+                    "instruction": 'Return {"argv": [...], "criteria": ["C1"]} for each criterion-linked verification_commands entry.',
+                }
         if role in ("planner", "implementer"):
             names = ((packet.get("plan") or {}).get("skills")) or self.config.get("default_skills", [])
             loaded = self.skills.load(names,authority=broker.authority,role=role)
@@ -1442,27 +1534,55 @@ class Orchestrator:
         """Long suites run detached. The run waits without spending tokens."""
         if not self.live:
             return None
-        commands = (packet.get("plan") or {}).get("verification_commands") or []
-        if not commands:return None
+        raw_commands = (packet.get("plan") or {}).get("verification_commands")
+        if not raw_commands:
+            return None
         if broker is None:
             raise ToolDenied("detached test jobs require the policy tool broker")
         if broker.isolated_runner is None:
             raise ToolDenied("test verification requires an isolated execution backend (Docker)")
-        plan_hash=self.state.get(run_id).get("plan_hash")
-        write_epoch=sha256_text(canonical_json([op["operation_id"] for op in self.state.completed_tool_operations(run_id)
-                         if op["tool"] in {"filesystem.write","patch.apply"}]))
-        existing=packet.get("job_evidence") or {}
-        if existing.get("plan_hash")==plan_hash and existing.get("write_epoch")==write_epoch:return None
-        argv = command_spec(commands[0])["argv"]
-        repo = self.state.get(run_id)["repo"]
-        if len(commands) > 6: raise ToolDenied("verification command count exceeds ceiling")
-        gateway = PolicyGateway(broker,self.state,self.policies,True,deadline=self.resource_limits.get("deadline"))
-        results=[]
+        if not isinstance(raw_commands, list):
+            raise ToolDenied("verification commands must be nonempty argv arrays")
+        commands = raw_commands
+        if len(commands) > 6:
+            raise ToolDenied("verification command count exceeds ceiling")
+        validated_argvs: list[list[str]] = []
         for command in commands:
-            import shlex
-            argv = command_spec(command)["argv"]
-            results.append(gateway.execute(run_id,"test_executor","TEST_EXECUTE","tests.run",{"argv":argv,"timeout":900},plan_hash=self.state.get(run_id).get("plan_hash"),operation_id=f"{run_id}:verify:{plan_hash}:{write_epoch}:{len(results)}"))
-        packet["job_evidence"] = {"isolated":True,"plan_hash":plan_hash,"write_epoch":write_epoch,"commands":results}
+            if not isinstance(command, (list, dict)):
+                raise ToolDenied("verification commands must be nonempty argv arrays")
+            spec = command_spec(command)
+            argv = spec.get("argv")
+            if not isinstance(argv, list) or not argv or any(not isinstance(arg, str) for arg in argv):
+                raise ToolDenied("verification commands must be nonempty argv arrays")
+            validated_argvs.append(argv)
+        plan_hash = self.state.get(run_id).get("plan_hash")
+        write_epoch = sha256_text(
+            canonical_json(
+                [
+                    op["operation_id"]
+                    for op in self.state.completed_tool_operations(run_id)
+                    if op["tool"] in {"filesystem.write", "patch.apply"}
+                ]
+            )
+        )
+        existing = packet.get("job_evidence") or {}
+        if existing.get("plan_hash") == plan_hash and existing.get("write_epoch") == write_epoch:
+            return None
+        gateway = PolicyGateway(broker, self.state, self.policies, True, deadline=self.resource_limits.get("deadline"))
+        results = []
+        for idx, argv in enumerate(validated_argvs):
+            results.append(
+                gateway.execute(
+                    run_id,
+                    "test_executor",
+                    "TEST_EXECUTE",
+                    "tests.run",
+                    {"argv": argv, "timeout": 900},
+                    plan_hash=plan_hash,
+                    operation_id=f"{run_id}:verify:{plan_hash}:{write_epoch}:{idx}",
+                )
+            )
+        packet["job_evidence"] = {"isolated": True, "plan_hash": plan_hash, "write_epoch": write_epoch, "commands": results}
         return None
 
     def _collect_job(self, run_id):
@@ -1492,6 +1612,19 @@ class Orchestrator:
         """Bounded repair: diagnose, last-chance frontier, then retry or stop."""
         if self.state.get(run_id)["status"] == RunStatus.RECONCILIATION_REQUIRED.value:
             return self.state.get(run_id)
+        plan_obj = packet.get("plan") or self.artifacts.load(run_id, "plan")
+        if self.live and phase == "TEST_EXECUTE" and isinstance(plan_obj, dict) and "change_units" in plan_obj and not plan_obj.get("change_units"):
+            test_exec = packet.get("test_execute") or self.artifacts.load(run_id, "test_execute") or {}
+            return self._halt(
+                run_id,
+                "noop_check_failed",
+                {
+                    "phase": phase,
+                    "reason": reason,
+                    "detail": "The plan said nothing needs changing, but its check failed. The problem is still there. Start a new run.",
+                    "failed_commands": test_exec.get("commands") or [],
+                },
+            )
         fingerprint=sha256_text(canonical_json({"phase":phase,"reason":reason,"plan":packet.get("plan"),
             "failed_artifact":packet.get(phase.lower()),
             "evidence":[op["operation_id"] for op in self.state.completed_tool_operations(run_id)]}))

@@ -27,7 +27,8 @@ def _orchestrator(args, store):
     provider=build_provider(name,config=config,secrets=secrets,
                             command=getattr(args,'provider_command',None),
                             endpoint=getattr(args,'provider_endpoint',None))
-    return Orchestrator(root(),store,provider,live=live,secrets=secrets)
+    return Orchestrator(root(),store,provider,live=live,secrets=secrets,
+                        strict_criteria=bool(getattr(args,'strict_criteria',False)))
 
 def _provider_args(parser):
     parser.add_argument('--provider',choices=list(PROVIDERS),default='mock')
@@ -38,7 +39,7 @@ def _provider_args(parser):
 def main(argv=None):
     ap=argparse.ArgumentParser(prog='daily-coder'); sub=ap.add_subparsers(dest='cmd',required=True)
 
-    run=sub.add_parser('run'); run.add_argument('--request',required=True); run.add_argument('--repo',default='.'); _provider_args(run)
+    run=sub.add_parser('run'); run.add_argument('--request',required=True); run.add_argument('--repo',default='.'); run.add_argument('--strict-criteria',action='store_true'); _provider_args(run)
     resume=sub.add_parser('resume'); resume.add_argument('run_id'); _provider_args(resume)
     status=sub.add_parser('status'); status.add_argument('run_id')
     cancel=sub.add_parser('cancel'); cancel.add_argument('run_id')

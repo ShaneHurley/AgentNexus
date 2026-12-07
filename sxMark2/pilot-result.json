@@ -1,0 +1,150 @@
+{
+  "evidence_kind": "offline_deterministic_process_test",
+  "provider_calls": 0,
+  "initial": {
+    "state": "WAITING",
+    "nodes": {
+      "edit": "pending",
+      "inventory": "ready",
+      "locate": "ready",
+      "verify": "pending"
+    },
+    "events": [
+      {
+        "id": 1,
+        "kind": "master_checkpointed",
+        "node": null
+      }
+    ]
+  },
+  "before_join": {
+    "edit": "done",
+    "inventory": "ready",
+    "locate": "done",
+    "verify": "ready"
+  },
+  "before_timer": "WAITING",
+  "timer_handoff": {
+    "state": "WAKE_READY",
+    "resumed": "COMPLETE"
+  },
+  "final": {
+    "baseline_checks": [
+      true,
+      false,
+      true
+    ],
+    "checkpoint_sha256": "93cebedec149126c99fb77d9a25282bd6d941a42e95c9223e1bd994eb2ef6685",
+    "final_checks": [
+      true,
+      true,
+      true
+    ],
+    "objective": "Grant free shipping at and above 50 and preserve the threshold.",
+    "route_plan": {
+      "budget_units": 10,
+      "meets_target": true,
+      "predicted_cost_units": 7,
+      "predicted_ticks": 9,
+      "profile": "AUTO",
+      "routes": {
+        "edit": "quick",
+        "inventory": "economy",
+        "locate": "economy"
+      },
+      "target_ticks": 9
+    },
+    "state": "COMPLETE"
+  },
+  "events": [
+    {
+      "id": 1,
+      "kind": "master_checkpointed",
+      "node": null
+    },
+    {
+      "id": 2,
+      "kind": "receipt_saved",
+      "node": "locate"
+    },
+    {
+      "id": 3,
+      "kind": "receipt_saved",
+      "node": "edit"
+    },
+    {
+      "id": 4,
+      "kind": "receipt_saved",
+      "node": "verify"
+    },
+    {
+      "id": 5,
+      "kind": "receipt_saved",
+      "node": "inventory"
+    },
+    {
+      "id": 6,
+      "kind": "wake_ready",
+      "node": "timer"
+    },
+    {
+      "id": 7,
+      "kind": "master_resumed",
+      "node": null
+    }
+  ],
+  "profile_comparison_synthetic": [
+    {
+      "profile": "ECO",
+      "budget_units": 10,
+      "target_ticks": 9,
+      "predicted_cost_units": 4,
+      "predicted_ticks": 13,
+      "meets_target": false,
+      "routes": {
+        "locate": "economy",
+        "edit": "economy",
+        "inventory": "economy"
+      }
+    },
+    {
+      "profile": "BALANCED",
+      "budget_units": 10,
+      "target_ticks": 9,
+      "predicted_cost_units": 4,
+      "predicted_ticks": 13,
+      "meets_target": false,
+      "routes": {
+        "locate": "economy",
+        "edit": "economy",
+        "inventory": "economy"
+      }
+    },
+    {
+      "profile": "FAST",
+      "budget_units": 10,
+      "target_ticks": 9,
+      "predicted_cost_units": 9,
+      "predicted_ticks": 6,
+      "meets_target": true,
+      "routes": {
+        "locate": "quick",
+        "edit": "quick",
+        "inventory": "economy"
+      }
+    },
+    {
+      "profile": "AUTO",
+      "budget_units": 10,
+      "target_ticks": 9,
+      "predicted_cost_units": 7,
+      "predicted_ticks": 9,
+      "meets_target": true,
+      "routes": {
+        "locate": "economy",
+        "edit": "quick",
+        "inventory": "economy"
+      }
+    }
+  ]
+}

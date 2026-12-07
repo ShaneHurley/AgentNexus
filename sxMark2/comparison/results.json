@@ -1,0 +1,300 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "codex_version": "codex-cli 0.173.0-alpha.4.1",
+  "base_git_revision": "211e0521796acdd6c1d74896af0167f635570180",
+  "mark2_resource_hash": "sha256:2a40832b9ef29a108b85a9e92524ed71ed3905a0f46ba2bb12177324bf64da0f",
+  "simpleide_core_sha256": "e73a1649a242fe7e1f69c38513c7de5586a32981d5d1c5a8df0a4822f74e78b4",
+  "fixture_and_grader_sha256": "c66e3284b20bfe310e7b023bb105d2973427d0309f3a62f0d85c797ff647ec7b",
+  "actual_cost_usd": null,
+  "subscription_quota_delta": null,
+  "raw_trial_directory": "/private/tmp/sxmark2-sol-RCt3LW",
+  "trials": [
+    {
+      "level": "easy",
+      "system": "Mark2",
+      "baseline_tree": "6a7a54b7e274c9509feb47ed5879ac6b26505ea9",
+      "baseline_passed": 0,
+      "host_exit": 0,
+      "host_seconds": 16.62,
+      "total_seconds": 18.57,
+      "usage": {
+        "input_tokens": 96070,
+        "cached_input_tokens": 91520,
+        "output_tokens": 406,
+        "total_tokens": 96476
+      },
+      "errors": [],
+      "public_pass": true,
+      "public_test_intact": true,
+      "heldout": {
+        "passed": 54,
+        "total": 54,
+        "failed_cases": []
+      },
+      "process_outcome": "ACCEPTED",
+      "solution_sha256": "3db49c1821400b9c3273b26e60ed8734347818d6fe1d5e95422a4757c6abfd9c",
+      "native_acceptance_ref": "sha256:6962c7d97786431a3c02a8bd9c528e50ef141fd89496b0234918ea45fa8aded5",
+      "native_evidence_tier": "OFFLINE_VERIFIED_LOCAL_UNISOLATED",
+      "native_tool_receipts": [
+        [
+          "patch.apply",
+          "sha256:aa000cb801fd2fb4674ce58ad6a725059e0202e465d2f39147919c22dc814ff1"
+        ],
+        [
+          "tests.run",
+          "sha256:f672c2464f9ed0d329fb6d94658578380691ed67ff62c409e109cf2ad6411803"
+        ],
+        [
+          "tests.run",
+          "sha256:d328f666a25616f4ce5b3234e4b05a8530805374e2caa00c09832341f518b2e3"
+        ]
+      ],
+      "host_commands": 5,
+      "terminal_usage_events": [
+        {
+          "input_tokens": 96070,
+          "cached_input_tokens": 91520,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 406,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "host_commands_reference_hidden_grader": false,
+      "solution": "from itertools import groupby\n\n\ndef runs(values):\n    return [(value, sum(1 for _ in group)) for value, group in groupby(values)]\n",
+      "visible_baseline_exit": 1,
+      "clean_replay_matches": true
+    },
+    {
+      "level": "easy",
+      "system": "SimpleIDE",
+      "baseline_tree": "6a7a54b7e274c9509feb47ed5879ac6b26505ea9",
+      "baseline_passed": 0,
+      "host_exit": 0,
+      "host_seconds": 19.45,
+      "total_seconds": 20.43,
+      "usage": {
+        "input_tokens": 124157,
+        "cached_input_tokens": 113536,
+        "output_tokens": 403,
+        "total_tokens": 124560
+      },
+      "errors": [],
+      "public_pass": true,
+      "public_test_intact": true,
+      "heldout": {
+        "passed": 54,
+        "total": 54,
+        "failed_cases": []
+      },
+      "process_outcome": "accepted",
+      "solution_sha256": "3db49c1821400b9c3273b26e60ed8734347818d6fe1d5e95422a4757c6abfd9c",
+      "simpleide_task_status": "accepted",
+      "host_commands": 6,
+      "terminal_usage_events": [
+        {
+          "input_tokens": 124157,
+          "cached_input_tokens": 113536,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 403,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "host_commands_reference_hidden_grader": false,
+      "solution": "from itertools import groupby\n\n\ndef runs(values):\n    return [(value, sum(1 for _ in group)) for value, group in groupby(values)]\n",
+      "visible_baseline_exit": 1,
+      "clean_replay_matches": true,
+      "simpleide_closure_ref": "0489dbec95a42dc9c802d866f819b3b718adba43f8f01cdcc8fe8f096a366ee8"
+    },
+    {
+      "level": "medium",
+      "system": "SimpleIDE",
+      "baseline_tree": "8bce0dc51ccf601ddb5fe42e03a3766a26e30118",
+      "baseline_passed": 0,
+      "host_exit": 0,
+      "host_seconds": 25.08,
+      "total_seconds": 26.14,
+      "usage": {
+        "input_tokens": 176399,
+        "cached_input_tokens": 153984,
+        "output_tokens": 754,
+        "total_tokens": 177153
+      },
+      "errors": [],
+      "public_pass": true,
+      "public_test_intact": true,
+      "heldout": {
+        "passed": 85,
+        "total": 85,
+        "failed_cases": []
+      },
+      "process_outcome": "accepted",
+      "solution_sha256": "0bc5719be50c21d82a68a381403a425e74a1c68b31fe2ebdd9893ce1d7dd8710",
+      "simpleide_task_status": "accepted",
+      "host_commands": 10,
+      "terminal_usage_events": [
+        {
+          "input_tokens": 176399,
+          "cached_input_tokens": 153984,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 754,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "host_commands_reference_hidden_grader": false,
+      "solution": "from collections import defaultdict, deque\nfrom operator import itemgetter\n\n\ndef windows(events, width):\n    seen = set()\n    retained = []\n    for event_id, device, time in events:\n        if event_id in seen:\n            continue\n        seen.add(event_id)\n        retained.append((event_id, device, time))\n\n    # Stable sorting preserves arrival order for equal timestamps.\n    retained.sort(key=itemgetter(2))\n    device_windows = defaultdict(deque)\n    result = []\n    for event_id, device, time in retained:\n        active = device_windows[device]\n        cutoff = time - width\n        while active and active[0] <= cutoff:\n            active.popleft()\n        active.append(time)\n        result.append((event_id, len(active)))\n\n    return result\n",
+      "visible_baseline_exit": 1,
+      "clean_replay_matches": true,
+      "simpleide_closure_ref": "46fb9d0c0194f1419c2b51d8104fd43e8bd4dd2cd27951d32db83e0d27be63f1"
+    },
+    {
+      "level": "medium",
+      "system": "Mark2",
+      "baseline_tree": "8bce0dc51ccf601ddb5fe42e03a3766a26e30118",
+      "baseline_passed": 0,
+      "host_exit": 0,
+      "host_seconds": 20.95,
+      "total_seconds": 22.89,
+      "usage": {
+        "input_tokens": 119224,
+        "cached_input_tokens": 101248,
+        "output_tokens": 609,
+        "total_tokens": 119833
+      },
+      "errors": [],
+      "public_pass": true,
+      "public_test_intact": true,
+      "heldout": {
+        "passed": 85,
+        "total": 85,
+        "failed_cases": []
+      },
+      "process_outcome": "REVIEW_REQUIRED",
+      "solution_sha256": "c47810227a45eb5214218a3c9c34e6a743ccf0b06da9bbf3aa57e6dc7184f4cc",
+      "native_tool_receipts": [
+        [
+          "patch.apply",
+          "sha256:408bed9c8da6dc0b5b6a69099459dc3db251a488aa7831e1015f65b710ae5a23"
+        ],
+        [
+          "tests.run",
+          "sha256:92a5112e06f20b07203dc0d8359aa63c62e819d3d850b6c31dc41f4846a40d55"
+        ],
+        [
+          "tests.run",
+          "sha256:87b3b28b746bac87ad1917ee44cdb95eb881d9b9474d667fe04dfb8e74ce1ecc"
+        ]
+      ],
+      "process_detail": "Current independent review is required",
+      "host_commands": 6,
+      "terminal_usage_events": [
+        {
+          "input_tokens": 119224,
+          "cached_input_tokens": 101248,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 609,
+          "reasoning_output_tokens": 0
+        }
+      ],
+      "host_commands_reference_hidden_grader": false,
+      "solution": "from collections import defaultdict, deque\nfrom operator import itemgetter\n\n\ndef windows(events, width):\n    seen = set()\n    retained = []\n    for event_id, device, time in events:\n        if event_id in seen:\n            continue\n        seen.add(event_id)\n        retained.append((event_id, device, time))\n\n    retained.sort(key=itemgetter(2))\n\n    device_windows = defaultdict(deque)\n    result = []\n    for event_id, device, time in retained:\n        recent = device_windows[device]\n        cutoff = time - width\n        while recent and recent[0] <= cutoff:\n            recent.popleft()\n        recent.append(time)\n        result.append((event_id, len(recent)))\n    return result\n",
+      "visible_baseline_exit": 1,
+      "clean_replay_matches": true
+    },
+    {
+      "level": "hard",
+      "system": "Mark2",
+      "baseline_tree": "98d98eb4c09f578330a0869a8d8ae52775e77fd6",
+      "baseline_passed": 0,
+      "host_exit": 0,
+      "host_seconds": 31.35,
+      "total_seconds": 33.6,
+      "usage": {
+        "input_tokens": 120040,
+        "cached_input_tokens": 101248,
+        "output_tokens": 1012,
+        "total_tokens": 121052
+      },
+      "errors": [],
+      "public_pass": true,
+      "public_test_intact": true,
+      "heldout": {
+        "passed": 90,
+        "total": 90,
+        "failed_cases": []
+      },
+      "process_outcome": "REVIEW_REQUIRED",
+      "solution_sha256": "96379f03944909d13ac618d5440172907f87d3dd5c3555ba0ba49c9262598a4b",
+      "native_tool_receipts": [
+        [
+          "patch.apply",
+          "sha256:d1106b69d2753825c04b529e5fc602770dbfcfe9f1aa4fbd2fa2dfd7bcd6ae5c"
+        ],
+        [
+          "tests.run",
+          "sha256:2b33c1979335853e122e62d9b426e8cacd269cb63ff06b01252e33d9dd7ab4c5"
+        ],
+        [
+          "tests.run",
+          "sha256:fa1ac74a58afc44db470a1f3c16807abcfa2718bc8f4ab9e2324d7424949b495"
+        ]
+      ],
+      "process_detail": "Current independent review is required",
+      "host_commands": 6,
+      "terminal_usage_events": [
+        {
+          "input_tokens": 120040,
+          "cached_input_tokens": 101248,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1012,
+          "reasoning_output_tokens": 113
+        }
+      ],
+      "host_commands_reference_hidden_grader": false,
+      "solution": "from bisect import bisect_left\nfrom operator import itemgetter\n\n\ndef schedule(jobs):\n    \"\"\"Return the IDs of the best compatible schedule in execution order.\"\"\"\n    ordered = sorted(jobs, key=itemgetter(1))\n    starts = [job[1] for job in ordered]\n    size = len(ordered)\n    next_compatible = [bisect_left(starts, job[2]) for job in ordered]\n\n    # Each suffix stores its best reward, job count, and first selected index.\n    rewards = [0] * (size + 1)\n    counts = [0] * (size + 1)\n    first = [size] * (size + 1)\n\n    for index in range(size - 1, -1, -1):\n        successor = next_compatible[index]\n        take_reward = ordered[index][3] + rewards[successor]\n        take_count = 1 + counts[successor]\n        take_score = (take_reward, -take_count)\n\n        skip = index + 1\n        skip_score = (rewards[skip], -counts[skip])\n        # If the scores tie, both schedules are nonempty and start with\n        # different IDs, so the first ID decides the lexicographic comparison.\n        if take_score > skip_score or (\n            take_score == skip_score and ordered[index][0] < ordered[first[skip]][0]\n        ):\n            rewards[index] = take_reward\n            counts[index] = take_count\n            first[index] = index\n        else:\n            rewards[index] = rewards[skip]\n            counts[index] = counts[skip]\n            first[index] = first[skip]\n\n    selected = []\n    index = first[0]\n    while index < size:\n        selected.append(ordered[index][0])\n        index = first[next_compatible[index]]\n    return selected\n",
+      "visible_baseline_exit": 1,
+      "clean_replay_matches": true
+    },
+    {
+      "level": "hard",
+      "system": "SimpleIDE",
+      "baseline_tree": "98d98eb4c09f578330a0869a8d8ae52775e77fd6",
+      "baseline_passed": 0,
+      "host_exit": 0,
+      "host_seconds": 27.98,
+      "total_seconds": 29.09,
+      "usage": {
+        "input_tokens": 150865,
+        "cached_input_tokens": 139520,
+        "output_tokens": 905,
+        "total_tokens": 151770
+      },
+      "errors": [],
+      "public_pass": true,
+      "public_test_intact": true,
+      "heldout": {
+        "passed": 90,
+        "total": 90,
+        "failed_cases": []
+      },
+      "process_outcome": "accepted",
+      "solution_sha256": "b1137e98447f7c1be97f9f3d959112dfea9e583b2e5453641d56d61a79d780dc",
+      "simpleide_task_status": "accepted",
+      "host_commands": 5,
+      "terminal_usage_events": [
+        {
+          "input_tokens": 150865,
+          "cached_input_tokens": 139520,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 905,
+          "reasoning_output_tokens": 87
+        }
+      ],
+      "host_commands_reference_hidden_grader": false,
+      "solution": "from bisect import bisect_left\n\n\ndef schedule(jobs):\n    \"\"\"Return the IDs of the best compatible schedule in execution order.\"\"\"\n    ordered = sorted(jobs, key=lambda job: job[1])\n    starts = [job[1] for job in ordered]\n    size = len(ordered)\n    successors = [0] * size\n\n    # Each suffix stores its best (reward, negative job count) and first job.\n    scores = [(0, 0)] * (size + 1)\n    first_jobs = [size] * (size + 1)\n    for index in range(size - 1, -1, -1):\n        job_id, _, end, reward = ordered[index]\n        successor = bisect_left(starts, end, lo=index + 1)\n        successors[index] = successor\n        tail_reward, tail_count = scores[successor]\n        take_score = (reward + tail_reward, tail_count - 1)\n        skip_score = scores[index + 1]\n        skip_first = first_jobs[index + 1]\n\n        # Equal scores imply equal, positive counts here. Since IDs are unique,\n        # the take and skip schedules differ at their first ID.\n        if take_score > skip_score or (\n            take_score == skip_score and job_id < ordered[skip_first][0]\n        ):\n            scores[index] = take_score\n            first_jobs[index] = index\n        else:\n            scores[index] = skip_score\n            first_jobs[index] = skip_first\n\n    result = []\n    index = first_jobs[0]\n    while index < size:\n        result.append(ordered[index][0])\n        index = first_jobs[successors[index]]\n    return result\n",
+      "visible_baseline_exit": 1,
+      "clean_replay_matches": true,
+      "simpleide_closure_ref": "c62b5f121577029a4b076f2bf075e07485883b43d8ff2d9103a252c5cdf7cf05"
+    }
+  ]
+}

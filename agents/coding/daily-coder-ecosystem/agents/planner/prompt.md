@@ -20,6 +20,7 @@ CONSTRAINTS:
 - ALWAYS make every change-unit file match `file_allowlist`, and provide each verification command as an argv array.
 - For live verification, commands run in the isolated worker at `/workspace` without `.git`. Use repository-relative paths; do not put host absolute paths or `git` commands in `verification_commands`. Repository status and diff are separate tools.
 - Reuse a supplied verification argv exactly. When exact file bytes also need checking, attach the expected path and content using verification_commands[].files. The worker compares the actual file hash.
+- When `CRITERIA_BINDINGS` (ordered `C1..Cn`) is supplied in strict mode, return `{"argv": [...], "criteria": ["C1"]}` entries in `verification_commands` so every criterion has at least one linked check; plain `argv` regression checks may also be included.
 - IF any design choice remains, THEN put it in `unresolved_questions` and STOP; do not hand it to the implementer.
 - NEVER invent a path, symbol, test result, tool result, user preference, or provider capability.
 - IF a required value is absent, THEN write UNKNOWN; do not fill it in.

@@ -1,0 +1,283 @@
+"""mark3 job queue, run end to end with fake tools in real Git projects. No model, no network."""
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+import pytest
+
+MARK3 = Path(__file__).resolve().parents[1] / "scripts" / "mark3"
+CHECK = 'python3 -c "import calc; assert calc.add(2, 2) == 4"'
+FAKE = r'''#!{python}
+import json, os, sys, time
+name, args = os.path.basename(sys.argv[0]), sys.argv[1:]
+home = os.environ["HOME"]
+if name == "codex" and args[:1] == ["app-server"]:
+    used = 100 - float(open(home + "/codex_left").read())
+    for line in sys.stdin:
+        m = json.loads(line)
+        if "id" in m:
+            w = {"usedPercent": used}
+            print(json.dumps({"id": m["id"], "result": {"rateLimits": {"primary": {**w, "windowDurationMins": 300}, "secondary": {**w, "windowDurationMins": 10080}}}
+                              if "rateLimits" in m["method"] else {}}), flush=True)
+    sys.exit(0)
+if args[:1] in (["usage"], ["auth"]):
+    sys.exit(1)
+brief = args[-1] if name == "agy" else sys.stdin.read()
+with open(home + "/calls", "a") as f:
+    f.write(json.dumps({"tool": name, "argv": args, "cwd": os.getcwd(), "brief": brief, "keys": [k for k in os.environ if k.endswith("_API_KEY")]}) + "\n")
+n = sum(1 for _ in open(home + "/calls"))
+exec(open(home + "/act").read())
+'''
+FIX = 'open("calc.py","w").write("def add(a, b):\\n    return a + b\\n")\n'
+LIMIT = 'print(json.dumps({"type":"result","is_error":True,"result":"You have hit your usage limit"})); sys.exit(1)\n'
+
+
+@pytest.fixture
+def q(tmp_path):
+    return Q(tmp_path)
+
+
+class Q:
+    def __init__(self, root):
+        self.home, self.repo, bins = root / "home", root / "project", root / "bin"
+        for d in (self.home, self.repo, bins):
+            d.mkdir()
+        for name in ("codex", "claude", "agy"):
+            (bins / name).write_text(FAKE.replace("{python}", sys.executable))
+            (bins / name).chmod(0o755)
+        self.env = {"PATH": f"{bins}:{os.path.dirname(sys.executable)}:/usr/bin:/bin", "HOME": str(self.home), "OPENAI_API_KEY": "x", "MARK3_WAIT": "0.2"}
+        self.left(90)
+        self.act(FIX)
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.email", "t@t")
+        self.git("config", "user.name", "t")
+        (self.repo / "calc.py").write_text("def add(a, b):\n    return a - b\n")
+        (self.repo / "notes.txt").write_text("old\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "base")
+
+    def git(self, *a):
+        return subprocess.run(["git", *a], cwd=self.repo, env=self.env, capture_output=True, text=True, check=True).stdout.strip()
+
+    def left(self, n):
+        (self.home / "codex_left").write_text(str(n))
+
+    def act(self, code):
+        (self.home / "act").write_text(code)
+
+    def __call__(self, *a, ok=True, cwd=None):
+        r = subprocess.run([sys.executable, str(MARK3), *a], cwd=cwd or self.repo, env=self.env, capture_output=True, text=True, timeout=60)
+        assert (r.returncode == 0) == ok, r.stdout + r.stderr
+        return r.stdout + r.stderr
+
+    def calls(self):
+        p = self.home / "calls"
+        return [json.loads(x) for x in p.read_text().splitlines()] if p.exists() else []
+
+    def job(self, n=1):
+        return json.loads((self.home / f".mark3/jobs/{n}/job.json").read_text())
+
+    def start(self, *a):
+        return subprocess.Popen([sys.executable, str(MARK3), "run", *a], cwd=self.repo, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+    def until(self, test):
+        end = time.time() + 20
+        while not test():
+            assert time.time() < end, "timed out"
+            time.sleep(.05)
+
+
+def test_add_run_keep_changes_branch_only_at_keep(q):
+    head = q.git("rev-parse", "HEAD")
+    (q.repo / "notes.txt").write_text("my unsaved edit\n")
+    assert "fails now, as it should" in q("add", "fix add", "--check", CHECK) and q.calls() == []
+    q("run")
+    assert q.job()["state"] == "done" and q.git("rev-parse", "HEAD") == head and "a - b" in (q.repo / "calc.py").read_text()
+    [call] = q.calls()
+    assert call["tool"] == "codex" and call["keys"] == [] and Path(call["cwd"]).name == "work" and CHECK in call["brief"]
+    assert "a + b" in q("diff", "1")
+    q("keep", "1")
+    assert "a + b" in (q.repo / "calc.py").read_text() and (q.repo / "notes.txt").read_text() == "my unsaved edit\n"
+    assert q.git("branch", "--list", "mark3/*") == "" and len(q.git("worktree", "list").splitlines()) == 1
+    assert "kept 1 of 1" in q("log") and "no jobs waiting" in q("list")
+
+
+@pytest.mark.parametrize("check,why", [("true", "already passes"), ("no-such-command", "doesn't run"), ("python3 -m pytest missing_test.py", "doesn't run")])
+def test_bad_checks_are_refused_before_any_model(q, check, why):
+    if "pytest" in check and subprocess.run(["python3", "-m", "pytest", "--version"], env=q.env, capture_output=True).returncode:
+        pytest.skip("pytest is not on this PATH")
+    assert why in q("add", "x", "--check", check, ok=False)
+    assert "no jobs waiting" in q("list") and q.calls() == []
+
+
+def test_second_try_gets_failure_and_stronger_model_then_stops(q):
+    q.left(5)
+    q.act('open("calc.py","a").write("# try\\n")')
+    q("add", "--easy", "fix add", "--check", CHECK)
+    q("run")
+    a, b = q.calls()
+    assert a["argv"][-1] == "haiku" and b["argv"][-1] == "opus" and "--restricted" in a["argv"]
+    assert "DID NOT PASS" not in a["brief"] and "AssertionError" in b["brief"]
+    assert q.job()["state"] == "needs you"
+    assert "not done" in q("keep", "1", ok=False)
+    q.act(FIX)
+    q("retry", "1")
+    q("run")
+    assert q.job()["state"] == "done"
+
+
+def test_out_of_quota_midway_moves_to_next_tool_with_work_saved(q):
+    q.act('if name == "codex":\n    open("part.py","w").write("x = 1\\n")\n    ' + LIMIT + 'assert os.path.exists("part.py")\n' + FIX)
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    assert [c["tool"] for c in q.calls()] == ["codex", "claude"]
+    assert q.job()["state"] == "done" and q.job()["tries"] == 0
+    assert q.git("show", "--name-only", "--format=", q.job()["commit"]).split() == ["calc.py", "part.py"]
+
+
+def test_waits_without_a_model_until_quota_returns(q):
+    q("add", "fix add", "--check", CHECK)
+    q.left(5)
+    p = q.start("--codex")
+    time.sleep(2)
+    assert q.calls() == [] and p.poll() is None
+    q.left(90)
+    out = p.communicate(timeout=30)[0]
+    assert "no model running" in out and q.job()["state"] == "done" and len(q.calls()) == 1
+
+
+@pytest.mark.parametrize("how", ["stop", "ctrl-c", "close window"])
+def test_stopping_ends_worker_and_keeps_work(q, how):
+    q.act('open("part.py","w").write("x = 1\\n"); open(home + "/pid","w").write(str(os.getpid())); time.sleep(60) if n == 1 else None\n' + FIX)
+    q("add", "fix add", "--check", CHECK)
+    p = q.start()
+    q.until(lambda: (q.home / "pid").exists() and (q.home / "pid").read_text())
+    if how == "stop":
+        q("stop")
+    else:
+        p.send_signal(signal.SIGINT if how == "ctrl-c" else signal.SIGHUP)
+    p.communicate(timeout=20)
+    with pytest.raises(ProcessLookupError):
+        os.kill(int((q.home / "pid").read_text()), 0)
+    assert q.job()["state"] == "waiting"
+    q("run")
+    assert q.job()["state"] == "done" and "part.py" in q.git("show", "--name-only", "--format=", q.job()["commit"])
+
+
+def test_crashed_runner_recovers_and_never_runs_two_workers(q):
+    q.act('open(home + "/pid%d" % n,"w").write(str(os.getpid())); time.sleep(60) if n == 1 else None\n' + FIX)
+    q("add", "fix add", "--check", CHECK)
+    p = q.start()
+    q.until(lambda: (q.home / "pid1").exists() and (q.home / "pid1").read_text() and q.job().get("born"))
+    p.kill()
+    p.communicate()
+    os.kill(int((q.home / "pid1").read_text()), 0)
+    q("run")
+    stat = subprocess.run(["ps", "-o", "stat=", "-p", (q.home / "pid1").read_text()], capture_output=True, text=True).stdout.strip()
+    assert (not stat or stat.startswith("Z")) and q.job()["state"] == "done" and len(q.calls()) == 2
+
+
+def test_second_runner_is_refused(q):
+    q.act("time.sleep(60)")
+    q("add", "x")
+    p = q.start()
+    q.until(q.calls)
+    assert "already running" in q("run", ok=False)
+    assert "is running" in q("drop", "1", ok=False)
+    q("stop")
+    p.communicate(timeout=20)
+
+
+def test_changing_the_check_files_is_flagged(q):
+    (q.repo / "check.py").write_text("import calc; assert calc.add(2, 2) == 4\n")
+    q.git("add", ".")
+    q.git("commit", "-qm", "check")
+    q.act('open("check.py","w").write("pass\\n")')
+    q("add", "fix add", "--check", "python3 check.py")
+    q("run")
+    assert "affect the check: check.py" in q("list") and "LOOK HERE" in q("diff", "1")
+
+
+def test_worker_git_tricks_do_not_move_the_branch(q):
+    q.act(FIX + 'import subprocess\nsubprocess.run(["git","add","."]); subprocess.run(["git","-c","user.name=x","-c","user.email=x","commit","-qm","mine"])\nopen(".git","w").write("gitdir: /nowhere")\n')
+    head = q.git("rev-parse", "main")
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    assert q.job()["state"] == "done" and q.git("rev-parse", "main") == head
+    assert q.git("rev-parse", q.job()["commit"] + "^") == head
+
+
+def test_keep_after_branch_moved_and_conflict_leaves_branch_alone(q):
+    q("add", "fix add", "--check", CHECK)
+    q("add", "fix add again", "--check", CHECK)
+    q("run")
+    (q.repo / "notes.txt").write_text("new\n")
+    q.git("commit", "-qam", "moved")
+    assert "run the check again" in q("keep", "1")
+    (q.repo / "calc.py").write_text("def add(a, b):\n    return sum((a, b))\n")
+    q.git("commit", "-qam", "different")
+    head = q.git("rev-parse", "HEAD")
+    assert "branch is unchanged" in q("keep", "2", ok=False)
+    assert q.git("rev-parse", "HEAD") == head and q.git("status", "--porcelain") == "" and q.job(2)["state"] == "done"
+    q("drop", "2")
+    assert q.git("branch", "--list", "mark3/*") == ""
+
+
+def test_unsaved_edit_in_the_way_is_never_overwritten(q):
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    (q.repo / "calc.py").write_text("mine\n")
+    q("keep", "1", ok=False)
+    assert (q.repo / "calc.py").read_text() == "mine\n" and q.job()["state"] == "done"
+
+
+def test_no_changes_and_no_check_need_a_person(q):
+    q.act('print("I need the export file")')
+    q("add", "fix add", "--check", CHECK)
+    q("run")
+    assert "changed nothing" in q("list") and "I need the export file" in q("list") and len(q.calls()) == 1
+    q.act(FIX)
+    assert "judge the result" in q("add", "tidy")
+    q("run")
+    assert "not checked" in q("list")
+
+
+def test_signed_out_everywhere_waits_and_stops_cleanly(q):
+    q.act('sys.stderr.write("Not logged in. Please run /login"); sys.exit(1)')
+    q("add", "fix add", "--check", CHECK)
+    p = q.start()
+    q.until(lambda: len(q.calls()) == 2)
+    time.sleep(1)
+    q("stop")
+    assert "is not signed in" in p.communicate(timeout=20)[0] and len(q.calls()) == 2 and q.job()["tries"] == 0
+
+
+def test_antigravity_only_when_named_and_pasted_comments_ignored(q):
+    q("add", "fix add", "--check", CHECK)
+    q("run", "--agy", "#", "works", "through", "the", "queue;", "leave")
+    assert [c["tool"] for c in q.calls()] == ["agy"] and q.job()["state"] == "done" and '{"useG1Credits":false}' in q.calls()[0]["argv"]
+
+
+def test_subfolder_and_borrowed_venv(q):
+    (q.repo / "pkg").mkdir()
+    (q.repo / "pkg/a.txt").write_text("a")
+    (q.repo / ".gitignore").write_text(".venv/\n")
+    q.git("add", ".")
+    q.git("commit", "-qm", "pkg")
+    (q.repo / ".venv/bin").mkdir(parents=True)
+    (q.repo / ".venv/bin/mytool").write_text("#!/bin/sh\ngrep -q b a.txt\n")
+    (q.repo / ".venv/bin/mytool").chmod(0o755)
+    q.act('open("pkg/a.txt","w").write("b")')
+    q("add", "change a", "--check", "../.venv/bin/mytool && mytool", cwd=q.repo / "pkg")
+    q("run")
+    assert q.job()["state"] == "done" and q.git("show", "--name-only", "--format=", q.job()["commit"]) == "pkg/a.txt"
+    assert (q.repo / ".venv/bin/mytool").exists()
+
+
+def test_plain_tasks_starting_with_queue_words_still_open_a_session(q):
+    assert "interactive sessions only" in q("run the tests", ok=False)
+    assert "interactive sessions only" in q("list", "all", "bugs", ok=False)

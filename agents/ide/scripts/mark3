@@ -5,6 +5,8 @@
   mark3 continue                open the next available tool with .mark3/handoff.md
   mark3 status                  show quota left (read fresh, never guessed)
   mark3 log                     past sessions: quota used, minutes, kept or not
+  mark3 add "task" --check "command", then: run, list, stop, diff N, keep N, drop N, retry N
+                                queue jobs that run without you, each in its own copy
   --codex / --claude / --agy    force a tool       --dry-run   print, start nothing
 """
 import json
@@ -155,14 +157,14 @@ def command(tool, binary, prompt):
     return [binary, *extra.get(tool, ["--"]), prompt]
 
 
-def record(tool, task, start, before):
+def record(tool, task, start, before, job=None):
     """One line per session in ~/.mark3/log.jsonl. Never breaks the session."""
     minutes, (_, _, account, windows) = round((time.time() - start) / 60, 1), quota(tool)
     try:
-        kept = input("mark3: did you keep the result? y, n or Enter to skip: ").strip().lower()[:1]
+        kept = "" if job else input("mark3: did you keep the result? y, n or Enter to skip: ").strip().lower()[:1]
     except (EOFError, KeyboardInterrupt):
         kept = ""
-    entry = {"at": int(start), "project": Path.cwd().name, "tool": tool, "task": task[:80], "minutes": minutes,
+    entry = {"at": int(start), "project": Path(job["repo"] if job else os.getcwd()).name, "job": job and job["id"], "tool": tool, "task": task[:80], "minutes": minutes,
              "before": before[3], "after": windows, "account_changed": bool(account and before[2] and account != before[2]),
              "kept": kept if kept in ("y", "n") else ""}
     try:
@@ -203,6 +205,11 @@ def show_log():
 def main(argv):
     words = [a for a in argv if a not in FLAGS and a != "--dry-run"]
     forced, dry = [FLAGS[a] for a in argv if a in FLAGS], "--dry-run" in argv
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import mark3_queue
+    plain = words[:words.index("#")] if "#" in words else words                 # a pasted comment is not part of the command
+    if mark3_queue.wants(plain):
+        return mark3_queue.main(sys.modules[__name__], plain, forced)
     if not words or len(forced) > 1 or words[0].startswith("-"):
         return print(__doc__, file=sys.stderr) or 2
     if words == ["status"]:

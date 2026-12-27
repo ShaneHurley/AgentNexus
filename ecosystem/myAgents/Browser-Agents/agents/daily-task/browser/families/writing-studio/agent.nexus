@@ -1,0 +1,11 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "writing-studio"
+name    = "Writing Studio"
+about   = "Drafts emails, READMEs, cover letters, meeting notes and other writing."
+enabled = true
+
+instructions = ["AGENT_MESSAGE.md"]
+variants     = "variants/*/AGENT_MESSAGE.md"   # extra parts, run as writing-studio/NAME
+access       = "read"
+skills       = ["my-voice"]   # borrowed from mySkills

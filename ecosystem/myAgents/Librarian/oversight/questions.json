@@ -1,0 +1,22 @@
+[
+  {"query":"How to design a new orchestration","source":"orchestrations/README.md:1-15"},
+  {"query":"thinking step and building step","source":"orchestrations/README.md:17-42"},
+  {"query":"freedom watch plan build land","source":"orchestrations/README.md:44-53"},
+  {"query":"What happens when a model pool runs out?","source":"orchestrations/README.md:55-59","required":["30 minutes"]},
+  {"query":"disable cheap researchers helpers false","source":"orchestrations/README.md:61-64","required":["helpers = false"]},
+  {"query":"connect from inside an IDE","source":"orchestrations/README.md:66-84"},
+  {"query":"which user facing agents can I invoke","source":"AGENTS.md:9-20"},
+  {"query":"where do generated agent files live","source":"AGENTS.md:22-30"},
+  {"query":"audited writes and PolicyGateway","source":"AGENTS.md:32-34","required":["PolicyGateway"]},
+  {"query":"Callers.think","source":"core/callers.py:165-182"},
+  {"query":"How does Run.copy create a worktree","source":"core/nexus.py:112-119"},
+  {"query":"Callers.blocked","source":"core/callers.py:73-91"},
+  {"query":"Where are model executable command arguments built","source":"core/callers.py:47-59"},
+  {"query":"Run.review serious problems","source":"core/nexus.py:239-250"},
+  {"query":"plan_problems","source":"core/nexus.py:165-191"},
+  {"query":"snapshot unsaved work","source":"core/nexus.py:332-350"},
+  {"query":"Run.join cherry pick","source":"core/nexus.py:252-264"},
+  {"query":"Which code checks the approved tests before commit","source":"core/nexus.py:198-205"},
+  {"query":"Run.event","source":"core/nexus.py:102-110"},
+  {"query":"How does Run.finish decide to land the branch","source":"core/nexus.py:320-329"}
+]

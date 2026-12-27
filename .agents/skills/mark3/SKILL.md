@@ -1,35 +1,26 @@
 ---
 name: mark3
-description: Finish one coding, debugging, design or review task in this session, with checks that prove it. Use when the person types /mark3 or asks for Mark 3.
+description: Finish a coding, debugging, design or review task with checks that prove it, spending as little as possible (ideMark2). Use when the person types /mark3 or asks for Mark 3 or ideMark2.
 ---
-# Mark 3
+# Mark 3 (ideMark2)
 
-Work in this one session. Do not start subagents or other engines unless the person asks.
+Run `mark3 start --host <this host> "<request>"` first. It prints the task id, the parts C1..Cn and a size. Options in the request: `save` (read only what is needed), `ask` (show the plan and wait), `--small/--medium/--large` (your size wins). No option may drop part of the request or skip a check.
 
-**Options in the request**
-- `save`: read only what the task needs and keep replies short.
-- `fast`: run independent checks at the same time.
-- `ask`: show the plan and wait before editing.
-- Default: make routine choices yourself. Ask only if the answer changes the result, or the step deletes data, spends money, or touches anything outside this project.
-- No option may drop part of the request or skip a check.
+**SMALL:** work alone in this session.
+1. If `.mark3/handoff.md` is about this task, continue from it. Read the code involved and search for everything that calls it.
+2. Plan in 5 lines or fewer.
+3. Write or find a check for each C item and run it before editing. New behaviour must fail first, for the right reason. A refactor uses checks that pass before and after.
+4. Make the smallest complete change. Never weaken a check.
+5. Run the checks and the area's existing tests. Same problem after two fixes: stop and show the evidence.
 
-**Steps**
-1. List every part of the request as C1, C2 and so on, in the person's own words.
-2. If `.mark3/handoff.md` exists and is about this task, continue from it.
-3. Read the code involved and search for everything that calls it.
-4. Give a plan of 5 lines or fewer.
-5. Write or find a check for each C item. Run them before editing.
-   - New behavior must fail first, for the right reason.
-   - If it already passes, confirm the check can fail, then say nothing needs changing.
-   - A refactor uses checks that pass both before and after.
-6. Make the smallest complete change. Never weaken a check to make it pass. If a check is wrong, explain why before changing it.
-7. Run the checks again, plus the existing tests for that area.
-8. If the same problem survives two fixes, stop and show the evidence.
+**MEDIUM or LARGE:**
+1. Scout: run `mark3 scout <id>`. If that cannot launch here, start the `mark3-scout` agent with "Read .mark3/tasks/<id>/scout-brief.json and follow it", then save its reply with `mark3 map save <id>`.
+2. Run `mark3 map verify <id>`. Trust only items it marks OK. Treat DRIFT, MISSED and open questions as unknown: check them yourself or ask.
+3. Write `.mark3/tasks/<id>/plan.json` (schema in references/plan.md). Briefs follow references/brief.md exactly.
+4. Run `mark3 plan check <id>`. Fix what it refuses. Show the person the plan unless the mode is Full Autopilot.
+5. For each ready brief: do it yourself, start `mark3-worker` with "Read .mark3/tasks/<id>/briefs/<b>.json and follow it", or run `mark3 dispatch <brief file> --host <other tool>` to use another model family. Never relay a launch through another agent.
+6. Run `mark3 witness <id>`. Its verdict decides, not any worker's claim. BROKEN means a check cannot run: stop and tell the person, never retry. Send MEDIUM and LARGE diffs to a different model family for review.
 
-**Design or review tasks:** change no files. Answer every C item, with the file and line or source behind it.
+**Design or review tasks:** change no files; answer each C item with file and line.
 
-**Big tasks:** finish one usable piece at a time. Quota can run out without warning, so for anything bigger than a one-file fix, write `.mark3/handoff.md` before the first edit and update it after the checks fail, after each change and after the checks pass. Keep it under 40 lines, with no passwords or keys. Include the request, C items done and not done, files changed, check commands and results, and the next step.
-
-**Finish with:** each C item marked done, not done or not verified, with its proof. Then list the files changed and any risk. Never call it complete while a C item is open.
-
-Keep the person's existing edits. Do not commit, push, or run git restore, reset, stash or clean unless asked.
+**Always:** keep `.mark3/handoff.md` under 40 lines and current (no secrets). Never edit `acceptance/`, `.mark3/` or a check's files. Do not commit, push, or run git restore, reset, stash or clean unless asked. Finish with each C item marked done, not done or not verified, with its proof. Never call it complete while a C item is open.

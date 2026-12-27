@@ -1,0 +1,67 @@
+name: nexus-workshop
+networks:
+  default: {}
+  isolated:
+    internal: true
+services:
+  workshop:
+    build: .
+    user: "${WORKSHOP_UID:?}:${WORKSHOP_GID:?}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    mem_limit: 768m
+    cpus: 2
+    pids_limit: 64
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    networks: [isolated]
+    volumes:
+      - ${WORKSHOP_HOME:?}/state:/state
+      - ${WORKSHOP_HOME:?}/token:/run/token:ro
+      - ${HOME}/.cache/nexus-librarian/tokenizer:/tokenizer:ro
+      - ../myAgents/Librarian/engine:/myAgents/Librarian/engine:ro
+      - ../myAgents/Librarian/registry:/myAgents/Librarian/registry:ro
+      - ../myAgents/Librarian/components:/myAgents/Librarian/components:ro
+      - ../myAgents/Librarian/librarian:/myAgents/Librarian/librarian:ro
+      - ../myAgents/Librarian/examples/dispatch:/myAgents/Librarian/examples/dispatch:ro
+      - ../myAgents/AI-Documenter/components:/myAgents/AI-Documenter/components:ro
+      - ../myAgents/Human-Documenter/components:/myAgents/Human-Documenter/components:ro
+      - ../mySkills/myVoice/shane-voice-v4.0/releases/v4.1.0:/mySkills/myVoice/shane-voice-v4.0/releases/v4.1.0:ro
+      - ../AgentNexus/core:/sources/core:ro
+      - ../myAgents/coderAgent/Mark2/bootstrap.py:/runtimes/mark2/bootstrap.py:ro
+      - ../myAgents/coderAgent/Mark2/src/mark2:/runtimes/mark2/src/mark2:ro
+      - ../myAgents/coderAgent/sxMark2:/runtimes/sxMark2:ro
+      - ../myAgents/coderAgent/Mark3/agents/ide/scripts/mark3lib:/runtimes/mark3lib:ro
+      - ../myAgents/coderAgent/Daily-Coder/daily_coder:/runtimes/daily_coder:ro
+      - ../myAgents/Research-Forge/src/research_forge:/runtimes/research_forge:ro
+      - ../AgentNexus/core/agents/ide/canonical:/sources/agents:ro
+      - ../AgentNexus/core/agents/shared/skills/shared:/sources/skills:ro
+      - ../Orchstrations/README.md:/sources/orchestrations/README.md:ro
+      - ../AgentNexus/AGENTS.md:/sources/AGENTS.md:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  gateway:
+    image: python:3.12-slim
+    command: ["python", "-IB", "/gateway.py"]
+    user: "${WORKSHOP_UID:?}:${WORKSHOP_GID:?}"
+    networks: [default, isolated]
+    ports: ["127.0.0.1:8765:8765"]
+    volumes: ["./gateway.py:/gateway.py:ro"]
+    depends_on:
+      workshop:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    pids_limit: 32
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 5

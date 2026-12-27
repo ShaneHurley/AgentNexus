@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "old_archive_sha256": "ffe0a9fce744ba79b85e6295a049a806bcb7ba48817f069d29f273f9f2dcc583",
+  "checks": {
+    "interrupted_before_commit": "catalog unchanged for 0.2.3; retry made a new backup and completed",
+    "interrupted_after_commit": "0.2.4 reopens it once; 0.2.3 refuses the newer catalog",
+    "full_disk_during_upgrade": "upgrade refused, 0.2.3 state unchanged, later retry completed",
+    "full_disk_during_backup": "upgrade refused, 0.2.3 state unchanged, later retry completed",
+    "failed_backup": "nothing changed without a verified backup",
+    "two_upgrades_at_once": "one migration, one backup, both processes succeeded",
+    "in_place_upgrade": {
+      "report_counts": {
+        "assertions": 1,
+        "edges": 1,
+        "handoffs": 3,
+        "obligations": 1,
+        "outcomes": 2,
+        "tasks": 2
+      },
+      "superseded": [
+        {
+          "had_review": "approved",
+          "now": "superseded",
+          "path": "alpha/plan_v1.md",
+          "revision_id": "4914e9c645d44703b6e68a03c54c4447"
+        }
+      ]
+    },
+    "export_before_rollback": {
+      "handoffs": 1,
+      "task_events": 1,
+      "outcomes": 0,
+      "executions": 0,
+      "obligations": 0,
+      "resolution_events": 0,
+      "reactivations": 0,
+      "project_roots": 0,
+      "assertions": 0,
+      "relationships": 0,
+      "aliases": 0
+    },
+    "rollback": {
+      "restored_by": "0.2.3 release",
+      "schema": 5,
+      "matched": [
+        "authority",
+        "handoff_status",
+        "integrity",
+        "policy",
+        "registry",
+        "retained",
+        "schema",
+        "tables"
+      ],
+      "tables_matched": [
+        "assertions",
+        "dependency_files",
+        "documents",
+        "edges",
+        "generations",
+        "handoffs",
+        "members",
+        "outcomes",
+        "project_roots",
+        "requests",
+        "revisions",
+        "workspace"
+      ]
+    },
+    "second_upgrade_after_rollback": "new migration id and backup; same tasks, authority, failures"
+  }
+}

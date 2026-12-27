@@ -12,8 +12,9 @@ from typing import Any
 
 _p2 = Path(__file__).resolve().parents[2]
 REPO_ROOT = _p2.parent if _p2.name == "agents" else _p2
-POLICY_DIR = REPO_ROOT / "agents" / "ide" / "policy"
-AUDIT_DIR = REPO_ROOT / "agents" / "ide" / ".ide-agents" / "audit"
+AGENT_HUB = REPO_ROOT / "core/agents" if (REPO_ROOT / "core/agents/ide/policy").is_dir() else REPO_ROOT / "agents"
+POLICY_DIR = AGENT_HUB / "ide" / "policy"
+AUDIT_DIR = REPO_ROOT / ".agentnexus" / "ide-audit"
 
 MUTATING_TOOLS = frozenset(
     {

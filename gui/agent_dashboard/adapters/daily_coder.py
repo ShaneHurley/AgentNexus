@@ -474,7 +474,8 @@ class DailyCoderAdapter:
             from daily_coder.state_store import StateStore
             supervisor = self._supervisor.supervisor()
             native_id = supervisor.status(run_id)["legacy_id"]
-            store = StateStore(supervisor.repository / "agents/coding/daily-coder-ecosystem/.daily-coder/state.sqlite")
+            from agent_core.workspace_paths import package_path
+            store = StateStore(package_path(supervisor.repository, "agents/coding/daily-coder-ecosystem/.daily-coder/state.sqlite"))
             native = store.get(native_id)
             decided = store.decide_approval(native_id, kind, native.get("plan_hash"),
                                             "rejected" if reject else "approved", "agent-dashboard", note)

@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "installed_from_zip": true,
+  "contents_checked": true,
+  "extraction_path_contains_spaces": true,
+  "vendored_kit_excluded": true,
+  "independent_workspaces": 2,
+  "original_sources_preserved": true,
+  "token_vocabulary_verified": true,
+  "stdio_round_trip": true,
+  "unmodified_acceptance_passed": true,
+  "source_tree_sha256": "3659f9625201e83dc3eb0602774028036655ce524304a2235dd4afa629eb697c",
+  "archive_sha256": null,
+  "archive_name": null,
+  "clean_default_cache": true,
+  "operations": [
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "scripts/deploy.py",
+        "<fixture>/Project Alpha",
+        "--name",
+        "alpha",
+        "--scan",
+        "--tokens",
+        "--demo"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "scripts/deploy.py",
+        "<fixture>/Project Beta",
+        "--name",
+        "beta",
+        "--scan"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "scripts/deploy.py",
+        "<fixture>/Project Beta",
+        "--name",
+        "beta",
+        "--mcp-config"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "search",
+        "quartzneedle",
+        "--workspace",
+        "alpha",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "search",
+        "quartzneedle",
+        "--workspace",
+        "beta",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "search",
+        "betaword",
+        "--workspace",
+        "beta",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "search",
+        "notindexedcanary",
+        "--workspace",
+        "alpha",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "search",
+        "adversarial",
+        "--workspace",
+        "alpha",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "context",
+        "--workspace",
+        "beta",
+        "--task",
+        "betaword",
+        "--recipe",
+        "reuse",
+        "--meter",
+        "tokens",
+        "--budget",
+        "1024",
+        "--json"
+      ],
+      "exit": 7
+    },
+    {
+      "command": [
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/.venv/bin/python",
+        "scripts/verify_release.py",
+        "--runtime-only"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "scripts/deploy.py",
+        "--tokens"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "sh",
+        "<fixture>/Project Alpha/portable kit/nexus-librarian/librarian.sh",
+        "doctor",
+        "--json"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "<fixture>/shared tools/nexus-librarian/scripts/deploy.py",
+        "<fixture>/Project Beta",
+        "--name",
+        "beta",
+        "--scan"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "<fixture>/shared tools/nexus-librarian/librarian.sh",
+        "search",
+        "betaword",
+        "--workspace",
+        "beta",
+        "--json"
+      ],
+      "exit": 0
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # AI Agents
 
+[Local Docker workshop, IDE access and scheduling](workshop/README.md)
+
+[Your agents: find, run, test and set up any of them with a `.nexus` file](docs/agents.md)
+
 A portfolio monorepo for **evidence-first research**, **artifact-driven coding**, **IDE-portable agent projections**, and **skills-first personal work** — with one dashboard to steer engineering runs.
 
 **Python 3.10+** across packages.

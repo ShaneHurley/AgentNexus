@@ -1,0 +1,17 @@
+R4-01 PASS superseded disputes and linked hits
+R4-02 PASS transitive supersession survives middle deletion
+R4-03 PASS symlinked handoff ref leaks nothing
+R4-04 PASS ancestor handoff and file lineage in expand
+R4-05 PASS longest project span and alias collisions
+R4-06 PASS 20 changed refs at budget 1024
+R4-07 PASS 0.2.0 backup restores into candidate
+R4-08 PASS generation-scoped artifacts and map pages
+R4-09 PASS API, MCP and CLI parity on failing test
+R4-10 PASS in-place edit of v2 does not revive v1
+R4-11 PASS invalid UTF-8 does not break observe or organize
+R4-12 PASS root lockfile in project-scoped digest
+R4-13 PASS alias conflict and unalias recovery
+R4-14 FAIL views v3 directory and renderer
+     {"directory": "v4-1", "renderer": 4}
+R4-15 PASS nested unknown role, bidirectional contradicts
+{'PASS': 14, 'FAIL': 1, 'ERROR': 0}

@@ -1,0 +1,10 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "thinking-lab"
+name    = "Thinking Lab"
+about   = "Stress-tests an idea or decision before you commit."
+enabled = true
+
+instructions = ["AGENT_MESSAGE.md"]
+variants     = "variants/*/AGENT_MESSAGE.md"   # extra parts, run as thinking-lab/NAME
+access       = "read"

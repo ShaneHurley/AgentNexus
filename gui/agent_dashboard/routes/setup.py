@@ -213,7 +213,8 @@ def _scan_agent_dirs(root: Path, *, kind: str = "subagent") -> list[dict[str, An
 
 
 def _daily_task_variants(repo: Path) -> list[dict[str, Any]]:
-    manifest = repo / "agents" / "daily-task" / "browser" / "families" / "MANIFEST.json"
+    from agent_core.workspace_paths import package_path
+    manifest = package_path(repo, "agents/daily-task/browser/families/MANIFEST.json")
     out: list[dict[str, Any]] = []
     if not manifest.is_file():
         return out
@@ -246,16 +247,17 @@ def _daily_task_variants(repo: Path) -> list[dict[str, Any]]:
 
 def _palette_for_agent(handler, agent_id: str) -> dict[str, Any]:
     repo = _repo_root(handler)
+    from agent_core.workspace_paths import package_path
     skills = _load_skills(repo)
     subagents: list[dict[str, Any]] = []
     if agent_id == "daily-coder":
         subagents = _scan_agent_dirs(
-            repo / "agents" / "coding" / "daily-coder-ecosystem" / "agents",
+            package_path(repo, "agents/coding/daily-coder-ecosystem/agents"),
             kind="subagent",
         )
     elif agent_id == "research-forge":
         subagents = _scan_agent_dirs(
-            repo / "agents" / "research" / "research-forge" / "agents",
+            package_path(repo, "agents/research/research-forge/agents"),
             kind="subagent",
         )
     elif agent_id == "daily-task":

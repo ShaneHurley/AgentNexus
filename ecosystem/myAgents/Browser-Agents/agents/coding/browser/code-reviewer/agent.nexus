@@ -1,0 +1,10 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "code-reviewer"
+name    = "Code Reviewer"
+about   = "Reviews code or a diff for real problems."
+enabled = true
+
+instructions = ["AGENT_MESSAGE.md"]
+variants     = "variants/*/AGENT_MESSAGE.md"   # extra parts, run as code-reviewer/NAME
+access       = "read"

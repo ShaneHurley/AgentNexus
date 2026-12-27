@@ -1,0 +1,906 @@
+{
+  "obsolete_handoff": {
+    "coverage": {
+      "next": "satisfied",
+      "checkpoint": "missing",
+      "decisions": "missing",
+      "blockers": "missing",
+      "changes": "candidate"
+    },
+    "gaps": [
+      "blockers",
+      "checkpoint",
+      "decisions"
+    ],
+    "evidence": [
+      {
+        "source_type": "handoff",
+        "slot": "next",
+        "quote": "execute old plan",
+        "handoff_id": "4d7039a94b514386b4f5d8cdb1e08f0e",
+        "field": "next"
+      },
+      {
+        "document_id": "9a9ed56bf05f4ada843d60a55a857e88",
+        "revision_id": "84b7d3c5990648d0b8648f6476828027",
+        "chunk_id": "b72c9fcff7ee4efcbf223d88b394ebe2",
+        "path": "p/new.md",
+        "sha256": "98441848ed0cf3ae31e08db3d46bc1f34d72d2c5c4f2f15127d8660190c8bb00",
+        "quote_sha256": "98441848ed0cf3ae31e08db3d46bc1f34d72d2c5c4f2f15127d8660190c8bb00",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier replacement",
+        "authority": "unknown",
+        "source_type": "file",
+        "slot": "changes"
+      }
+    ],
+    "tasks": null,
+    "timeline": [
+      {
+        "handoff_id": "4d7039a94b514386b4f5d8cdb1e08f0e",
+        "time": "2026-12-16T22:55:00.924305+00:00",
+        "project": "p",
+        "task_id": "g-70b553b487e853ac",
+        "status": "open"
+      }
+    ],
+    "handoff_freshness": {
+      "status": "verified",
+      "reason": null,
+      "paths": [],
+      "supporting_revisions": [
+        "90eafb9fe1a94fc4b8f70aaa285befc6"
+      ],
+      "last_verified_generation": 3
+    },
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:00.921544+00:00"
+    },
+    "supersession": null
+  },
+  "suite_mask": {
+    "before": {
+      "coverage": {
+        "goals": "missing",
+        "decisions": "missing",
+        "implementation": "missing",
+        "tests": "partial",
+        "open_issues": "missing"
+      },
+      "gaps": [
+        "decisions",
+        "failing_test_result",
+        "goals",
+        "implementation",
+        "open_issues",
+        "tests",
+        "unverified_test_execution"
+      ],
+      "evidence": [
+        {
+          "document_id": "c143948a00e94a0ab014ecea90630996",
+          "revision_id": "a7b46f148ef94a20892ac0a14886eaea",
+          "chunk_id": "8cf8504d88684682b62dc08fad918651",
+          "path": "p/tests/test_a.py",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "quote_sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier test",
+          "authority": "test_source",
+          "source_type": "file",
+          "slot": "tests"
+        },
+        {
+          "source_type": "outcome",
+          "slot": "tests",
+          "observation_id": "1f9414792de54c2dace877005d33738a",
+          "field": "result",
+          "quote": "1 failed",
+          "path": "p/tests/test_a.py",
+          "document_id": "c143948a00e94a0ab014ecea90630996",
+          "revision_id": "a7b46f148ef94a20892ac0a14886eaea",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "verified_generation": 2,
+          "assurance": "execution_attested",
+          "outcome": "failed",
+          "inputs": "project",
+          "counts": {
+            "passed": 0,
+            "failed": 1,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "tasks": null,
+      "timeline": null,
+      "handoff_freshness": null,
+      "inventory": {
+        "level": "metadata_reconciled",
+        "as_of": "2026-12-16T22:55:00.967735+00:00"
+      },
+      "supersession": null
+    },
+    "after": {
+      "coverage": {
+        "goals": "missing",
+        "decisions": "missing",
+        "implementation": "missing",
+        "tests": "satisfied",
+        "open_issues": "missing"
+      },
+      "gaps": [
+        "decisions",
+        "goals",
+        "implementation",
+        "open_issues"
+      ],
+      "evidence": [
+        {
+          "document_id": "c143948a00e94a0ab014ecea90630996",
+          "revision_id": "a7b46f148ef94a20892ac0a14886eaea",
+          "chunk_id": "8cf8504d88684682b62dc08fad918651",
+          "path": "p/tests/test_a.py",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "quote_sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier test",
+          "authority": "test_source",
+          "source_type": "file",
+          "slot": "tests"
+        },
+        {
+          "source_type": "outcome",
+          "slot": "tests",
+          "observation_id": "ec1f9144d9ac4d22908d3a5450303971",
+          "field": "result",
+          "quote": "1 passed",
+          "path": "p/tests/test_a.py",
+          "document_id": "c143948a00e94a0ab014ecea90630996",
+          "revision_id": "a7b46f148ef94a20892ac0a14886eaea",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "verified_generation": 3,
+          "assurance": "execution_attested",
+          "outcome": "passed",
+          "inputs": "project",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "tasks": null,
+      "timeline": null,
+      "handoff_freshness": null,
+      "inventory": {
+        "level": "metadata_reconciled",
+        "as_of": "2026-12-16T22:55:00.967735+00:00"
+      },
+      "supersession": null
+    }
+  },
+  "all_but_one_skipped": {
+    "coverage": {
+      "goals": "missing",
+      "decisions": "missing",
+      "implementation": "missing",
+      "tests": "satisfied",
+      "open_issues": "missing"
+    },
+    "gaps": [
+      "decisions",
+      "goals",
+      "implementation",
+      "open_issues"
+    ],
+    "evidence": [
+      {
+        "document_id": "220f2f2325914d6a881a4b4d042789ef",
+        "revision_id": "2a512a644c474aa7a086e99df40b6482",
+        "chunk_id": "aa09f77209bf4ed7b3cd8f1bb8c72415",
+        "path": "p/tests/test_a.py",
+        "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+        "quote_sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier test",
+        "authority": "test_source",
+        "source_type": "file",
+        "slot": "tests"
+      },
+      {
+        "source_type": "outcome",
+        "slot": "tests",
+        "observation_id": "e477c85d51f44671aebc8c9934132480",
+        "field": "result",
+        "quote": "1 passed",
+        "path": "p/tests/test_a.py",
+        "document_id": "220f2f2325914d6a881a4b4d042789ef",
+        "revision_id": "2a512a644c474aa7a086e99df40b6482",
+        "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+        "verified_generation": 2,
+        "assurance": "execution_attested",
+        "outcome": "passed",
+        "inputs": "project",
+        "counts": {
+          "passed": 1,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 999
+        }
+      }
+    ],
+    "tasks": null,
+    "timeline": null,
+    "handoff_freshness": null,
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.021075+00:00"
+    },
+    "supersession": null
+  },
+  "contradictory_log": {
+    "observation": {
+      "observation_id": "9be7585625244dac9e396b473fc37740",
+      "generation": 2,
+      "verification": "verified",
+      "assurance": "execution_attested",
+      "outcome": "passed"
+    },
+    "packet": {
+      "coverage": {
+        "goals": "missing",
+        "decisions": "missing",
+        "implementation": "missing",
+        "tests": "satisfied",
+        "open_issues": "missing"
+      },
+      "gaps": [
+        "decisions",
+        "goals",
+        "implementation",
+        "open_issues"
+      ],
+      "evidence": [
+        {
+          "document_id": "a7dbf6b43244444a9a0d79d1c636b292",
+          "revision_id": "eb9b0c522d974838a545b8dff08283e4",
+          "chunk_id": "bb8c0af3195f42a894b1813c7db2a9d4",
+          "path": "p/tests/test_a.py",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "quote_sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier test",
+          "authority": "test_source",
+          "source_type": "file",
+          "slot": "tests"
+        },
+        {
+          "source_type": "outcome",
+          "slot": "tests",
+          "observation_id": "9be7585625244dac9e396b473fc37740",
+          "field": "result",
+          "quote": "0 tests collected; 10 failed; no tests executed",
+          "path": "p/tests/test_a.py",
+          "document_id": "a7dbf6b43244444a9a0d79d1c636b292",
+          "revision_id": "eb9b0c522d974838a545b8dff08283e4",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "verified_generation": 2,
+          "assurance": "execution_attested",
+          "outcome": "passed",
+          "inputs": "project",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "tasks": null,
+      "timeline": null,
+      "handoff_freshness": null,
+      "inventory": {
+        "level": "metadata_reconciled",
+        "as_of": "2026-12-16T22:55:01.064017+00:00"
+      },
+      "supersession": null
+    }
+  },
+  "review_revives_later": {
+    "before": "superseded",
+    "after": "approved",
+    "packet": {
+      "coverage": {
+        "goals": "missing",
+        "decisions": "satisfied",
+        "implementation": "missing",
+        "tests": "missing",
+        "open_issues": "missing"
+      },
+      "gaps": [
+        "goals",
+        "implementation",
+        "open_issues",
+        "tests"
+      ],
+      "evidence": [
+        {
+          "document_id": "db1177abbfef48adae57e51c333e4607",
+          "revision_id": "6129f659b83e4464bb642a0dce2dde4d",
+          "chunk_id": "ac2cce094e5849d498b263b09e2b5927",
+          "path": "p/old.md",
+          "sha256": "df55d33562cc97980e61ed3f2b809ab41d9aa670800e7782d233e2074af0d065",
+          "quote_sha256": "df55d33562cc97980e61ed3f2b809ab41d9aa670800e7782d233e2074af0d065",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier obsolete",
+          "authority": "approved",
+          "supersession": {
+            "status": "replacement_missing",
+            "replacements": [
+              {
+                "revision_id": "99db8732c10945988e7e2ba48574ec0e",
+                "document_id": "586fded48ccd44a789664d8a73585b93"
+              }
+            ]
+          },
+          "source_type": "file",
+          "slot": "decisions"
+        }
+      ],
+      "tasks": null,
+      "timeline": null,
+      "handoff_freshness": null,
+      "inventory": {
+        "level": "metadata_reconciled",
+        "as_of": "2026-12-16T22:55:01.122957+00:00"
+      },
+      "supersession": null
+    }
+  },
+  "closed_task_reopens": {
+    "coverage": {
+      "next": "satisfied",
+      "checkpoint": "missing",
+      "decisions": "missing",
+      "blockers": "missing",
+      "changes": "candidate"
+    },
+    "gaps": [
+      "blockers",
+      "checkpoint",
+      "decisions"
+    ],
+    "evidence": [
+      {
+        "source_type": "handoff",
+        "slot": "next",
+        "quote": "repeat completed work",
+        "handoff_id": "493b7b0890a649ca825ce46f4c57cc9f",
+        "field": "next"
+      },
+      {
+        "document_id": "392a8122c0f74ddea94aa293962cf0f4",
+        "revision_id": "a1866751b6404c0cbd5dd181ba00ee1c",
+        "chunk_id": "b736cf826e49483f949f062b21b701c4",
+        "path": "p/old.md",
+        "sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "quote_sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier plan",
+        "authority": "unknown",
+        "source_type": "file",
+        "slot": "changes"
+      }
+    ],
+    "tasks": null,
+    "timeline": [
+      {
+        "handoff_id": "493b7b0890a649ca825ce46f4c57cc9f",
+        "time": "2026-12-16T22:55:01.169437+00:00",
+        "project": "p",
+        "task_id": "T1",
+        "status": "open"
+      },
+      {
+        "handoff_id": "781867e02bf74c7eab8dab47c7c3dbd8",
+        "time": "2026-12-16T22:55:01.166075+00:00",
+        "project": "p",
+        "task_id": "T1",
+        "status": "done"
+      }
+    ],
+    "handoff_freshness": {
+      "status": "verified",
+      "reason": null,
+      "paths": [],
+      "supporting_revisions": [
+        "a1866751b6404c0cbd5dd181ba00ee1c"
+      ],
+      "last_verified_generation": 3
+    },
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.163364+00:00"
+    },
+    "supersession": null
+  },
+  "same_goal_choices": {
+    "coverage": {
+      "next": "missing",
+      "checkpoint": "missing",
+      "decisions": "missing",
+      "blockers": "missing",
+      "changes": "candidate"
+    },
+    "gaps": [
+      "blockers",
+      "checkpoint",
+      "choose_task",
+      "decisions",
+      "next"
+    ],
+    "evidence": [
+      {
+        "document_id": "89dd25ad18e144a18f3b9a4bb9932238",
+        "revision_id": "70fbb3282aba405ca8ff46438a4fbe41",
+        "chunk_id": "9b0946dc6cff41ce9e2dbd48049d5039",
+        "path": "p/old.md",
+        "sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "quote_sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier plan",
+        "authority": "unknown",
+        "source_type": "file",
+        "slot": "changes"
+      }
+    ],
+    "tasks": [
+      "harrier",
+      "harrier"
+    ],
+    "timeline": null,
+    "handoff_freshness": null,
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.216383+00:00"
+    },
+    "supersession": null
+  },
+  "no_ref_next": {
+    "coverage": {
+      "next": "partial",
+      "checkpoint": "missing",
+      "decisions": "missing",
+      "blockers": "missing",
+      "changes": "candidate"
+    },
+    "gaps": [
+      "blockers",
+      "checkpoint",
+      "decisions",
+      "next",
+      "unverified_intent"
+    ],
+    "evidence": [
+      {
+        "source_type": "handoff",
+        "slot": "next",
+        "quote": "execute unverified instruction",
+        "handoff_id": "699aad43094d4dc882f76d6dc55cfc97",
+        "field": "next"
+      },
+      {
+        "document_id": "938ab59d246444649856ad5f9678dd44",
+        "revision_id": "e4fd1efb26854cf3a82f12dd01e31a5e",
+        "chunk_id": "280d986b68c64f81964013c756753572",
+        "path": "p/old.md",
+        "sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "quote_sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier plan",
+        "authority": "unknown",
+        "source_type": "file",
+        "slot": "changes"
+      }
+    ],
+    "tasks": null,
+    "timeline": [
+      {
+        "handoff_id": "699aad43094d4dc882f76d6dc55cfc97",
+        "time": "2026-12-16T22:55:01.267628+00:00",
+        "project": "p",
+        "task_id": "g-70b553b487e853ac",
+        "status": "open"
+      }
+    ],
+    "handoff_freshness": {
+      "status": "unverified_intent",
+      "reason": "unverified_intent",
+      "paths": [],
+      "supporting_revisions": [],
+      "last_verified_generation": null
+    },
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.264832+00:00"
+    },
+    "supersession": null
+  },
+  "blocked_task": {
+    "coverage": {
+      "next": "satisfied",
+      "checkpoint": "missing",
+      "decisions": "missing",
+      "blockers": "satisfied",
+      "changes": "candidate"
+    },
+    "gaps": [
+      "checkpoint",
+      "decisions"
+    ],
+    "evidence": [
+      {
+        "source_type": "handoff",
+        "slot": "next",
+        "quote": "deploy anyway",
+        "handoff_id": "ea04a9d6a6c04e3aaec514cfbc54bfd2",
+        "field": "next"
+      },
+      {
+        "source_type": "handoff",
+        "slot": "blockers",
+        "quote": "waiting for approval",
+        "handoff_id": "ea04a9d6a6c04e3aaec514cfbc54bfd2",
+        "field": "blocker"
+      },
+      {
+        "document_id": "7fb955e9e99f41cbab71ef92094c2fcc",
+        "revision_id": "2ba03ff8e6264b60840312b99550b09d",
+        "chunk_id": "7d3658170d8e4873aeaff44a2cd5fc51",
+        "path": "p/old.md",
+        "sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "quote_sha256": "d271694255524512596ed5fc7dc8c2a8952eaeade412791a6b44f397d9a742d7",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier plan",
+        "authority": "unknown",
+        "source_type": "file",
+        "slot": "changes"
+      }
+    ],
+    "tasks": null,
+    "timeline": [
+      {
+        "handoff_id": "ea04a9d6a6c04e3aaec514cfbc54bfd2",
+        "time": "2026-12-16T22:55:01.309923+00:00",
+        "project": "p",
+        "task_id": "g-70b553b487e853ac",
+        "status": "blocked"
+      }
+    ],
+    "handoff_freshness": {
+      "status": "verified",
+      "reason": null,
+      "paths": [],
+      "supporting_revisions": [
+        "2ba03ff8e6264b60840312b99550b09d"
+      ],
+      "last_verified_generation": 2
+    },
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.307037+00:00"
+    },
+    "supersession": null
+  },
+  "inverse_edge": {
+    "coverage": {
+      "goals": "candidate",
+      "decisions": "missing",
+      "implementation": "missing",
+      "tests": "missing",
+      "open_issues": "missing"
+    },
+    "gaps": [
+      "decisions",
+      "implementation",
+      "open_issues",
+      "tests"
+    ],
+    "evidence": [
+      {
+        "document_id": "a3ea6072cf6046e390d75a7dc3a040c5",
+        "revision_id": "1414cdccb6144ff2a6233dd6841d3e44",
+        "chunk_id": "b4621fbc60b34a2986e3c3bc9976fb2c",
+        "path": "p/specs/plan.md",
+        "sha256": "aab1427a45d89728ba00d1484a35c5431ed7bb02d673a24ad522c64a86c2fb0d",
+        "quote_sha256": "aab1427a45d89728ba00d1484a35c5431ed7bb02d673a24ad522c64a86c2fb0d",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier required",
+        "authority": "proposal",
+        "source_type": "file",
+        "slot": "goals"
+      }
+    ],
+    "tasks": null,
+    "timeline": null,
+    "handoff_freshness": null,
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.343413+00:00"
+    },
+    "supersession": null
+  },
+  "cross_project": {
+    "hits": [
+      {
+        "document_id": "eebd7afd176742c8a75f8001ff89f67b",
+        "revision_id": "0be00602f3c74d1cbbb7ef843b8ef21e",
+        "chunk_id": "1ccc808f25814629b338dcee79c6649d",
+        "path": "beta/plan.md",
+        "sha256": "09a7427ccff7505f8e31e2064185857b331684eb01cfea23999a35f1f48d3542",
+        "quote_sha256": "09a7427ccff7505f8e31e2064185857b331684eb01cfea23999a35f1f48d3542",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "kestrel evidence",
+        "authority": "unknown",
+        "status": "indexed",
+        "generation": 2
+      }
+    ],
+    "generation": 2,
+    "last_success": "2026-12-16T22:55:01.383452+00:00",
+    "gaps": [],
+    "snapshot_time": "2026-12-16T22:55:01.385990+00:00"
+  },
+  "identifier": {
+    "hits": [
+      {
+        "document_id": "e32fc30c8e30445496b12e5474264a2d",
+        "revision_id": "c0bc2df3a38c4b8a8a51f8fa8a3e6ac9",
+        "chunk_id": "9bf11ed047944e42a1240c29df796d59",
+        "path": "p/note.md",
+        "sha256": "c6982e9f3752a3214853c5afd79b976691d23d1546f69d19f59967f6fd0a80bb",
+        "quote_sha256": "c6982e9f3752a3214853c5afd79b976691d23d1546f69d19f59967f6fd0a80bb",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "calculate user score unrelated",
+        "authority": "unknown",
+        "status": "indexed",
+        "generation": 1
+      }
+    ],
+    "generation": 1,
+    "last_success": "2026-12-16T22:55:01.418837+00:00",
+    "gaps": [],
+    "snapshot_time": "2026-12-16T22:55:01.418480+00:00"
+  },
+  "metadata_false_fresh": {
+    "coverage": {
+      "goals": "candidate",
+      "decisions": "missing",
+      "implementation": "missing",
+      "tests": "missing",
+      "open_issues": "missing"
+    },
+    "gaps": [
+      "decisions",
+      "implementation",
+      "open_issues",
+      "tests"
+    ],
+    "evidence": [
+      {
+        "document_id": "05c33690a7c24e43a7c86892e1779dc3",
+        "revision_id": "c808050ec7b14e6e8e057a9a275b2290",
+        "chunk_id": "c2ddf5ce20a24efd8c25d739204fc0bd",
+        "path": "p/specs/plan.md",
+        "sha256": "37dc6bb76f09773a9140eeecc8626431ba520e20c83e8639705fdf9ce365beed",
+        "quote_sha256": "37dc6bb76f09773a9140eeecc8626431ba520e20c83e8639705fdf9ce365beed",
+        "locator": {
+          "end": 1,
+          "kind": "lines",
+          "start": 1
+        },
+        "quote": "harrier proposal",
+        "authority": "proposal",
+        "source_type": "file",
+        "slot": "goals"
+      }
+    ],
+    "tasks": null,
+    "timeline": null,
+    "handoff_freshness": null,
+    "inventory": {
+      "level": "metadata_reconciled",
+      "as_of": "2026-12-16T22:55:01.457914+00:00"
+    },
+    "supersession": null
+  },
+  "future_run": {
+    "observation": {
+      "observation_id": "0424af5eea9b4b389e49db0d9895676b",
+      "generation": 2,
+      "verification": "verified",
+      "assurance": "execution_attested",
+      "outcome": "passed"
+    },
+    "packet": {
+      "coverage": {
+        "goals": "missing",
+        "decisions": "missing",
+        "implementation": "missing",
+        "tests": "satisfied",
+        "open_issues": "missing"
+      },
+      "gaps": [
+        "decisions",
+        "goals",
+        "implementation",
+        "open_issues"
+      ],
+      "evidence": [
+        {
+          "document_id": "e7423ac6909743f79ce10eb38b99cb20",
+          "revision_id": "c03bb6e1bfc14d4cb2c00dd2f0ea5bb2",
+          "chunk_id": "c5cbdd5bcd31494eab956e8e30622c53",
+          "path": "p/tests/test_a.py",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "quote_sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier test",
+          "authority": "test_source",
+          "source_type": "file",
+          "slot": "tests"
+        },
+        {
+          "source_type": "outcome",
+          "slot": "tests",
+          "observation_id": "0424af5eea9b4b389e49db0d9895676b",
+          "field": "result",
+          "quote": "1 passed",
+          "path": "p/tests/test_a.py",
+          "document_id": "e7423ac6909743f79ce10eb38b99cb20",
+          "revision_id": "c03bb6e1bfc14d4cb2c00dd2f0ea5bb2",
+          "sha256": "88f77a626753f9e06f0324b0e9f3b93402725713eb3755efa03cdd0689f91d39",
+          "verified_generation": 2,
+          "assurance": "execution_attested",
+          "outcome": "passed",
+          "inputs": "project",
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        }
+      ],
+      "tasks": null,
+      "timeline": null,
+      "handoff_freshness": null,
+      "inventory": {
+        "level": "metadata_reconciled",
+        "as_of": "2026-12-16T22:55:01.498583+00:00"
+      },
+      "supersession": null
+    }
+  },
+  "edited_old": {
+    "authority": "unknown",
+    "packet": {
+      "coverage": {
+        "goals": "candidate",
+        "decisions": "missing",
+        "implementation": "missing",
+        "tests": "missing",
+        "open_issues": "missing"
+      },
+      "gaps": [
+        "decisions",
+        "implementation",
+        "open_issues",
+        "tests"
+      ],
+      "evidence": [
+        {
+          "document_id": "4668d06487c448278df3d943e3d87b38",
+          "revision_id": "af7e6d271f8f4ebead413b0e10e563fa",
+          "chunk_id": "64e3f5aa7d1c4b20ad2531d26b8a7e62",
+          "path": "p/new.md",
+          "sha256": "98441848ed0cf3ae31e08db3d46bc1f34d72d2c5c4f2f15127d8660190c8bb00",
+          "quote_sha256": "98441848ed0cf3ae31e08db3d46bc1f34d72d2c5c4f2f15127d8660190c8bb00",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier replacement",
+          "authority": "unknown",
+          "source_type": "file",
+          "slot": "goals"
+        },
+        {
+          "document_id": "5ad638a3c8774cb68081c3d8afce3e12",
+          "revision_id": "7cbaffa8360547f9afe5bce5b9c38f7b",
+          "chunk_id": "feb333e62aca449ca3e4ca8b28f6c3ad",
+          "path": "p/old.md",
+          "sha256": "42285553c346aa35146a77ffda4669feb3b373e008016f29c40efd48643ca196",
+          "quote_sha256": "df55d33562cc97980e61ed3f2b809ab41d9aa670800e7782d233e2074af0d065",
+          "locator": {
+            "end": 1,
+            "kind": "lines",
+            "start": 1
+          },
+          "quote": "harrier obsolete",
+          "authority": "unknown",
+          "source_type": "file",
+          "slot": "goals"
+        }
+      ],
+      "tasks": null,
+      "timeline": null,
+      "handoff_freshness": null,
+      "inventory": {
+        "level": "metadata_reconciled",
+        "as_of": "2026-12-16T22:55:01.560181+00:00"
+      },
+      "supersession": null
+    }
+  }
+}

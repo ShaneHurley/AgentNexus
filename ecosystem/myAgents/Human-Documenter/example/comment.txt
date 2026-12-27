@@ -1,0 +1,2 @@
+# Hold the lock through the subtraction so two workers
+# can't reserve the same questions.

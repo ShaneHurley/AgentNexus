@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mark3.brief/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task_id",
+    "brief_id",
+    "role",
+    "tier",
+    "host",
+    "size",
+    "goal_ref",
+    "FILES",
+    "DO",
+    "DO_NOT_TOUCH",
+    "DONE_WHEN",
+    "STOP_IF",
+    "needs",
+    "budget",
+    "return",
+    "base_commit"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "mark3.brief/1"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "brief_id": {
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "scout",
+        "worker",
+        "reviewer",
+        "lead"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "cheap",
+        "mid",
+        "smart"
+      ]
+    },
+    "host": {
+      "type": "string"
+    },
+    "size": {
+      "enum": [
+        "SMALL",
+        "MEDIUM",
+        "LARGE"
+      ]
+    },
+    "goal_ref": {
+      "type": "string"
+    },
+    "FILES": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read",
+        "write"
+      ],
+      "properties": {
+        "read": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "DO": {
+      "type": "string"
+    },
+    "DO_NOT_TOUCH": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "DONE_WHEN": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "STOP_IF": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tokens",
+        "wall_minutes",
+        "repair_rounds"
+      ],
+      "properties": {
+        "tokens": {
+          "type": "integer"
+        },
+        "wall_minutes": {
+          "type": "integer"
+        },
+        "repair_rounds": {
+          "type": "integer"
+        }
+      }
+    },
+    "return": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "max_words"
+      ],
+      "properties": {
+        "schema": {
+          "enum": [
+            "mark3.result/1"
+          ]
+        },
+        "max_words": {
+          "type": "integer"
+        }
+      }
+    },
+    "base_commit": {
+      "type": "string"
+    },
+    "map_ref": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "items"
+          ],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

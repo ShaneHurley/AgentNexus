@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "from": {
+    "0.1.0": {
+      "alias_checked": false,
+      "restore": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "handoff_status": "verified"
+      },
+      "in_place": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "handoff_status": "verified"
+      }
+    },
+    "0.2.0": {
+      "alias_checked": true,
+      "restore": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      },
+      "in_place": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      }
+    },
+    "0.2.1": {
+      "alias_checked": true,
+      "restore": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      },
+      "in_place": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      }
+    },
+    "0.2.2": {
+      "alias_checked": true,
+      "restore": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      },
+      "in_place": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      }
+    },
+    "0.2.3": {
+      "alias_checked": true,
+      "restore": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      },
+      "in_place": {
+        "schema": 6,
+        "integrity": "ok",
+        "foreign_key_errors": 0,
+        "roles": {
+          "alpha/plan_v1.md": "superseded",
+          "alpha/plan_v2.md": "unknown"
+        },
+        "alias_hits": [
+          "alpha/plan_v1.md",
+          "alpha/plan_v2.md"
+        ],
+        "handoff_status": "verified"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(acceptance/**)",
+      "Write(acceptance/**)",
+      "Edit(.mark3/**)",
+      "Write(.mark3/**)",
+      "Edit(.simpleide/**)",
+      "Write(.simpleide/**)",
+      "Edit(schemas/**)",
+      "Write(schemas/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/../myAgents/coderAgent/Mark3/agents/ide/mark3/hooks/protect.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

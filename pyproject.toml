@@ -3,29 +3,29 @@ name = "agent-nexus"
 version = "0.1.0"
 description = "AgentNexus local orchestration workspace"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["tomli>=2; python_version < '3.11'"]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11", "hypothesis>=6", "pytest-xdist>=3", "hatchling>=1.27", "wheel", "setuptools>=68", "pip>=24"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.11", "hypothesis>=6", "pytest-xdist>=3", "hatchling>=1.27", "daily-coder-ecosystem", "research-forge", "wheel", "setuptools>=68", "pip>=24"]
 
 [tool.uv]
 package = false
 
 [tool.uv.workspace]
-members = ["agents/shared/ai_agents_repo", "agents/shared/agent-core", "agents/ide/bridge", "agents/coding/daily-coder-ecosystem", "agents/research/research-forge", "gui"]
+members = ["core/agents/shared/ai_agents_repo", "core/agents/shared/agent-core", "core/agents/ide/bridge", "gui"]
 
 [tool.uv.sources]
 agent-core = { workspace = true }
 ai-agents-repo = { workspace = true }
 ide-bridge = { workspace = true }
-daily-coder-ecosystem = { workspace = true }
-research-forge = { workspace = true }
+daily-coder-ecosystem = { path = "../myAgents/coderAgent/Daily-Coder", editable = true }
+research-forge = { path = "../myAgents/Research-Forge", editable = true }
 agent-dashboard = { workspace = true }
 
 [tool.pytest.ini_options]
 addopts = "--import-mode=importlib"
-testpaths = ["agents/shared/ai_agents_repo/tests", "agents/shared/agent-core/tests", "agents/coding/daily-coder-ecosystem/tests", "agents/research/research-forge/tests", "agents/ide/tests", "gui/tests", "tests"]
-pythonpath = ["gui", "agents/shared/agent-core", "agents/shared/ai_agents_repo/src", "agents/coding/daily-coder-ecosystem", "agents/research/research-forge/src", "agents/research/research-forge", "agents/ide/bridge"]
+testpaths = ["core/agents/shared/ai_agents_repo/tests", "core/agents/shared/agent-core/tests", "../myAgents/coderAgent/Daily-Coder/tests", "../myAgents/Research-Forge/tests", "../myAgents/coderAgent/Mark3/agents/ide/tests", "gui/tests", "../tests/AgentNexus"]
+pythonpath = ["gui", "core/agents/shared/agent-core", "core/agents/shared/ai_agents_repo/src", "../myAgents/coderAgent/Daily-Coder", "../myAgents/Research-Forge/src", "../myAgents/Research-Forge", "core/agents/ide/bridge"]
 
 [tool.ruff]
 target-version = "py310"

@@ -1,0 +1,9 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "sxmark2"
+name    = "sxMark2"
+about   = "Dormant experiment: a job that finishes after its main session ends. Fake workers only."
+enabled = false
+
+run  = ["python3", "demo.py"]
+test = ["python3", "-B", "test_pilot.py"]

@@ -32,3 +32,9 @@ ORIGINAL_REQUEST.md
 scratch/
 **/.daily-coder/
 **/runs/
+
+# ideMark2 per-task state
+.mark3/
+
+# simpleIDE ledger: private working notes
+.simpleide/

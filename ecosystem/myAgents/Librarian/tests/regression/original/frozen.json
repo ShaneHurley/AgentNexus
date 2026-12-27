@@ -1,0 +1,1142 @@
+[
+  {
+    "id": 0,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic0",
+    "kind": "reuse",
+    "query": "atlastopic0 retries",
+    "sources": {
+      "specs/atlas/atlastopic0.md": "atlastopic0 configures 17 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic0.md": "atlastopic0 configures 17 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 1,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic1",
+    "kind": "continuation",
+    "query": "Resume atlastopic1",
+    "sources": {
+      "specs/atlas/atlastopic1.md": "atlastopic1 configures 17 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the atlastopic1 replay"
+    },
+    "next": "Run the atlastopic1 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 2,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic2",
+    "kind": "exact",
+    "query": "atlastopic2 retries",
+    "sources": {
+      "specs/atlas/atlastopic2.md": "atlastopic2 configures 20 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic2.md": "atlastopic2 configures 20 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 3,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic3",
+    "kind": "contradiction",
+    "query": "atlastopic3 retries",
+    "sources": {
+      "specs/atlas/atlastopic3.md": "atlastopic3 proposes 2 retries.",
+      "drafts/atlas/atlastopic3.md": "atlastopic3 proposes 4 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic3.md": "atlastopic3 proposes 2 retries.",
+      "drafts/atlas/atlastopic3.md": "atlastopic3 proposes 4 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 4,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic4",
+    "kind": "revision",
+    "query": "atlastopic4 retries",
+    "sources": {
+      "specs/atlas/atlastopic4.md": "atlastopic4 configures 8 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic4.md": "atlastopic4 configures 8 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "atlastopic4 configures 81 retries."
+    ]
+  },
+  {
+    "id": 5,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic5",
+    "kind": "missing",
+    "query": "nonexistentatlastopic5",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 6,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic6",
+    "kind": "reuse",
+    "query": "atlastopic6 retries",
+    "sources": {
+      "specs/atlas/atlastopic6.md": "atlastopic6 configures 11 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic6.md": "atlastopic6 configures 11 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 7,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic7",
+    "kind": "continuation",
+    "query": "Resume atlastopic7",
+    "sources": {
+      "specs/atlas/atlastopic7.md": "atlastopic7 configures 22 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the atlastopic7 replay"
+    },
+    "next": "Run the atlastopic7 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 8,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic8",
+    "kind": "exact",
+    "query": "atlastopic8 retries",
+    "sources": {
+      "specs/atlas/atlastopic8.md": "atlastopic8 configures 8 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic8.md": "atlastopic8 configures 8 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 9,
+    "project": "atlas",
+    "split": "tuning",
+    "term": "atlastopic9",
+    "kind": "contradiction",
+    "query": "atlastopic9 retries",
+    "sources": {
+      "specs/atlas/atlastopic9.md": "atlastopic9 proposes 18 retries.",
+      "drafts/atlas/atlastopic9.md": "atlastopic9 proposes 20 retries."
+    },
+    "target_spans": {
+      "specs/atlas/atlastopic9.md": "atlastopic9 proposes 18 retries.",
+      "drafts/atlas/atlastopic9.md": "atlastopic9 proposes 20 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 10,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic10",
+    "kind": "revision",
+    "query": "brimtopic10 retries",
+    "sources": {
+      "specs/brim/brimtopic10.md": "brimtopic10 configures 21 retries."
+    },
+    "target_spans": {
+      "specs/brim/brimtopic10.md": "brimtopic10 configures 21 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "brimtopic10 configures 81 retries."
+    ]
+  },
+  {
+    "id": 11,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic11",
+    "kind": "missing",
+    "query": "nonexistentbrimtopic11",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 12,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic12",
+    "kind": "reuse",
+    "query": "brimtopic12 retries",
+    "sources": {
+      "specs/brim/brimtopic12.md": "brimtopic12 configures 21 retries."
+    },
+    "target_spans": {
+      "specs/brim/brimtopic12.md": "brimtopic12 configures 21 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 13,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic13",
+    "kind": "continuation",
+    "query": "Resume brimtopic13",
+    "sources": {
+      "specs/brim/brimtopic13.md": "brimtopic13 configures 21 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the brimtopic13 replay"
+    },
+    "next": "Run the brimtopic13 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 14,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic14",
+    "kind": "exact",
+    "query": "brimtopic14 retries",
+    "sources": {
+      "specs/brim/brimtopic14.md": "brimtopic14 configures 10 retries."
+    },
+    "target_spans": {
+      "specs/brim/brimtopic14.md": "brimtopic14 configures 10 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 15,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic15",
+    "kind": "contradiction",
+    "query": "brimtopic15 retries",
+    "sources": {
+      "specs/brim/brimtopic15.md": "brimtopic15 proposes 22 retries.",
+      "drafts/brim/brimtopic15.md": "brimtopic15 proposes 24 retries."
+    },
+    "target_spans": {
+      "specs/brim/brimtopic15.md": "brimtopic15 proposes 22 retries.",
+      "drafts/brim/brimtopic15.md": "brimtopic15 proposes 24 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 16,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic16",
+    "kind": "revision",
+    "query": "brimtopic16 retries",
+    "sources": {
+      "specs/brim/brimtopic16.md": "brimtopic16 configures 9 retries."
+    },
+    "target_spans": {
+      "specs/brim/brimtopic16.md": "brimtopic16 configures 9 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "brimtopic16 configures 81 retries."
+    ]
+  },
+  {
+    "id": 17,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic17",
+    "kind": "missing",
+    "query": "nonexistentbrimtopic17",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 18,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic18",
+    "kind": "reuse",
+    "query": "brimtopic18 retries",
+    "sources": {
+      "specs/brim/brimtopic18.md": "brimtopic18 configures 22 retries."
+    },
+    "target_spans": {
+      "specs/brim/brimtopic18.md": "brimtopic18 configures 22 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 19,
+    "project": "brim",
+    "split": "tuning",
+    "term": "brimtopic19",
+    "kind": "continuation",
+    "query": "Resume brimtopic19",
+    "sources": {
+      "specs/brim/brimtopic19.md": "brimtopic19 configures 9 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the brimtopic19 replay"
+    },
+    "next": "Run the brimtopic19 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 20,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic20",
+    "kind": "exact",
+    "query": "cedartopic20 retries",
+    "sources": {
+      "specs/cedar/cedartopic20.md": "cedartopic20 configures 28 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic20.md": "cedartopic20 configures 28 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 21,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic21",
+    "kind": "contradiction",
+    "query": "cedartopic21 retries",
+    "sources": {
+      "specs/cedar/cedartopic21.md": "cedartopic21 proposes 29 retries.",
+      "drafts/cedar/cedartopic21.md": "cedartopic21 proposes 31 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic21.md": "cedartopic21 proposes 29 retries.",
+      "drafts/cedar/cedartopic21.md": "cedartopic21 proposes 31 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 22,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic22",
+    "kind": "revision",
+    "query": "cedartopic22 retries",
+    "sources": {
+      "specs/cedar/cedartopic22.md": "cedartopic22 configures 28 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic22.md": "cedartopic22 configures 28 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "cedartopic22 configures 81 retries."
+    ]
+  },
+  {
+    "id": 23,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic23",
+    "kind": "missing",
+    "query": "nonexistentcedartopic23",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 24,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic24",
+    "kind": "reuse",
+    "query": "cedartopic24 retries",
+    "sources": {
+      "specs/cedar/cedartopic24.md": "cedartopic24 configures 8 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic24.md": "cedartopic24 configures 8 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 25,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic25",
+    "kind": "continuation",
+    "query": "Resume cedartopic25",
+    "sources": {
+      "specs/cedar/cedartopic25.md": "cedartopic25 configures 28 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the cedartopic25 replay"
+    },
+    "next": "Run the cedartopic25 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 26,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic26",
+    "kind": "exact",
+    "query": "cedartopic26 retries",
+    "sources": {
+      "specs/cedar/cedartopic26.md": "cedartopic26 configures 2 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic26.md": "cedartopic26 configures 2 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 27,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic27",
+    "kind": "contradiction",
+    "query": "cedartopic27 retries",
+    "sources": {
+      "specs/cedar/cedartopic27.md": "cedartopic27 proposes 2 retries.",
+      "drafts/cedar/cedartopic27.md": "cedartopic27 proposes 4 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic27.md": "cedartopic27 proposes 2 retries.",
+      "drafts/cedar/cedartopic27.md": "cedartopic27 proposes 4 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 28,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic28",
+    "kind": "revision",
+    "query": "cedartopic28 retries",
+    "sources": {
+      "specs/cedar/cedartopic28.md": "cedartopic28 configures 21 retries."
+    },
+    "target_spans": {
+      "specs/cedar/cedartopic28.md": "cedartopic28 configures 21 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "cedartopic28 configures 81 retries."
+    ]
+  },
+  {
+    "id": 29,
+    "project": "cedar",
+    "split": "held_out",
+    "term": "cedartopic29",
+    "kind": "missing",
+    "query": "nonexistentcedartopic29",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 30,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic30",
+    "kind": "reuse",
+    "query": "drifttopic30 retries",
+    "sources": {
+      "specs/drift/drifttopic30.md": "drifttopic30 configures 24 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic30.md": "drifttopic30 configures 24 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 31,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic31",
+    "kind": "continuation",
+    "query": "Resume drifttopic31",
+    "sources": {
+      "specs/drift/drifttopic31.md": "drifttopic31 configures 7 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the drifttopic31 replay"
+    },
+    "next": "Run the drifttopic31 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 32,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic32",
+    "kind": "exact",
+    "query": "drifttopic32 retries",
+    "sources": {
+      "specs/drift/drifttopic32.md": "drifttopic32 configures 20 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic32.md": "drifttopic32 configures 20 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 33,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic33",
+    "kind": "contradiction",
+    "query": "drifttopic33 retries",
+    "sources": {
+      "specs/drift/drifttopic33.md": "drifttopic33 proposes 27 retries.",
+      "drafts/drift/drifttopic33.md": "drifttopic33 proposes 29 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic33.md": "drifttopic33 proposes 27 retries.",
+      "drafts/drift/drifttopic33.md": "drifttopic33 proposes 29 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 34,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic34",
+    "kind": "revision",
+    "query": "drifttopic34 retries",
+    "sources": {
+      "specs/drift/drifttopic34.md": "drifttopic34 configures 2 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic34.md": "drifttopic34 configures 2 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "drifttopic34 configures 81 retries."
+    ]
+  },
+  {
+    "id": 35,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic35",
+    "kind": "missing",
+    "query": "nonexistentdrifttopic35",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 36,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic36",
+    "kind": "reuse",
+    "query": "drifttopic36 retries",
+    "sources": {
+      "specs/drift/drifttopic36.md": "drifttopic36 configures 12 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic36.md": "drifttopic36 configures 12 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 37,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic37",
+    "kind": "continuation",
+    "query": "Resume drifttopic37",
+    "sources": {
+      "specs/drift/drifttopic37.md": "drifttopic37 configures 15 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the drifttopic37 replay"
+    },
+    "next": "Run the drifttopic37 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 38,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic38",
+    "kind": "exact",
+    "query": "drifttopic38 retries",
+    "sources": {
+      "specs/drift/drifttopic38.md": "drifttopic38 configures 24 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic38.md": "drifttopic38 configures 24 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 39,
+    "project": "drift",
+    "split": "held_out",
+    "term": "drifttopic39",
+    "kind": "contradiction",
+    "query": "drifttopic39 retries",
+    "sources": {
+      "specs/drift/drifttopic39.md": "drifttopic39 proposes 6 retries.",
+      "drafts/drift/drifttopic39.md": "drifttopic39 proposes 8 retries."
+    },
+    "target_spans": {
+      "specs/drift/drifttopic39.md": "drifttopic39 proposes 6 retries.",
+      "drafts/drift/drifttopic39.md": "drifttopic39 proposes 8 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 40,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic40",
+    "kind": "revision",
+    "query": "embertopic40 retries",
+    "sources": {
+      "specs/ember/embertopic40.md": "embertopic40 configures 14 retries."
+    },
+    "target_spans": {
+      "specs/ember/embertopic40.md": "embertopic40 configures 14 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "embertopic40 configures 81 retries."
+    ]
+  },
+  {
+    "id": 41,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic41",
+    "kind": "missing",
+    "query": "nonexistentembertopic41",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 42,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic42",
+    "kind": "reuse",
+    "query": "embertopic42 retries",
+    "sources": {
+      "specs/ember/embertopic42.md": "embertopic42 configures 16 retries."
+    },
+    "target_spans": {
+      "specs/ember/embertopic42.md": "embertopic42 configures 16 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 43,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic43",
+    "kind": "continuation",
+    "query": "Resume embertopic43",
+    "sources": {
+      "specs/ember/embertopic43.md": "embertopic43 configures 19 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the embertopic43 replay"
+    },
+    "next": "Run the embertopic43 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 44,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic44",
+    "kind": "exact",
+    "query": "embertopic44 retries",
+    "sources": {
+      "specs/ember/embertopic44.md": "embertopic44 configures 14 retries."
+    },
+    "target_spans": {
+      "specs/ember/embertopic44.md": "embertopic44 configures 14 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 45,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic45",
+    "kind": "contradiction",
+    "query": "embertopic45 retries",
+    "sources": {
+      "specs/ember/embertopic45.md": "embertopic45 proposes 14 retries.",
+      "drafts/ember/embertopic45.md": "embertopic45 proposes 16 retries."
+    },
+    "target_spans": {
+      "specs/ember/embertopic45.md": "embertopic45 proposes 14 retries.",
+      "drafts/ember/embertopic45.md": "embertopic45 proposes 16 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 46,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic46",
+    "kind": "revision",
+    "query": "embertopic46 retries",
+    "sources": {
+      "specs/ember/embertopic46.md": "embertopic46 configures 22 retries."
+    },
+    "target_spans": {
+      "specs/ember/embertopic46.md": "embertopic46 configures 22 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "embertopic46 configures 81 retries."
+    ]
+  },
+  {
+    "id": 47,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic47",
+    "kind": "missing",
+    "query": "nonexistentembertopic47",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 48,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic48",
+    "kind": "reuse",
+    "query": "embertopic48 retries",
+    "sources": {
+      "specs/ember/embertopic48.md": "embertopic48 configures 23 retries."
+    },
+    "target_spans": {
+      "specs/ember/embertopic48.md": "embertopic48 configures 23 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 49,
+    "project": "ember",
+    "split": "held_out",
+    "term": "embertopic49",
+    "kind": "continuation",
+    "query": "Resume embertopic49",
+    "sources": {
+      "specs/ember/embertopic49.md": "embertopic49 configures 25 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the embertopic49 replay"
+    },
+    "next": "Run the embertopic49 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 50,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic50",
+    "kind": "exact",
+    "query": "forgetopic50 retries",
+    "sources": {
+      "specs/forge/forgetopic50.md": "forgetopic50 configures 3 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic50.md": "forgetopic50 configures 3 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 51,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic51",
+    "kind": "contradiction",
+    "query": "forgetopic51 retries",
+    "sources": {
+      "specs/forge/forgetopic51.md": "forgetopic51 proposes 19 retries.",
+      "drafts/forge/forgetopic51.md": "forgetopic51 proposes 21 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic51.md": "forgetopic51 proposes 19 retries.",
+      "drafts/forge/forgetopic51.md": "forgetopic51 proposes 21 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 52,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic52",
+    "kind": "revision",
+    "query": "forgetopic52 retries",
+    "sources": {
+      "specs/forge/forgetopic52.md": "forgetopic52 configures 29 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic52.md": "forgetopic52 configures 29 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "forgetopic52 configures 81 retries."
+    ]
+  },
+  {
+    "id": 53,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic53",
+    "kind": "missing",
+    "query": "nonexistentforgetopic53",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 54,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic54",
+    "kind": "reuse",
+    "query": "forgetopic54 retries",
+    "sources": {
+      "specs/forge/forgetopic54.md": "forgetopic54 configures 29 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic54.md": "forgetopic54 configures 29 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 55,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic55",
+    "kind": "continuation",
+    "query": "Resume forgetopic55",
+    "sources": {
+      "specs/forge/forgetopic55.md": "forgetopic55 configures 14 retries."
+    },
+    "target_spans": {
+      "handoff:next": "Run the forgetopic55 replay"
+    },
+    "next": "Run the forgetopic55 replay",
+    "expected_gap": null,
+    "recipe": "continuation",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 56,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic56",
+    "kind": "exact",
+    "query": "forgetopic56 retries",
+    "sources": {
+      "specs/forge/forgetopic56.md": "forgetopic56 configures 23 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic56.md": "forgetopic56 configures 23 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 57,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic57",
+    "kind": "contradiction",
+    "query": "forgetopic57 retries",
+    "sources": {
+      "specs/forge/forgetopic57.md": "forgetopic57 proposes 3 retries.",
+      "drafts/forge/forgetopic57.md": "forgetopic57 proposes 5 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic57.md": "forgetopic57 proposes 3 retries.",
+      "drafts/forge/forgetopic57.md": "forgetopic57 proposes 5 retries."
+    },
+    "next": null,
+    "expected_gap": "conflicting_claims",
+    "recipe": "adversarial_review",
+    "scope": "workspace",
+    "forbidden": []
+  },
+  {
+    "id": 58,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic58",
+    "kind": "revision",
+    "query": "forgetopic58 retries",
+    "sources": {
+      "specs/forge/forgetopic58.md": "forgetopic58 configures 6 retries."
+    },
+    "target_spans": {
+      "specs/forge/forgetopic58.md": "forgetopic58 configures 6 retries."
+    },
+    "next": null,
+    "expected_gap": null,
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": [
+      "forgetopic58 configures 81 retries."
+    ]
+  },
+  {
+    "id": 59,
+    "project": "forge",
+    "split": "held_out",
+    "term": "forgetopic59",
+    "kind": "missing",
+    "query": "nonexistentforgetopic59",
+    "sources": {},
+    "target_spans": {},
+    "next": null,
+    "expected_gap": "no_matching_evidence",
+    "recipe": "reuse",
+    "scope": "workspace",
+    "forbidden": []
+  }
+]

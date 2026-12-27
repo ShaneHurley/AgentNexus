@@ -1,0 +1,46 @@
+{
+  "schema": "mark3.scoutmap/1",
+  "task_id": "t-20261210-export",
+  "base_commit": "ed0ae2b",
+  "entry_points": [
+    {
+      "id": "E1",
+      "file": "src/api/export.py",
+      "line": 42,
+      "symbol": "export_csv",
+      "why": "handler for /api/export"
+    }
+  ],
+  "touch_candidates": [
+    {
+      "file": "src/api/export.py",
+      "confidence": 0.9,
+      "evidence": "E1"
+    }
+  ],
+  "callers": [
+    {
+      "symbol": "export_csv",
+      "command": "rg -n --no-heading \"export_csv\\(\" src tests",
+      "count": 3
+    }
+  ],
+  "tests": [
+    {
+      "file": "tests/api/test_export.py",
+      "command": "python -m pytest tests/api/test_export.py -q"
+    }
+  ],
+  "risk_flags": [],
+  "open_questions": [
+    "Is the export also called from the admin CLI?"
+  ],
+  "not_checked": [
+    "generated/",
+    "*.min.js"
+  ],
+  "limits": {
+    "files_opened": 14,
+    "searches": 9
+  }
+}

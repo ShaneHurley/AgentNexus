@@ -1,0 +1,12 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "research-forge"
+name    = "Research Forge"
+about   = "Shows its research plan only. Its own gate keeps live research off, so it takes no task or model yet."
+enabled = true
+
+run  = ["{python}", "-m", "research_forge", "run", "--dry-run"]
+test = ["{python}", "-m", "research_forge", "validate", "--gate", "wave_0"]
+
+[commands]
+doctor = ["{python}", "-m", "research_forge", "doctor"]

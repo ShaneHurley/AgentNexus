@@ -1,0 +1,3 @@
+#!/bin/sh
+# ideMark2 entry point: same commands as mark3
+exec "$(dirname "$0")/mark3" "$@"

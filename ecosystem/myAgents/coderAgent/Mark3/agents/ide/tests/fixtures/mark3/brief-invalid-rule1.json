@@ -1,0 +1,54 @@
+{
+  "schema": "mark3.brief/1",
+  "task_id": "t-20261210-export",
+  "brief_id": "t-20261210-export.w1",
+  "role": "worker",
+  "tier": "mid",
+  "host": "auto",
+  "size": "MEDIUM",
+  "goal_ref": "C2",
+  "FILES": {
+    "read": [
+      "acceptance/x.py"
+    ],
+    "write": [
+      "acceptance/x.py"
+    ]
+  },
+  "DO": "Make export_csv stream rows in chunks of 1000 using fetch_rows(chunk_size=...). Keep the CSV column order (decision P14).",
+  "DO_NOT_TOUCH": [
+    "acceptance/**",
+    ".mark3/**",
+    "src/db/rows.py",
+    "route paths",
+    "authentication"
+  ],
+  "DONE_WHEN": [
+    "check:C2-stream",
+    "check:C2-format"
+  ],
+  "STOP_IF": [
+    "a file outside FILES.write must change",
+    "a DONE_WHEN check is BROKEN",
+    "budget.tokens reached"
+  ],
+  "needs": [],
+  "budget": {
+    "tokens": 120000,
+    "wall_minutes": 20,
+    "repair_rounds": 2
+  },
+  "return": {
+    "schema": "mark3.result/1",
+    "max_words": 150
+  },
+  "base_commit": "ed0ae2b",
+  "map_ref": {
+    "path": "scoutmap.json",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "items": [
+      "E1",
+      "E3"
+    ]
+  }
+}

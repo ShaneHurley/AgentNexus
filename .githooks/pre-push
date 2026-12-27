@@ -1,0 +1,10 @@
+#!/bin/sh
+# Last stop before GitHub: checks every commit that is about to become public.
+. "$(dirname "$0")/guard.sh"
+while read -r _ new _ _; do
+  case "$new" in *[!0]*) ;; *) continue ;; esac
+  bad=$(git -c core.quotePath=false log -c --format= --name-only --no-renames --diff-filter=ACM "$new" --not --remotes="$1" | private_paths)
+  [ -z "$bad" ] || { printf 'Push stopped. Private files in these commits:\n%s\n' "$bad" >&2; exit 1; }
+  keys=$(git log -p -c --format= --no-ext-diff --no-textconv "$new" --not --remotes="$1" | leaked_keys)
+  [ -z "$keys" ] || { printf 'Push stopped. Real-looking API keys, starting with:\n%s\n' "$keys" >&2; exit 1; }
+done

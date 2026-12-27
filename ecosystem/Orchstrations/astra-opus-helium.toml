@@ -1,0 +1,40 @@
+about   = "Astra plans, Opus and Carbon criticise it separately, Astra replans, Helium builds the pieces, Carbon reviews each one."
+freedom = "plan"                       # watch, plan, build or land. Change it per run with --freedom
+
+[limits]
+calls    = 40                          # the whole run, helpers included
+parallel = 4                           # pieces built at the same time
+minutes  = 240
+tries    = 2                           # per piece; the second try uses `harder`
+lookups  = 8                           # cheap researcher questions
+
+[[step]]
+id   = "plan"
+who  = ["astra", "sol", "opus"]        # first choice, then the backups
+say  = """
+Plan how to reach the goal in this project. Read only what you need. Give the approach, the files involved, the pieces of work,
+the risks, and how each piece will be proven. State what you assumed. Do not write the code."""
+
+[[step]]
+id    = "critique"
+panel = ["opus", "carbon"]             # asked at the same time; neither sees the other's answer
+who   = ["sol", "sonnet"]              # stand-ins if one of them is out
+sees  = ["plan"]
+say   = """
+Find what is wrong with this plan before anyone builds it. Look for missing requirements, wrong assumptions about the code, simpler
+ways, pieces that will clash, and checks that would pass on broken work. Give your better idea where you have one. Skip praise."""
+
+[[step]]
+id    = "replan"
+who   = ["astra", "sol", "opus"]
+sees  = ["plan", "critique"]
+makes = "jobs"
+say   = """
+Write the final plan. Take each criticism that is right and ignore the ones that are not. Split the work into pieces for cheaper builders."""
+
+[[step]]
+id     = "build"
+each   = "replan"                      # one builder per piece
+who    = ["helium", "luna", "sonnet"]
+harder = ["sol", "opus"]               # takes over when the first try fails
+review = ["carbon", "opus", "sol"]     # each piece is reviewed as soon as it is built

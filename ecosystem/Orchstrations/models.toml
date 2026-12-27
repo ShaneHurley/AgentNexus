@@ -1,0 +1,51 @@
+# Every model your orchestrations can name, and the wallet ("pool") it spends from.
+# Models in one pool run out together, so a backup should come from a different pool.
+# ids are tried left to right. If a program doesn't know a name, the next id is tried.
+# Edit freely. `nexus models` shows what is ready without calling any model.
+
+rest_minutes = 30                      # how long a wallet rests after it runs out
+
+[helpers]                              # cheap researchers any agent may send for
+who = ["haiku", "luna", "helium"]
+
+[tool]                                 # how many of each program may run at the same time
+codex  = { at_once = 4 }
+claude = { at_once = 4 }
+agy    = { at_once = 1 }               # raise this once two at a time is proven on this Mac
+cursor = { at_once = 2 }
+
+[pool]
+openai       = { meter = "codex" }     # read before each use; skipped under 20% left
+claude       = {}                      # Claude offers no reading without a model call
+gemini       = { meter = "antigravity" }
+agy-claude   = {}                      # Antigravity's own Claude allowance, separate from your Claude plan
+cursor       = {}
+
+[model]
+# Think
+astra      = { tool = "codex",  pool = "openai", effort = "high",   ids = ["gpt-6.3-astra", "gpt-6-astra"] }
+sol        = { tool = "codex",  pool = "openai", effort = "high",   ids = ["gpt-6.2-sol", "gpt-6.1-sol"] }
+opus       = { tool = "claude", pool = "claude", ids = ["opus"] }
+carbon     = { tool = "agy",    pool = "gemini", ids = ["gemini-4-carbon-high", "gemini-4-carbon-medium", "gemini-4-carbon"] }
+# Build
+helium     = { tool = "agy",    pool = "gemini", ids = ["gemini-helium-high", "gemini-helium"] }
+sonnet     = { tool = "claude", pool = "claude", ids = ["sonnet"] }
+luna       = { tool = "codex",  pool = "openai", effort = "high",   ids = ["gpt-6-luna"] }
+haiku      = { tool = "claude", pool = "claude", ids = ["haiku"] }
+# Your Cursor account is on the Free plan, which allows Auto. The other Cursor models below need a paid plan.
+cursor-auto   = { tool = "cursor", pool = "cursor", ids = ["auto"] }
+# Through Cursor: the same models from a separate wallet. Used only where you name them, because they can spend Cursor credit quickly.
+composer      = { tool = "cursor", pool = "cursor", ids = ["composer-2.5"] }
+astra-cursor  = { tool = "cursor", pool = "cursor", ids = ["gpt-6.3-astra-high"] }
+opus-cursor   = { tool = "cursor", pool = "cursor", ids = ["claude-opus-5-6-high"] }
+carbon-cursor = { tool = "cursor", pool = "cursor", ids = ["gemini-4-carbon-high"] }
+helium-cursor = { tool = "cursor", pool = "cursor", ids = ["gemini-helium-high"] }
+luna-cursor   = { tool = "cursor", pool = "cursor", ids = ["gpt-6-luna-high"] }
+# Fill in from `agy models`: Antigravity's own Claude allowance
+opus-agy      = { tool = "agy",    pool = "agy-claude", ids = [] }
+
+[ide]                                  # what your IDEs may start on their own
+at_once  = 3                           # runs going at the same time
+per_day  = 30                          # runs started from IDEs in one day
+backups  = ["opus", "sol", "carbon"]   # step in when the model you asked for is out; the answer says who replied
+builders = ["helium", "luna", "sonnet"]

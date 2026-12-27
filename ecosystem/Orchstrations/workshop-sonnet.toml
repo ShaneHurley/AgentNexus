@@ -1,0 +1,14 @@
+about = "One read-only Sonnet investigation. No automatic backup or extra model calls."
+freedom = "build"
+[limits]
+calls = 1
+lookups = 0
+parallel = 1
+minutes = 8
+tries = 1
+
+[[step]]
+id = "research"
+who = ["sonnet"]
+helpers = false
+say = """Read the relevant source in this isolated project. Address the goal with concrete findings, evidence and tests. Do not write or execute changes. Keep the answer under 600 words. Do not access secrets."""

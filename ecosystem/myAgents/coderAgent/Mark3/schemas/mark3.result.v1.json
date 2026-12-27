@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mark3.result/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "brief_id",
+    "status",
+    "changed_files",
+    "claims",
+    "open_questions",
+    "stopped_because"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "mark3.result/1"
+      ]
+    },
+    "brief_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "done",
+        "blocked",
+        "stopped"
+      ]
+    },
+    "changed_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "proof"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "proof": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "stopped_because": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

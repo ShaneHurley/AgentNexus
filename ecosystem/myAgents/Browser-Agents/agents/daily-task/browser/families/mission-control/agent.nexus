@@ -1,0 +1,11 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "mission-control"
+name    = "Mission Control"
+about   = "Splits a big job into phases and says which agent to use for each."
+enabled = true
+
+instructions = ["AGENT_MESSAGE.md"]
+variants     = "variants/*/AGENT_MESSAGE.md"   # extra parts, run as mission-control/NAME
+access       = "read"
+team         = ["research-desk", "planner", "plan-reviewer", "code-crafter", "code-reviewer", "writing-studio"]   # it can send these agents parts of the work, each on its own model

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Open interactive coding hosts from one project-scoped terminal menu."""
+import argparse
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+
+HOSTS = {"antigravity": "agy", "codex": "codex", "claude": "claude"}
+
+
+def executable(host):
+    name = HOSTS[host]
+    found = shutil.which(name)
+    if found:
+        return found
+    paths = [Path.home() / ".local/bin" / name]
+    if host == "codex":
+        for app in ["ChatGPT", "Codex"]:
+            paths.append(Path("/Applications") / (app + ".app") /
+                         "Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex")
+    return next((str(p) for p in paths if p.is_file() and os.access(p, os.X_OK)), None)
+
+
+def launch(host, repo, model, prompt, preview):
+    binary = executable(host)
+    if not binary:
+        print(f"Cannot find {HOSTS[host]} on this machine.", file=sys.stderr)
+        return 127
+    args = [binary]
+    if host == "antigravity":
+        args.extend(["--sandbox", "--settings", '{"useG1Credits":false}'])
+    elif host == "codex":
+        args.extend(["-c", 'forced_login_method="chatgpt"', "-s", "workspace-write", "-a", "on-request"])
+    if model:
+        args.extend(["--model", model])
+    if prompt:
+        args.extend(["--prompt-interactive", prompt] if host == "antigravity" else ["--", prompt])
+    if preview:
+        print(f"cd {shlex.quote(str(repo))} && {shlex.join(args)}")
+        return 0
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        print("Open an interactive terminal, or pass --preview.", file=sys.stderr)
+        return 2
+    try:
+        return subprocess.run(args, cwd=repo).returncode
+    except KeyboardInterrupt:
+        return 130
+    except OSError as err:
+        print(err, file=sys.stderr)
+        return 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("host", nargs="?", choices=HOSTS)
+    parser.add_argument("--repo", type=Path, default=Path.cwd())
+    parser.add_argument("--model", help="Selector accepted by the chosen host")
+    parser.add_argument("--prompt", help="Initial task in the interactive session")
+    parser.add_argument("--preview", action="store_true", help="Show the command without starting a session")
+    parser.add_argument("--list", action="store_true", help="Show locally installed hosts")
+    opts = parser.parse_args()
+    if opts.list:
+        for host in HOSTS:
+            print(f"{host:12} {executable(host) or 'missing'}")
+        return 0
+    repo = opts.repo.expanduser().resolve()
+    if not repo.is_dir():
+        parser.error(f"project directory does not exist: {repo}")
+    if opts.host:
+        return launch(opts.host, repo, opts.model, opts.prompt, opts.preview)
+    if opts.model or opts.prompt or opts.preview:
+        parser.error("choose a host when supplying session options")
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        parser.error("open the menu in a terminal or use --list")
+    try:
+        while True:
+            print(f"\nAgentNexus   {repo}")
+            hosts = list(HOSTS)
+            for i, host in enumerate(hosts, 1):
+                print(f"  {i}. {host}" + ("" if executable(host) else " (missing)"))
+            choice = input("Host number or q to quit > ").strip()
+            if choice.lower() == "q":
+                return 0
+            if choice not in [str(i) for i in range(1, len(hosts) + 1)]:
+                continue
+            host = hosts[int(choice) - 1]
+            model = input("Model selector (Enter for host default) > ").strip()
+            code = launch(host, repo, model, None, False)
+            if code:
+                print(f"{host} exited with status {code}")
+    except (EOFError, KeyboardInterrupt):
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,537 @@
+{
+  "target": "1.0.0.dev1",
+  "description": "Planning crosswalk only. Old states are historical. No new verdicts. D3 is a prerequisite for C final measurements and F.",
+  "historical_ledger_sha256": "6ba400128dbbae91c1bdb4fad7d9f021cea9ba431c95d7683098977724d0a884",
+  "gates": {
+    "B01": {
+      "checkpoint": "A",
+      "prior_state": "PASS",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "baseline",
+      "owner": "architect",
+      "expected": "Verify both pinned ZIPs, kit and inner manifests, candidate origin, CPython 3.12, FTS5, isolated paths and no prior installation shadowing."
+    },
+    "B02": {
+      "checkpoint": "A",
+      "prior_state": "PASS",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "baseline",
+      "owner": "baseline",
+      "expected": "Run original run_checks.sh, record each exit and observed counts. Investigate departures from 100 unit passes, Round 3 10 passes, Round 4 14 passes and expected R4-14, Round 5 13 passes, Round 8 27 passes and three known, ten migration checks. Inspect probe JSON. Never classify raw exit zero as all scenarios passed."
+    },
+    "B03": {
+      "checkpoint": "A",
+      "prior_state": "PASS",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "baseline",
+      "owner": "baseline",
+      "expected": "Run prior authority, latency, review and layout probes from disposable extraction. Record the pinned input inventory or frozen 926-path mirror for comparison. Reconstruct all R cases and A cases before repair. Document baseline verdicts, missing originals and environment changes."
+    },
+    "R01": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "authority",
+      "expected": "A candidate can be visible with uncertainty but cannot mark a validated step satisfied or grant execution. Confirm a valid positive case and agreement across every presentation."
+    },
+    "R02": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "tasks",
+      "expected": "Creation rejects blocked tasks without explicit blockers and invalid status fields. Valid blocked tasks display the blocker and withhold a next action."
+    },
+    "R03": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "tasks",
+      "expected": "Require a resolution reason to unblock and an explicit reason to reopen. Check expected event, replay, stale events and concurrent edits. Keep imported uncertainty."
+    },
+    "R04": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "authority",
+      "expected": "Supersede a file, retain it and copy it under another name. Never promote the unreviewed obsolete twin via handoff, context, map, expansion or check_task. Preserve discoverable history and valid reviewed replacements."
+    },
+    "R05": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "authority",
+      "expected": "Nonempty mandatory governing set must all be current, owned, readable, undisputed and approved. Test both approval orders, a withdrawal, outside-refs governing data, edited copies, rename, missing evidence, optional background and a legitimate success."
+    },
+    "R06": {
+      "checkpoint": "F",
+      "prior_state": "FAIL",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "observations",
+      "expected": "Relevant failure blocks a release recommendation but permits a clearly labeled repair task. Unrelated failures do not block everything. Unknown applicability and partial runs stay visible."
+    },
+    "R07": {
+      "checkpoint": "D1",
+      "prior_state": "FAIL",
+      "state": "TODO",
+      "wave4": [
+        "W4-03"
+      ],
+      "stage": "package",
+      "owner": "inventory",
+      "expected": "New, modified, missing and unreadable files plus over-budget freshness and unexamined contradictions invalidate complete validation. Test above 20,000 entries and after governing chunk 50."
+    },
+    "R08": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "observations",
+      "expected": "Verify runner and complete argument vector, ordering, environment and selection. Reject mismatches and missing arguments. Preserve failure evidence even on malformed claims."
+    },
+    "R09": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "observations",
+      "expected": "Conflicting outcome, exit code, counts or logs become disputed evidence. Store each failure occurrence, including duplicate execution IDs with different facts. A self-reported pass never discharges it."
+    },
+    "R10": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "observations",
+      "expected": "Handle unstructured failure and traceback indications conservatively. Test FAILURES with traceback and a harmless “0 failures” line. Unknown text cannot prove success."
+    },
+    "R11": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "observations",
+      "expected": "Waive or invalidate only a specific reviewed obligation version. Simultaneous updates and later failures cannot be erased. Test export after editing migrated historical obligations."
+    },
+    "A01": {
+      "checkpoint": "F",
+      "prior_state": "RUNNING",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "graph",
+      "expected": "Check active start and revocation generation before filters and limits. Revoke and recreate a link. Assert related, both graph directions, context, eligibility and filing preview agree. Historical queries show correct prior state under current grants."
+    },
+    "A02": {
+      "checkpoint": "B",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-01"
+      ],
+      "stage": "package",
+      "owner": "scope",
+      "expected": "Attempt cross-project IDs, same bytes, relation filters, aliases, cached packets, counts, map, expansion and MCP. No unauthorized paths, snippets or counts. Explicit authorized reuse must work."
+    },
+    "A03": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "organize",
+      "expected": "Catch Python string paths, moved Markdown relative assets, URL escaping, case collisions, symlinks, dynamic imports and unknown references. Show an allowed simulation and tested inverse on a clone. Physical execution remains off."
+    },
+    "A04": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "scope",
+      "expected": "Whole project includes README, src, tests, docs, client and server. Group versioned candidates, review kits and evidence in one release collection. Also test a true multi-project root, shared files and reversible correction."
+    },
+    "A05": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-03"
+      ],
+      "stage": "package",
+      "owner": "inventory",
+      "expected": "Add a new file while a map is cached. Surface pending/stale state before trusting the map. Refresh changes it. Verify safe rename, ambiguous rename, path reuse and no silent approval transfer."
+    },
+    "A06": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-04"
+      ],
+      "stage": "package",
+      "owner": "lookup",
+      "expected": "In the two-project ranking fixture, change and revert the unrelated project. Require invariant ordered scoped results before, after, on rebuild and after restore. Current ranks cannot depend on historical churn."
+    },
+    "A07": {
+      "checkpoint": "C",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-08"
+      ],
+      "stage": "package",
+      "owner": "catalog",
+      "expected": "Traverse 250 metadata entries across three pages without 750 content reads. No eager content reads for metadata-only listing. Selected content still verified. Ten one-file edits do not add 2,500 membership rows. Prove write growth follows changed files."
+    },
+    "A08": {
+      "checkpoint": "B",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "privacy",
+      "expected": "Test retained versus unretained history, revoke, forget and restore with synthetic canaries. Check raw chunks, FTS, approved exports, old handles, caches, logs, journals and derived views. Disclose retained backup boundaries."
+    },
+    "A09": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "lookup",
+      "expected": "p/code.py resolves uniquely in exact mode. enableFeature, enable feature, acronyms and separators find the symbol. Test Unicode, collisions, aliases, missing matches and unrelated paths."
+    },
+    "P01": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "scope",
+      "expected": "Dry-run and confirm with stable project ID. Refuse changed roots, overlapping registrations and implicit trust of clones. Every discovered item or excluded subtree accounted for, warnings paginated past 100."
+    },
+    "P02": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-08"
+      ],
+      "stage": "package",
+      "owner": "inventory",
+      "expected": "No-op refresh changes no revisions. Recover missed events, interrupted jobs, file modifications during hashing, unreadable subtrees and simultaneous writers. Compare incremental and full rebuild results."
+    },
+    "P03": {
+      "checkpoint": "B",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-01"
+      ],
+      "stage": "package",
+      "owner": "privacy",
+      "expected": "Canary credentials and injected instructions in text, filenames, front matter and logs cannot cross output policy or cause actions. Invalid prompts and unauthorized exports fail safely. Include legitimate content controls."
+    },
+    "P04": {
+      "checkpoint": "B",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-01",
+        "W4-05"
+      ],
+      "stage": "package",
+      "owner": "interfaces",
+      "expected": "Exercise all public read routes through CLI, Python and a real stdio MCP client. Confirm the default agent cannot publish, restore, waive or change authority. Cross-check response semantics and errors."
+    },
+    "Q01": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-04",
+        "W4-05",
+        "W4-06",
+        "W4-10"
+      ],
+      "stage": "package",
+      "owner": "lookup",
+      "expected": "Evaluate exact, lexical, reuse, continuation, inverse dependency, compare, historical and no-answer cases against a held-out exhaustive oracle. Keep mandatory sources outside shortlist limits."
+    },
+    "Q02": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-05"
+      ],
+      "stage": "package",
+      "owner": "context",
+      "expected": "Small, medium and large budgets with 1,000 distractors. Preserve governing conflicts, failures and citations. Check actual serialized size, token meter errors, exact quotes, omissions and explicit minimum when too small."
+    },
+    "Q03": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-03",
+        "W4-05"
+      ],
+      "stage": "package",
+      "owner": "context",
+      "expected": "Every citation resolves to the expected bytes or explicit changed/unavailable state. Expand without duplicate lineage, scope escalation or stale cache access. Deliberate citation corruption must fail."
+    },
+    "Q04": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "graph",
+      "expected": "Test direction, cycles, hidden dependencies, revoked contradictions, aliases and high fan-out. A useful safe result must survive while obsolete guidance stays withheld."
+    },
+    "H01": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-07"
+      ],
+      "stage": "package",
+      "owner": "history",
+      "expected": "Byte-perfect round trips for blank, tiny, Unicode, BOM, CRLF, final-newline variants, code fences, front matter, large and incompressible Markdown. Never normalize the preserved object."
+    },
+    "H02": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-07"
+      ],
+      "stage": "package",
+      "owner": "history",
+      "expected": "A to B to A yields three version events and two objects. Identical documents in two paths have separate provenance. No-op rerender creates zero versions. No deduplication across access domains."
+    },
+    "H03": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-07"
+      ],
+      "stage": "package",
+      "owner": "history",
+      "expected": "Find a unique sentence removed from a current page, inspect and diff it, export to a new safe file, compare bytes. Confirm prior history survives a new managed head. Deny linked, stale and occupied destinations."
+    },
+    "H04": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-07"
+      ],
+      "stage": "package",
+      "owner": "history",
+      "expected": "Inject truncation, digest mismatch, quota exhaustion, unknown codec, excessive decoded size and disk full. No replacement or stale success. Confirm backup recovery and safe error reporting."
+    },
+    "H05": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-07"
+      ],
+      "stage": "package",
+      "owner": "backup",
+      "expected": "Restore catalog, history and policy to a clean root, rebuild historical search from stored objects and verify all test versions. Report raw, stored, index, WAL and backup bytes and measured restore times. Demonstrate storage benefit on redundant Markdown."
+    },
+    "D01": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-02"
+      ],
+      "stage": "package",
+      "owner": "docs",
+      "expected": "One discoverable docs home, topic navigation and valid citations. No generated archive/trash directories, scattered copies or pages for empty subjects. README and existing required root files remain intact."
+    },
+    "D02": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-02"
+      ],
+      "stage": "package",
+      "owner": "docs",
+      "expected": "Existing human home, edited generated page, path collision or changed parent causes a safe conflict. Reviewed preview lists affected paths. Verify no source writes during default operation."
+    },
+    "D03": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-02"
+      ],
+      "stage": "package",
+      "owner": "docs",
+      "expected": "Stop between capture, staging, publication and commit. Restart reconciles the journal. No lost edit, dangling current index or destructive fallback. Recover prior managed bytes exactly."
+    },
+    "D04": {
+      "checkpoint": "D2",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-07"
+      ],
+      "stage": "package",
+      "owner": "docs",
+      "expected": "Rebuild twice with no changes. No recursive indexing, self-citations, repeated tasks, timestamp-only edits or new history. Edit one source, refresh dependent pages and preserve unrelated page bytes."
+    },
+    "D05": {
+      "checkpoint": "D1",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-06"
+      ],
+      "stage": "package",
+      "owner": "demo",
+      "expected": "Fresh operator finds purpose, primary candidate, decision, blocker, tests and reusable component. Include one ambiguous version and an unanswerable question. Compare linked originals. No invented history."
+    },
+    "X01": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-10"
+      ],
+      "stage": "package",
+      "owner": "demo",
+      "expected": "Run complete documented onboarding, lookup, compression, history, refresh and recovery from an extracted release in a path containing spaces. No hidden dependency on the development workspace."
+    },
+    "X02": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "redteam",
+      "expected": "Independently authored adversarial holdouts plus prior frozen suites. Retain original expected failures and new controls for R4-14 renderer and three Round 8 KNOWN cases. Document every verdict change."
+    },
+    "X03": {
+      "checkpoint": "C",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-09"
+      ],
+      "stage": "package",
+      "owner": "performance",
+      "expected": "Run the benchmark protocol in RELEASE.md with raw samples. Enforce its predeclared budgets and safety criteria. Include cold/warm paths, churn, memory and disk."
+    },
+    "X04": {
+      "checkpoint": "E",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "migration",
+      "expected": "Upgrade/restore every shipped baseline 0.1.0 through 0.2.5. Verify direct and staged 0.2.4 upgrades, interrupted transitions, registry/catalog rollback, restart, concurrent attempts and export of post-upgrade changes."
+    },
+    "X05": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "redteam",
+      "expected": "Confirm read-only sources with before/after path and digest comparison. Check interrupted writes, policy changes and corrupt inputs. Retest every repaired holdout from the final package."
+    },
+    "Z01": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "release",
+      "expected": "Freeze corrective and final ZIPs, checksums, manifests, exact versions, diffs, tests, operator documentation and migration notes. Check inclusion of nested subfolders against the extracted package."
+    },
+    "Z02": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [
+        "W4-10"
+      ],
+      "stage": "package",
+      "owner": "release",
+      "expected": "Clean install from the final ZIP in isolation. Run supported runtime and demo, validate the final archive digest independently and prove there are no editable-install or path leaks."
+    },
+    "Z03": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "freshreview",
+      "expected": "A separate verifier reproduces the technical matrix with fresh extraction, retained raw evidence, a reviewer kit and one-command verification. Record remaining disagreements and check all changed expectations."
+    },
+    "Z04": {
+      "checkpoint": "F",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "package",
+      "owner": "evidence",
+      "expected": "Reconcile every delivery path, gate, attempt, package hash, known limit, actual exit code and reproducible command. No missing evidence, hidden skips, unresolved technical defects or unsupported release claims."
+    },
+    "E01": {
+      "checkpoint": "External",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "external",
+      "owner": "freshreview",
+      "expected": "Different-family independent reviewer signs a scoped verdict for the exact artifact. Record reviewer, model family, artifact, date, scope and decision. Only a positive verdict passes."
+    },
+    "E02": {
+      "checkpoint": "External",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "external",
+      "owner": "pilot",
+      "expected": "Live supported host integration independently tested in a constrained environment. Local stdio client success alone cannot satisfy this row."
+    },
+    "E03": {
+      "checkpoint": "External",
+      "prior_state": "TODO",
+      "state": "TODO",
+      "wave4": [],
+      "stage": "external",
+      "owner": "pilot",
+      "expected": "Authorized ten-task real pilot meets the preregistered thresholds. Synthetic demos, predicted times or blank worksheets cannot satisfy this row."
+    }
+  }
+}

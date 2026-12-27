@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stops private files, real API keys and broken Python before they are committed.
+. "$(dirname "$0")/guard.sh"
+bad=$(git -c core.quotePath=false diff --cached --name-only --no-renames --diff-filter=ACM | private_paths)
+[ -z "$bad" ] || { printf 'Commit stopped. These files are private:\n%s\n' "$bad" >&2; exit 1; }
+keys=$(git diff --cached --no-ext-diff --no-textconv | leaked_keys)
+[ -z "$keys" ] || { printf 'Commit stopped. Real-looking API keys, starting with:\n%s\n' "$keys" >&2; exit 1; }
+ruff=$(command -v ruff || echo .venv/bin/ruff)
+[ -x "$ruff" ] || exit 0
+git diff --cached --name-only -z --diff-filter=ACM -- '*.py' ':!ecosystem' | xargs -0 sh -c '[ $# -eq 0 ] || "$0" check --quiet --force-exclude "$@"' "$ruff" >&2

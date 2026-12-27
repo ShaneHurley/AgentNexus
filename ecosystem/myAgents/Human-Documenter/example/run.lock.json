@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "packages": {
+    "myVoice": {
+      "files": {
+        "instructions": "skills/writing-in-shanes-voice/SKILL.md",
+        "technical": "skills/writing-in-shanes-voice/references/technical.md"
+      },
+      "manifest_sha256": "cbec97089a52a237e84d4016fcdb1a056bdff9469dcc82dcbe20d18884a6b1ff",
+      "name": "myVoice",
+      "package": "shane-voice",
+      "release": "v4.1.0"
+    }
+  },
+  "parts": {
+    "extract": {
+      "file": "extract.py",
+      "name": "sections",
+      "sha256": "46cfbffd34ed19028d0fdde96facacbd4f29c58446e1f62c561b911b1bcd384b"
+    },
+    "human": {
+      "file": "human.py",
+      "name": "technical",
+      "sha256": "f1bf06412e1e08de534c4eedef79784398df31d1575658f7c9c866da469ba88d"
+    },
+    "rank": {
+      "file": "rank.py",
+      "name": "weighted",
+      "sha256": "40b7ef58c4226ba9e1f85a5eb0746592dac105c4dac6923476b66f19c7da873b"
+    }
+  }
+}

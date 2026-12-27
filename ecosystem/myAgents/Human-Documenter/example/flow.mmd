@@ -1,0 +1,12 @@
+flowchart TD
+    n1(["def reserve_questions#40;requested: int, available: int#41;"])
+    n2{"if requested #lt; 0 or available #lt; 0"}
+    n3(["raise ValueError#40;'Counts cannot be negative'#41;"])
+    n4{"if not available"}
+    n5(["return 0"])
+    n6(["return min#40;3, requested, available#41;"])
+    n1 --> n2
+    n2 -->|True| n3
+    n2 -->|False| n4
+    n4 -->|True| n5
+    n4 -->|False| n6

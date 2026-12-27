@@ -1,0 +1,46 @@
+{
+  "read_only_passed": true,
+  "full_passed": false,
+  "full_requested": false,
+  "commands": {
+    "fixture": 0,
+    "regression": 0,
+    "acceptance": 0,
+    "demo": 0,
+    "client-demo": 0,
+    "review-1": 0,
+    "continuity": 0,
+    "frozen": 0,
+    "round-2": 0,
+    "round-3": 0,
+    "citations": 0,
+    "round-5": 0,
+    "round-8": 0,
+    "heldout": 0
+  },
+  "failures": [],
+  "full_blockers": [
+    "production operator identity and live approval service unavailable",
+    "production AgentNexus host unavailable",
+    "text parsing is in-process rather than process-isolated"
+  ],
+  "source_tree_sha256": "3659f9625201e83dc3eb0602774028036655ce524304a2235dd4afa629eb697c",
+  "required_test_ids": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16"
+  ]
+}

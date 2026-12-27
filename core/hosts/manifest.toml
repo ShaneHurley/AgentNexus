@@ -1,0 +1,55 @@
+# Single source for per-host projections (mark3 hosts gen). Slugs marked <qualify> stay placeholders until L0 records them.
+[roles.scout]
+tier = "cheap"
+tools = "read-only"
+description = "Read-only map maker. Writes scoutmap.json only. Never plans, edits or starts agents."
+prompt = "agents/ide/mark3/roles/scout.md"
+
+[roles.worker]
+tier = "mid"
+tools = "edit"
+description = "Makes the smallest complete change described by one brief. Never touches checks."
+prompt = "agents/ide/mark3/roles/worker.md"
+
+[roles.reviewer]
+tier = "smart"
+tools = "read-only"
+description = "Cross-family read-only reviewer of a diff and its frozen checks."
+prompt = "agents/ide/mark3/roles/reviewer.md"
+
+[tiers.claude]
+cheap = "haiku"
+mid = "sonnet"
+smart = "opus"
+
+[tiers.codex]
+cheap = { model = "", effort = "low" }
+mid = { model = "", effort = "medium" }
+smart = { model = "", effort = "high" }
+
+[tiers.agy]
+cheap = "flash"
+mid = ""
+smart = ""
+
+[tiers.cursor]
+cheap = ""
+mid = ""
+smart = ""
+
+[sizer]
+small_writes = 2
+small_callers = 10
+medium_writes = 8
+large_folders = 3
+
+[caps]
+SMALL = 25000
+MEDIUM = 120000
+LARGE = 250000
+running = 3
+writers = 2
+repair_rounds = 2
+
+[protect]
+deny_write = ["acceptance/**", ".mark3/**", ".simpleide/**", "schemas/**"]

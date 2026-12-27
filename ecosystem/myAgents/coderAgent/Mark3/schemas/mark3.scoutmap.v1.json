@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mark3.scoutmap/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task_id",
+    "base_commit",
+    "entry_points",
+    "touch_candidates",
+    "callers",
+    "tests",
+    "risk_flags",
+    "open_questions",
+    "not_checked",
+    "limits"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "mark3.scoutmap/1"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "base_commit": {
+      "type": "string"
+    },
+    "entry_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "file",
+          "line",
+          "symbol",
+          "why"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "touch_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "confidence",
+          "evidence"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "callers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "command",
+          "count"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "command"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "persistence",
+          "security",
+          "migration",
+          "irreversible",
+          "public-interface",
+          "concurrency"
+        ]
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_checked": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_opened",
+        "searches"
+      ],
+      "properties": {
+        "files_opened": {
+          "type": "integer"
+        },
+        "searches": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

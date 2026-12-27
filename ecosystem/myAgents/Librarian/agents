@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd -P)
+py="$here/.venv/bin/python"
+[ -x "$py" ] || py=python3.12
+exec "$py" -IB -c 'import sys;sys.path.insert(0,sys.argv.pop(1));from engine.cli import main;sys.exit(main())' "$here" "$@"

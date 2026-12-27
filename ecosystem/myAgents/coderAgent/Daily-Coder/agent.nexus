@@ -1,0 +1,20 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "daily-coder"
+name    = "Daily Coder"
+about   = "Practice run of the full plan, build, test and review pipeline. Its stand-in model changes nothing."
+enabled = true
+
+run  = ["{python}", "-m", "daily_coder", "run", "--request", "{task}", "--repo", "{project}", "--provider", "mock"]
+test = ["{python}", "-m", "daily_coder", "validate"]
+
+# To run it on your Codex, Claude and Antigravity models:
+# 1. Add each model name you use (such as "opus") to config/pricing.json. Daily Coder refuses models that aren't listed there.
+# 2. Remove the # from tools, live and resume below. Then: nexus agents run daily-coder/live "task" --project FOLDER --model opus
+# Cursor models can't be used here, because Cursor doesn't report the tokens it spends.
+# tools = ["codex", "claude", "agy"]
+
+[commands]
+status = ["{python}", "-m", "daily_coder", "status", "{task}"]
+# live   = ["{python}", "-m", "daily_coder", "run", "--request", "{task}", "--repo", "{project}", "--provider", "command", "--provider-command", "{speak}", "--live"]
+# resume = ["{python}", "-m", "daily_coder", "resume", "{task}", "--provider", "command", "--provider-command", "{speak}", "--live"]

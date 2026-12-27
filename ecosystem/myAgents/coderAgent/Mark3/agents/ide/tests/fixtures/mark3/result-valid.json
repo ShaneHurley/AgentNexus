@@ -1,0 +1,16 @@
+{
+  "schema": "mark3.result/1",
+  "brief_id": "t-20261210-export.w1",
+  "status": "done",
+  "changed_files": [
+    "src/api/export.py"
+  ],
+  "claims": [
+    {
+      "claim": "C2-stream passes",
+      "proof": "python -m pytest acceptance/t-20261210-export/test_stream.py -q"
+    }
+  ],
+  "open_questions": [],
+  "stopped_because": null
+}

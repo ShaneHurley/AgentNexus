@@ -1,0 +1,45 @@
+about   = "Checks a project copy made by Nexus Librarian: can a newcomer understand it, is anything private or missing, is it ready for GitHub. Reads only."
+freedom = "build"                      # never pauses. There is no building step, so nothing is changed
+
+[limits]
+calls    = 10                          # the whole run, stand-ins and helpers included
+minutes  = 45
+lookups  = 0
+
+[[step]]
+id   = "newcomer"
+who  = ["sonnet", "luna"]
+helpers = false
+say  = """
+You have never seen this project. Using only the files here, and leaving the folder librarian-evidence unread, answer in plain words:
+1. What is it for, and who uses it?
+2. Which folders are current and which are old designs kept for reference?
+3. How does someone set it up and run its tests after downloading it from GitHub?
+4. What is unfinished or known to be broken?
+5. What is the most useful next task?
+Give file:line for every claim. Write "the files do not say" instead of guessing. List each place where two documents disagree. Change nothing."""
+
+[[step]]
+id   = "audit"
+who  = ["luna", "sonnet"]
+helpers = false
+say  = """
+This folder is a copy made for a public GitHub repository. Read librarian-evidence first: plan.txt lists what was left out and why.
+Find real problems, each with file:line:
+1. Anything private: passwords, keys, Wi-Fi names, personal names, addresses, home folder paths. Never repeat a password or key, only say where it is.
+2. Files that code, scripts or documents here need but that are missing. For each, say if a normal setup step such as npm install or a build creates it.
+3. Clutter that should not be public: leftovers, backups, generated files.
+4. In librarian-evidence/searches.txt, for each search, whether the first five results are the right files and what better file was missed.
+Do not repeat items that plan.txt already explains well. Say what you did not check, including pictures you did not open. Change nothing."""
+
+[[step]]
+id   = "verdict"
+who  = ["opus", "sol"]
+sees = ["newcomer", "audit"]
+helpers = false
+say  = """
+Judge the test. Open the files behind each serious claim and drop claims that are wrong. Then write, in plain words and under 500 words:
+READY FOR GITHUB: yes, no, or yes after the fixes below.
+FIX FIRST: each problem with file:line and the smallest fix.
+LIBRARIAN: what it did well and what it got wrong, so the tool can be improved.
+NOT CHECKED: what nobody could confirm. Do not claim that tests pass unless you saw proof. Change nothing."""

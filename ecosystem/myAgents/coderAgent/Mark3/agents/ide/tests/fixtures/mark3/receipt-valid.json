@@ -1,0 +1,21 @@
+{
+  "schema": "mark3.receipt/1",
+  "host": "claude",
+  "host_version": "2.1.330",
+  "binary_path": "/usr/local/bin/claude",
+  "model_requested": "sonnet",
+  "model_observed": "claude-sonnet-5-5",
+  "model_source": "modelUsage",
+  "session_id": "abc",
+  "convention": "claude-input-excludes-cache",
+  "input_uncached": 1200,
+  "cache_read": 8000,
+  "cache_write": 0,
+  "output": 400,
+  "reasoning": null,
+  "cost_usd": null,
+  "prefix_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "exit_code": 0,
+  "wall_seconds": 31.5,
+  "stdout_path": "out.json"
+}

@@ -1,0 +1,13 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "mark3"
+name    = "Mark 3"
+about   = "Opens Codex, Claude Code or Antigravity on your project with the Mark 3 way of working."
+enabled = true
+
+where = "project"                  # it works on the folder it is started in
+tools = ["codex", "claude", "agy"] # it takes the program, not the exact model
+run   = ["python3", "{agent}/agents/ide/scripts/mark3", "--{tool}", "{task}"]
+
+[commands]
+doctor = ["python3", "{agent}/agents/ide/scripts/mark3", "doctor"]

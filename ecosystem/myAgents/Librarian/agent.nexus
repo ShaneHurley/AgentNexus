@@ -1,0 +1,14 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "librarian"
+name    = "Librarian"
+about   = "Finds the passage in a project that answers a question. Works offline, no model."
+enabled = true
+
+run  = ["./agents", "lookup", "--budget", "1000", "--", "{project}", "{task}"]
+test = ["./agents", "doctor"]
+
+[commands]
+find     = ["./agents", "find", "--", "{project}", "{task}"]
+index    = ["./agents", "index", "{project}"]
+document = ["./agents", "document", "--", "{project}", "{task}"]

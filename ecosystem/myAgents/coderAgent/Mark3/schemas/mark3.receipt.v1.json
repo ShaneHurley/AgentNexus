@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mark3.receipt/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "host",
+    "host_version",
+    "binary_path",
+    "model_requested",
+    "model_observed",
+    "model_source",
+    "session_id",
+    "convention",
+    "input_uncached",
+    "cache_read",
+    "cache_write",
+    "output",
+    "reasoning",
+    "cost_usd",
+    "prefix_sha256",
+    "exit_code",
+    "wall_seconds",
+    "stdout_path"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "mark3.receipt/1"
+      ]
+    },
+    "host": {
+      "type": "string"
+    },
+    "host_version": {
+      "type": "string"
+    },
+    "binary_path": {
+      "type": "string"
+    },
+    "model_requested": {
+      "type": "string"
+    },
+    "model_observed": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "session_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "convention": {
+      "type": "string"
+    },
+    "input_uncached": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cache_read": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cache_write": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "output": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "reasoning": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "cost_usd": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prefix_sha256": {
+      "type": "string"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "wall_seconds": {
+      "type": "number"
+    },
+    "stdout_path": {
+      "type": "string"
+    }
+  }
+}

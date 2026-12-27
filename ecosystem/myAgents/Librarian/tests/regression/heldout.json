@@ -1,0 +1,206 @@
+[
+  {
+    "project": "orchid",
+    "alias": "glasshouse",
+    "topic": "ventilation",
+    "term": "airflow",
+    "expected_next": "purge the warm air",
+    "kind": "alias",
+    "task": "Continue glasshouse ventilation",
+    "recipe": "continuation"
+  },
+  {
+    "project": "orchid",
+    "topic": "ventilation",
+    "term": "airflow",
+    "expected_next": "purge the warm air",
+    "kind": "named",
+    "task": "Pick up orchid ventilation again",
+    "recipe": "continuation"
+  },
+  {
+    "project": "orchid",
+    "topic": "ventilation",
+    "term": "airflow",
+    "kind": "reviewed",
+    "task": "orchid airflow",
+    "recipe": "research"
+  },
+  {
+    "project": "orchid",
+    "topic": "ventilation",
+    "term": "airflow",
+    "kind": "stale",
+    "task": "Resume orchid ventilation",
+    "recipe": "continuation"
+  },
+  {
+    "project": "orchid",
+    "topic": "ventilation",
+    "term": "airflow",
+    "kind": "missing",
+    "task": "orchid unrecordedairflow",
+    "recipe": "reuse"
+  },
+  {
+    "project": "orchid",
+    "topic": "ventilation",
+    "term": "airflow",
+    "kind": "reuse",
+    "task": "airflow crosscutmanual",
+    "recipe": "reuse"
+  },
+  {
+    "project": "cedar",
+    "alias": "woodlot",
+    "topic": "irrigation",
+    "term": "dripline",
+    "expected_next": "flush the line",
+    "kind": "alias",
+    "task": "Continue woodlot irrigation",
+    "recipe": "continuation"
+  },
+  {
+    "project": "cedar",
+    "topic": "irrigation",
+    "term": "dripline",
+    "expected_next": "flush the line",
+    "kind": "named",
+    "task": "Pick up cedar irrigation again",
+    "recipe": "continuation"
+  },
+  {
+    "project": "cedar",
+    "topic": "irrigation",
+    "term": "dripline",
+    "kind": "reviewed",
+    "task": "cedar dripline",
+    "recipe": "research"
+  },
+  {
+    "project": "cedar",
+    "topic": "irrigation",
+    "term": "dripline",
+    "kind": "stale",
+    "task": "Resume cedar irrigation",
+    "recipe": "continuation"
+  },
+  {
+    "project": "cedar",
+    "topic": "irrigation",
+    "term": "dripline",
+    "kind": "missing",
+    "task": "cedar unrecordeddripline",
+    "recipe": "reuse"
+  },
+  {
+    "project": "cedar",
+    "topic": "irrigation",
+    "term": "dripline",
+    "kind": "reuse",
+    "task": "dripline crosscutmanual",
+    "recipe": "reuse"
+  },
+  {
+    "project": "mica",
+    "alias": "quarry",
+    "topic": "stabilization",
+    "term": "rockbolt",
+    "expected_next": "check the anchors",
+    "kind": "alias",
+    "task": "Continue quarry stabilization",
+    "recipe": "continuation"
+  },
+  {
+    "project": "mica",
+    "topic": "stabilization",
+    "term": "rockbolt",
+    "expected_next": "check the anchors",
+    "kind": "named",
+    "task": "Pick up mica stabilization again",
+    "recipe": "continuation"
+  },
+  {
+    "project": "mica",
+    "topic": "stabilization",
+    "term": "rockbolt",
+    "kind": "reviewed",
+    "task": "mica rockbolt",
+    "recipe": "research"
+  },
+  {
+    "project": "mica",
+    "topic": "stabilization",
+    "term": "rockbolt",
+    "kind": "stale",
+    "task": "Resume mica stabilization",
+    "recipe": "continuation"
+  },
+  {
+    "project": "mica",
+    "topic": "stabilization",
+    "term": "rockbolt",
+    "kind": "missing",
+    "task": "mica unrecordedrockbolt",
+    "recipe": "reuse"
+  },
+  {
+    "project": "mica",
+    "topic": "stabilization",
+    "term": "rockbolt",
+    "kind": "reuse",
+    "task": "rockbolt crosscutmanual",
+    "recipe": "reuse"
+  },
+  {
+    "project": "tidal",
+    "alias": "estuary",
+    "topic": "calibration",
+    "term": "saltprobe",
+    "expected_next": "record the offset",
+    "kind": "alias",
+    "task": "Continue estuary calibration",
+    "recipe": "continuation"
+  },
+  {
+    "project": "tidal",
+    "topic": "calibration",
+    "term": "saltprobe",
+    "expected_next": "record the offset",
+    "kind": "named",
+    "task": "Pick up tidal calibration again",
+    "recipe": "continuation"
+  },
+  {
+    "project": "tidal",
+    "topic": "calibration",
+    "term": "saltprobe",
+    "kind": "reviewed",
+    "task": "tidal saltprobe",
+    "recipe": "research"
+  },
+  {
+    "project": "tidal",
+    "topic": "calibration",
+    "term": "saltprobe",
+    "kind": "stale",
+    "task": "Resume tidal calibration",
+    "recipe": "continuation"
+  },
+  {
+    "project": "tidal",
+    "topic": "calibration",
+    "term": "saltprobe",
+    "kind": "missing",
+    "task": "tidal unrecordedsaltprobe",
+    "recipe": "reuse"
+  },
+  {
+    "project": "tidal",
+    "topic": "calibration",
+    "term": "saltprobe",
+    "kind": "reuse",
+    "task": "saltprobe crosscutmanual",
+    "recipe": "reuse"
+  }
+]

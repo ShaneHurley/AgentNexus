@@ -1,0 +1,30 @@
+about   = "Builds Librarian 1.1.0 from docs/1.1.0-build.md. Opus writes the jobs and tests once, Luna builds, Sonnet reviews."
+freedom = "build"                      # never pauses. The result waits on its own branch; nothing is merged or pushed
+
+[limits]
+calls    = 24                          # the whole run: 1 plan, 6 builds, 6 reviews, plus retries
+parallel = 1                           # the jobs share one main file, so they run in order
+minutes  = 240
+tries    = 2
+lookups  = 0
+
+[[step]]
+id      = "jobs"
+who     = ["opus", "sol"]
+helpers = false
+makes   = "jobs"
+say     = """
+Read docs/1.1.0-build.md, librarian/tidy.py and tests/test_tidy.py. The plan is already decided: do not redesign it.
+Turn its six jobs into exactly six jobs with the same ids, each needing the one before. Each task must be complete on its own:
+copy in that job's requirements and the 'Rules for every job' and 'Decisions assumed' that affect it.
+For each job write its test file in tests, testing real behaviour including the refusal cases, on temporary folders.
+Every check is exactly this form, naming that job's test module and tests.test_tidy:
+/Users/shurley/Documents/Newcoding/projects/organize/Nexus-1.0.0/build-002/app/nexus-librarian/.venv/bin/python -m unittest tests.test_110_safety tests.test_tidy
+In writes, list every file the job may change, including librarian/tidy.py where needed. Do not list the test files."""
+
+[[step]]
+id     = "build"
+each   = "jobs"
+who    = ["luna"]                      # only the OpenAI (Codex) builders can edit files on this Mac today
+harder = ["sol"]
+review = ["sonnet", "opus"]            # another company reads each piece

@@ -1,0 +1,13 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "human-documenter"
+name    = "Human Documenter"
+about   = "Writes a guide, diagram and comment for people from one section of a project, in Shane's voice."
+enabled = true
+
+models = ["helium", "sonnet", "luna"]
+run    = ["./human-doc", "{project}", "{task}", "--writer", "{model}"]
+test   = ["python3.12", "-B", "-m", "unittest", "discover", "-s", "tests"]
+
+[commands]
+offline = ["./human-doc", "{project}", "{task}"]

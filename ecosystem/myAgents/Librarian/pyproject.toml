@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-librarian"
+version = "1.1.0.dev1"
+description = "Offline source catalog and project continuity tools"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "setuptools==80.9.0", "wheel==0.45.1", "pypdf>=6,<7",
+  "python-docx>=1.2,<2", "mcp>=1.20,<2", "tiktoken>=0.11,<1",
+]
+
+[project.scripts]
+librarian = "librarian.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["librarian*"]
+
+[tool.setuptools.package-data]
+librarian = ["migrations/*.sql"]

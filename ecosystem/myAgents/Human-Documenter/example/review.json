@@ -1,0 +1,11 @@
+{
+  "audience": "project maintainers",
+  "guide_sha256": "0a5729c47ac4ddca6e118e1ec1fbf3b053ffdc45b429f7ea417df1dc936a1817",
+  "myVoice": "v4.1.0",
+  "path": "queue_policy.py",
+  "run": "20261223-222433-9e2ab097",
+  "sha256": "f1a6fd0929f75092b6e24795550735dfc30fd22abe1a9ec4bdf114cea60cf92b",
+  "source": "queue_policy.py:4-14",
+  "status": "draft",
+  "writer": "Helium · edited example"
+}

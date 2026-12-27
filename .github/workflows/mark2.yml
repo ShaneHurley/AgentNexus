@@ -1,9 +1,9 @@
 name: Mark 2 offline contracts and installed package verification
 on:
   push:
-    paths: ['mark2test/**', 'agents/ide/bridge/**', 'agents/ide/tests/**', '.github/workflows/mark2.yml']
+    paths: ['mark2test/**', 'core/agents/ide/bridge/**', '.github/workflows/mark2.yml']
   pull_request:
-    paths: ['mark2test/**', 'agents/ide/bridge/**', 'agents/ide/tests/**', '.github/workflows/mark2.yml']
+    paths: ['mark2test/**', 'core/agents/ide/bridge/**', '.github/workflows/mark2.yml']
 
 jobs:
   offline-mark2test:
@@ -59,9 +59,9 @@ jobs:
 
       - name: Bridge runtime selection, fail-closed validation, and containment tests
         env:
-          PYTHONPATH: agents/shared/agent-core:agents/ide/bridge
+          PYTHONPATH: core/agents/shared/agent-core:core/agents/ide/bridge
         run: |
-          python -m pytest -v -p no:cacheprovider agents/ide/tests/test_mark2_bridge.py agents/ide/tests/test_mark2_selected_cli.py
+          python -m pytest -v -p no:cacheprovider ../tests/AgentNexus/ide/test_mark2_bridge.py ../tests/AgentNexus/ide/test_mark2_selected_cli.py
 
       - name: Log excluded release lanes
         run: |

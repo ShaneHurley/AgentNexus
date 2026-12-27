@@ -1,0 +1,10 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "learning-coach"
+name    = "Learning Coach"
+about   = "Teaches a topic, makes quizzes, flashcards and study plans."
+enabled = true
+
+instructions = ["AGENT_MESSAGE.md"]
+variants     = "variants/*/AGENT_MESSAGE.md"   # extra parts, run as learning-coach/NAME
+access       = "read"

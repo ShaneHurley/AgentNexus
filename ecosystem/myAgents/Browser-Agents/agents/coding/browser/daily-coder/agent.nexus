@@ -1,0 +1,9 @@
+# This file makes the folder an agent that AgentNexus can find. Guide: AgentNexus/docs/agents.md
+nexus   = 1
+id      = "daily-coder-chat"
+name    = "Daily Coder (chat)"
+about   = "The chat version of Daily Coder: plans and drafts a change as text. Changes no files."
+enabled = true
+
+instructions = ["AGENT_MESSAGE.md"]
+access       = "read"

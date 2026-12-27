@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mark3.plan/1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task_id",
+    "route",
+    "question",
+    "checks",
+    "briefs"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "mark3.plan/1"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "route": {
+      "enum": [
+        "solo",
+        "scouted",
+        "team"
+      ]
+    },
+    "question": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "command",
+          "files",
+          "expect_fail",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "command": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "content"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "expect_fail": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "new-behaviour",
+              "refactor"
+            ]
+          }
+        }
+      }
+    },
+    "briefs": {}
+  }
+}

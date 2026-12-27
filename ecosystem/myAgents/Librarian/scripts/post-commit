@@ -1,0 +1,6 @@
+#!/bin/sh
+# Optional local hook. Copy only into an unused hooks path after integration.
+# Git has already made the commit. The separate --check step remains mandatory.
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec python3.12 -IB "$root/scripts/bundle_change.py" --repo "$root"

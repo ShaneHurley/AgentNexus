@@ -1,0 +1,50 @@
+# Paths are relative to Librarian. Only register Python code you trust.
+[locations]
+ai = "../AI-Documenter"
+human = "../Human-Documenter"
+librarian = "."
+nexus = "../../AgentNexus"
+
+[packages.myVoice]
+releases = "../../mySkills/myVoice/shane-voice-v4.0/releases"
+package = "shane-voice"
+[packages.myVoice.files]
+instructions = "skills/writing-in-shanes-voice/SKILL.md"
+technical = "skills/writing-in-shanes-voice/references/technical.md"
+
+[agents.librarian]
+location = "librarian"
+tag_prefix = "myagents-"
+parts = ["extract","filing","rank"]
+[agents.ai_documenter]
+location = "ai"
+parts = ["ai","compress"]
+[agents.human_documenter]
+location = "human"
+parts = ["human"]
+requires = ["myVoice"]
+
+[default]
+extract = "sections"
+filing = "by_type"
+rank = "weighted"
+ai = "structured"
+human = "technical"
+compress = "compact"
+
+[plugins.extract]
+sections = "extract.py"
+[plugins.filing]
+by_type = "filing.py"
+[plugins.rank]
+weighted = "rank.py"
+lexical = "lexical_rank.py"
+plain = "basic_rank.py"
+[plugins.ai]
+structured = "ai.py"
+[plugins.human]
+technical = "human.py"
+[plugins.compress]
+compact = "compact.py"
+structured = "structured_full.py"
+verbatim = "verbatim.py"

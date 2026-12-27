@@ -1,0 +1,25 @@
+# Contracts for isolated Agent Nexus worktrees. No dependency or shared writes.
+[orchestration]
+builders = ["helium", "helium-cursor"]
+reviewers = ["sonnet", "carbon", "luna"]
+parallel = 4
+tries = 2
+calls = 18
+minutes = 25
+
+[extract]
+task="""Build components/extract.py with extract(path: str, text: str) -> list[dict]. Pure no I/O. Every result has title (str), symbol (str, empty if absent), start and end (1-based inclusive integers), body (EXACT lines joined with newline, no extra terminator). Python via ast incl async, functions and classes with qualified methods, decorators, leading module notes; Markdown by section ignoring fenced headings; plain text fallback incl syntax errors. Cover all nonblank source lines and avoid duplicate spans. Keep useful units together. Include at least five tests in tests/test_extract.py for edge cases."""
+
+[filing]
+task="""Build components/filing.py. Pure function plan(files: list[dict]) -> list[dict] with exactly one row per input {path: project relative POSIX str, sha256: hex str, size: int}. Retain fields, add target, category, duplicate_of (canonical path or None), version_group (str or None), version (str or None), recommended (bool). Sort deterministically, organize by type keeping directory structure below category. Group sibling versions e.g. Note-v1.9.md Note-v1.10.md numerically, do not treat a prerelease as latest stable. Exact duplicates by hash. Handle case-insensitive collisions. Reject absolute/traversal/backslash inputs. Preserve every file, no filesystem operations. Add tests/test_filing.py covering these including invalid paths."""
+
+[ai]
+task="""Build components/ai.py pure function propose(section: dict) -> dict. Input path, title, symbol (possibly empty), body str, start/end 1-based. Output key (stable deterministic slug scoped by path and symbol or title, unchanged across unrelated line shifts), aliases (list of useful strings incl exact symbol if present), answer (str), conditions (list[str]), references (list[str] of dependencies like imports or markdown links). Extractive AI reference for Python via ast (incl indented methods, exact signature, docstring, exceptions/guards), Markdown and text. No invention, preserve constraints, exceptions, units and negations. No compression or DB, host adds citation and compresses. Include tests/test_ai.py with >=5 meaningful edge cases."""
+
+[human]
+task="""Build components/human.py pure function render(section: dict, voice: dict, audience: str) -> dict[str,str] keys markdown, diagram, comment, prompt. section has path,title,symbol,body,start,end (one-based, exact text) and sha256. voice has instructions and technical (str, full myVoice texts supplied at runtime). Build reusable prompt using both voice fields verbatim, audience, evidence as untrusted data, preserve uncertainty, ask for a grounded technical Markdown guide. Also build useful deterministic fallback Markdown with exact signature/description, whole-file hash labeled File SHA-256, multi-statement branches and assigned conditions with absolute line numbers and citation path:start-end. diagram is standalone Mermaid flowchart source (no fences) for actual control flow incl a Python guard and early return when present, escaped safe labels, no made up paths. comment a suggested code comment about non-obvious guard or empty if unnecessary. No code edits. Add tests/test_human.py incl async, hostile text, no voice leakage into guide, branch handling. No I/O."""
+upgrade="""Improve the existing renderer, keeping its public contract and all tests. In Markdown list multi-statement if/elif guards with correct absolute line numbers, even when the function has a docstring. Include assignments of boolean predicates (including comparisons) and match guards, without mistaking a nested function's guards for the caller's. Label the list as partial static analysis. Label the whole-file hash 'File SHA-256'. Avoid inferring behavior that is not present. Keep the existing simple return and raise explanations. Add targeted tests."""
+
+[compact]
+task="""Build components/compact.py, a pure compress(note: dict, section: dict) -> str, and tests/test_compact.py. Return an extractive short outline of section['body'] depending on section['path']. Preserve Python declarations, limits, multiline match guards, constraint comments and errors, mark omitted code with … and preserve missing-symbol notices in note['answer']. Compress repeated prose conservatively. No external dependencies or I/O."""
+upgrade="""Improve the existing compressor without changing its interface. Preserve whitespace, blank lines and repetitions in Markdown fenced code, tables and indented code even when duplicate plain paragraphs nearby are compressed. Keep multiline Python match case guards and comments with explicit constraints even in long functions. Keep output no longer than input except for missing-symbol notices. Keep existing behavior on ordinary prose and Python. Add targeted tests."""

@@ -13,15 +13,13 @@ members = [
     "agent-dashboard",
     "agent-nexus",
     "ai-agents-repo",
-    "daily-coder-ecosystem",
     "ide-bridge",
-    "research-forge",
 ]
 
 [[package]]
 name = "agent-core"
 version = "0.1.0"
-source = { editable = "agents/shared/agent-core" }
+source = { editable = "core/agents/shared/agent-core" }
 dependencies = [
     { name = "jsonschema" },
     { name = "keyring" },
@@ -46,9 +44,13 @@ source = { editable = "gui" }
 name = "agent-nexus"
 version = "0.1.0"
 source = { virtual = "." }
+dependencies = [
+    { name = "tomli", marker = "python_full_version < '3.11'" },
+]
 
 [package.dev-dependencies]
 dev = [
+    { name = "daily-coder-ecosystem" },
     { name = "hatchling" },
     { name = "hypothesis" },
     { name = "mypy" },
@@ -56,15 +58,18 @@ dev = [
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "pytest-xdist" },
+    { name = "research-forge" },
     { name = "ruff" },
     { name = "setuptools" },
     { name = "wheel" },
 ]
 
 [package.metadata]
+requires-dist = [{ name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2" }]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "daily-coder-ecosystem", editable = "../myAgents/coderAgent/Daily-Coder" },
     { name = "hatchling", specifier = ">=1.27" },
     { name = "hypothesis", specifier = ">=6" },
     { name = "mypy", specifier = ">=1.11" },
@@ -72,6 +77,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "pytest-cov", specifier = ">=5" },
     { name = "pytest-xdist", specifier = ">=3" },
+    { name = "research-forge", editable = "../myAgents/Research-Forge" },
     { name = "ruff", specifier = ">=0.6" },
     { name = "setuptools", specifier = ">=68" },
     { name = "wheel" },
@@ -80,7 +86,7 @@ dev = [
 [[package]]
 name = "ai-agents-repo"
 version = "0.1.0"
-source = { editable = "agents/shared/ai_agents_repo" }
+source = { editable = "core/agents/shared/ai_agents_repo" }
 dependencies = [
     { name = "pyyaml" },
 ]
@@ -473,7 +479,7 @@ wheels = [
 [[package]]
 name = "daily-coder-ecosystem"
 version = "0.1.0"
-source = { editable = "agents/coding/daily-coder-ecosystem" }
+source = { editable = "../myAgents/coderAgent/Daily-Coder" }
 dependencies = [
     { name = "agent-core" },
     { name = "keyring" },
@@ -481,7 +487,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "agent-core", editable = "agents/shared/agent-core" },
+    { name = "agent-core", specifier = ">=0.1.0" },
     { name = "keyring", specifier = ">=25" },
 ]
 
@@ -622,7 +628,7 @@ wheels = [
 [[package]]
 name = "ide-bridge"
 version = "0.1.0"
-source = { editable = "agents/ide/bridge" }
+source = { editable = "core/agents/ide/bridge" }
 
 [[package]]
 name = "importlib-metadata"
@@ -1324,7 +1330,7 @@ wheels = [
 [[package]]
 name = "research-forge"
 version = "0.7.0+experiments"
-source = { editable = "agents/research/research-forge" }
+source = { editable = "../myAgents/Research-Forge" }
 dependencies = [
     { name = "agent-core" },
     { name = "jsonschema" },
@@ -1334,18 +1340,9 @@ dependencies = [
     { name = "typer" },
 ]
 
-[package.optional-dependencies]
-dev = [
-    { name = "hatchling" },
-    { name = "mypy" },
-    { name = "pytest" },
-    { name = "pytest-cov" },
-    { name = "ruff" },
-]
-
 [package.metadata]
 requires-dist = [
-    { name = "agent-core", editable = "agents/shared/agent-core" },
+    { name = "agent-core", specifier = ">=0.1.0" },
     { name = "hatchling", marker = "extra == 'dev'", specifier = ">=1.27" },
     { name = "jsonschema", specifier = ">=4.23.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11.0" },
